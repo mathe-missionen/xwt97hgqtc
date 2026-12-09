@@ -385,7 +385,10 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
 .typwechsel small{display:block;color:var(--leise);font-size:.78rem}
 .typwechsel b{font-size:1.15rem}
 @keyframes twein{0%{opacity:0;transform:translate(-50%,-24px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-14px)}}
-@media (prefers-reduced-motion:reduce){.wb.riesen-b,.nb-reihe .wb.neu-slot,.typwechsel{animation-duration:.01s}}
+@media (prefers-reduced-motion:reduce){.wb.riesen-b,.nb-reihe .wb.neu-slot{animation-duration:.01s}.typwechsel{animation-name:twfade}}
+@keyframes twfade{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
+.afnr{display:flex;flex-direction:column}.afnr .dl{font-size:.74rem;color:var(--leise);font-weight:400}
+.uebtipp{margin:4px 12px 14px;color:var(--leise)}
 /* Neue Aufgabenformate */
 .vs.neuf{background:color-mix(in srgb,var(--prim) 14%,transparent);color:var(--prim);font-weight:600}
 .wahl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0 4px}
@@ -488,6 +491,112 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
 .intro .knoepfe{margin-top:6px}
 @media (max-width:600px){.intro p{font-size:.9rem;margin:5px auto}.intro .station{max-height:20vh}}
 @media (max-height:620px){.intro .station{max-height:15vh}.kopf{padding:8px 0 4px}}
+/* Kursflug */
+.kf-ziel{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 8px;font-size:1rem;color:var(--leise)}
+.kf-ziel b{font-size:1.6rem;color:var(--text);background:var(--karte);border:2px solid var(--prim);border-radius:12px;padding:4px 14px}
+.kf-feld{position:relative;height:clamp(190px,34vh,300px);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#ffffff10,#00000014);border:2px solid var(--linie);margin:6px 0 10px;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+.kf-bahn{position:absolute;left:0;right:0;border-bottom:1px dashed var(--linie)}
+.kf-bahn:last-of-type{border-bottom:0}
+.kf-tor{position:absolute;top:0;bottom:0;left:0;width:min(30%,130px);will-change:transform}
+.kf-zelle{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;padding:4px}
+.kf-zelle>span{display:flex;align-items:center;justify-content:center;width:100%;height:calc(100% - 8px);background:var(--karte);border:3px solid var(--prim);border-radius:12px;font-weight:700;font-size:1.15rem;color:var(--text);box-shadow:0 3px 0 #0002}
+.kf-zelle.ok>span{border-color:var(--ok);background:var(--okbg)}
+.kf-zelle.no>span{border-color:var(--no);background:var(--nobg)}
+.kf-figur{position:absolute;left:6%;transform:translateY(-50%);transition:top .22s ease;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 4px #0003)}
+.kf-steuer .btn{min-width:72px;font-size:1.3rem}
+.kf-fb{text-align:left}
+.kf-fb .rw{margin-top:6px;font-size:.92rem}
+.kf-wort .wb.kf-neu{animation:slotein .6s cubic-bezier(.3,1.6,.5,1) both}
+@media (prefers-reduced-motion:reduce){.kf-figur{transition:none}.kf-wort .wb.kf-neu{animation:none}}
+.kf-status{margin:4px 0 0;min-height:1.4em;font-weight:600;color:var(--leise)}
+.kf-status.ok{color:var(--ok)}.kf-status.no{color:var(--no)}
+.kf-steuer .btn{color:var(--text)}
+.kursflug .kf-tor{min-width:104px}
+@media (max-width:600px){.kf-wort{gap:4px}.kf-wort .wb{width:28px;height:34px;font-size:1rem;border-radius:8px}.kf-ziel b{font-size:1.35rem}}
+.kursflug .kf-status,.kursflug .kf-ziel>span{color:#dfe6f2}
+.kursflug .kf-status.ok{color:#8ff0b8}.kursflug .kf-status.no{color:#ffc2b8}
+/* Bewegungsspiele, Look je Mission über --akz */
+.szene{--akz:#8ab4ff}.th-tiefsee{--akz:#6ff0ff}.th-studio{--akz:#ff4fa3}.th-detektiv{--akz:#3ff0c0}
+.bewegt{text-align:center;padding-top:12px}
+.bw-kopf{display:flex;justify-content:space-between;font-size:.85rem;color:#c9d2ea;margin-bottom:4px}
+.bw-pkt{font-weight:800;color:var(--akz)}
+.bw-prompt{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px 0 8px;min-height:62px}
+.bw-pl{color:#dfe6f2}
+.bw-gross,.bw-paar{font-size:1.5rem;font-weight:800;color:var(--text);background:var(--karte);border:2px solid var(--akz);border-radius:14px;padding:4px 14px;box-shadow:0 0 18px color-mix(in srgb,var(--akz) 35%,transparent)}
+.bw-paar{display:inline-flex;align-items:center;gap:12px}
+.bw-frage{color:var(--akz);font-size:1.1rem}
+.bw-feld{position:relative;overflow:hidden;border-radius:16px;border:2px solid color-mix(in srgb,var(--akz) 45%,transparent);margin:6px 0 10px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;background:#00000030}
+.bw-feld.v{height:clamp(260px,44vh,400px)}.bw-feld.h{height:clamp(220px,36vh,320px)}
+.bw-feld::before{content:'';position:absolute;inset:-50%;background:radial-gradient(2px 2px at 20% 30%,#ffffff55,transparent),radial-gradient(1.5px 1.5px at 70% 60%,#ffffff44,transparent),radial-gradient(2px 2px at 45% 85%,color-mix(in srgb,var(--akz) 60%,transparent),transparent);background-size:120px 140px,90px 110px,160px 150px;pointer-events:none;animation:bwzug 7s linear infinite}
+.bw-feld.h::before{animation-name:bwzugx}
+@keyframes bwzug{to{transform:translateY(-140px)}}@keyframes bwzugx{to{transform:translateX(-160px)}}
+.bw-bahn{position:absolute;border-color:color-mix(in srgb,var(--akz) 25%,transparent);border-style:dashed;border-width:0}
+.bw-feld.v .bw-bahn{top:0;bottom:0;border-right-width:1px}.bw-feld.h .bw-bahn{left:0;right:0;border-bottom-width:1px}
+.bw-bahn:last-of-type{border-width:0!important}
+.bw-mov{position:absolute;left:0;top:0;will-change:transform;z-index:2}
+.bw-mov.tor{width:100%;height:76px}
+.bw-mov.tor .kf-zelle{top:0;height:100%;position:absolute}
+.bw-feld .kf-zelle>span{border-color:var(--akz);box-shadow:0 0 14px color-mix(in srgb,var(--akz) 40%,transparent),0 3px 0 #0003}
+.bw-figur{position:absolute;top:12%;transform:translate(-50%,-50%);transition:left .22s ease;z-index:3;pointer-events:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--akz) 70%,transparent))}
+.bw-figur::after{content:'';position:absolute;left:50%;top:-34px;width:10px;height:36px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(0deg,color-mix(in srgb,var(--akz) 70%,transparent),transparent);opacity:.8}
+.bw-ziele .kf-zelle{position:absolute}
+.bw-feld.h .bw-ziele .kf-zelle{left:auto;right:0;width:100px}
+.bw-feld.v .bw-ziele .kf-zelle{top:auto;bottom:0;height:56px}
+.bw-ziele .kf-zelle>span{flex-direction:column;gap:0;font-size:1rem;opacity:.75;transition:opacity .15s,transform .15s}
+.bw-ziele .kf-zelle>span small{font-size:.7rem;font-weight:500;color:var(--leise)}
+.bw-ziele .kf-zelle>span b{font-size:1.25rem}
+.bw-ziele .kf-zelle.an>span{opacity:1;transform:scale(1.06);background:color-mix(in srgb,var(--akz) 22%,var(--karte))}
+.bw-mov.token{transition:none}
+.bw-feld.h .bw-mov.token{transition:transform .0s}
+.bw-karte{display:inline-flex;align-items:center;justify-content:center;min-width:70px;min-height:56px;padding:4px 10px;border-radius:12px;background:var(--karte);color:var(--text);font-weight:800;font-size:1.2rem;border:3px solid var(--akz);box-shadow:0 0 16px color-mix(in srgb,var(--akz) 50%,transparent)}
+.bw-wackel{animation:wackel .4s}
+.funken{position:fixed;z-index:60;pointer-events:none}
+.funken span{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--f);box-shadow:0 0 10px var(--f);animation:funk .8s ease-out forwards}
+@keyframes funk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* Blasen */
+.blasenfeld{height:clamp(280px,46vh,420px);cursor:default}
+.bw-blase{position:absolute;left:0;top:0;width:76px;height:76px;border-radius:50%;border:2px solid color-mix(in srgb,var(--akz) 80%,#fff);background:radial-gradient(circle at 30% 28%,#ffffffcc 0 8%,transparent 9%),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--akz) 18%,transparent),color-mix(in srgb,var(--akz) 40%,#0000) 70%);color:#fff;font-weight:800;font-size:1.05rem;display:flex;align-items:center;justify-content:center;will-change:transform;padding:0;touch-action:none;box-shadow:0 0 16px color-mix(in srgb,var(--akz) 45%,transparent);text-shadow:0 1px 3px #000a}
+.bw-blase .fr>span:first-child{border-bottom-color:#fff}
+.bw-reihe{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;min-height:48px}
+.bw-slot{min-width:52px;min-height:44px;border-radius:10px;border:2px dashed color-mix(in srgb,var(--akz) 50%,transparent);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;color:var(--text);padding:2px 4px}
+.bw-slot.voll{background:var(--karte);border-style:solid;border-color:var(--akz)}
+.bw-lt{color:#c9d2ea;font-weight:700}
+/* Landung */
+.landfeld{height:clamp(260px,42vh,380px)}
+.ld-linie{position:absolute;left:6%;right:6%;bottom:40px;height:3px;background:#dfe6f2;border-radius:2px}
+.ld-t{position:absolute;top:-8px;width:2px;height:18px;background:#dfe6f2;transform:translateX(-1px)}
+.ld-t.g{top:-12px;height:26px}
+.ld-t i{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:700;color:#dfe6f2;font-size:.95rem}
+.landfeld .ld-linie{pointer-events:none}
+.ld-kapsel{position:absolute;left:0;top:0;width:46px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--akz) 70%,transparent))}
+.ld-flamme{width:12px;height:18px;border-radius:0 0 50% 50%;background:linear-gradient(180deg,#ffd34d,#ff6b2b 70%,transparent);margin-top:-4px;animation:flamme .25s ease-in-out infinite alternate}
+@keyframes flamme{to{transform:scaleY(.6)}}
+.ld-ziel{position:absolute;bottom:0;width:4px;height:60px;margin-left:-2px;background:var(--ok);box-shadow:0 0 12px var(--ok);border-radius:2px}
+.ld-ziel i{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-weight:800;background:var(--okbg);color:var(--ok);padding:2px 8px;border-radius:8px}
+.landfeld{margin-left:0;margin-right:0}
+.bewegt .kf-steuer .btn{min-width:84px}
+@media (max-width:600px){.bw-gross,.bw-paar{font-size:1.25rem}.bw-feld.h .bw-ziele .kf-zelle{width:84px}.bw-blase{width:66px;height:66px;font-size:.95rem}.bw-slot{min-width:40px;font-size:.85rem}}
+@media (prefers-reduced-motion:reduce){.bw-feld::before,.ld-flamme{animation:none}.bw-figur{transition:none}}
+.szene .kf-fb{color:var(--text)}
+.szene .kf-status{color:#dfe6f2}.szene .kf-status.ok{color:#8ff0b8}.szene .kf-status.no{color:#ffc2b8}
+.bw-ziele .kf-zelle.ok>span,.bw-ziele .kf-zelle.no>span{opacity:1}
+.bw-feld .kf-zelle.ok>span{border-color:var(--ok);background:var(--okbg);box-shadow:0 0 18px var(--ok)}
+.bw-feld .kf-zelle.no>span{border-color:var(--no);background:var(--nobg)}
+.bw-feld.v .bw-ziele .kf-zelle{height:66px}
+.bw-ziele .kf-zelle>span{line-height:1.15;padding:2px 4px}
+@media (max-width:600px){.bw-ziele .kf-zelle>span b{font-size:1.05rem}.bw-ziele .kf-zelle>span small{font-size:.66rem}}
+/* Start der Spiele, kurze Erklärung, Hilfe und Schneller */
+.bw-start{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 22px}
+.bw-info{max-width:30em;margin:0;font-size:.95rem;line-height:1.4;color:#e9ecf6}
+.bw-info.klein{font-size:.82rem;color:#aab2cf}
+.bw-kopf{align-items:center;gap:10px}.bw-kopf .bw-pkt{margin-left:auto}
+.bw-hilfe{width:28px;height:28px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--akz) 70%,transparent);background:transparent;color:#e9ecf6;font-weight:800;font-size:.9rem;padding:0;cursor:pointer;flex:none}
+.bw-hilfetext{background:#00000040;border-radius:10px;padding:6px 10px;margin:4px auto}
+.kf-steuer{align-items:center}
+.steuer-luecke{width:14px}
+.btn.schneller{min-width:0!important;font-size:.85rem!important;padding:8px 12px;opacity:.85}
+.btn.schneller.an{background:var(--akz);color:#0b1020;opacity:1}
+@media (max-width:360px){.kf-steuer .btn{min-width:56px!important}.btn.schneller{padding:8px 9px}}
 </style>
 </head>
 <body>
@@ -959,7 +1068,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     3: ['kuerzen', 'erweitern', 'vergleichen', 'umrechnen', 'anteil']
   };
   // Minispiele nach Station 3, 6 und 8 (Niveau I), 3, 5 und 7 (Niveau II), 2 und 4 (Niveau III), sie mischen die Typen der Stationen davor
-  const MINI_NACH_N = { 1: ['bruchterm', 'dazwischen', 'umfrage'], 2: ['bruchterm', 'umrechnen', 'ordnen'], 3: ['erweitern', 'umrechnen'] };
+  const MINI_NACH_N = { 1: ['erweitern', 'vergleichen', 'dazwischen', 'umfrage'], 2: ['erweitern', 'vergleichen', 'anteil', 'ordnen'], 3: ['erweitern', 'umrechnen'] }; // nach je zwei Stationen und nach der letzten
   // Neue Aufgabenformate je Niveau, auf Niveau III nur die einfachsten
   const VARIANTEN_N = { 3: ['k_luecke', 'e_faktor', 'e_nenner'] };
   const NIVEAUS = [1, 2, 3];
@@ -1002,7 +1111,8 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     { g: 'Sperren zwischen Levels', k: 'geblocktSperrt', l: 'Nicht bestandenes geblocktes Level sperrt das nächste', t: 'ja', d: false },
     { g: 'Sperren zwischen Levels', k: 'gemischtSperrt', l: 'Nicht bestandenes gemischtes Level sperrt das nächste', t: 'ja', d: false },
     { g: 'Sperren zwischen Levels', k: 'fixeAbfolge', l: 'Feste Abfolge wie auf einem Spielbrett, nur das aktuelle Feld ist spielbar, weiter erst nach Bestehen', t: 'ja', d: true },
-    { g: 'Sperren zwischen Levels', k: 'miniPflicht', l: 'Minispiel nach Station 3, 6 und 8 (Niveau II nach 3, 5 und 7, Niveau III nach 2 und 4) ist Pflicht, bevor die nächste Station öffnet', t: 'ja', d: true },
+    { g: 'Sperren zwischen Levels', k: 'miniPflicht', l: 'Minispiel nach jeder zweiten Station (Niveau I nach 2, 4, 6 und 8, Niveau II nach 2, 4, 6 und 7, Niveau III nach 2 und 4) ist Pflicht, bevor die nächste Station öffnet', t: 'ja', d: true },
+    { g: 'Sperren zwischen Levels', k: 'geschaffteWiederholen', l: 'Geschaffte Stationen auf der Karte wieder antippbar, um einen Aufgabentyp gezielt zu üben (auch bei fester Abfolge)', t: 'ja', d: true },
     { g: 'Sperren zwischen Levels', k: 'schlussNachAbschluss', l: 'Schlusslevel erst nach Abschluss der Stufe', t: 'ja', d: true },
     { g: 'Aufwärmen', k: 'aufwaermen', l: 'Aufwärmen beim Öffnen', t: 'ja', d: true },
     { g: 'Aufwärmen', k: 'aufwMax', l: 'Aufgaben höchstens', t: 'zahl', d: 5, min: 1, max: 10 },
@@ -1028,7 +1138,15 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     { g: 'Rundung und Schreibweisen', k: 'komma', l: 'Komma als Dezimaltrennzeichen (Taste auf der Tastatur)', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'rechenwegKnopf', l: 'Rechenweg nach richtiger Lösung auf Knopfdruck', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'begruendungAuto', l: 'Begründung nach richtigem zweitem Versuch automatisch', t: 'ja', d: true },
-    { g: 'Rückmeldung und Speicher', k: 'speichernNachErstem', l: 'Speichern nach dem ersten Versuch', t: 'ja', d: true }
+    { g: 'Rückmeldung und Speicher', k: 'speichernNachErstem', l: 'Speichern nach dem ersten Versuch', t: 'ja', d: true },
+    { g: 'Lösungswort', k: 'kursflug', l: 'Kursflug als Spiel für das Lösungswort, im ersten Durchgang und danach in jedem zweiten (sonst Buchstaben ordnen)', t: 'ja', d: true },
+    { g: 'Lösungswort', k: 'kfSekunden', l: 'Kursflug, Sekunden bis ein Tor bei der Figur ankommt (mehr heisst langsamer)', t: 'zahl', d: 10, min: 4, max: 20 },
+    { g: 'Lösungswort', k: 'kfWerte', l: 'Kursflug, Werte je Tor', t: 'zahl', d: 3, min: 2, max: 3 },
+    { g: 'Minispiele', k: 'spielSekunden', l: 'Slalom, Weiche und Fänger, Sekunden bis zur Entscheidung (mehr heisst langsamer)', t: 'zahl', d: 8, min: 4, max: 20 },
+    { g: 'Minispiele', k: 'spielRunden', l: 'Slalom, Weiche und Fänger, Runden je Spiel', t: 'zahl', d: 8, min: 4, max: 12 },
+    { g: 'Minispiele', k: 'blasenSekunden', l: 'Zahlenblasen, Sekunden bis eine Blase oben ist (mehr heisst langsamer)', t: 'zahl', d: 14, min: 6, max: 30 },
+    { g: 'Minispiele', k: 'landSekunden', l: 'Zahlenstrahl-Landung, Sekunden bis zur Landung (mehr heisst langsamer)', t: 'zahl', d: 10, min: 5, max: 20 },
+    { g: 'Minispiele', k: 'landRunden', l: 'Zahlenstrahl-Landung, Runden je Spiel', t: 'zahl', d: 6, min: 3, max: 10 }
   ];
   const DEFAULTS = Object.fromEntries(EINSTELLUNGEN.map(e => [e.k, e.d]));
   function abweichend(s) { return EINSTELLUNGEN.some(e => s[e.k] !== e.d); }
@@ -1059,7 +1177,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     // vorheriges zählendes oder Zwischenlevel muss beendet sein
     const prev = L[i - 1]; const ps = (st.levels[prev.id] || {}).status;
     if (!ps) return false;
-    if (prev.art === 'geblockt' && s.miniPflicht && MINI_NACH.includes(prev.typ) && !(st.mini && st.mini['mg-' + prev.typ] !== undefined)) return false;
+    if (prev.art === 'geblockt' && s.miniPflicht && MINI_NACH.includes(prev.typ) && !(st.mini && st.mini['mg-' + prev.typ] !== undefined) && !(st.levels[id] || {}).status) return false;
     if (ps === 'offen') {
       if (prev.art === 'geblockt' && s.geblocktSperrt) return false;
       if ((prev.art === 'gemischt' || prev.art === 'zwischen') && s.gemischtSperrt) return false;
@@ -1980,20 +2098,22 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   function brett(s) {
     const LL = L.levelListe(einst); const nodes = [];
     LL.forEach(l => {
-      if (l.art === 'schluss') nodes.push({ art: 'tresor' }, { art: 'fehler' });
+      if (l.art === 'schluss') nodes.push({ art: 'mini', typ: 'detektiv' }, { art: 'tresor' }, { art: 'fehler' });
       nodes.push({ art: 'level', l });
       if (l.art === 'geblockt' && hatMini(l.typ)) nodes.push({ art: 'mini', typ: l.typ });
     });
-    if (!nodes.some(n => n.art === 'tresor')) nodes.push({ art: 'tresor' }, { art: 'fehler' });
+    if (!nodes.some(n => n.art === 'tresor')) nodes.push({ art: 'mini', typ: 'detektiv' }, { art: 'tresor' }, { art: 'fehler' });
     nodes.forEach(n => {
       if (n.art === 'level') { const x = s.levels[n.l.id] || {}; n.x = x; n.ok = x.status === 'bestanden'; n.name = missionVon(n.l).m; n.unter = n.l.name; n.k = n.l.art === 'geblockt' ? n.l.typ : n.l.art === 'schluss' ? 'schluss' : 'gemischt'; n.cls = n.l.art; }
-      else if (n.art === 'mini') { const v = (s.mini || {})['mg-' + n.typ]; n.x = { sterne: v || 0 }; n.ok = v !== undefined; n.name = miniName(n.typ); n.unter = 'Minispiel'; n.k = miniTyp()[n.typ]; n.cls = 'mg'; }
+      else if (n.art === 'mini') { const v = (s.mini || {})['mg-' + n.typ]; n.x = { sterne: v || 0 }; n.ok = v !== undefined; n.name = miniName(n.typ); n.unter = n.typ === 'detektiv' ? 'Fehlerdetektiv' : 'Minispiel'; n.k = MINI_ICON[miniTyp()[n.typ]] || 'detektiv'; n.cls = 'mg'; }
       else if (n.art === 'fehler') { n.x = {}; n.ok = !!(s.fehlertraining || {}).erledigt; n.name = 'Fehlertraining'; n.unter = 'Deine typischen Fehler'; n.k = 'detektiv'; n.cls = 'mg'; }
       else { n.x = {}; n.ok = !!(s.tresor || {})[ich().t]; n.name = thema().tresor.ort; n.unter = thema().tresor.name; n.k = 'tresor'; n.cls = 'tresorknoten'; }
     });
+    // Wer schon weiter war, als die Minispiele neu verteilt wurden, muss sie nicht nachholen
+    nodes.forEach((n, i) => { if (n.art === 'mini' && !n.ok && nodes.slice(i + 1).some(m => (m.art === 'level' || m.art === 'tresor') && m.ok)) n.ok = true; });
     let akt = nodes.findIndex(n => !n.ok); if (akt < 0) akt = nodes.length - 1;
     nodes.forEach((n, i) => {
-      if (einst.fixeAbfolge) n.offen = i === akt || (i === nodes.length - 1 && akt === nodes.length - 1);
+      if (einst.fixeAbfolge) n.offen = i === akt || (i === nodes.length - 1 && akt === nodes.length - 1) || (einst.geschaffteWiederholen && n.art === 'level' && n.l.art === 'geblockt' && n.ok);
       else if (n.art === 'level') n.offen = L.levelOffen(s, einst, n.l.id);
       else if (n.art === 'mini') n.offen = miniOffen(s, n.typ);
       else if (n.art === 'fehler') n.offen = !!(s.tresor || {})[ich().t];
@@ -2487,6 +2607,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     const s = st(), th = thema(), w = wortVon(); const perm = wortPerm(w);
     if (!ui.tr) ui.tr = { gewaehlt: [], fehl: 0, msg: '' };
     const tr = ui.tr, offen = !!(s.tresor || {})[ich().t];
+    if (ui.kfTest || (!offen && kursflugAktiv())) return renderKursflug();
     let h = kopf(esc(th.tresor.ort), true) + `<main><section class="karte ${szene()} tresor">`;
     if (offen) h += `<svg class="safe offen" viewBox="0 0 120 100" aria-hidden="true">${safeSvg(true)}</svg><h2>Geschafft!</h2>${sprechblase(th.tresor.ok, 64)}<div class="wortreihe">${[...w].map(c => `<span class="wb ja">${c}</span>`).join('')}</div><div class="knoepfe mitte">${weiterKnopf(true)}<button class="btn" data-act="home">Zur Karte</button></div>`;
     else {
@@ -2498,37 +2619,137 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     }
     app.innerHTML = h + '</section></main>';
   }
+  // ---------- Kursflug, Spiel für das Lösungswort ----------
+  // Werte nur aus Umrechnen-Aufgaben des Pools. Falschwerte nur aus den vorberechneten Falschantworten derselben Aufgabe und Spalte.
+  // Periodische Werte und halbrichtige Falschantworten sind ausgeschlossen, damit jedes Tor eindeutig ist.
+  function kfKandidaten() {
+    const n = einst.kfWerte, out = [];
+    pool.items.filter(i => i.typ === 'umrechnen' && !(i.level || []).includes('schluss')).forEach(it => {
+      const g = it.aufgabe.angabe.gegeben, wert = String(it.aufgabe.angabe.wert);
+      if (wert.includes('…')) return;
+      (it.felder || []).forEach(f => {
+        if (f.spalte === g || f.periodisch || String(f.loesung).includes('…')) return;
+        const zul = f.zulaessig || [], falsch = [];
+        (f.fehler || []).forEach(e => { if (e.halbrichtig) return; (e.falschantworten || []).forEach(a => { if (typeof a === 'string' && !a.includes('…') && a !== f.loesung && !zul.includes(a) && !falsch.includes(a)) falsch.push(a); }); });
+        if (falsch.length >= n - 1) out.push({ id: it.id, wert, loesung: String(f.loesung), falsch, weg: f.rechenweg || [] });
+      });
+    });
+    return out;
+  }
+  function kursflugAktiv() { return !!einst.kursflug && (st().dg || 1) % 2 === 1; }
+  const mischen = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Der Kursflug mischt alle Aufgabentypen des Niveaus, alle Stationen liegen vor dem Tresor
+  function kfNaechste(kf) {
+    if (kf.pos >= kf.liste.length) { kf.liste = mischRunden(L.TYPEN.slice(), 40, einst.kfWerte); kf.pos = 0; }
+    kf.a = kf.liste[kf.pos]; kf.pos++; kf.t = 0; kf.wahl = null; kf.schnell = false; kf.spur = Math.min(kf.spur, kf.a.opts.length - 1);
+  }
+  function kfNeu() {
+    const kf = { k: 0, liste: mischRunden(L.TYPEN.slice(), 40, einst.kfWerte), pos: 0, spur: Math.floor((einst.kfWerte - 1) / 2), phase: 'start', msg: '' };
+    kfNaechste(kf); return kf;
+  }
+  window.__kfOk = () => ui.kf ? ui.kf.a.opts.findIndex(o => o.ok) : -1; // nur für Tests, zeigt nichts, was nicht ohnehin im Pool steht
+  function renderKursflug() {
+    const th = thema(), w = wortVon();
+    if (!ui.kf) ui.kf = kfNeu();
+    const kf = ui.kf, n = kf.a.opts.length, fertigZ = kf.phase === 'treffer' || kf.phase === 'fehl';
+    let h = kopf(esc(th.tresor.ort), true) + `<main><section class="karte ${szene()} tresor kursflug"><h2>${esc(th.tresor.name)}</h2>`;
+    if (kf.phase === 'start') {
+      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}<p class="bw-info">Flieg durch das Tor mit der richtigen Lösung. Jedes Tor setzt den nächsten Buchstaben.</p><p class="bw-info klein">Tippe auf eine Bahn. Mit «Schneller» bist du sofort am Tor. Fehler kosten nichts.</p><button class="btn prim gross" data-act="kfLos">Los</button></div></section></main>`;
+      return;
+    }
+    h += `<div class="wortreihe kf-wort">${[...w].map((c, i) => `<span class="wb ${i < kf.k ? 'ja' : 'leer'}${i === kf.k - 1 && kf.phase === 'treffer' ? ' kf-neu' : ''}">${i < kf.k ? c : ''}</span>`).join('')}</div>`;
+    if (kf.phase !== 'start') h += `<p class="kf-status ${kf.phase === 'treffer' ? 'ok' : kf.phase === 'fehl' ? 'no' : ''}">${esc(kf.msg || `Noch ${w.length - kf.k} ${w.length - kf.k === 1 ? 'Buchstabe' : 'Buchstaben'}. Steuere zur richtigen Lösung.`)}</p>`;
+    h += `<div class="bw-prompt kf-ziel">${kf.a.prompt}</div>`;
+    h += `<div class="kf-feld" id="kf-feld" style="--n:${n}" role="group" aria-label="Flugbahn, tippe auf eine Bahn, um dorthin zu steuern">`;
+    for (let i = 0; i < n; i++) h += `<div class="kf-bahn" style="top:${i / n * 100}%;height:${100 / n}%"></div>`;
+    h += `<div class="kf-tor" id="kf-tor">${kf.a.opts.map((o, i) => `<div class="kf-zelle${fertigZ && o.ok ? ' ok' : ''}${fertigZ && kf.wahl === i && !o.ok ? ' no' : ''}" style="top:${i / n * 100}%;height:${100 / n}%"><span>${o.html}</span></div>`).join('')}</div>`;
+    h += `<div class="kf-figur" id="kf-figur" style="top:${(kf.spur + 0.5) / n * 100}%">${figurSvg(ich().b, 46)}</div></div>`;
+    if (kf.phase === 'fehl') h += `<div class="fb no kf-fb"><b>So stimmt es, ${kf.a.richtig}.</b>${kf.a.weg.length ? `<div class="rw">${kf.a.weg.map(z => `<div>${textMitBruechen(z)}</div>`).join('')}</div>` : ''}</div><div class="knoepfe mitte"><button class="btn prim gross" data-act="kfWeiter">Nächstes Tor</button></div>`;
+    else h += `<div class="knoepfe mitte kf-steuer"><button class="btn" data-act="kfHoch" aria-label="nach oben">▲</button><button class="btn" data-act="kfRunter" aria-label="nach unten">▼</button><span class="steuer-luecke"></span><button class="btn schneller ${kf.schnell ? 'an' : ''}" data-act="kfSchnell" aria-label="Schneller, sofort ans Tor">⏩ Schneller</button></div>`;
+    app.innerHTML = h + '</section></main>';
+    kfPos();
+    if (kf.phase === 'flug') kfStart();
+    if (kf.phase === 'fehl') { const k = $('[data-act="kfWeiter"]'); if (k) k.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  }
+  // Tor bewegen, Zeit nur zählen, solange die Seite sichtbar ist
+  function kfPos() {
+    const kf = ui.kf, feld = $('#kf-feld'), tor = $('#kf-tor'), fig = $('#kf-figur'); if (!kf || !feld || !tor || !fig) return;
+    const W = feld.clientWidth, ziel = fig.offsetLeft + fig.offsetWidth * 0.55, start = W + 4;
+    const p = Math.min(1, kf.t / (einst.kfSekunden * 1000));
+    tor.style.transform = `translateX(${Math.round(start - (start - ziel) * p)}px)`;
+  }
+  function kfStart() {
+    const kf = ui.kf; if (kf.raf) cancelAnimationFrame(kf.raf);
+    let vor = null;
+    const schritt = t => {
+      if (view !== 'tresor' || ui.kf !== kf || kf.phase !== 'flug' || !$('#kf-tor')) return;
+      if (vor !== null) kf.t += Math.min(50, t - vor) * (kf.schnell ? 10 : 1); vor = t; kfPos();
+      if (kf.t >= einst.kfSekunden * 1000) return kfAuswerten();
+      kf.raf = requestAnimationFrame(schritt);
+    };
+    kf.raf = requestAnimationFrame(schritt);
+  }
+  function kfSteuern(sp) {
+    const kf = ui.kf; if (!kf || kf.phase !== 'flug') return;
+    kf.spur = Math.max(0, Math.min(kf.a.opts.length - 1, sp));
+    const fig = $('#kf-figur'); if (fig) fig.style.top = `${(kf.spur + 0.5) / kf.a.opts.length * 100}%`;
+  }
+  function kfAuswerten() {
+    const kf = ui.kf, w = wortVon(); kf.wahl = kf.spur;
+    if (kf.a.opts[kf.spur].ok) {
+      kf.k++; kf.phase = 'treffer'; kf.msg = `Richtig! Der Buchstabe ${w[kf.k - 1]} rastet ein.`;
+      if (kf.k >= w.length && ui.kfTest) {
+        app.innerHTML = kopf('Kursflug testen', true) + `<main><section class="karte ${szene()} tresor"><h2>Test fertig</h2><div class="wortreihe">${[...w].map(c => `<span class="wb ja">${c}</span>`).join('')}</div><p class="klein">Im Test wird nichts gespeichert, der Tresor bleibt, wie er war.</p><div class="knoepfe mitte"><button class="btn prim" data-act="lpSpiel" data-art="kursflug">Nochmals</button><button class="btn" data-act="lpZurueck">Zur Lehrpersonenseite</button></div></section></main>`;
+        konfetti(true); return;
+      }
+      if (kf.k >= w.length) {
+        const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere();
+        ui = {}; renderTresor(); konfetti(true); return;
+      }
+      renderKursflug(); funken(document.querySelectorAll('#kf-feld .kf-zelle')[kf.wahl]);
+      setTimeout(() => { if (ui.kf === kf && kf.phase === 'treffer' && view === 'tresor') { kfNaechste(kf); kf.phase = 'flug'; kf.msg = ''; renderKursflug(); } }, 1400);
+    } else { kf.phase = 'fehl'; kf.msg = 'Daneben. Kein Problem, der Buchstabe wartet auf das nächste Tor.'; renderKursflug(); wackeln($('#kf-feld')); }
+  }
   function safeSvg(offen) {
     return `<rect x="10" y="8" width="100" height="84" rx="8" fill="#5a6270"/><rect x="18" y="16" width="84" height="68" rx="5" fill="#3d434f"/>
       ${offen ? '<rect x="18" y="16" width="30" height="68" rx="4" fill="#2a2f3a"/><circle cx="74" cy="50" r="14" fill="#ffd34d" opacity=".9"/><path d="M68 50 L73 55 L82 44" stroke="#3d434f" stroke-width="4" fill="none" stroke-linecap="round"/>'
       : '<circle cx="60" cy="50" r="18" fill="#2a2f3a" stroke="#9aa3b5" stroke-width="3"/><line x1="60" y1="50" x2="60" y2="36" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="50" r="4" fill="#9aa3b5"/>'}`;
   }
 
-  // Minispiele
-  // drei Minispiele, je nach Station 3, 6 und 8, gemischt aus den Typen der Stationen davor
-  const MINI_TYP_N = {
-    1: { bruchterm: 'detektiv', dazwischen: 'zahlenstrahl', umfrage: 'sortier' },
-    2: { bruchterm: 'detektiv', umrechnen: 'zahlenstrahl', ordnen: 'sortier' },
-    3: { erweitern: 'detektiv', umrechnen: 'zahlenstrahl' }
+  // Minispiele als Bewegungsspiele, eines nach je zwei Stationen und nach der letzten, der Fehlerdetektiv vor dem Tresor.
+  // Wo zwei Spiele stehen, wechseln sie je Durchgang. Alle Zahlen stammen aus dem Pool.
+  const SPIEL_N = {
+    1: { erweitern: { spiele: ['slalom'] }, vergleichen: { spiele: ['weiche'] }, dazwischen: { spiele: ['landung', 'faenger'] }, umfrage: { spiele: ['blasen', 'slalom'] }, detektiv: { spiele: ['detektiv'], gruppe: ['kuerzen', 'erweitern', 'bruchterm'] } },
+    2: { erweitern: { spiele: ['slalom'] }, vergleichen: { spiele: ['weiche'] }, anteil: { spiele: ['landung', 'faenger'] }, ordnen: { spiele: ['blasen', 'weiche'] }, detektiv: { spiele: ['detektiv'], gruppe: ['kuerzen', 'erweitern', 'bruchterm'] } },
+    3: { erweitern: { spiele: ['slalom'] }, umrechnen: { spiele: ['landung', 'weiche'] }, detektiv: { spiele: ['detektiv'], gruppe: ['kuerzen', 'erweitern'] } }
   };
-  const MINI_GRUPPE_N = {
-    1: { bruchterm: ['kuerzen', 'erweitern', 'bruchterm'], dazwischen: ['vergleichen', 'umrechnen', 'dazwischen'], umfrage: ['ordnen', 'umfrage'] },
-    2: { bruchterm: ['kuerzen', 'erweitern', 'bruchterm'], umrechnen: ['vergleichen', 'umrechnen'], ordnen: ['ordnen'] },
-    3: { erweitern: ['kuerzen', 'erweitern'], umrechnen: ['vergleichen', 'umrechnen'] }
-  };
-  const miniTyp = () => MINI_TYP_N[niv()] || MINI_TYP_N[1];
-  const miniGruppe = () => MINI_GRUPPE_N[niv()] || MINI_GRUPPE_N[1];
-  const hatMini = t => !!miniTyp()[t];
+  const SPIEL_GRUPPE = { get detektiv() { return ['kuerzen', 'erweitern', 'bruchterm'].filter(t => L.TYPEN.includes(t)); } };
+  const spielCfg = () => SPIEL_N[niv()] || SPIEL_N[1];
+  const miniTyp = () => { const c = spielCfg(), dg = (st().dg || 1) - 1, o = {}; Object.keys(c).forEach(k => { o[k] = c[k].spiele[dg % c[k].spiele.length]; }); return o; };
+  const miniGruppe = () => { const c = spielCfg(), o = {}; Object.keys(c).forEach(k => { o[k] = c[k].gruppe || typenBis(k); }); return o; };
+  const hatMini = t => t !== 'detektiv' && !!spielCfg()[t];
+  const MINI_ICON = { slalom: 'erweitern', weiche: 'vergleichen', faenger: 'dazwischen', blasen: 'sortier', landung: 'zahlenstrahl', detektiv: 'detektiv', zahlenstrahl: 'zahlenstrahl', sortier: 'sortier' };
   const MINI_INFO = {
     detektiv: 'Jemand hat gerechnet. Stimmt die Lösung? Wenn nicht, finde den Fehler.',
     zahlenstrahl: 'Wo liegt die Zahl? Tippe die Stelle auf dem Zahlenstrahl an.',
-    sortier: 'Tippe die Zahlen von der kleinsten zur grössten an. Jede landet auf dem Zahlenstrahl.'
+    sortier: 'Tippe die Zahlen von der kleinsten zur grössten an. Jede landet auf dem Zahlenstrahl.',
+    slalom: 'Fahr durch das Tor mit der richtigen Lösung. Tippe auf eine Bahn.',
+    weiche: 'Stell die Weiche auf die richtige Lösung, bevor du ankommst. Tippe auf eine Bahn.',
+    faenger: 'Du fällst nach unten. Steuere ins Feld mit der richtigen Lösung.',
+    blasen: 'Tippe die Blasen von der kleinsten zur grössten Zahl an.',
+    landung: 'Lande dort, wo die Zahl auf dem Zahlenstrahl liegt. Tippe ins Feld, um zu steuern.'
   };
-  const miniName = typ => thema().mini[miniTyp()[typ]];
-  const mischen = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const MINI_NAMEN = {
+    aurora: { slalom: 'Trümmer-Slalom', weiche: 'Andock-Weiche', faenger: 'Meteor-Sturz', blasen: 'Signalblasen', landung: 'Mondlandung' },
+    tiefsee: { slalom: 'Korallen-Slalom', weiche: 'Strömungsweiche', faenger: 'Tauchgang', blasen: 'Luftblasen', landung: 'Tauchlandung' },
+    studio: { slalom: 'Level-Slalom', weiche: 'Datenweiche', faenger: 'Pixel-Drop', blasen: 'Pixelblasen', landung: 'Sprite-Landung' },
+    detektiv: { slalom: 'Gang-Slalom', weiche: 'Weichenrätsel', faenger: 'Falltür', blasen: 'Blasenschloss', landung: 'Pendellandung' }
+  };
+  const artName = art => (MINI_NAMEN[ich().t || 'aurora'] || MINI_NAMEN.aurora)[art] || thema().mini[art] || art;
+  const miniName = typ => artName(miniTyp()[typ]);
   const poolItems = typ => pool.items.filter(i => i.typ === typ && !i.level.includes('schluss'));
   const wert = s => wertVon(String(s));
-  function miniOffen(s, typ) { return hatMini(typ) && !!(s.levels['g-' + typ] || {}).status; }
+  function miniOffen(s, typ) { if (typ === 'detektiv') return buchstaben(s).length === wortVon().length; return hatMini(typ) && !!(s.levels['g-' + typ] || {}).status; }
 
   // gekürzter Bruch aus einer Prozentangabe wie 36% oder 12.5%
   function prozentAlsBruch(p) {
@@ -2538,9 +2759,10 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   }
   function prozentAlsDezimal(p) { return String(parseFloat((parseFloat(String(p).replace('%', '')) / 100).toFixed(6))); }
 
-  function baueMini(typ) {
-    const art = miniTyp()[typ]; const g = { typ, art, runde: 0, punkte: 0, max: 0, zuege: 0, log: [] };
-    const gruppe = miniGruppe()[typ] || [typ];
+  function baueMini(typ, artOv) {
+    const art = artOv || miniTyp()[typ]; const g = { typ, art, runde: 0, punkte: 0, max: 0, zuege: 0, log: [] };
+    const gruppe = art === 'detektiv' ? (artOv ? SPIEL_GRUPPE.detektiv : (miniGruppe()[typ] || [typ])) : artOv ? L.TYPEN.slice() : typenBis(typ); g.gruppe = gruppe;
+    if (BEWEGT.includes(art)) { baueBewegt(g, gruppe); return g; }
     if (art === 'detektiv') {
       // je Typ ein Fall mit Fehler und einer ohne, danach gemischt
       const runden = [];
@@ -2607,6 +2829,310 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     }
     return g;
   }
+  // ---------- Bewegungsspiele ----------
+  // Slalom, Weiche und Fänger teilen eine Spur-Mechanik. Blasen und Landung haben eine eigene Bewegung.
+  const BEWEGT = ['slalom', 'weiche', 'faenger', 'blasen', 'landung'];
+  const reduziert = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const vz = x => esc(String(x).replace(/-/g, '−'));
+  function funken(el, n) {
+    if (!el || reduziert()) return;
+    const r = el.getBoundingClientRect(), box = document.createElement('div'); box.className = 'funken';
+    box.style.left = (r.left + r.width / 2) + 'px'; box.style.top = (r.top + r.height / 2) + 'px';
+    const f = getComputedStyle(el).getPropertyValue('--akz').trim() || '#ffd34d';
+    for (let i = 0; i < (n || 16); i++) { const w = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70; const sp = document.createElement('span'); sp.style.cssText = `--dx:${Math.cos(w) * d}px;--dy:${Math.sin(w) * d}px;--f:${i % 3 ? f : '#ffd34d'}`; box.appendChild(sp); }
+    document.body.appendChild(box); setTimeout(() => box.remove(), 900);
+  }
+  function wackeln(el) { if (!el) return; el.classList.remove('bw-wackel'); void el.offsetWidth; el.classList.add('bw-wackel'); }
+
+  // Runden aus dem Pool
+  function bruchFalsch(it, richtigWert) { // Falschantworten aus dem Item, nur Brüche mit anderem Wert
+    const out = [];
+    (it.fehler || []).forEach(e => { if (e.halbrichtig) return; (e.falschantworten || []).forEach(a => { if (typeof a !== 'string' || !/^\d+\/\d+$/.test(a) || out.includes(a)) return; const v = wert(a); if (v === null || Math.abs(v - richtigWert) < 1e-9) return; out.push(a); }); });
+    return out;
+  }
+  // ---------- Runden für alle Lernziele ----------
+  // Jede Runde ist eine Auswahl aus 2 oder 3 Werten. Alle Zahlen, Terme und Falschwerte stammen aus dem Pool.
+  // Ein Spiel mischt alle Aufgabentypen der Stationen, die vor ihm liegen.
+  function strFalsch(f, verbot) { const out = []; (f.fehler || []).forEach(e => { if (e.halbrichtig) return; (e.falschantworten || []).forEach(a => { if (typeof a === 'string' && !/…/.test(a) && !verbot.includes(a) && !out.includes(a)) out.push(a); }); }); return out; }
+  const bruchHtml = (z, n) => `<span class="fr"><span>${pot(z)}</span><span>${pot(n)}</span></span>`;
+  const RUNDE = {
+    kuerzen: it => rGleich(it), erweitern: it => rGleich(it),
+    bruchterm: it => {
+      const a = it.aufgabe.angabe, l = String(it.loesung_anzeige || it.loesung); const f = strFalsch(it, (it.zulaessig || []).concat([l])).filter(x => x.includes('/'));
+      if (!f.length || !a.zaehler) return null;
+      return { prompt: `<span class="bw-pl">Vereinfacht</span><b class="bw-gross">${bruchHtml(a.zaehler, a.nenner)}</b>`, opts: [{ v: l, ok: true }, { v: mischen(f)[0], ok: false }].map(o => Object.assign(o, { html: anzeigeLoesung(o.v, true) })), weg: it.rechenweg || [], richtig: `${bruchHtml(a.zaehler, a.nenner)} = ${anzeigeLoesung(l, true)}` };
+    },
+    vergleichen: it => {
+      const t = mischen(it.teile || [])[0]; if (!t) return null;
+      return { prompt: `<span class="bw-paar">${zahl(t.paar[0])}<span class="bw-frage">?</span>${zahl(t.paar[1])}</span>`, opts: [['<', 'kleiner'], ['=', 'gleich'], ['>', 'grösser']].map(([z, w]) => ({ html: `<b>${z}</b><small>${w}</small>`, ok: z === t.loesung })), weg: t.rechenweg || [], richtig: `${zahl(t.paar[0])} ${t.loesung.replace('<', '&lt;').replace('>', '&gt;')} ${zahl(t.paar[1])}` };
+    },
+    umrechnen: it => {
+      const g = it.aufgabe.angabe.gegeben, w = String(it.aufgabe.angabe.wert); if (w.includes('…')) return null;
+      const f = mischen((it.felder || []).filter(f => f.spalte !== g && !f.periodisch && !String(f.loesung).includes('…')))[0]; if (!f) return null;
+      const fa = strFalsch(f, (f.zulaessig || []).concat([f.loesung])); if (!fa.length) return null;
+      return { prompt: `<span class="bw-pl">Gleich viel wie</span><b class="bw-gross">${zahl(w)}</b>`, opts: [{ v: f.loesung, ok: true }].concat(mischen(fa).slice(0, 2).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: zahl(o.v) })), weg: f.rechenweg || [], richtig: `${zahl(w)} = ${zahl(f.loesung)}` };
+    },
+    dazwischen: (it, typItems) => {
+      const l = it.loesung || {}, lo = wert(l.untere_grenze), hi = wert(l.obere_grenze); if (lo === null || hi === null || !Array.isArray(l.beispiel)) return null;
+      const drin = mischen(l.beispiel.filter(b => { const v = wert(b); return v !== null && v > lo && v < hi; }))[0];
+      const aussen = mischen([...new Set([].concat(...typItems.map(x => (x.loesung || {}).beispiel || [])))].filter(b => { const v = wert(b); return v !== null && (v < lo - 1e-9 || v > hi + 1e-9); })).slice(0, 2);
+      if (!drin || !aussen.length) return null;
+      return { prompt: `<span class="bw-pl">Liegt zwischen</span><span class="bw-paar">${zahl(l.untere_grenze)}<span class="bw-frage">und</span>${zahl(l.obere_grenze)}</span>`, opts: [{ v: drin, ok: true }].concat(aussen.map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: zahl(o.v) })), weg: [], richtig: `${zahl(l.untere_grenze)} &lt; ${zahl(drin)} &lt; ${zahl(l.obere_grenze)}` };
+    },
+    ordnen: it => {
+      const z = mischen(it.aufgabe.angabe.zahlen.filter(x => wert(x) !== null)).slice(0, 3); if (z.length < 2) return null;
+      const gross = Math.random() < 0.5, ziel = z.reduce((a, b) => (gross ? wert(b) > wert(a) : wert(b) < wert(a)) ? b : a);
+      return { prompt: `<span class="bw-pl">Welche Zahl ist die</span><b class="bw-gross">${gross ? 'grösste' : 'kleinste'}</b>`, opts: z.map(x => ({ v: x, ok: x === ziel, html: zahl(x) })), weg: [], richtig: `${zahl(ziel)} ist die ${gross ? 'grösste' : 'kleinste'} der drei Zahlen` };
+    },
+    umfrage: it => {
+      const a = it.aufgabe.angabe, f = mischen(it.felder || [])[0]; if (!f) return null;
+      const fa = strFalsch(f, [f.loesung]); if (!fa.length) return null;
+      return { prompt: `<b class="bw-gross">${esc(f.prozent)} von ${esc(a.personen)} Personen</b>`, opts: [{ v: f.loesung, ok: true }].concat(mischen(fa).slice(0, 2).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: zahl(o.v) })), weg: f.rechenweg || [], richtig: `${esc(f.prozent)} von ${esc(a.personen)} sind ${esc(f.loesung)} Personen` };
+    },
+    anteil: it => {
+      const a = it.aufgabe.angabe, l = it.loesung || {}, hd = it.halbrichtig_darstellungen || {}; if (!l.einheit || !hd.wert) return null;
+      const fa = []; (it.fehler || []).forEach(e => { if (e.halbrichtig) return; (e.falschantworten || []).forEach(x => { if (x && typeof x === 'object' && x.wert && x.einheit === l.einheit && x.wert !== hd.wert && !fa.includes(x.wert)) fa.push(x.wert); }); });
+      if (!fa.length) return null; const ein = esc(l.einheit);
+      return { prompt: `<span class="bw-pl">Anteil</span><b class="bw-gross">${zahl(a.bruch)} von ${esc(a.ganzes)}</b>`, opts: [{ v: hd.wert, ok: true }].concat(mischen(fa).slice(0, 2).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: `${zahl(o.v)}&nbsp;${ein}` })), weg: it.rechenweg || [], richtig: `${zahl(a.bruch)} von ${esc(a.ganzes)} sind ${zahl(hd.wert)} ${ein}, also ${esc(it.loesung_anzeige || '')}` };
+    }
+  };
+  function rGleich(it) {
+    const a = it.aufgabe.angabe; if (!a || !a.bruch || typeof it.loesung !== 'string') return null;
+    const v = wert(it.loesung); if (v === null) return null; const f = bruchFalsch(it, v); if (!f.length) return null;
+    return { prompt: `<span class="bw-pl">${it.typ === 'kuerzen' ? 'Gekürzt, gleich viel wie' : 'Erweitert, gleich viel wie'}</span><b class="bw-gross">${zahl(a.bruch)}</b>`, opts: [{ v: it.loesung, ok: true }, { v: mischen(f)[0], ok: false }].map(o => Object.assign(o, { html: zahl(o.v) })), weg: it.rechenweg || [], richtig: `${zahl(a.bruch)} = ${zahl(it.loesung)}` };
+  }
+  // Typen bis und mit der Station, nach der das Spiel steht
+  function typenBis(slot) { const T = L.TYPEN; const i = T.indexOf(slot); return i < 0 ? T.slice() : T.slice(0, i + 1); }
+  function mischRunden(typen, R, maxOpts) {
+    const quellen = {}; typen.forEach(t => { quellen[t] = mischen(poolItems(t)); });
+    const runden = []; let k = 0, leer = 0, reihe = mischen(typen);
+    while (runden.length < R && leer < typen.length * 3 && k < 400) {
+      const t = reihe[k % reihe.length]; k++; if (k % reihe.length === 0) reihe = mischen(typen);
+      const it = quellen[t].shift(); if (!it) { leer++; continue; }
+      let r = null; try { r = RUNDE[t] ? RUNDE[t](it, poolItems(t)) : null; } catch (e) { r = null; }
+      if (!r) { leer++; continue; }
+      if (maxOpts && r.opts.length > maxOpts) { const ok = r.opts.find(o => o.ok); r.opts = [ok].concat(mischen(r.opts.filter(o => !o.ok)).slice(0, maxOpts - 1)); }
+      r.opts = mischen(r.opts); r.typ = t; runden.push(r);
+    }
+    return runden;
+  }
+  // Zahlen für Blasen und Landung aus allen bisherigen Typen, ohne Terme mit Variablen
+  function zahlenAus(typen) {
+    const z = {}; const add = (t, x) => { if (typeof x !== 'string' || /…|\.\.\./.test(x)) return; const v = wert(x); if (v === null || !isFinite(v)) return; (z[t] = z[t] || []).push(x); };
+    typen.forEach(t => poolItems(t).forEach(it => {
+      const a = it.aufgabe.angabe || {};
+      if (t === 'kuerzen' || t === 'erweitern') add(t, a.bruch);
+      else if (t === 'vergleichen') (a.paare || []).forEach(p => p.forEach(x => add(t, x)));
+      else if (t === 'umrechnen') { if (a.gegeben !== 'bruch') add(t, a.wert); (it.felder || []).forEach(f => { if (f.spalte !== 'bruch' && typeof f.loesung === 'string') add(t, f.loesung); }); }
+      else if (t === 'dazwischen') { add(t, a.untere_grenze); add(t, a.obere_grenze); }
+      else if (t === 'ordnen') (a.zahlen || []).forEach(x => add(t, x));
+      else if (t === 'umfrage') (a.kategorien || []).forEach(k => add(t, String(k.prozent).replace(/\s/g, '')));
+      else if (t === 'anteil') add(t, a.bruch);
+    }));
+    Object.keys(z).forEach(t => { z[t] = mischen([...new Set(z[t])]); });
+    return z;
+  }
+  function baueSpur(art, typen) {
+    const runden = mischRunden(typen, Math.max(einst.spielRunden, typen.length), 3);
+    return art === 'slalom' ? { modus: 'tor', achse: 'y', runden } : art === 'weiche' ? { modus: 'ziel', achse: 'x', runden } : { modus: 'ziel', achse: 'y', runden };
+  }
+  function baueBlasen(typen) {
+    const z = zahlenAus(typen), ord = mischen(poolItems('ordnen')), andere = Object.keys(z).filter(t => t !== 'ordnen');
+    const runden = [];
+    for (let k = 0; k < 3; k++) {
+      const werte = new Set(), wahl = [];
+      const nimm = x => { const v = wert(x); if (v === null) return false; const key = v.toFixed(5); if (werte.has(key)) return false; werte.add(key); wahl.push(x); return true; };
+      const it = typen.includes('ordnen') ? ord[k] : null;
+      if (it) mischen(it.aufgabe.angabe.zahlen).slice(0, andere.length ? 2 : 5).forEach(nimm);
+      let i = 0; const reihe = mischen(andere);
+      while (wahl.length < 5 && i < 60 && reihe.length) { const t = reihe[i % reihe.length]; const x = z[t].shift(); if (x) nimm(x); i++; }
+      if (wahl.length >= 3) { const n = wahl.length, hoehen = mischen(wahl.map((x, j) => 0.25 + j * 0.75 / Math.max(1, n - 1))); runden.push({ blasen: wahl.map((x, j) => ({ id: j, label: x, v: wert(x), x: (j + 0.5) / n, y: hoehen[j], ph: Math.random() * 6 })), gelegt: [], fehlSchritt: false }); }
+    }
+    return { runden, max: runden.reduce((a, r) => a + Math.max(0, r.blasen.length - 1), 0) };
+  }
+  function landWerte(typen, anzahl) {
+    const z = zahlenAus(typen); Object.keys(z).forEach(t => { z[t] = z[t].filter(x => { const v = wert(x); return v > -1 && v < 2 && Math.abs(v) > 0.001 && Math.abs(v - 1) > 0.001; }); });
+    const reihe = mischen(Object.keys(z).filter(t => z[t].length)), out = [], werte = new Set(); let i = 0;
+    while (out.length < anzahl && i < 200 && reihe.length) { const x = z[reihe[i % reihe.length]].shift(); i++; if (!x) continue; const v = wert(x), k = v.toFixed(4); if (werte.has(k)) continue; werte.add(k); out.push({ label: x, v, lo: v < 0 ? -1 : 0, hi: v < 0 ? 1 : v <= 1 ? 1 : 2 }); }
+    return out;
+  }
+  function strahlWerte(anzahl) { // wie im bisherigen Zahlenstrahl, nur Zahlen aus dem Pool
+    const quellen = { vergleichen: [], umrechnen: [], dazwischen: [] };
+    poolItems('vergleichen').forEach(it => it.aufgabe.angabe.paare.forEach(p => quellen.vergleichen.push(...p)));
+    poolItems('dazwischen').forEach(it => quellen.dazwischen.push(it.aufgabe.angabe.untere_grenze, it.aufgabe.angabe.obere_grenze));
+    poolItems('umrechnen').forEach(it => { const a = it.aufgabe.angabe; if (a.gegeben !== 'bruch') quellen.umrechnen.push(a.wert); (it.felder || []).forEach(f => { if (f.spalte && f.spalte !== 'bruch' && typeof f.loesung === 'string') quellen.umrechnen.push(f.loesung); }); });
+    const ok = x => { if (typeof x !== 'string' || /…|\.\.\./.test(x)) return false; const v = wert(x); return v !== null && v > -1 && v < 2 && Math.abs(v) > 0.001; };
+    const gewaehlt = [], werte = new Set();
+    const nimm = (liste, n) => { mischen([...new Set(liste)].filter(ok)).forEach(x => { if (n <= 0) return; const k = wert(x).toFixed(4); if (werte.has(k)) return; werte.add(k); gewaehlt.push(x); n--; }); };
+    const d = Math.ceil(anzahl / 3); nimm(quellen.umrechnen, d); nimm(quellen.vergleichen, d); nimm(quellen.dazwischen, anzahl - 2 * d);
+    if (gewaehlt.length < anzahl) nimm(quellen.vergleichen.concat(quellen.umrechnen), anzahl - gewaehlt.length);
+    return mischen(gewaehlt).slice(0, anzahl).map(x => { const v = wert(x); return { label: x, v, lo: v < 0 ? -1 : 0, hi: v < 0 ? 1 : v <= 1 ? 1 : 2 }; });
+  }
+  function baueBewegt(g, gruppe) {
+    if (g.art === 'blasen') { const b = baueBlasen(gruppe); g.runden = b.runden; g.max = b.max; }
+    else if (g.art === 'landung') { g.runden = landWerte(gruppe, einst.landRunden); g.max = g.runden.length * 3; }
+    else { const sp = baueSpur(g.art, gruppe); g.runden = sp.runden; g.modus = sp.modus; g.achse = sp.achse; g.max = g.runden.length; }
+    g.bw = { phase: 'start', t: 0, spur: 0, x: 0.5 };
+  }
+
+  // Anzeige
+  window.__bw = () => { const g = ui.mg; if (!g || !g.bw) return null; const r = g.runden[g.runde]; if (!r) return { leer: true }; // nur für Tests
+    return { art: g.art, runde: g.runde, n: g.runden.length, phase: g.bw.phase, k: r.opts ? r.opts.length : 0, ok: r.opts ? r.opts.findIndex(o => o.ok) : -1, x: r.lo !== undefined ? LD0 + (r.v - r.lo) / (r.hi - r.lo) * (1 - 2 * LD0) : null, min: r.blasen ? r.blasen.filter(b => !r.gelegt.includes(b.id)).sort((a, b) => a.v - b.v).map(b => b.id)[0] : null, punkte: g.punkte }; };
+  function renderBewegt() {
+    const g = ui.mg, bw = g.bw, r = g.runden[g.runde];
+    let h = kopf(esc(artName(g.art)), true) + `<main><section class="karte ${szene()} bewegt bw-${g.art}">`;
+    if (!r) { app.innerHTML = h + `<p>Für dieses Niveau gibt es dafür keine passenden Aufgaben.</p><div class="knoepfe mitte"><button class="btn" data-act="home">Zur Karte</button></div></section></main>`; return; }
+    const warten = g.art !== 'blasen';
+    if (bw.phase === 'start') {
+      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}<p class="bw-info">${esc(MINI_INFO[g.art])}</p><p class="bw-info klein">${g.runden.length} Runden.${warten ? ' Mit «Schneller» bist du sofort am Ziel.' : ''} Fehler kosten nichts.</p><button class="btn prim gross" data-act="bwLos">Los</button></div></section></main>`;
+      return;
+    }
+    h += `<div class="bw-kopf"><span>Runde ${g.runde + 1} von ${g.runden.length}</span><span class="bw-pkt">${g.punkte} ${g.art === 'landung' ? 'Punkte' : 'Treffer'}</span><button class="bw-hilfe" data-act="bwHilfe" aria-label="Erklärung">?</button></div>`;
+    if (bw.hilfe) h += `<p class="bw-info klein bw-hilfetext">${esc(MINI_INFO[g.art])}</p>`;
+    h += `<p class="kf-status ${bw.phase === 'ok' ? 'ok' : bw.phase === 'fehl' ? 'no' : ''}">${esc(bw.msg || ' ')}</p>`;
+    if (g.art === 'blasen') h += blasenFeld(r);
+    else if (g.art === 'landung') h += landFeld(r);
+    else h += spurFeld(g, r);
+    if (bw.phase === 'fehl' || (bw.phase === 'ok' && g.art === 'landung') || bw.phase === 'rundeFertig') {
+      if (bw.erkl) h += `<div class="fb ${bw.phase === 'fehl' ? 'no' : 'ok'} kf-fb">${bw.erkl}</div>`;
+      h += `<div class="knoepfe mitte"><button class="btn prim gross" data-act="bwWeiter">${g.runde + 1 >= g.runden.length ? 'Zum Ergebnis' : 'Weiter'}</button></div>`;
+    } else if (warten) {
+      const schnell = `<button class="btn schneller ${bw.schnell ? 'an' : ''}" data-act="bwSchnell" aria-label="Schneller, sofort ans Ziel">⏩ Schneller</button>`;
+      const pf = g.art === 'landung' || g.achse === 'y' ? `<button class="btn" data-act="bwLinks" aria-label="nach links">◀</button><button class="btn" data-act="bwRechts" aria-label="nach rechts">▶</button>` : `<button class="btn" data-act="bwHoch" aria-label="nach oben">▲</button><button class="btn" data-act="bwRunter" aria-label="nach unten">▼</button>`;
+      h += `<div class="knoepfe mitte kf-steuer">${pf}<span class="steuer-luecke"></span>${schnell}</div>`;
+    }
+    app.innerHTML = h + '</section></main>';
+    bwPos(); bwFeldEreignisse();
+    if (bw.phase === 'lauf') bwStart();
+  }
+  function spurFeld(g, r) {
+    const n = r.opts.length, bw = g.bw, vert = g.achse === 'y', aus = bw.phase === 'fehl' || bw.phase === 'ok';
+    const lage = i => vert ? `left:${i / n * 100}%;width:${100 / n}%` : `top:${i / n * 100}%;height:${100 / n}%`;
+    const zelle = (o, i) => `<div class="kf-zelle${aus && o.ok ? ' ok' : ''}${aus && bw.wahl === i && !o.ok ? ' no' : ''}${!aus && bw.phase === 'lauf' && bw.spur === i && g.modus === 'ziel' ? ' an' : ''}" style="${lage(i)}"><span>${o.html}</span></div>`;
+    let h = `<div class="bw-prompt">${r.prompt}</div><div class="bw-feld ${vert ? 'v' : 'h'} ${g.modus}" id="bw-feld" role="group" aria-label="Spielfeld, tippe auf eine Bahn, um sie zu wählen">`;
+    for (let i = 0; i < n; i++) h += `<div class="bw-bahn" style="${lage(i)}"></div>`;
+    if (g.modus === 'tor') h += `<div class="bw-mov tor" id="bw-mov">${r.opts.map(zelle).join('')}</div><div class="bw-figur" id="bw-fig">${figurSvg(ich().b, 46)}</div>`;
+    else h += `<div class="bw-ziele">${r.opts.map(zelle).join('')}</div><div class="bw-mov token" id="bw-mov">${r.token || figurSvg(ich().b, 40)}</div>`;
+    return h + '</div>';
+  }
+  function blasenFeld(r) {
+    const w = r.blasen.filter(b => r.gelegt.includes(b.id)).sort((a, b) => a.v - b.v);
+    let h = `<div class="bw-reihe">${r.blasen.map((b, i) => `<span class="bw-slot ${w[i] ? 'voll' : ''}">${w[i] ? zahl(w[i].label) : ''}</span>`).join('<span class="bw-lt">&lt;</span>')}</div><div class="bw-feld blasenfeld" id="bw-feld">`;
+    r.blasen.forEach(b => { if (!r.gelegt.includes(b.id)) h += `<button class="bw-blase ${r.falschId === b.id ? 'bw-wackel' : ''}" data-bl="${b.id}" id="bl-${b.id}" ${ui.mg.bw.phase === 'lauf' ? '' : 'disabled'}>${zahl(b.label)}</button>`; });
+    return h + '</div>';
+  }
+  function landFeld(r) {
+    const bw = ui.mg.bw, X = v => (v - r.lo) / (r.hi - r.lo) * 100;
+    const schritt = (r.hi - r.lo) <= 1 ? 0.5 : 1; let ticks = '';
+    for (let v = r.lo; v <= r.hi + 1e-9; v += schritt) { const ganz = Math.abs(v - Math.round(v)) < 1e-9; ticks += `<span class="ld-t ${ganz ? 'g' : ''}" style="left:${X(v)}%">${ganz ? `<i>${v < 0 ? '−' + (-v) : v}</i>` : ''}</span>`; }
+    const ziel = bw.phase === 'ok' ? `<span class="ld-ziel" style="left:${X(r.v)}%"><i>${vz(r.label)}</i></span>` : '';
+    let h = `<div class="bw-prompt"><span class="bw-pl">Lande bei</span><b class="bw-gross">${zahl(r.label)}</b></div><div class="bw-feld landfeld" id="bw-feld" role="group" aria-label="Landefeld, tippe, wohin die Kapsel fliegen soll"><div class="ld-linie">${ticks}${ziel}</div>`;
+    h += `<div class="ld-kapsel" id="bw-mov">${figurSvg(ich().b, 40)}<span class="ld-flamme"></span></div></div>`;
+    return h;
+  }
+
+  // Bewegung
+  function bwPos() {
+    const g = ui.mg; if (!g || !g.bw) return; const bw = g.bw, feld = $('#bw-feld'); if (!feld) return;
+    const W = feld.clientWidth, H = feld.clientHeight;
+    if (g.art === 'blasen') {
+      const r = g.runden[g.runde];
+      r.blasen.forEach(b => { const el = document.getElementById('bl-' + b.id); if (!el) return; const sw = Math.sin(b.ph + bw.t / 900) * 10; const x = b.x * W - el.offsetWidth / 2 + sw, y = b.y * (H + el.offsetHeight) - el.offsetHeight; el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; });
+      return;
+    }
+    const mov = $('#bw-mov'); if (!mov) return;
+    if (g.art === 'landung') {
+      const p = Math.min(1, bw.t / (einst.landSekunden * 1000));
+      const x = bw.x * W - mov.offsetWidth / 2, y = p * (H - 46 - mov.offsetHeight);
+      mov.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; return;
+    }
+    const r = g.runden[g.runde], n = r.opts.length, p = Math.min(1, bw.t / (einst.spielSekunden * 1000)), vert = g.achse === 'y';
+    if (g.modus === 'tor') {
+      const fig = $('#bw-fig'); const fy = fig.offsetTop + fig.offsetHeight * 0.5;
+      mov.style.transform = `translateY(${Math.round(H - (H - fy + mov.offsetHeight * 0.1) * p)}px)`;
+      fig.style.left = `${(bw.spur + 0.5) / n * 100}%`;
+    } else {
+      const ziel = vert ? H - mov.offsetHeight - 58 : W - mov.offsetWidth - 104;
+      const quer = (bw.spur + 0.5) / n * (vert ? W : H) - (vert ? mov.offsetWidth : mov.offsetHeight) / 2;
+      mov.style.transform = vert ? `translate(${Math.round(quer)}px,${Math.round(p * ziel)}px)` : `translate(${Math.round(p * ziel)}px,${Math.round(quer)}px)`;
+    }
+  }
+  function bwStart() {
+    const g = ui.mg, bw = g.bw; if (bw.raf) cancelAnimationFrame(bw.raf); let vor = null;
+    const dauer = g.art === 'landung' ? einst.landSekunden * 1000 : g.art === 'blasen' ? Infinity : einst.spielSekunden * 1000;
+    const schritt = t => {
+      if (view !== 'mini' || ui.mg !== g || bw.phase !== 'lauf' || !$('#bw-feld')) return;
+      let dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; if (bw.hilfe) dt = 0; bw.t += bw.schnell && g.art !== 'blasen' ? dt * 10 : dt;
+      if (g.art === 'blasen') { const r = g.runden[g.runde], v = dt / (einst.blasenSekunden * 1000); r.blasen.forEach(b => { b.y -= v; if (b.y < -0.05) b.y = 1.05; }); }
+      if (g.art === 'landung') { const zx = bw.zielX === undefined ? bw.x : bw.zielX; const sp = bw.schnell ? 1 : dt / 1400; bw.x += Math.max(-sp, Math.min(sp, zx - bw.x)); }
+      bwPos();
+      if (bw.t >= dauer) return bwAuswerten();
+      bw.raf = requestAnimationFrame(schritt);
+    };
+    bw.raf = requestAnimationFrame(schritt);
+  }
+  function bwFeldEreignisse() {
+    const g = ui.mg, feld = $('#bw-feld'); if (!feld) return;
+    if (g.art === 'blasen') { feld.addEventListener('pointerdown', ev => { const b = ev.target.closest('[data-bl]'); if (b) { ev.preventDefault(); blasenTipp(+b.dataset.bl); } }); return; }
+    const wahl = ev => {
+      if (g.bw.phase !== 'lauf') return; const b = feld.getBoundingClientRect();
+      if (g.art === 'landung') { g.bw.zielX = Math.min(1 - LD0, Math.max(LD0, (ev.clientX - b.left) / b.width)); return; }
+      const n = g.runden[g.runde].opts.length; bwSteuern(Math.floor(g.achse === 'y' ? (ev.clientX - b.left) / b.width * n : (ev.clientY - b.top) / b.height * n));
+    };
+    feld.addEventListener('pointerdown', ev => { feld.__zieh = true; wahl(ev); });
+    feld.addEventListener('pointermove', ev => { if (feld.__zieh && g.art === 'landung') wahl(ev); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => feld.addEventListener(e, () => { feld.__zieh = false; }));
+  }
+  function bwSteuern(sp) {
+    const g = ui.mg; if (!g || g.bw.phase !== 'lauf') return;
+    const n = g.runden[g.runde].opts.length; g.bw.spur = Math.max(0, Math.min(n - 1, sp));
+    document.querySelectorAll('.bw-ziele .kf-zelle').forEach((z, i) => z.classList.toggle('an', i === g.bw.spur));
+    bwPos();
+  }
+  function bwLandSchritt(d) { const g = ui.mg; if (!g || g.bw.phase !== 'lauf') return; g.bw.zielX = Math.min(1 - LD0, Math.max(LD0, (g.bw.zielX === undefined ? g.bw.x : g.bw.zielX) + d)); }
+  const LD0 = 0.06; // Zahlenstrahl der Landung beginnt und endet 6 Prozent vom Rand
+  function bwAuswerten() {
+    const g = ui.mg, bw = g.bw, r = g.runden[g.runde];
+    if (g.art === 'landung') {
+      const v = r.lo + (bw.x - LD0) / (1 - 2 * LD0) * (r.hi - r.lo), fehler = Math.abs(v - r.v) / (r.hi - r.lo);
+      const pkt = fehler <= 0.04 ? 3 : fehler <= 0.08 ? 2 : fehler <= 0.15 ? 1 : 0; g.punkte += pkt;
+      bw.phase = 'ok'; bw.msg = ['Daneben.', 'Knapp daneben.', 'Nah dran!', 'Volltreffer!'][pkt] + (pkt ? ` Plus ${pkt}.` : '');
+      bw.erkl = pkt === 3 ? `Genau dort liegt ${zahl(r.label)}.` : `Die Zahl ${zahl(r.label)} liegt bei der Markierung.`;
+      renderBewegt(); const k = $('#bw-mov'); if (pkt >= 2) funken(k, pkt === 3 ? 26 : 14); else wackeln($('#bw-feld'));
+      return;
+    }
+    bw.wahl = bw.spur;
+    if (r.opts[bw.spur].ok) {
+      g.punkte++; bw.phase = 'ok'; bw.msg = ['Treffer!', 'Sauber!', 'Stark!', 'Genau!'][g.punkte % 4]; renderBewegt();
+      funken(document.querySelectorAll('#bw-feld .kf-zelle')[bw.spur] || $('#bw-mov'));
+      setTimeout(() => { if (ui.mg === g && bw.phase === 'ok' && view === 'mini') bwNaechste(); }, 1000);
+    } else {
+      bw.phase = 'fehl'; bw.msg = 'Daneben, kein Problem.';
+      bw.erkl = `<b>So stimmt es, ${r.richtig}.</b>${r.weg.length ? `<div class="rw">${r.weg.slice(0, 3).map(z => `<div>${textMitBruechen(z)}</div>`).join('')}</div>` : ''}`;
+      renderBewegt(); wackeln($('#bw-feld'));
+    }
+  }
+  function bwNaechste() {
+    const g = ui.mg; g.runde++;
+    if (g.runde >= g.runden.length) return miniEnde();
+    Object.assign(g.bw, { phase: 'lauf', t: 0, msg: '', erkl: '', wahl: null, zielX: undefined, x: 0.5, schnell: false });
+    const r = g.runden[g.runde]; if (r.opts) g.bw.spur = Math.min(g.bw.spur, r.opts.length - 1);
+    renderBewegt();
+  }
+  function blasenTipp(id) {
+    const g = ui.mg, r = g.runden[g.runde], b = r.blasen[id]; if (!b || r.gelegt.includes(id) || g.bw.phase !== 'lauf') return;
+    const rest = r.blasen.filter(x => !r.gelegt.includes(x.id)), min = Math.min(...rest.map(x => x.v)), el = document.getElementById('bl-' + id);
+    if (Math.abs(b.v - min) < 1e-9) {
+      if (rest.length > 1 && !r.fehlSchritt) g.punkte++;
+      funken(el, 18); r.gelegt.push(id); r.fehlSchritt = false; r.falschId = null;
+      if (rest.length === 1) { g.bw.phase = 'rundeFertig'; g.bw.msg = r.fehler ? 'Geschafft, alle Zahlen sind geordnet.' : 'Perfekt, alles auf Anhieb!'; g.bw.erkl = ''; renderBewegt(); return; }
+      g.bw.msg = 'Richtig!'; renderBewegt();
+    } else {
+      r.fehlSchritt = true; r.fehler = (r.fehler || 0) + 1; g.bw.msg = `Es gibt noch eine kleinere Zahl als ${String(b.label).replace(/-/g, '−')}.`;
+      const st2 = $('.kf-status'); if (st2) { st2.textContent = g.bw.msg; st2.className = 'kf-status no'; }
+      wackeln(el);
+    }
+  }
   function miniSterne(g) {
     const q = g.punkte / Math.max(1, g.max);
     return q >= 0.85 ? 3 : q >= 0.6 ? 2 : q >= 0.3 ? 1 : 0;
@@ -2620,17 +3146,24 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     }
     return zahl(t);
   }
+  window.__mini = typ => { const g = baueMini(typ); return { art: g.art, n: g.runden.length, typen: g.runden.map(r => r.typ || (r.blasen ? r.blasen.map(b => b.label).join(' ') : r.label)), gruppe: g.gruppe }; }; // nur für Tests
   function miniStart(typ) { ui = { mg: baueMini(typ) }; view = 'mini'; render(); window.scrollTo(0, 0); }
+  function testSpiel(art) {
+    if (!pool) { ladePool(stand.niveau || 1).then(p => { pool = p; E.setzeMeta(p.meta); testSpiel(art); }, () => {}); return; }
+    if (art === 'kursflug') { ui = { kfTest: true }; view = 'tresor'; render(); return window.scrollTo(0, 0); }
+    ui = { mg: baueMini(art, art), mgTest: true }; view = 'mini'; render(); window.scrollTo(0, 0);
+  }
 
   function renderMini() {
     const g = ui.mg, th = thema();
-    let h = kopf(esc(miniName(g.typ)), true) + `<main><section class="karte ${szene()} mg-kopf"><div class="klein hell">Minispiel · ${esc((miniGruppe()[g.typ] || [g.typ]).map(t => L.TYPNAME[t]).join(', '))}</div>${sprechblase(g.fertig ? (g.endSpruch || (g.endSpruch = miniSterne(g) >= 2 ? spruch('richtig') : 'Geschafft, weiter gehts!')) : MINI_INFO[g.art], 52)}</section>`;
+    if (BEWEGT.includes(g.art) && !g.fertig) return renderBewegt();
+    let h = kopf(esc(artName(g.art)), true) + `<main><section class="karte ${szene()} mg-kopf"><div class="klein hell">${g.art === 'detektiv' ? 'Fehlerdetektiv' : 'Minispiel'} · ${esc((g.gruppe || [g.typ]).map(t => L.TYPNAME[t] || t).join(', '))}</div>${sprechblase(g.fertig ? (g.endSpruch || (g.endSpruch = miniSterne(g) >= 2 ? spruch('richtig') : 'Geschafft, weiter gehts!')) : MINI_INFO[g.art], 52)}</section>`;
     if (g.fertig) {
       const n = miniSterne(g);
       h += `<section class="karte mitte ende ok"><p class="gross jubel">${['Minispiel beendet', 'Gut gemacht!', 'Stark!', 'Perfekt!'][n]}</p><div class="gsterne">${animSterne(n)}</div>
-        <p>${g.art === 'zahlenstrahl' ? `${g.punkte} von ${g.max} Punkten.` : g.art === 'sortier' ? `${g.punkte} von ${g.max} Schritten auf Anhieb richtig.` : `${g.punkte} von ${g.max} richtig.`}</p>
-        <div class="knoepfe mitte">${einst.fixeAbfolge ? weiterKnopf(true) : (() => { const LL = L.levelListe(einst); const i = LL.findIndex(l => l.id === 'g-' + g.typ); const nx = LL.slice(i + 1).find(l => L.levelOffen(st(), einst, l.id)); return nx ? `<button class="btn prim gross" data-act="level" data-id="${nx.id}">Weiter zu ${esc(missionVon(nx).m)}</button>` : ''; })()}
-        <button class="btn" data-act="miniNochmal">Nochmals spielen</button><button class="btn" data-act="home">Zur Karte</button></div></section>`;
+        <p>${g.art === 'zahlenstrahl' || g.art === 'landung' ? `${g.punkte} von ${g.max} Punkten.` : g.art === 'sortier' || g.art === 'blasen' ? `${g.punkte} von ${g.max} Schritten auf Anhieb richtig.` : `${g.punkte} von ${g.max} richtig.`}</p>
+        ${ui.mgTest ? '<p class="klein">Im Test wird nichts gespeichert.</p><div class="knoepfe mitte"><button class="btn prim" data-act="miniNochmal">Nochmals</button><button class="btn" data-act="lpZurueck">Zur Lehrpersonenseite</button></div>' : `<div class="knoepfe mitte">${einst.fixeAbfolge ? weiterKnopf(true) : (() => { const LL = L.levelListe(einst); const i = LL.findIndex(l => l.id === 'g-' + g.typ); const nx = LL.slice(i + 1).find(l => L.levelOffen(st(), einst, l.id)); return nx ? `<button class="btn prim gross" data-act="level" data-id="${nx.id}">Weiter zu ${esc(missionVon(nx).m)}</button>` : ''; })()}
+        <button class="btn" data-act="miniNochmal">Nochmals spielen</button><button class="btn" data-act="home">Zur Karte</button></div>`}</section>`;
       app.innerHTML = h + '</main>'; return;
     }
     h += '<section class="karte">';
@@ -2687,8 +3220,9 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   }
   function miniEnde() {
     const g = ui.mg; g.fertig = true; const s = st(); s.mini = s.mini || {};
-    const n = miniSterne(g); const key = 'mg-' + g.typ; s.mini[key] = Math.max(s.mini[key] || 0, n);
-    speichere(); renderMini(); window.scrollTo(0, 0);
+    const n = miniSterne(g); const key = 'mg-' + g.typ;
+    if (!ui.mgTest) { s.mini[key] = Math.max(s.mini[key] || 0, n); speichere(); }
+    renderMini(); window.scrollTo(0, 0);
     if (n >= 2) setTimeout(() => konfetti(false), 150);
   }
   function miniKlick(ev, d) {
@@ -2796,6 +3330,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     if (!s.lauf && L.durchgangMoeglich(s, einst)) html += `<section class="karte hl dg-karte"><div>Du hast den ganzen Weg geschafft.<div class="klein">Spiel einen neuen Durchgang mit anderen Aufgaben und vergleiche dich mit diesem.</div></div><button class="btn prim" data-act="dgFrage">Neuer Durchgang</button></section>`;
     html += `<section class="karte wortkarte"><div class="zeile"><b>Lösungswort für ${esc(thema().tresor.fuer)}</b></div>${wortKarte(s)}</section>`;
     html += lernweg(s);
+    if (einst.geschaffteWiederholen && L.levelListe(einst).some(l => l.art === 'geblockt' && (s.levels[l.id] || {}).status === 'bestanden')) html += `<p class="klein mitte uebtipp">Tipp, tippe auf eine geschaffte Station, um nur diesen Aufgabentyp nochmals zu üben.</p>`;
     html += `<section class="karte">
       <div class="zeile"><strong>Fortsetzungscode</strong></div>
       <p class="klein">Mit dem Code holst du deinen Stand auf ein anderes Gerät oder nach dem Löschen zurück.</p>
@@ -2806,7 +3341,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   function codeBox() {
     const c = L.code(stand, stand.testmarke);
     const teilen = navigator.share ? '<button class="btn" data-act="teilen">Teilen</button>' : '';
-    return `<textarea readonly class="code" id="codetext" rows="3">${c}</textarea><div class="knoepfe code-knoepfe"><button class="btn prim" data-act="kopieren">Kopieren</button>${teilen}</div><span class="klein" id="kopiert"></span>${teilen ? '<p class="klein">Mit «Teilen» schickst du den Code zum Beispiel per AirDrop, Nachricht oder in deine Notizen, so hast du ihn auf einem anderen Gerät.</p>' : ''}`;
+    return `<textarea readonly class="code" id="codetext" rows="3">${c}</textarea><div class="knoepfe code-knoepfe"><button class="btn prim" data-act="kopieren">Kopieren</button>${teilen}</div><span class="klein" id="kopiert"></span>${teilen ? '<p class="klein">Mit «Teilen» schickst du den Code zum Beispiel per AirDrop, Nachricht oder in deine Notizen, so hast du ihn auf einem anderen Gerät.</p>' : ''}${homeTipp()}`;
   }
 
   function renderAufwIntro() {
@@ -2820,6 +3355,12 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     const a = st().lauf.aktuell;
     ui = { itemId: a.itemId, eingabe: neueEingabe(itemFuer(a)), meldung: null, res1: null, res2: null, gesperrt: false, zeigeWeg: false, feldStatus: null };
     view = 'aufgabe'; render(); window.scrollTo(0, 0); typBanner();
+  }
+  // Safari kann Daten länger nicht benutzter Seiten löschen. Tipp nur auf iPad und iPhone im Browser, nicht als Home-Bildschirm-App
+  function homeTipp() {
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const app = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    return ios && !app ? '<p class="klein hometipp">Tipp, tippe in Safari auf «Teilen» und dann auf «Zum Home-Bildschirm». So öffnest du die App mit einem Tipp, und dein Stand bleibt auf diesem Gerät besser gespeichert.</p>' : '';
   }
   function typBanner() {
     const s = st(); const lauf = s.lauf; if (!lauf || lauf.art === 'geblockt') return; const a = lauf.aktuell; if (!a || a.versuch !== 1 || a.fertig) return;
@@ -2836,7 +3377,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     let fort = '';
     if (lauf.art === 'geblockt') {
       const dots = []; for (let i = 0; i < info.k; i++) { const v = info.letzte[info.letzte.length - info.k + i]; dots.push(`<span class="dot ${v === true ? 'ok' : v === false ? 'no' : ''}"></span>`); }
-      fort = `<div class="fort"><span>Aufgabe ${info.nr}</span><span class="dotsbox"><span class="dots" aria-hidden="true">${dots.join('')}</span><span class="dl">Ziel ${info.ziel} der letzten ${info.k} richtig</span></span></div>`;
+      fort = `<div class="fort"><span class="afnr">Aufgabe ${info.nr}${info.nr <= lauf.min ? `<small class="dl">von mindestens ${lauf.min}</small>` : ''}</span><span class="dotsbox"><span class="dots" aria-hidden="true">${dots.join('')}</span><span class="dl">Ziel ${info.ziel} der letzten ${info.k} richtig</span></span></div>`;
     } else fort = `<div class="fort"><span>Aufgabe ${info.nr} von ${info.total}</span><span class="typ">${L.TYPNAME[a.typ]}</span></div><div class="balken d"><span style="width:${(info.nr - 1) / info.total * 100}%"></span></div>`;
     const rk = st().rekord;
     const serie = `<div class="serie"><span>⚡ Serie ${rk.akt}</span><span>Rekord ${rk.best}</span></div>`;
@@ -3009,8 +3550,9 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     if (L.naechsteAufgabe(pool, stand, einst)) { speichere(); return starteAnsicht(); }
     const vorher = st(); const stufeV = L.stufeAbgeschlossen(vorher, einst); const schlussV = (vorher.levels.s || {}).status === 'bestanden';
     const stufeMedV = !!vorher.abzeichen.stufe, schlussMedV = !!vorher.abzeichen.schluss;
+    const lidV = vorher.lauf && vorher.lauf.levelId; const warBest = !!lidV && (vorher.levels[lidV] || {}).status === 'bestanden';
     const r = L.laufAbschliessen(stand, einst);
-    if (r.art === 'geblockt' && r.bestanden) { const i = L.TYPEN.indexOf(r.levelId.slice(2)); r.buchstabe = wortVon()[i]; }
+    if (r.art === 'geblockt' && r.bestanden && !warBest) { const i = L.TYPEN.indexOf(r.levelId.slice(2)); r.buchstabe = wortVon()[i]; }
     speichere();
     const nach = st();
     r.stufeNeu = !stufeV && L.stufeAbgeschlossen(nach, einst);
@@ -3066,7 +3608,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     const sumSt = o => Object.values(o.l || {}).reduce((a, x) => a + (x[0] || 0), 0);
     const zeile = (t, x, y) => `<div class="vg-r"><span>${t}</span><span>${x}</span><span>${y}</span></div>`;
     const qa = q(V.q), qj = q(jetzt.q);
-    return `<details class="karte aufklapp vgkarte" open><summary><strong>Vergleich mit Durchgang ${V.d}</strong><span class="klein">jetzt Durchgang ${s.dg}</span></summary>
+    return `<details class="karte aufklapp vgkarte" ${window.matchMedia && matchMedia('(max-width: 600px)').matches ? '' : 'open'}><summary><strong>Vergleich mit Durchgang ${V.d}</strong><span class="klein">jetzt Durchgang ${s.dg}</span></summary>
       <div class="vg"><div class="vg-r vg-k"><span></span><b>Durchgang ${V.d}</b><b>Jetzt</b></div>
       ${zeile('Level-Sterne', sumSt(V), sumSt(jetzt))}
       ${zeile('Im ersten Versuch richtig', proz(qa), proz(qj) + pfeilVg(qa, qj))}
@@ -3110,11 +3652,11 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     let h = kopf(esc(mod)) + `<main><section class="karte mitte ende ${r.bestanden ? 'ok' : ''}">
       <p class="gross${r.bestanden ? ' jubel' : ''}">${r.bestanden ? (r.levelId === 's' ? thema().sTitel : thema().okTitel) : 'Dieses Mal noch nicht bestanden.'}</p>
       ${sprechblase(spruch(r.bestanden ? 'levelOk' : 'levelNicht', { m: mod }), 56)}
+      ${r.buchstabe ? buchstabeMoment(r) : ''}
       <div class="gsterne">${r.bestanden ? animSterne(r.sterne) : sterne(r.sterne)}</div>
       <p>${r.richtig} von ${r.n} Aufgaben im ersten Versuch richtig.</p>
       ${fehlerBlock(r.fehlerListe, 'Deine Fehler in diesem Level')}
       ${r.punkte ? `<p class="pkt">+ ${r.punkte} Punkte</p>` : ''}
-      ${r.buchstabe ? buchstabeMoment(r) : ''}
       ${neueMedaillen(r)}
       ${!r.bestanden ? `<p class="klein">${einst.fixeAbfolge ? 'Weiter geht es erst, wenn du dieses Feld geschafft hast. ' : ''}${r.art === 'geblockt' ? `Dafür brauchst du ${einst.kritRichtig} der letzten ${einst.kritAus} Aufgaben im ersten Versuch richtig.` : `Dafür brauchst du ${einst.schwelleGemischt ? 'mindestens ' + einst.schwelleGemischt + ' Prozent der Aufgaben im ersten Versuch richtig und ' : ''}jeden Aufgabentyp mindestens einmal im ersten Versuch richtig.`}</p>` : ''}
       ${!r.bestanden && r.typenNicht && r.typenNicht.length ? `<p class="klein">Üben lohnt sich noch bei ${r.typenNicht.map(t => L.TYPNAME[t]).join(', ')}.</p>` : ''}
@@ -3168,6 +3710,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     h += `<section class="karte"><strong>Testmodus</strong><p class="klein">${stand.testmarke ? 'Aktiv. Der Fortsetzungscode trägt die Testmarke T.' : 'Aus. Er wird aktiv, sobald du ein Level hier direkt startest.'}</p>
       ${stand.testmarke ? '<button class="btn" data-act="testAus">Testmodus beenden</button>' : ''}
       ${L.abweichend(einst) ? '<p class="warn">Einige Einstellungen weichen vom Standard ab.</p>' : ''}</section>`;
+    h += `<section class="karte"><strong>Spiele testen</strong><p class="klein">Startet ein Spiel sofort, mit Aufgaben des aktuellen Niveaus. Es wird nichts gespeichert.</p><div class="knoepfe wrap">${[['kursflug', 'Kursflug'], ['slalom', 'Gleichwert-Slalom'], ['weiche', 'Vergleichsweiche'], ['faenger', 'Sturzflug'], ['blasen', 'Zahlenblasen'], ['landung', 'Zahlenstrahl-Landung'], ['detektiv', 'Fehlerdetektiv']].map(([a, t]) => `<button class="btn" data-act="lpSpiel" data-art="${a}">${t}</button>`).join('')}</div></section>`;
     h += `<section class="karte"><strong>Level direkt starten</strong><div class="knoepfe wrap">${L.levelListe(einst).map(l => `<button class="btn" data-act="lpLevel" data-id="${l.id}">${esc(l.name)}</button>`).join('')}</div></section>`;
     h += '<section class="karte"><strong>Fehlerprofil auf diesem Gerät</strong><table class="tab klein"><tr><th>Typ</th><th>falsch</th><th>halbrichtig</th><th>häufigste Regeln</th></tr>' +
       L.TYPEN.map(t => { const p = s.profil[t] || { f: 0, h: 0, r: {} }; const top = Object.entries(p.r).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + ' ' + v + '×').join(', '); return `<tr><td>${L.TYPNAME[t]}</td><td>${p.f}</td><td>${p.h}</td><td>${top || '–'}</td></tr>`; }).join('') + '</table></section>';
@@ -3199,6 +3742,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   }
   app.addEventListener('click', ev => {
     if (view === 'mini' && ev.target.closest('[data-strahl]')) { miniKlick(ev, {}); return; }
+    if (view === 'tresor' && ui.kf && ev.target.closest('#kf-feld')) { const f = $('#kf-feld').getBoundingClientRect(); kfSteuern(Math.floor((ev.clientY - f.top) / f.height * ui.kf.a.opts.length)); return; }
     const b = ev.target.closest('button, [data-fld]'); if (!b || b.disabled) return;
     const d = b.dataset;
     if (view === 'mini' && miniKlick(ev, d)) return;
@@ -3249,9 +3793,25 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
       case 'briefLos': { const id = ui.briefLevel, t = ui.briefTest; stand.ich = stand.ich || {}; stand.ich.gesehen = Object.assign({}, stand.ich.gesehen, { [(ich().t || 'aurora') + ':' + id]: 1 }); speichere(); return startLevel(id, t, true); }
       case 'feld': return feldStarten(+d.i);
       case 'mini': return miniStart(d.typ);
-      case 'miniNochmal': return miniStart(ui.mg.typ);
+      case 'miniNochmal': if (ui.mgTest) { const a = ui.mg.art; return testSpiel(a); } return miniStart(ui.mg.typ);
+      case 'lpSpiel': return testSpiel(d.art);
+      case 'bwSchnell': if (ui.mg && ui.mg.bw && ui.mg.bw.phase === 'lauf') { ui.mg.bw.schnell = true; const k = $('[data-act="bwSchnell"]'); if (k) k.classList.add('an'); } return;
+      case 'bwHilfe': ui.mg.bw.hilfe = !ui.mg.bw.hilfe; return renderBewegt();
+      case 'kfSchnell': if (ui.kf && ui.kf.phase === 'flug') { ui.kf.schnell = true; const k = $('[data-act="kfSchnell"]'); if (k) k.classList.add('an'); } return;
+      case 'bwLos': ui.mg.bw.phase = 'lauf'; renderBewegt(); { const f = $('.bw-kopf'); if (f) f.scrollIntoView({ block: 'start' }); } return;
+      case 'bwWeiter': { const g = ui.mg; if (g.art === 'blasen') { g.runde++; if (g.runde >= g.runden.length) return miniEnde(); Object.assign(g.bw, { phase: 'lauf', msg: '', erkl: '' }); return renderBewegt(); } return bwNaechste(); }
+      case 'bwLinks': return ui.mg.art === 'landung' ? bwLandSchritt(-0.04) : bwSteuern(ui.mg.bw.spur - 1);
+      case 'bwRechts': return ui.mg.art === 'landung' ? bwLandSchritt(0.04) : bwSteuern(ui.mg.bw.spur + 1);
+      case 'bwHoch': return bwSteuern(ui.mg.bw.spur - 1);
+      case 'bwRunter': return bwSteuern(ui.mg.bw.spur + 1);
       case 'mgWeiter': return miniWeiter();
       case 'tresor': ui = {}; view = 'tresor'; render(); return window.scrollTo(0, 0);
+      case 'lpZurueck': ui = { lpOk: true }; view = 'lp'; render(); return window.scrollTo(0, 0);
+      case 'lpKursflug': if (!pool) { ladePool(stand.niveau || 1).then(p => { pool = p; E.setzeMeta(p.meta); ui = { kfTest: true }; view = 'tresor'; render(); window.scrollTo(0, 0); }, () => {}); return; } ui = { kfTest: true }; view = 'tresor'; render(); return window.scrollTo(0, 0);
+      case 'kfLos': { ui.kf.phase = 'flug'; ui.kf.msg = ''; renderKursflug(); const z = $('.kf-wort'); if (z) z.scrollIntoView({ block: 'start' }); return; }
+      case 'kfWeiter': kfNaechste(ui.kf); ui.kf.phase = 'flug'; ui.kf.msg = ''; return renderKursflug();
+      case 'kfHoch': return kfSteuern(ui.kf.spur - 1);
+      case 'kfRunter': return kfSteuern(ui.kf.spur + 1);
       case 'trZurueck': ui.tr.gewaehlt.pop(); return renderTresor();
       case 'trPruefen': {
         const w = wortVon(); const versuch = ui.tr.gewaehlt.map(i => w[i]).join('');
@@ -3304,6 +3864,8 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   });
   app.addEventListener('keydown', ev => { if (ev.target.id === 'lpcode' && ev.key === 'Enter') $('[data-act="lpLogin"]').click(); });
   document.addEventListener('keydown', ev => {
+    if (view === 'mini' && ui.mg && ui.mg.bw && ui.mg.bw.phase === 'lauf' && /^Arrow/.test(ev.key)) { ev.preventDefault(); const g = ui.mg, k = ev.key; if (g.art === 'landung') return bwLandSchritt(k === 'ArrowLeft' ? -0.04 : k === 'ArrowRight' ? 0.04 : 0); const vor = g.achse === 'y' ? k === 'ArrowLeft' : k === 'ArrowUp', nach = g.achse === 'y' ? k === 'ArrowRight' : k === 'ArrowDown'; return bwSteuern(g.bw.spur + (vor ? -1 : nach ? 1 : 0)); }
+    if (view === 'tresor' && ui.kf && ui.kf.phase === 'flug' && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) { ev.preventDefault(); return kfSteuern(ui.kf.spur + (ev.key === 'ArrowUp' ? -1 : 1)); }
     if (view !== 'aufgabe' || ui.gesperrt || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'INPUT' || ev.metaKey || ev.ctrlKey) return;
     const k = ev.key;
     if (k === 'Enter') { ev.preventDefault(); return pruefen(); }
@@ -3349,6 +3911,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   async function init() {
     app.innerHTML = '<main class="karte mitte"><p>Lädt …</p></main>';
     einst = Object.assign({}, L.DEFAULTS, lade(KEY_EINST) || {});
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
     stand = lade(KEY_STAND) || L.neuerStand();
     if (stand.niveau) {
       try { await aktiviereNiveau(stand.niveau); }
