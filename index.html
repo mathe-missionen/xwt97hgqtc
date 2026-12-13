@@ -931,7 +931,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
 #app.game-look .th-karte:active{transform:scale(.97)}
 .th-gegner{display:flex;align-items:center;gap:6px;margin-top:6px;padding:4px 10px 4px 4px;border-radius:20px;background:#00000055;border:1px solid #ffffff30;font-size:.78rem;font-weight:800}
 .th-gfig svg{width:26px;height:24px;display:block}
-@media (max-width:600px){#app.game-look .th-wahl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 4px 12px;margin:8px -14px;padding-inline:14px;-webkit-overflow-scrolling:touch}#app.game-look .th-karte{flex:0 0 78%;scroll-snap-align:center;min-height:300px}#app.game-look .th-karte .station{max-width:100%}}
+@media (max-width:600px){#app.game-look .th-wahl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}#app.game-look .th-karte{min-height:0;padding:8px 6px 10px;gap:4px;border-radius:14px}#app.game-look .th-karte .station{max-width:100%;max-height:clamp(54px,12vh,110px);width:auto}#app.game-look .th-karte b{font-size:.92rem;line-height:1.2;margin-top:2px}#app.game-look .th-karte > span:not(.th-haken){display:none}#app.game-look .th-gegner{font-size:.72rem;padding:3px 7px}#app.game-look .th-gfig svg{width:20px;height:18px}}
 #app.game-look .begl{background:#ffffff10;border-color:#ffffff30;color:#e9ecf6}
 #app.game-look .begl span{color:#aab2cf}
 #app.game-look .begl.an{border-color:#ffd34d;background:#ffd34d1f;box-shadow:0 0 18px #ffc93c55}
@@ -1000,6 +1000,73 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
 }
 .vs{min-height:calc(100vh - 32px);min-height:calc(100dvh - 32px)}
 @media (max-height:600px){.vs-bild{display:none}.vs{padding-top:48px}}
+/* V17 Vorspann auf dem Handy kompakter, Weiter immer sichtbar (phil 2026-12-13) */
+@media (max-height:760px){.vs-bild{display:none}.vs{padding-top:50px;justify-content:center}.vs-zeilen p{font-size:clamp(.84rem,2.4vh,1rem);line-height:1.35;margin:5px 0}.vs-titel{font-size:clamp(1.1rem,3vh,1.35rem)}.vs-gfig svg{width:clamp(48px,9vh,80px);height:clamp(44px,8.5vh,74px)}.vs-gegner b{font-size:1.25rem}.vs-gegner{margin-top:2px}}
+.vs-los{position:sticky;bottom:10px;z-index:2;margin-top:8px}
+/* V17 Einführung auf dem Handy auf einen Bildschirm (phil 2026-12-13) */
+@media (max-width:600px){
+  #app.game-look .kopf{padding:8px 0 2px}
+  #app.game-look .kopf h1{font-size:1.15rem}
+  #app.game-look .zur{width:38px;height:38px}
+  #app.game-look .intro2{padding:10px 12px}
+  #app.game-look .intro2 h2{font-size:1.05rem}
+  #app.game-look .intro2 .intro-kurz{margin:4px auto 0}
+  #app.game-look .intro2 .intro-kurz li{font-size:clamp(.8rem,2.2vh,.95rem);line-height:1.3;margin:3px 0;padding-left:16px}
+  #app.game-look .intro2 + .karte{padding:8px 10px 10px}
+  #app.game-look .intro2 + .karte > h2{font-size:1rem;margin:0}
+  #app.game-look .begl-wahl.kompakt{margin:6px 0 4px;gap:6px}
+  #app.game-look .begl-wahl.kompakt .begl{padding:5px 3px}
+  #app.game-look .begl-wahl.kompakt .figur{width:clamp(32px,6vh,52px)}
+  #app.game-look .begl-wahl.kompakt .begl b{font-size:.85rem}
+  #app.game-look .begl-wahl.kompakt .begl span{font-size:.68rem;line-height:1.15}
+  #app.game-look .intro-begl .sf{display:none}
+  #app.game-look .intro-begl .sprech{display:block;margin:4px 0 0}
+  #app.game-look .intro-begl .sb-text{font-size:.8rem;line-height:1.3;padding:6px 10px;border-radius:12px}
+  #app.game-look .intro-begl .sb-text b{font-size:.7rem;margin:0}
+  #app.game-look .intro-los{position:static;background:none;padding:0;margin-top:8px}
+  #app.game-look .intro-los .btn.gross{min-height:46px;padding:6px 28px}
+  #app.game-look .intro2 + .karte > .klein{margin:4px 0}
+}
+@media (max-width:600px) and (max-height:700px){#app.game-look .begl-wahl.kompakt .begl span{display:none}}
+/* V17 Minispiel-Ende auf dem Handy auf einen Bildschirm (phil 2026-12-13) */
+@media (max-width:600px){
+  .mg-kopf{padding:8px 12px}
+  .mg-kopf .klein{font-size:.74rem;line-height:1.25}
+  .mg-kopf .sprech .figur{width:40px;height:auto}
+  .mg-kopf .sb-text{font-size:.88rem;padding:6px 10px}
+  .mg-ende{padding:clamp(10px,2.5vh,22px) 12px clamp(10px,2vh,18px)}
+  .mg-ende .mge-titel{font-size:clamp(1.6rem,5vh,2.2rem);margin:0 0 2px}
+  .mge-sterne .sterne{font-size:clamp(2rem,6vh,3.2rem)}
+  .mg-ende p:not(.mge-titel){margin:4px 0;font-size:.92rem}
+  .mg-ende .knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .mg-ende .knoepfe .btn{min-height:44px;font-size:.95rem;padding:6px 8px}
+  .mg-ende .knoepfe .btn.prim{grid-column:1/-1;order:-1;min-height:50px;font-size:1.1rem}
+  .mg-ende .knoepfe .btn:only-child{grid-column:1/-1}
+}
+/* V17 Turmbau, weggetippter Block kippt und fällt (phil 2026-12-13) */
+.tu-geist{position:fixed!important;margin:0!important;transform:none;z-index:60;pointer-events:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;animation:tuWeg .9s cubic-bezier(.45,0,.85,.55) forwards}
+.tu-geist.ok{box-shadow:0 0 16px #4cc17e}
+.tu-geist.no{box-shadow:0 0 16px #ff5f6d}
+@keyframes tuWeg{0%{transform:none;opacity:1}22%{transform:translate(calc(var(--r) * 10px),-8px) rotate(calc(var(--r) * 14deg));opacity:1}100%{transform:translate(calc(var(--r) * 140px),360px) rotate(calc(var(--r) * 80deg));opacity:0}}
+/* V17 Hinweis Avatar auf der Karte (phil 2026-12-13) */
+.ml-av.av-neu{position:relative;border-radius:50%;box-shadow:0 0 0 3px #ffd34d,0 0 18px #ffc93c;animation:avNeuPuls 1.6s ease-in-out infinite}
+.av-neu-marke{position:absolute;top:-6px;right:-10px;background:#ffd34d;color:#2a1a00;font-size:.68rem;font-weight:800;padding:1px 6px;border-radius:10px;box-shadow:0 1px 4px #0006}
+@keyframes avNeuPuls{0%,100%{box-shadow:0 0 0 3px #ffd34d,0 0 10px #ffc93c88}50%{box-shadow:0 0 0 3px #ffd34d,0 0 24px #ffc93c}}
+@media (prefers-reduced-motion:reduce){.ml-av.av-neu{animation:none}}
+/* V17 Startseite schlicht und gross (phil 2026-12-13) */
+.gl-start{min-height:calc(100vh - 24px);min-height:calc(100dvh - 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 4px;background:none;border:0;box-shadow:none}
+.gl-titel{margin:0;font-size:clamp(2.2rem,9vw,3.6rem);font-weight:900;line-height:1.05;letter-spacing:.01em;color:#fff;text-shadow:0 0 6px #fff8,0 0 26px #7c8cff,0 0 52px #7c4dffaa;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.gl-unter{margin:clamp(10px,2.5vh,22px) 0 clamp(14px,3vh,26px);font-size:1.15rem;font-weight:600;color:#c9cff0;letter-spacing:.02em}
+#app.game-look .gl-niveaus{display:flex;flex-direction:column;gap:clamp(10px,2vh,16px);width:100%;max-width:440px;margin:0}
+#app.game-look .gl-niveaus .nv-karte{flex-direction:row;justify-content:flex-start;align-items:center;gap:16px;min-height:clamp(64px,10vh,84px);padding:12px 20px;text-align:left;border-radius:20px}
+#app.game-look .gl-niveaus .nv-text{align-items:flex-start;gap:4px}
+#app.game-look .gl-niveaus .nv-text b{font-size:1.3rem}
+#app.game-look .gl-niveaus .nv-sterne{font-size:1.45rem;letter-spacing:1px;min-width:4.4em}
+#app.game-look .gl-niveaus .nv-balken{width:140px}
+.gl-link{margin-top:clamp(16px,4vh,32px);background:none;border:0;color:#aab2cf;font:inherit;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px}
+.gl-hinweis{margin:clamp(14px,3vh,24px) 0 8px;font-size:.85rem;color:#aab2cf}
+@media (max-width:360px){#app.game-look .gl-niveaus .nv-sterne{font-size:1.15rem;min-width:0}#app.game-look .gl-niveaus .nv-text b{font-size:1.1rem}#app.game-look .gl-niveaus .nv-karte{gap:12px;padding:10px 14px}}
+@media (max-height:520px){.gl-titel{font-size:2rem}.gl-start{padding:12px 4px}}
 </style>
 </head>
 <body>
@@ -4084,6 +4151,15 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
   function turmWeg() {
     const g = ui.mg, x = g.x; if (!g || g.art !== 'turm' || x.phase !== 'lauf' || x.hilfe || !x.block) return;
     const oben = x.turm[x.turm.length - 1], b = x.block; g.max++;
+    // V17 (phil 2026-12-13): der weggetippte Block kippt vom Haken und fällt seitlich hinunter
+    const hb = $('#tu-haengt');
+    if (hb && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const r = hb.getBoundingClientRect(), gh = hb.cloneNode(true);
+      gh.removeAttribute('id'); gh.className = 'tu-block tu-geist ' + (b.v < oben.z.v ? 'ok' : 'no');
+      Object.assign(gh.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+      gh.style.setProperty('--r', x.dx >= 0 ? 1 : -1);
+      document.body.appendChild(gh); setTimeout(() => gh.remove(), 1000);
+    }
     if (b.v < oben.z.v) { g.punkte++; x.msg = `Richtig, ${String(b.label).replace(/-/g, '−')} ist kleiner.`; x.block = null; renderNeu(); neuStatus(x.msg, true); }
     else { x.leben--; x.msg = `Schade, ${String(b.label).replace(/-/g, '−')} ist grösser und hätte gepasst. Ein Leben weg.`; x.block = null; renderNeu(); neuStatus(x.msg, false); wackeln($('#tu-feld')); if (x.leben <= 0) { x.phase = 'ende'; neuEnde(g, false); } }
   }
@@ -4272,15 +4348,15 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
       ${gespielt ? `<span class="nv-stand">${meist} von ${TY.length} Typen gemeistert</span><span class="nv-balken"><span style="width:${meist / TY.length * 100}%"></span></span>` : ''}</span>
       ${stand.niveau === n ? '<span class="nv-marke">Aktuell</span>' : ''}</button>`;
   }
+  // Startseite schlicht und gross (phil 2026-12-13), Titel ist zugleich #titel für die Lehrpersonenseite
   function renderStart() {
-    app.innerHTML = kopf('Bruch-Missionen') + `<main class="karte mitte nv-seite">
-      <div class="gl-logo"><span class="gl-bruch" aria-hidden="true"><i>1</i><i>2</i></span><b>Bruch-Missionen</b></div>
-      <p class="gross nv-titel">Wähle dein Niveau.</p>
-      <div class="niveaus">${[3, 2, 1].map(niveauKarte).join('')}</div>
-      ${stand.niveau ? `<p class="klein">Dein Stand auf jedem Niveau bleibt gespeichert, du kannst jederzeit zurückwechseln.</p>` : ''}
+    const oben = kopf('').replace(/<header class="kopf">[\s\S]*?<\/header>/, '');
+    app.innerHTML = oben + `<main class="nv-seite gl-start">
+      <h1 id="titel" class="gl-titel">Bruch-Missionen</h1>
+      <p class="gl-unter">Wähle dein Niveau</p>
+      <div class="niveaus gl-niveaus">${[3, 2, 1].map(niveauKarte).join('')}</div>
       ${ui.ladeFehler ? `<div class="meldung">${esc(ui.ladeFehler)}</div>` : ''}
-      ${stand.niveau ? '<button class="btn" data-act="home">Zurück</button>' : `<p class="klein">Du hast schon einen Fortsetzungscode?</p>
-      <button class="btn" data-act="code">Code einfügen</button>`}</main>`;
+      ${stand.niveau ? '<p class="gl-hinweis">Dein Stand auf jedem Niveau bleibt gespeichert.</p><button class="btn gl-zurueck" data-act="home">Zurück zur Karte</button>' : '<button class="gl-link" data-act="code">Ich habe schon einen Fortsetzungscode</button>'}</main>`;
   }
 
   // Kamerafahrt (phil 2026-12-13). Beim ersten Öffnen fährt die Karte fliessend über alle Teile bis ans Ende und zurück zum aktuellen Teil.
@@ -4313,7 +4389,8 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
   }
   let rsZeit = null; window.addEventListener('resize', () => { clearTimeout(rsZeit); rsZeit = setTimeout(() => { if (view === 'home') karteAusrichten(); }, 120); });
   function renderHome() {
-    if (ich().avOffen && brett(st()).akt > 0) return renderAvatarNeu();
+    // V17 (phil 2026-12-13): Avatar nicht mehr dazwischen, Karte kommt immer, Figur oben leuchtet mit «Neu»
+    if (ui.avNeu) return renderAvatarNeu();
     if (!fahrt && ui.abschnitt === undefined && !ui.uebersicht) {
       const b = brett(st()), { secs, aktSec } = aktTeil(b.nodes, b.akt), schl = ich().t + '|' + niv() + '|' + st().dg;
       if (!reduziert() && secs.length > 1) {
@@ -4331,7 +4408,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     const meist = L.TYPEN.filter(t => s.abzeichen[t]).length, sumSt = LL.reduce((x, l) => x + ((s.levels[l.id] || {}).sterne || 0), 0);
     let html = kopf(esc(thema().titel)) + `<main>
       <section class="mleiste ${szene()}">
-        <button class="ml-av" data-act="profil" aria-label="Mein Profil">${avatarSvg(ich().a, 58)}</button>
+        ${ich().avOffen && brett(st()).akt > 0 ? `<button class="ml-av av-neu" data-act="avNeu" aria-label="Avatar gestalten">${avatarSvg(ich().a, 58)}<span class="av-neu-marke">Neu</span></button>` : `<button class="ml-av" data-act="profil" aria-label="Mein Profil">${avatarSvg(ich().a, 58)}</button>`}
         <div class="ml-mitte"><div class="ml-name"><b>${esc(ich().n || 'Ohne Rufname')}</b><span>Niveau ${ROEM[niv()]}${s.dg > 1 ? ' · Durchgang ' + s.dg : ''}</span></div>
           <div class="ml-wort" title="Lösungswort für ${esc(thema().tresor.fuer)}"><span class="ml-schl" aria-hidden="true">🔐</span>${wortKachel(s)}</div></div>
         <div class="ml-rechts"><span class="ml-chip" title="Sterne">⭐ ${sumSt}</span><span class="ml-chip" title="Punkte">${s.punkte} P</span><span class="ml-chip" title="Gemeisterte Typen">🏅 ${meist}/${L.TYPEN.length}</span></div>
@@ -4806,6 +4883,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
       case 'vsWeiter': ui = { schritt: 1 }; view = 'intro'; render(); return window.scrollTo(0, 0);
       case 'introZurueck': if ((ui.schritt || 0) > 0 && aktiveThemen().length > 1) { ui.schritt = 0; } else { ui = {}; view = 'start'; } render(); return window.scrollTo(0, 0);
       case 'avZufall': avatarZufall(); return render();
+      case 'avNeu': ui = { avNeu: true }; view = 'home'; render(); return window.scrollTo(0, 0);
       case 'avNeuFertig': stand.ich = Object.assign({}, stand.ich); delete stand.ich.avOffen; speichere(); ui = {}; render(); return window.scrollTo(0, 0);
       case 'introFertig': stand.ich = Object.assign({ t: 'aurora', a: Object.assign({}, AV_START), avOffen: !(stand.ich && stand.ich.a) }, stand.ich || {}); if (!stand.ich.b) stand.ich.b = Object.keys(thema().begl)[0]; speichere(); ui = {}; view = 'home'; render(); return window.scrollTo(0, 0);
       case 'avEdit': ui = { editAv: true }; return renderProfil();
