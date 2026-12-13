@@ -84,6 +84,7 @@ button{font:inherit;color:inherit}
 .fr.sm{font-size:.85em}.fr.sm>span:first-child{border-bottom-width:1.5px}
 .fr.gr>span{padding:2px 8px}
 .vz{margin-right:2px}
+.zb{display:inline-flex!important;flex-direction:row!important;align-items:center;white-space:nowrap;gap:0!important;vertical-align:middle}
 sup{font-size:.62em}
 .bf{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
 .bs{width:100%;min-width:70px;height:2px;background:currentColor}
@@ -597,6 +598,296 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
 .btn.schneller{min-width:0!important;font-size:.85rem!important;padding:8px 12px;opacity:.85}
 .btn.schneller.an{background:var(--akz);color:#0b1020;opacity:1}
 @media (max-width:360px){.kf-steuer .btn{min-width:56px!important}.btn.schneller{padding:8px 9px}}
+
+/* Fehlerdetektiv Förderband */
+.db-feld{height:230px;cursor:default;background:linear-gradient(#0000 0 58%,#0000 58%),#00000030}
+.db-band{position:absolute;left:0;right:0;top:calc(50% + 34px);height:12px;background:repeating-linear-gradient(90deg,#ffffff30 0 14px,#ffffff10 14px 28px);border-top:2px solid #ffffff40;animation:dbband 1.2s linear infinite}
+@keyframes dbband{from{background-position:0 0}to{background-position:28px 0}}
+.db-tresor{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:56px;display:flex;justify-content:center}
+.db-karte{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:12px;background:#fff7d6;border:2px solid #e0c96a;color:#3b3326;font-size:1.1rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap;transition:opacity .5s,filter .3s;font-family:inherit}
+.db-karte small{font-size:.7rem;color:#6b5f45;font-weight:600}
+.db-gl{display:inline-flex;align-items:center;gap:6px}
+.db-gl .eq{font-weight:700}
+.db-karte.db-weg{opacity:0;filter:brightness(1.4);border-color:var(--ok)}
+.db-karte.db-rein{opacity:0}
+.db-karte.db-falsch{background:#ffd9d2;border-color:var(--no);opacity:0;transition:opacity .7s .3s}
+.db-leben{color:#ff6b81;font-size:1.6rem;line-height:1;letter-spacing:3px;text-shadow:0 0 8px #ff6b8166}.db-leben .leer{color:#ffffff30}
+.db-bericht{display:flex;flex-direction:column;gap:8px}
+.db-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 10px;border-radius:10px;background:var(--feld)}
+.db-zeile .klein{flex-basis:100%}
+.db-marke{font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:8px;color:#fff}
+.db-zeile.ok .db-marke{background:var(--ok)}.db-zeile.no .db-marke{background:var(--no)}
+@media (prefers-reduced-motion:reduce){.db-band{animation:none}}
+/* Boss-Kampf */
+.bs-arena{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 4px}
+.bs-hp{position:relative;width:min(320px,90%);height:18px;border-radius:9px;background:#00000050;border:1.5px solid #ffffff40;overflow:hidden}
+.bs-hp span{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff4f6d,#ff9f43);transition:width .4s}
+.bs-hp b{position:relative;display:block;text-align:center;font-size:.72rem;line-height:16px;color:#fff}
+.bs-boss{transition:transform .2s,opacity .6s;animation:bsschweb 2.4s ease-in-out infinite}
+.bs-boss.bs-au{animation:bsau .45s}.bs-boss.bs-weg{animation:bsluft 2.4s ease-in forwards}
+@keyframes bsschweb{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bsau{0%{transform:translateX(0);filter:brightness(2)}25%{transform:translateX(-10px)}50%{transform:translateX(10px)}100%{transform:translateX(0)}}
+.bs-angriff{width:min(320px,90%);height:8px;border-radius:4px;background:#ffffff20;overflow:hidden}
+.bs-angriff span{display:block;height:100%;width:0;background:#ffd34d}.bs-angriff span.heiss{background:#ff4f6d}
+.bs-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto 10px}
+.bs-opts.n3 .bs-opt:last-child{grid-column:1/-1}
+.bs-opt{min-height:64px;font-size:1.2rem;display:flex;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
+.bs-opt b{font-size:1.4rem}.bs-opt small{font-size:.75rem}
+.bs-opt.ok{background:#d9f7e5;border-color:var(--ok)}.bs-opt.no{background:#ffd9d2;border-color:var(--no)}
+/* Wisch-Klinge */
+.wi-feld{height:340px;touch-action:none}
+.wi-ding{position:absolute;left:0;top:0;min-width:58px;min-height:58px;padding:6px 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff,#ffe9a8);border:2px solid #e0b84a;color:#3b3326;font-weight:700;font-size:1.05rem;pointer-events:none;box-shadow:0 0 14px color-mix(in srgb,var(--akz) 50%,transparent)}
+.wi-ding.wi-ok{background:#c9f7da;border-color:var(--ok);transform-origin:center;opacity:.2;transition:opacity .6s}
+.wi-ding.wi-no{background:#ffd0c8;border-color:var(--no);opacity:0;transition:opacity .5s}
+.wi-spur{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wi-spur polyline{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--akz))}
+/* Turmbau */
+.tu-feld{height:360px;cursor:pointer}
+.tu-kran{position:absolute;left:8%;right:8%;top:10px;height:8px;border-radius:4px;background:#ffd34d}
+.tu-seil{position:absolute;left:50%;top:18px;width:2px;height:28px;background:#ffd34d}
+.tu-block{position:absolute;left:50%;width:110px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(#ffe9a8,#f2c94c);border:2px solid #b98f20;color:#3b3326;font-weight:700;font-size:1rem}
+.tu-block .fr{font-size:.85rem;line-height:1.05}
+.tu-turm .tu-block{transform:translateX(-50%);transition:bottom .3s}
+.tu-turm .tu-block.basis{background:linear-gradient(#cfd6e6,#9aa3b5);border-color:#5a6270}
+.tu-haengt{transform:translateX(-50%);z-index:2}
+.tu-boden{position:absolute;left:0;right:0;bottom:0;height:14px;background:#00000060}
+@media (max-width:600px){.tu-block{width:92px}.wi-feld{height:300px}.tu-feld{height:330px}}
+@media (prefers-reduced-motion:reduce){.bs-boss{animation:none}}
+.bewegt .bs-opt{background:#fff;color:#1d2433;border:2px solid color-mix(in srgb,var(--akz) 60%,#c9d2ea)}
+.bewegt .bs-opt:disabled{opacity:1}
+.bewegt .bs-opt.ok{background:#d9f7e5;border-color:var(--ok)}.bewegt .bs-opt.no{background:#ffd9d2;border-color:var(--no)}
+.bw-turm .btn:not(.prim){background:#fff;color:#1d2433}
+
+/* Duell, dem Gegner geht die Luft aus wie einem Ballon */
+@keyframes bsluft{0%{transform:scale(1)}12%{transform:scale(1.12,.92)}30%{transform:translate(-14px,-10px) scale(.8) rotate(-14deg)}48%{transform:translate(16px,-26px) scale(.62) rotate(18deg)}66%{transform:translate(-10px,-44px) scale(.42) rotate(-22deg)}84%{transform:translate(8px,-58px) scale(.2) rotate(30deg);opacity:.8}100%{transform:translate(0,-66px) scale(0);opacity:0}}
+.bs-zeitlabel{font-size:.72rem;color:#c9d2ea;margin-top:2px}
+/* Endgegner auf der Karte */
+.knoten.mg.endgegner .kreis{width:74px;height:74px;border-style:solid;border-width:3px;border-color:#ff9f43;background:radial-gradient(circle at 40% 35%,#b07cff,#5a2bb8);box-shadow:0 0 0 4px #ff9f4355,0 0 22px #ff9f43aa}
+.knoten.mg.endgegner .ksym{width:46px;height:46px}
+.knoten.mg.endgegner .kname{font-size:.85rem;font-weight:800}
+.knoten.mg.endgegner .kname i{color:#ffb86b;font-weight:700}
+@media (prefers-reduced-motion:reduce){.bs-boss.bs-weg{animation:none;opacity:0;transition:opacity .8s}}
+
+/* Minispiel-Felder auf der Karte, einheitlich und geheimnisvoll */
+.knoten.mg.spielfeld .kreis{width:62px;height:62px;border-style:solid;border-width:3px;border-color:#fff3c4;background:radial-gradient(circle at 40% 32%,#ffe27a,#f5a400 55%,#b86a00);box-shadow:0 0 0 3px #ffd34d55,0 0 18px #ffb22099}
+.knoten.mg.spielfeld .ksym{width:38px;height:38px}
+.knoten.mg.spielfeld .kname i{color:#ffd34d;font-weight:700}
+.knoten.mg.spielfeld .ksym{filter:drop-shadow(0 1px 1px #7a4300)}
+.knoten.mg.spielfeld:disabled .kreis,.knoten.mg.endgegner:disabled .kreis{opacity:.85;filter:saturate(.75)}
+
+.db-leben .gold{color:#ffc93c;text-shadow:0 0 10px #ffc93caa}
+.extra-neu{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;color:#b07800;animation:medin .7s cubic-bezier(.3,1.5,.5,1) both}
+
+.bw-kopf{flex-wrap:wrap;row-gap:4px}
+@media (max-width:600px){.bw-kopf .db-leben{font-size:1.25rem;letter-spacing:1px}}
+
+/* Pokal-Effekt */
+.pokal-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#0b1020ee;animation:pkein .25s ease-out;cursor:pointer;overflow:hidden}
+.pokal-ov.weg{opacity:0;transition:opacity .35s}
+.pk-schein{position:absolute;width:520px;height:520px;border-radius:50%;background:repeating-conic-gradient(#ffd34d55 0 10deg,transparent 10deg 24deg);mask:radial-gradient(circle,#000 20%,transparent 68%);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);animation:pkdreh 6s linear infinite,pkein .5s ease-out}
+.pk-pokal{position:relative;animation:pkflug .55s cubic-bezier(.2,1.4,.5,1) both;filter:drop-shadow(0 0 18px #ffd34d99)}
+.pk-stern{position:absolute;font-size:44px;color:#ffd34d;text-shadow:0 0 12px #ffd34d;opacity:0;animation:pkstern .5s ease-in both;animation-delay:var(--d)}
+.pk-herz{position:absolute;font-size:52px;color:#ffc93c;text-shadow:0 0 14px #ffc93c;opacity:0;animation:pkherz .7s ease-in both;animation-delay:var(--d)}
+.pk-text{position:absolute;top:calc(50% + 95px);display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-align:center;opacity:0;animation:pkein .4s ease-out both;animation-delay:var(--d)}
+.pk-text b{font-size:1.2rem;color:#ffd34d}.pk-text span{font-size:.95rem}
+.pk-text.pk-sterne{top:calc(50% - 130px)}.pk-text.pk-sterne b{font-size:1.6rem;letter-spacing:4px}
+.pk-text:not(.pk-sterne){top:calc(50% + 100px)}
+.pk-feuer{position:absolute;width:2px;height:2px}
+@keyframes pkein{from{opacity:0}to{opacity:1}}
+@keyframes pkdreh{to{transform:rotate(360deg)}}
+@keyframes pkflug{from{transform:translateY(-60vh) scale(.4)}to{transform:none}}
+@keyframes pkstern{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3) rotate(-90deg)}10%{opacity:1;transform:translate(var(--x),var(--y)) scale(1.3) rotate(-90deg)}85%{opacity:1}100%{opacity:0;transform:translate(0,-10px) scale(.4) rotate(0)}}
+@keyframes pkherz{0%{opacity:0;transform:translate(0,40vh) scale(1.4)}10%{opacity:1;transform:translate(0,40vh) scale(1.4)}80%{opacity:1}100%{opacity:0;transform:translate(0,-10px) scale(.5)}}
+.pokal-ov.still *{animation-duration:.01s!important}
+.pokal-ov.still .pk-stern,.pokal-ov.still .pk-herz{display:none}
+.pk-text{background:#0b1020f2;padding:8px 16px;border-radius:14px;box-shadow:0 0 20px #0008}
+
+/* Stationsfelder hellblau, damit sie sich vom Kartenhintergrund abheben (phil 2026-12-13) */
+.knoten.geblockt .kreis,.knoten.gemischt .kreis,.knoten.zwischen .kreis,.knoten.schluss .kreis{background:#cfe6ff}
+.knoten.geblockt.zu .kreis,.knoten.gemischt.zu .kreis,.knoten.zwischen.zu .kreis,.knoten.schluss.zu .kreis{background:#b9d8f7;border-color:#8fb6e0}
+.knoten.geblockt.ok .kreis,.knoten.gemischt.ok .kreis,.knoten.zwischen.ok .kreis,.knoten.schluss.ok .kreis{background:var(--f)}
+
+.ld-t.h i{font-size:.72rem;opacity:.8}
+/* Endbildschirm der Minispiele */
+.mg-ende{position:relative;overflow:hidden;color:#fff;padding:26px 14px 22px;border:2px solid color-mix(in srgb,var(--akz) 60%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--akz) 35%,transparent)}
+.mg-ende>*{position:relative}
+.mge-schein{position:absolute!important;left:50%;top:-180px;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--akz) 30%,transparent) 0 9deg,transparent 9deg 22deg);mask:radial-gradient(circle,#000 15%,transparent 65%);-webkit-mask:radial-gradient(circle,#000 15%,transparent 65%);animation:pkdreh 14s linear infinite;pointer-events:none}
+.mge-titel{font-size:2.2rem;font-weight:900;margin:4px 0 6px;background:linear-gradient(90deg,#ffd34d,#fff,#ffd34d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px #0008)}
+.mge-sterne .sterne{font-size:3.2rem;letter-spacing:6px}
+.mg-ende .sterne.anim>span.voll{text-shadow:0 0 16px #ffd34d}
+.mg-ende .sterne.anim>span.leer{color:#ffffff30}
+.mg-ende p{color:#e9ecf6}
+.mg-ende .extra-neu{color:#ffd34d}
+.mg-ende .knoepfe .btn:not(.prim){background:#ffffff18;color:#fff;border-color:#ffffff55}
+.mg-ende.st0 .mge-schein{display:none}
+@media (prefers-reduced-motion:reduce){.mge-schein{animation:none}}
+
+/* Kartenausschnitt in Bildschirmhöhe */
+.kfenster{position:relative;height:calc(100vh - 90px);overflow:hidden}
+.lernweg-clip{position:relative;overflow:hidden}
+.k-mehr{position:sticky;bottom:0;height:90px;margin-top:-90px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;background:linear-gradient(transparent,#000a);pointer-events:none;z-index:4}
+.k-mehr span{font-weight:800;font-size:.9rem;color:#fff;background:#0008;padding:6px 14px;border-radius:14px;animation:kmehr 1.6s ease-in-out infinite}
+@keyframes kmehr{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.kfenster.tour .k-mehr{opacity:0}
+@media (prefers-reduced-motion:reduce){.k-mehr span{animation:none}}
+
+/* Rahmen ums Kartenfeld */
+.weg-karte{padding:8px 8px 10px}
+.krahmen{position:relative;margin:6px 4px 0;border-radius:22px;padding:5px;background:linear-gradient(135deg,color-mix(in srgb,var(--akz) 85%,#fff),color-mix(in srgb,var(--akz) 30%,#000),color-mix(in srgb,var(--akz) 85%,#fff));box-shadow:0 0 0 2px #0006,0 0 24px color-mix(in srgb,var(--akz) 45%,transparent)}
+.krahmen>.kfenster{border-radius:17px;box-shadow:inset 0 0 30px #000a}
+.krahmen::before,.krahmen::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--akz));top:-4px;left:-4px;box-shadow:0 0 10px var(--akz);z-index:5}
+.krahmen::after{left:auto;right:-4px}
+.k-mehr{position:absolute;left:5px;right:5px;bottom:5px;height:110px;margin:0;border-radius:0 0 17px 17px}
+.k-nav{position:absolute;left:50%;transform:translateX(-50%);z-index:6;border:0;border-radius:14px;padding:7px 16px;font-weight:800;font-size:.9rem;color:#fff;background:#000a;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--akz) 70%,transparent);cursor:pointer}
+.k-nav.oben{top:-2px;left:auto;right:18px;transform:translateY(-50%);padding:5px 12px;font-size:.8rem}.k-nav.unten{bottom:12px}
+
+.krahmen>.kfenster{background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--akz) 18%,#0d1b2e),#070f1c)}
+
+/* Karte als Puzzleteile (phil 2026-12-13) */
+.pz-karte{position:relative;padding:10px 10px 14px;border-radius:20px;margin:0 0 12px;border:1px solid #2a2f55}
+.pz-teil{position:relative;display:block;width:100%;max-width:620px;margin:0 auto}
+.pz-form{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 1.5px var(--akz)) drop-shadow(0 0 12px color-mix(in srgb,var(--akz) 55%,transparent))}
+.pz-form path{stroke:var(--akz);stroke-width:4;stroke-linejoin:round}
+.pz-s1{stop-color:color-mix(in srgb,var(--akz) 22%,#16204a)}
+.pz-s2{stop-color:#080d22}
+.pz-akt{height:calc(100vh - 170px);min-height:330px;z-index:2}
+.pz-weg{position:absolute;left:0;right:0;top:36px;bottom:14px;max-width:none;height:auto}
+.pz-titel{position:absolute;left:18px;top:10px;z-index:3;font-size:.8rem;color:#cfd5f5;max-width:calc(50% - 30px);line-height:1.25}
+.pz-titel b{color:var(--akz);font-weight:800}
+.pz-zur{position:absolute;right:14px;top:8px;z-index:6;border:0;border-radius:14px;padding:6px 12px;font-weight:800;font-size:.82rem;color:#fff;background:#0009;box-shadow:0 0 0 1.5px var(--akz);cursor:pointer}
+.pz-naechst{height:64px;margin-top:8px;border:0;padding:0;background:none;color:inherit;font:inherit;z-index:1;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.pz-naechst .pz-form{filter:none;opacity:.55}
+.pz-naechst .pz-form path{stroke-dasharray:8 6}
+.pz-naechst.offen{cursor:pointer}.pz-naechst.offen .pz-form{opacity:.9}
+.pz-weiter{position:absolute;left:0;right:0;top:30px;text-align:center;font-weight:800;font-size:.9rem;color:#fff;animation:kmehr 1.6s ease-in-out infinite}
+.pz-naechst.offen .pz-weiter{color:var(--akz)}
+.pz-blitz{animation:pzblitz .45s ease-out}
+@keyframes pzblitz{0%{opacity:.2;transform:translateY(18px) scale(.97)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pz-weiter,.pz-blitz{animation:none}}
+@media (max-width:600px){.pz-titel{font-size:.72rem}.pz-karte{padding:8px 6px 12px}}
+/* Kompakter Kopf über der Karte */
+.mleiste{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:18px;margin:0 0 10px;border:1px solid color-mix(in srgb,var(--akz) 45%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--akz) 25%,transparent)}
+.ml-av{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--akz);background:#0006;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 12px color-mix(in srgb,var(--akz) 50%,transparent)}
+.ml-mitte{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ml-name{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;line-height:1.1}
+.ml-name b{font-size:1.05rem;color:#fff}.ml-name span{font-size:.75rem;color:#aab3e0}
+.ml-wort{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.ml-schl{font-size:.9rem;margin-right:3px}
+.mlb{width:22px;height:26px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;background:#ffffff12;border:1px dashed #ffffff40;color:#ffffff60}
+.mlb.ja{background:linear-gradient(#ffe27a,#f5a400);border:1px solid #fff3c4;color:#4a2a00;box-shadow:0 0 8px #ffb22088}
+.ml-rechts{flex:none;display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.ml-chip{font-size:.75rem;font-weight:800;color:#fff;background:#0006;border:1px solid color-mix(in srgb,var(--akz) 50%,transparent);border-radius:10px;padding:2px 8px;white-space:nowrap;text-align:right}
+@media (max-width:600px){.mlb{width:18px;height:23px;font-size:.75rem;border-radius:5px}.ml-wort{gap:2px}.ml-schl{font-size:.8rem;margin-right:1px}.ml-av{width:46px;height:46px}.ml-chip{font-size:.7rem;padding:1px 6px}}
+@media (min-width:700px){.ml-rechts{flex-direction:row}.ml-chip{font-size:.85rem;padding:4px 10px}.mlb{width:26px;height:30px;font-size:1rem}}
+
+/* Enges Kartenteil auf kleinen Bildschirmen, Felder etwas kleiner */
+.pz-akt.eng .knoten{transform:translate(-50%,-25px);gap:2px}
+.pz-akt.eng .kreis,.pz-akt.eng .knoten.mg.spielfeld .kreis,.pz-akt.eng .knoten.mg.endgegner .kreis,.pz-akt.eng .knoten.tresorknoten .kreis{width:50px;height:50px;border-width:3px}
+.pz-akt.eng .ksym,.pz-akt.eng .knoten.mg .ksym{width:30px;height:30px}
+.pz-akt.eng .kname{font-size:.72rem;padding:1px 7px}
+.pz-akt.eng .kname i{display:none}
+.pz-akt.eng .ksterne{font-size:.75rem;line-height:1}
+/* Kamerafahrt über alle Puzzleteile */
+.pz-fahrt{position:relative;overflow:hidden;max-width:620px;margin:0 auto;padding:0 6px;margin-top:-6px;padding-top:6px}
+.pz-stapel{will-change:transform}
+.pz-stapel .pz-teil{margin-bottom:8px}
+
+/* Kopfleiste etwas grösser (phil 2026-12-13) */
+.mleiste{padding:12px 16px;gap:14px}
+.ml-av{width:66px;height:66px}
+.ml-name b{font-size:1.3rem}.ml-name span{font-size:.9rem}
+.ml-mitte{gap:8px}
+.mlb{width:28px;height:34px;font-size:1.05rem;border-radius:7px}
+.ml-schl{font-size:1.1rem}
+.ml-chip{font-size:.95rem;padding:5px 12px;border-radius:12px}
+@media (max-width:600px){.mleiste{padding:10px 12px;gap:10px}.ml-av{width:54px;height:54px}.ml-name b{font-size:1.1rem}.ml-name span{font-size:.78rem}.mlb{width:21px;height:27px;font-size:.85rem}.ml-chip{font-size:.78rem;padding:2px 8px}}
+@media (max-width:360px){.mlb{width:18px;height:24px;font-size:.75rem}}
+.pz-akt.hat-kerbe .pz-titel{top:32px}
+.pz-akt.hat-kerbe .pz-zur{top:30px}
+.pz-akt.hat-kerbe .pz-weg{top:52px}
+
+/* Fortsetzungscode im Missionslook (phil 2026-12-13) */
+.codekarte{border:1px solid color-mix(in srgb,var(--akz) 45%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--akz) 22%,transparent);border-radius:18px}
+.codekarte strong{color:#fff;font-size:1.05rem}
+.codekarte .btn{background:#ffffff14;color:#fff;border-color:color-mix(in srgb,var(--akz) 60%,transparent)}
+.codekarte .btn.prim{background:var(--akz);color:#0b0e22;border-color:var(--akz)}
+.codekarte .code{background:#0007;color:#e9ecf6;border:1px solid color-mix(in srgb,var(--akz) 50%,transparent)}
+.codekarte #kopiert{color:var(--akz)}
+
+/* Echte Puzzlenasen (phil 2026-12-13): Nasen ragen unten heraus und greifen in die Mulden des nächsten Teils, das nächste Teil halbtransparent */
+.pz-s2{stop-color:color-mix(in srgb,var(--akz) 10%,#0d1430)}
+.pz-akt .pz-form{z-index:0}
+.pz-naechst{margin-top:4px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.pz-naechst .pz-form{opacity:.45;filter:none}
+.pz-naechst .pz-form path{stroke-dasharray:none;stroke-width:3}
+.pz-naechst.offen .pz-form{opacity:.7}
+.pz-stapel .pz-teil{margin-bottom:4px}
+.pz-weiter{top:34px}
+
+/* Inseln mit Brücke (phil 2026-12-13), ersetzt die Puzzleform */
+.pz-form path.pz-klippe{fill:color-mix(in srgb,var(--akz) 35%,#050814);stroke:none;opacity:.9}
+.pz-form path.pz-rand{stroke:var(--akz);stroke-width:3.5}
+.pz-akt.hat-kerbe .pz-titel,.pz-titel{top:16px;left:22px}
+.pz-akt.hat-kerbe .pz-zur,.pz-zur{top:12px;right:18px}
+.pz-akt.hat-kerbe .pz-weg,.pz-weg{top:40px;bottom:16px}
+.pz-stapel .pz-teil{margin-bottom:0}
+.pz-bruecke{position:relative;width:54px;height:44px;margin:0 auto;z-index:0}
+.pz-bruecke::before,.pz-bruecke::after{content:'';position:absolute;top:-6px;bottom:-6px;width:4px;border-radius:2px;background:var(--akz);box-shadow:0 0 10px var(--akz)}
+.pz-bruecke::before{left:0}.pz-bruecke::after{right:0}
+.pz-bruecke i{position:absolute;inset:-4px 4px;background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--akz) 55%,#2a1d10) 0 7px,transparent 7px 11px);opacity:.9}
+.pz-naechst{margin-top:0;height:70px;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.pz-naechst .pz-form{opacity:.6;filter:blur(1px)}
+.pz-naechst .pz-form path{stroke-dasharray:none}
+.pz-nebel{position:absolute;inset:0;border-radius:30px;background:radial-gradient(60% 80% at 30% 40%,#ffffff22,transparent 70%),radial-gradient(50% 70% at 75% 60%,#ffffff1c,transparent 70%);animation:nebel 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes nebel{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+.pz-weiter{top:24px;z-index:2;text-shadow:0 1px 4px #000}
+@media (prefers-reduced-motion:reduce){.pz-nebel{animation:none}}
+
+/* Längere Brücke (Leiter), phil 2026-12-13 */
+.pz-bruecke{height:96px}
+.pz-naechst{height:60px}
+/* Noch nicht gespielte Minispiele blasser (phil 2026-12-13) */
+.knoten.mg.spielfeld:not(.ok) .kreis,.knoten.mg.endgegner:not(.ok) .kreis{opacity:.5;filter:saturate(.45)}
+.knoten.mg.spielfeld.next:not(.ok) .kreis,.knoten.mg.endgegner.next:not(.ok) .kreis{opacity:.8;filter:saturate(.7)}
+
+@media (max-height:700px){.pz-bruecke{height:64px}}
+/* Übersicht der ganzen Karte (phil 2026-12-13) */
+.pz-ueberknopf{position:absolute;right:16px;bottom:16px;z-index:6;border:2px solid var(--akz);border-radius:14px;padding:7px 12px;font-weight:800;font-size:.85rem;color:#fff;background:#000b;box-shadow:0 0 12px color-mix(in srgb,var(--akz) 55%,transparent);cursor:pointer}
+.pz-ueberkopf{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 12px;margin:-10px -10px 14px;border-radius:20px 20px 14px 14px;background:#0b0e22ee;border-bottom:2px solid var(--akz);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pz-ueberkopf b{color:var(--akz);font-size:1.1rem}.pz-ueberkopf span{font-size:.8rem;color:#aab3e0;flex:1}
+.pz-ueberkopf .btn{margin:0}
+.pz-ueber .pz-stapel{padding-bottom:10px}
+.weg-karte.pz-ueber{overflow:visible}
+
+/* Duell und Tresor im letzten Teil gross (phil 2026-12-13) */
+.knoten.mg.endgegner .kreis{width:100px;height:100px;border-width:4px}
+.knoten.mg.endgegner .ksym{width:62px;height:62px}
+.knoten.tresorknoten .kreis{width:104px;height:104px;border-radius:24px;border-width:5px;box-shadow:0 0 0 4px #ffd34d55,0 0 26px #ffd34d88}
+.knoten.tresorknoten .ksym{width:64px;height:64px}
+.knoten.endgegner,.knoten.tresorknoten{transform:translate(-50%,-50px)}
+.knoten.endgegner .kname,.knoten.tresorknoten .kname{font-size:1rem;font-weight:800}
+.pz-akt.eng .knoten.mg.endgegner .kreis,.pz-akt.eng .knoten.tresorknoten .kreis{width:78px;height:78px}
+.pz-akt.eng .knoten.mg.endgegner .ksym,.pz-akt.eng .knoten.tresorknoten .ksym{width:48px;height:48px}
+.pz-akt.eng .knoten.endgegner,.pz-akt.eng .knoten.tresorknoten{transform:translate(-50%,-39px)}
+/* Grosses Fest */
+.fest-ov{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,#1a1450dd,#05061aee);overflow:hidden;animation:feein .35s ease-out}
+.fest-ov.weg{opacity:0;transition:opacity .45s}
+@keyframes feein{from{opacity:0}to{opacity:1}}
+.fe-schein{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(#ffd34d33 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);animation:pkdreh 12s linear infinite}
+.fe-welle{position:absolute;left:50%;top:44%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:4px solid #ffd34d;opacity:0;animation:fewelle 1.6s ease-out .2s forwards}
+.fe-welle.w2{animation-delay:.55s;border-color:#fff}.fe-welle.w3{animation-delay:.9s;border-color:#ff9f43}
+@keyframes fewelle{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(14)}}
+.fe-sym{position:relative;font-size:7rem;line-height:1;filter:drop-shadow(0 0 30px #ffd34d);animation:fesym 1s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fesym{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+.fe-text{position:relative;text-align:center;display:flex;flex-direction:column;gap:6px;animation:fesym .8s cubic-bezier(.2,1.5,.4,1) .45s both}
+.fe-text b{font-size:2.4rem;font-weight:900;background:linear-gradient(90deg,#ffd34d,#fff,#ffd34d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px #000)}
+.fe-text span{color:#e9ecf6;font-size:1.1rem;font-weight:700}
+.fe-gold{position:absolute;top:-20px;width:9px;height:16px;border-radius:2px;background:linear-gradient(#fff3c4,#f5a400);animation:fegold var(--t) linear var(--d) forwards;opacity:0}
+@keyframes fegold{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(110vh) rotate(var(--r))}}
+.fest-ov .pk-feuer{position:absolute;width:2px;height:2px}
+.fest-ov.still .fe-schein,.fest-ov.still .fe-welle,.fest-ov.still .fe-gold{display:none}
+@media (max-width:600px){.fe-sym{font-size:5rem}.fe-text b{font-size:1.8rem}}
+.knoten.mg.endgegner:not(.ok) .kreis{opacity:.8;filter:saturate(.8)}
 </style>
 </head>
 <body>
@@ -1095,7 +1386,8 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     { g: 'Levelaufbau', k: 'anzahlGemischt', l: 'Anzahl gemischter Levels je Stufe', t: 'zahl', d: 2, min: 0, max: 4 },
     { g: 'Levelaufbau', k: 'zwischenlevel', l: 'Gemischtes Zwischenlevel nach etwa der Hälfte der geblockten Levels', t: 'ja', d: false },
     { g: 'Levelaufbau', k: 'zwischenJeTyp', l: 'Zwischenlevel, Aufgaben je bisherigem Typ', t: 'zahl', d: 2, min: 1, max: 3 },
-    { g: 'Levelaufbau', k: 'schlusslevel', l: 'Schlusslevel vorhanden', t: 'ja', d: true },
+    { g: 'Levelaufbau', k: 'schlusslevel', l: 'Schlusslevel vorhanden (phil 2026-12-13 vorerst aus)', t: 'ja', d: false },
+    { g: 'Levelaufbau', k: 'fehlertrainingKarte', l: 'Fehlertraining als Feld auf der Karte (die Fehler werden immer gesammelt)', t: 'ja', d: false },
     { g: 'Levelaufbau', k: 'stufenwechsel', l: 'Stufenwechsel erlaubt', t: 'ja', d: true },
     { g: 'Levelaufbau', k: 'neuerDurchgang', l: 'Neuer Durchgang nach dem Schlusslevel, mit Vergleich zum letzten Durchgang', t: 'ja', d: true },
     { g: 'Geblockte Levels', k: 'minLaenge', l: 'Mindestlänge', t: 'zahl', d: 6, min: 2, max: 12 },
@@ -1141,12 +1433,33 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     { g: 'Rückmeldung und Speicher', k: 'speichernNachErstem', l: 'Speichern nach dem ersten Versuch', t: 'ja', d: true },
     { g: 'Lösungswort', k: 'kursflug', l: 'Kursflug als Spiel für das Lösungswort, im ersten Durchgang und danach in jedem zweiten (sonst Buchstaben ordnen)', t: 'ja', d: true },
     { g: 'Lösungswort', k: 'kfSekunden', l: 'Kursflug, Sekunden bis ein Tor bei der Figur ankommt (mehr heisst langsamer)', t: 'zahl', d: 10, min: 4, max: 20 },
-    { g: 'Lösungswort', k: 'kfWerte', l: 'Kursflug, Werte je Tor', t: 'zahl', d: 3, min: 2, max: 3 },
+    { g: 'Lösungswort', k: 'kfWerte', l: 'Kursflug, höchstens so viele Werte je Tor (weniger, wenn der Pool zu wenig Falschwerte hat)', t: 'zahl', d: 4, min: 2, max: 4 },
     { g: 'Minispiele', k: 'spielSekunden', l: 'Slalom, Weiche und Fänger, Sekunden bis zur Entscheidung (mehr heisst langsamer)', t: 'zahl', d: 8, min: 4, max: 20 },
     { g: 'Minispiele', k: 'spielRunden', l: 'Slalom, Weiche und Fänger, Runden je Spiel', t: 'zahl', d: 8, min: 4, max: 12 },
+    { g: 'Minispiele', k: 'slalomWerte', l: 'Slalom, höchstens so viele Werte je Runde', t: 'zahl', d: 4, min: 2, max: 4 },
+    { g: 'Minispiele', k: 'weicheWerte', l: 'Weiche, höchstens so viele Werte je Runde', t: 'zahl', d: 4, min: 2, max: 4 },
+    { g: 'Minispiele', k: 'faengerWerte', l: 'Sturzflug, höchstens so viele Werte je Runde', t: 'zahl', d: 4, min: 2, max: 4 },
     { g: 'Minispiele', k: 'blasenSekunden', l: 'Zahlenblasen, Sekunden bis eine Blase oben ist (mehr heisst langsamer)', t: 'zahl', d: 14, min: 6, max: 30 },
     { g: 'Minispiele', k: 'landSekunden', l: 'Zahlenstrahl-Landung, Sekunden bis zur Landung (mehr heisst langsamer)', t: 'zahl', d: 10, min: 5, max: 20 },
-    { g: 'Minispiele', k: 'landRunden', l: 'Zahlenstrahl-Landung, Runden je Spiel', t: 'zahl', d: 6, min: 3, max: 10 }
+    { g: 'Minispiele', k: 'landRunden', l: 'Zahlenstrahl-Landung, Runden je Spiel', t: 'zahl', d: 6, min: 3, max: 10 },
+    { g: 'Minispiele', k: 'startSpiel1', l: 'Startklar, erstes Minispiel ganz am Anfang der Karte (nimmt nur einfache Brüche aus Kürzen und Erweitern)', t: 'wahl', d: 'landung', o: ['keins', 'slalom', 'weiche', 'faenger', 'blasen', 'landung', 'boss', 'wisch', 'turm'] },
+    { g: 'Minispiele', k: 'startSpiel2', l: 'Vollgas, zweites Minispiel am Anfang der Karte', t: 'wahl', d: 'turm', o: ['keins', 'slalom', 'weiche', 'faenger', 'blasen', 'landung', 'boss', 'wisch', 'turm'] },
+    { g: 'Minispiele', k: 'spielLeben', l: 'Duell, Wisch-Klinge und Turmbau, Leben', t: 'zahl', d: 3, min: 1, max: 5 },
+    { g: 'Minispiele', k: 'extraLebenMax', l: 'Duell, höchstens so viele Extraleben (je eines für jedes Minispiel mit genug Sternen)', t: 'zahl', d: 3, min: 0, max: 5 },
+    { g: 'Minispiele', k: 'extraLebenSterne', l: 'Duell, Sterne in einem Minispiel für ein Extraleben', t: 'zahl', d: 3, min: 1, max: 3 },
+    { g: 'Minispiele', k: 'bossTreffer', l: 'Duell, Energie des Endgegners', t: 'zahl', d: 8, min: 4, max: 14 },
+    { g: 'Minispiele', k: 'bossSekunden', l: 'Duell, Sekunden Zeit je Antwort (mehr heisst langsamer)', t: 'zahl', d: 15, min: 6, max: 30 },
+    { g: 'Minispiele', k: 'bossWerte', l: 'Duell, höchstens so viele Werte je Frage', t: 'zahl', d: 4, min: 2, max: 4 },
+    { g: 'Minispiele', k: 'wischWerte', l: 'Wisch-Klinge, höchstens so viele Werte je Runde', t: 'zahl', d: 4, min: 2, max: 4 },
+    { g: 'Minispiele', k: 'wischSekunden', l: 'Wisch-Klinge, Sekunden, die ein Wert in der Luft ist (mehr heisst langsamer)', t: 'zahl', d: 15, min: 4, max: 25 },
+    { g: 'Minispiele', k: 'turmHoehe', l: 'Turmbau, Blöcke bis der Turm fertig ist', t: 'zahl', d: 7, min: 4, max: 12 },
+    { g: 'Minispiele', k: 'turmSekunden', l: 'Turmbau, Sekunden für einen Schwung des Krans (mehr heisst langsamer)', t: 'zahl', d: 5, min: 2, max: 10 },
+    { g: 'Förderband', k: 'detRechnungen', l: 'Förderband, Rechnungen je Spiel', t: 'zahl', d: 12, min: 6, max: 20 },
+    { g: 'Förderband', k: 'detLeben', l: 'Förderband, Leben', t: 'zahl', d: 3, min: 1, max: 5 },
+    { g: 'Förderband', k: 'detAnteilFalsch', l: 'Förderband, Anteil gefälschter Rechnungen in Prozent', t: 'zahl', d: 50, min: 30, max: 70 },
+    { g: 'Förderband', k: 'detSekunden', l: 'Förderband, Sekunden für die erste Rechnung über das Band (mehr heisst langsamer)', t: 'zahl', d: 12, min: 6, max: 25 },
+    { g: 'Förderband', k: 'detTempo', l: 'Förderband, Prozent schneller nach jeder richtigen Entscheidung', t: 'zahl', d: 6, min: 0, max: 15 },
+    { g: 'Förderband', k: 'detMinSekunden', l: 'Förderband, schnellstes Tempo in Sekunden über das Band', t: 'zahl', d: 5, min: 3, max: 12 }
   ];
   const DEFAULTS = Object.fromEntries(EINSTELLUNGEN.map(e => [e.k, e.d]));
   function abweichend(s) { return EINSTELLUNGEN.some(e => s[e.k] !== e.d); }
@@ -1718,7 +2031,8 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   function zahl(s) { // Zahl oder Bruch aus dem Pool, Bruch gestapelt
     s = String(s);
     const m = s.match(/^([−-]?)(\d+)\/(\d+)$/);
-    if (m) return (m[1] ? '<span class="vz">−</span>' : '') + `<span class="fr"><span>${m[2]}</span><span>${m[3]}</span></span>`;
+    // Vorzeichen und Bruch in einer gemeinsamen Zeile, damit das Minus auch in senkrechten Flex-Behältern links vom Bruchstrich steht
+    if (m) return m[1] ? `<span class="zb"><span class="vz">−</span><span class="fr"><span>${m[2]}</span><span>${m[3]}</span></span></span>` : `<span class="fr"><span>${m[2]}</span><span>${m[3]}</span></span>`;
     return `<span class="nr">${pot(s.replace(/-/g, '−'))}</span>`;
   }
   // Rechenweg, jeder Bruch gestapelt, auch Produkte und Klammern
@@ -2072,6 +2386,8 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
       case 'gemischt': return c === '#fff'
         ? `<rect x="9" y="9" width="9.5" height="9.5" rx="2.5" fill="#fff"/><rect x="21.5" y="9" width="9.5" height="9.5" rx="2.5" fill="#fff" opacity=".75"/><rect x="9" y="21.5" width="9.5" height="9.5" rx="2.5" fill="#fff" opacity=".75"/><rect x="21.5" y="21.5" width="9.5" height="9.5" rx="2.5" fill="#fff"/>`
         : `<rect x="9" y="9" width="9.5" height="9.5" rx="2.5" fill="${TYPFARBE.kuerzen}"/><rect x="21.5" y="9" width="9.5" height="9.5" rx="2.5" fill="${TYPFARBE.vergleichen}"/><rect x="9" y="21.5" width="9.5" height="9.5" rx="2.5" fill="${TYPFARBE.erweitern}"/><rect x="21.5" y="21.5" width="9.5" height="9.5" rx="2.5" fill="${TYPFARBE.bruchterm}"/>`;
+      case 'gegner': return `<path d="M8 26 Q6 12 15 9 L17 4 L20 8 L23 4 L25 9 Q34 12 32 26 Q31 35 20 35 Q9 35 8 26Z" fill="#7b3fe4" stroke="${c === '#fff' ? '#fff' : '#2b1460'}" stroke-width="1.6"/><circle cx="15" cy="20" r="3.4" fill="#fff"/><circle cx="25" cy="20" r="3.4" fill="#fff"/><circle cx="15.6" cy="20.6" r="1.5" fill="#1b1030"/><circle cx="24.4" cy="20.6" r="1.5" fill="#1b1030"/><path d="M14 28 Q20 31 26 28" stroke="#fff" stroke-width="1.8" fill="none"/>`;
+      case 'spiel': return `<rect x="6" y="13" width="28" height="16" rx="8" fill="${c}"/><rect x="11.5" y="19.6" width="7" height="2.8" rx="1" fill="${c === '#fff' ? '#d2459b' : '#fff'}"/><rect x="13.6" y="17.5" width="2.8" height="7" rx="1" fill="${c === '#fff' ? '#d2459b' : '#fff'}"/><circle cx="25" cy="19" r="1.9" fill="${c === '#fff' ? '#d2459b' : '#fff'}"/><circle cx="28.5" cy="22.8" r="1.9" fill="${c === '#fff' ? '#d2459b' : '#fff'}"/><text x="20" y="10.5" font-size="9" font-weight="900" text-anchor="middle" fill="${c}">?</text>`;
       case 'schloss': return `<rect x="12" y="18" width="16" height="12" rx="2" fill="${c}"/><path d="M15 18 V14 A5 5 0 0 1 25 14 V18" fill="none" stroke="${c}" stroke-width="2.4"/>`;
     }
     return '';
@@ -2097,15 +2413,17 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   let brettPos = null;
   function brett(s) {
     const LL = L.levelListe(einst); const nodes = [];
+    START_SLOTS.forEach(k => { if (hatMini(k)) nodes.push({ art: 'mini', typ: k }); });
     LL.forEach(l => {
-      if (l.art === 'schluss') nodes.push({ art: 'mini', typ: 'detektiv' }, { art: 'tresor' }, { art: 'fehler' });
+      if (l.art === 'schluss') nodes.push({ art: 'mini', typ: 'detektiv' }, { art: 'mini', typ: 'duell' }, { art: 'tresor' }, ...(einst.fehlertrainingKarte ? [{ art: 'fehler' }] : []));
       nodes.push({ art: 'level', l });
       if (l.art === 'geblockt' && hatMini(l.typ)) nodes.push({ art: 'mini', typ: l.typ });
     });
-    if (!nodes.some(n => n.art === 'tresor')) nodes.push({ art: 'mini', typ: 'detektiv' }, { art: 'tresor' }, { art: 'fehler' });
+    if (!nodes.some(n => n.art === 'tresor')) nodes.push({ art: 'mini', typ: 'detektiv' }, { art: 'mini', typ: 'duell' }, { art: 'tresor' }, ...(einst.fehlertrainingKarte ? [{ art: 'fehler' }] : []));
     nodes.forEach(n => {
       if (n.art === 'level') { const x = s.levels[n.l.id] || {}; n.x = x; n.ok = x.status === 'bestanden'; n.name = missionVon(n.l).m; n.unter = n.l.name; n.k = n.l.art === 'geblockt' ? n.l.typ : n.l.art === 'schluss' ? 'schluss' : 'gemischt'; n.cls = n.l.art; }
-      else if (n.art === 'mini') { const v = (s.mini || {})['mg-' + n.typ]; n.x = { sterne: v || 0 }; n.ok = v !== undefined; n.name = miniName(n.typ); n.unter = n.typ === 'detektiv' ? 'Fehlerdetektiv' : 'Minispiel'; n.k = MINI_ICON[miniTyp()[n.typ]] || 'detektiv'; n.cls = 'mg'; }
+      else if (n.art === 'mini') { const v = (s.mini || {})['mg-' + n.typ]; n.x = { sterne: v || 0 }; n.ok = v !== undefined; n.name = miniName(n.typ); n.unter = 'Überraschung'; n.k = 'spiel'; n.cls = 'mg spielfeld'; if (miniTyp()[n.typ] === 'boss') { const ex = extraLeben(s); n.unter = 'Endgegner' + (ex ? ` · +${ex} Extraleben` : ''); n.k = 'gegner'; n.cls = 'mg endgegner'; } else if (START_SLOTS.includes(n.typ)) { n.name = n.typ === 'start1' ? 'Startklar' : 'Vollgas'; n.unter = 'Minispiel'; } else n.name = 'Minispiel'; }
+      // Minispiele auf der Karte einheitlich markiert, ohne zu verraten, welches Spiel kommt (phil 2026-12-13)
       else if (n.art === 'fehler') { n.x = {}; n.ok = !!(s.fehlertraining || {}).erledigt; n.name = 'Fehlertraining'; n.unter = 'Deine typischen Fehler'; n.k = 'detektiv'; n.cls = 'mg'; }
       else { n.x = {}; n.ok = !!(s.tresor || {})[ich().t]; n.name = thema().tresor.ort; n.unter = thema().tresor.name; n.k = 'tresor'; n.cls = 'tresorknoten'; }
     });
@@ -2113,7 +2431,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     nodes.forEach((n, i) => { if (n.art === 'mini' && !n.ok && nodes.slice(i + 1).some(m => (m.art === 'level' || m.art === 'tresor') && m.ok)) n.ok = true; });
     let akt = nodes.findIndex(n => !n.ok); if (akt < 0) akt = nodes.length - 1;
     nodes.forEach((n, i) => {
-      if (einst.fixeAbfolge) n.offen = i === akt || (i === nodes.length - 1 && akt === nodes.length - 1) || (einst.geschaffteWiederholen && n.art === 'level' && n.l.art === 'geblockt' && n.ok);
+      if (einst.fixeAbfolge) n.offen = i === akt || (i === nodes.length - 1 && akt === nodes.length - 1) || (einst.geschaffteWiederholen && n.art === 'level' && n.l.art === 'geblockt' && n.ok) || (n.art === 'mini' && n.ok && n.typ !== 'duell' ? true : n.art === 'mini' && n.ok && (st().mini || {})['mg-duell'] !== undefined); // Minispiele darf man jederzeit wiederholen (phil 2026-12-13)
       else if (n.art === 'level') n.offen = L.levelOffen(s, einst, n.l.id);
       else if (n.art === 'mini') n.offen = miniOffen(s, n.typ);
       else if (n.art === 'fehler') n.offen = !!(s.tresor || {})[ich().t];
@@ -2122,10 +2440,10 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     return { nodes, akt };
   }
   function weiterText(n) { return n.art === 'mini' ? `Weiter zum Minispiel «${esc(n.name)}»` : n.art === 'tresor' ? `Weiter zu ${esc(n.name)}` : `Weiter zu ${esc(n.name)}`; }
-  function weiterKnopf(prim) {
+  function weiterKnopf(prim, kurz) {
     const b = brett(st()); const n = b.nodes[b.akt]; if (!n || (n.ok && b.akt === b.nodes.length - 1 && n.art !== 'level')) return '';
     if (n.ok && n.art === 'level' && b.akt === b.nodes.length - 1) return '';
-    return `<button class="btn ${prim ? 'prim gross' : ''}" data-act="feld" data-i="${b.akt}">${weiterText(n)}</button>`;
+    return `<button class="btn ${prim ? 'prim gross' : ''}" data-act="feld" data-i="${b.akt}">${kurz ? 'Weiter' : weiterText(n)}</button>`;
   }
   function feldStarten(i) {
     const b = brett(st()); const n = b.nodes[i]; if (!n || !n.offen) { view = 'home'; return render(); }
@@ -2134,46 +2452,108 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     if (n.art === 'fehler') { ui = {}; view = 'fehler'; render(); return window.scrollTo(0, 0); }
     ui = {}; view = 'tresor'; render(); window.scrollTo(0, 0);
   }
-  function lernweg(s) {
-    const { nodes, akt } = brett(s);
-    const XS = [50, 75, 50, 25]; let y = 70; const pos = [];
-    nodes.forEach((n, i) => { pos.push({ x: XS[i % 4], y }); y += n.art === 'mini' || (nodes[i + 1] && nodes[i + 1].art === 'mini') ? 100 : 116; });
-    const H = pos[pos.length - 1].y + 130;
+  // Karte in Puzzleteilen (phil 2026-12-13). Ein Teil geht bis und mit dem nächsten Minispiel nach mindestens einer Station und passt ohne Scrollen auf den Bildschirm.
+  function kartenTeile(nodes) {
+    const secs = []; let sa = 0, hatLevel = false;
+    nodes.forEach((n, i) => { if (n.art === 'level') hatLevel = true; if ((n.art === 'mini' && hatLevel) || i === nodes.length - 1) { secs.push([sa, i]); sa = i + 1; hatLevel = false; } });
+    return secs;
+  }
+  function aktTeil(nodes, akt) { const secs = kartenTeile(nodes); return { secs, aktSec: Math.max(0, secs.findIndex(([p, q]) => akt >= p && akt <= q)) }; }
+  // fahrt = laufende Kamerafahrt über die Karte {stopps, dauer}. Dann liegen alle Teile übereinander in einem Fenster, das nur ein Teil hoch ist.
+  let fahrt = null;
+  function teilHtml(s, nodes, akt, secs, aktSec, sec, opt) {
+    const [a0, a1] = secs[sec], anz = a1 - a0 + 1, mehr = sec < secs.length - 1;
+    const XS = [30, 70], pos = {};
+    for (let i = a0; i <= a1; i++) { const j = i - a0; pos[i] = { x: anz === 1 ? 50 : XS[(j + (anz % 2 ? 0 : 1)) % 2], y: anz === 1 ? 48 : 13 + j * (66 / (anz - 1)) }; }
+    const kurve = (a, b) => { const dy = b.y - a.y; return `M${a.x} ${a.y} C${a.x} ${a.y + dy * 0.55} ${b.x} ${b.y - dy * 0.55} ${b.x} ${b.y}`; };
     let pfad = '', fertig = '';
-    for (let i = 0; i < nodes.length - 1; i++) {
-      const a = pos[i], b = pos[i + 1]; const dy = b.y - a.y;
-      const d = `M${a.x} ${a.y} C${a.x} ${a.y + dy * 0.55} ${b.x} ${b.y - dy * 0.55} ${b.x} ${b.y}`;
-      pfad += `<path d="${d}"/>`;
-      if (nodes[i].ok && (nodes[i + 1].ok || i + 1 === akt)) fertig += `<path d="${d}"/>`;
-    }
+    if (sec > 0) { const d = kurve({ x: 50, y: 0 }, pos[a0]); pfad += `<path d="${d}"/>`; if (nodes[a0 - 1].ok && (nodes[a0].ok || a0 === akt)) fertig += `<path d="${d}"/>`; }
+    for (let i = a0; i < a1; i++) { const d = kurve(pos[i], pos[i + 1]); pfad += `<path d="${d}"/>`; if (nodes[i].ok && (nodes[i + 1].ok || i + 1 === akt)) fertig += `<path d="${d}"/>`; }
+    if (mehr) { const d = kurve(pos[a1], { x: 50, y: 100 }); pfad += `<path d="${d}"/>`; if (nodes[a1].ok && (nodes[a1 + 1].ok || a1 + 1 === akt)) fertig += `<path d="${d}"/>`; }
     let knoten = '';
-    nodes.forEach((n, i) => {
-      const { offen, ok, x } = n;
+    for (let i = a0; i <= a1; i++) {
+      const n = nodes[i]; const { offen, ok, x } = n;
       const f = TYPFARBE[n.art === 'mini' ? 'mini' : n.k] || '#888';
       const gesperrt = !offen && !ok;
-      const inhalt = gesperrt ? `<svg viewBox="0 0 40 40" class="ksym">${symbol('schloss', 'var(--grau)')}</svg>` : `<svg viewBox="0 0 40 40" class="ksym">${symbol(n.k, ok ? '#fff' : f)}</svg>`;
+      const inhalt = gesperrt && n.k !== 'gegner' && n.k !== 'spiel' ? `<svg viewBox="0 0 40 40" class="ksym">${symbol('schloss', 'var(--grau)')}</svg>` : `<svg viewBox="0 0 40 40" class="ksym">${symbol(n.k, ok || n.k === 'spiel' ? '#fff' : f)}</svg>`;
       const stc = ok ? 'ok' : x.status === 'offen' ? 'of' : offen ? 'frei' : 'zu';
       const istAkt = i === akt && !(ok && i === nodes.length - 1);
       const laeuft = n.art === 'level' && s.lauf && s.lauf.levelId === n.l.id;
-      knoten += `<button class="knoten ${stc} ${n.cls}${istAkt && !s.lauf ? ' next' : ''}" style="left:${pos[i].x}%;top:${pos[i].y}px;--f:${f}" data-act="feld" data-i="${i}" ${offen ? '' : 'disabled'} aria-label="${esc(n.name)}">
+      knoten += `<button class="knoten ${stc} ${n.cls}${istAkt && !s.lauf ? ' next' : ''}" style="left:${pos[i].x}%;top:${pos[i].y}%;--f:${f}" data-act="feld" data-i="${i}" ${offen ? '' : 'disabled'} aria-label="${esc(n.name)}">
         <span class="kreis">${inhalt}</span>
         <span class="kname">${esc(n.name)}<i>${esc(n.unter)}</i>${laeuft ? '<em>angefangen</em>' : istAkt ? `<em>${n.art === 'tresor' ? 'Jetzt knacken' : 'Hier weiter'}</em>` : ''}</span>
         ${n.art !== 'tresor' && (ok || x.sterne) ? `<span class="ksterne">${sterne(x.sterne || 0)}</span>` : x.status === 'offen' ? '<span class="ksterne"><span class="tag of">noch nicht geschafft</span></span>' : ''}
       </button>`;
-    });
-    const von = brettPos !== null && brettPos < akt && brettPos >= 0 ? brettPos : akt;
-    const sp = `<div class="spieler" id="spieler" style="left:${pos[von].x}%;top:${pos[von].y}px" data-zx="${pos[akt].x}" data-zy="${pos[akt].y}" data-zug="${von !== akt ? 1 : 0}">${avatarSvg(ich().a, 44)}</div>`;
+    }
+    let sp = '';
+    if (akt >= a0 && akt <= a1) {
+      const von = opt.ziehen && brettPos !== null && brettPos < akt && brettPos >= a0 ? brettPos : akt;
+      sp = `<div class="spieler" ${opt.ziehen ? 'id="spieler"' : ''} style="left:${pos[von].x}%;top:${pos[von].y}%" data-zx="${pos[akt].x}" data-zy="${pos[akt].y}" data-zug="${von !== akt ? 1 : 0}">${avatarSvg(ich().a, 44)}</div>`;
+    }
+    const zurueck = opt.zurueck && sec > 0 ? `<button class="pz-zur" data-act="abschnitt" data-d="-1" aria-label="Vorheriger Teil der Karte">▲ Zurück</button>` : '';
+    const ueber = opt.zurueck ? '<button class="pz-ueberknopf" data-act="uebersicht" aria-label="Übersicht der ganzen Karte"><span aria-hidden="true">🗺️</span> Übersicht</button>' : '';
+    return `<div class="pz-teil pz-akt${sec > 0 ? ' hat-kerbe' : ''}${mehr ? ' hat-nase' : ''}" ${opt.id ? `id="${opt.id}"` : ''}>
+      <svg class="pz-form" aria-hidden="true"></svg>
+      <div class="pz-titel"><b>Teil ${sec + 1} von ${secs.length}</b></div>${zurueck}${ueber}
+      <div class="lernweg pz-weg"><svg class="wegpfad" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="grund">${pfad}</g><g class="erledigt">${fertig}</g></svg>${knoten}${sp}</div>
+    </div>`;
+  }
+  const BRUECKE = '<div class="pz-bruecke" aria-hidden="true"><span class="pz-portal"></span><i></i></div>';
+  function lernweg(s) {
+    const { nodes, akt } = brett(s); const { secs, aktSec } = aktTeil(nodes, akt);
+    if (ui.uebersicht) return `<section class="weg-karte pz-karte pz-ueber ${szene()}"><div class="pz-ueberkopf"><b>Übersicht</b><span>Teil ${aktSec + 1} von ${secs.length} ist dein aktueller Teil</span><button class="btn prim" data-act="uebersichtZu">Zurück zu meinem Teil</button></div>
+      <div class="pz-stapel">${secs.map((x, i) => teilHtml(s, nodes, akt, secs, aktSec, i, { id: i === aktSec ? 'pzhier' : '' })).join(BRUECKE)}</div></section>`;
+    if (fahrt) return `<section class="weg-karte pz-karte ${szene()}"><div class="pz-fahrt" id="pzfahrt"><div class="pz-stapel" id="pzstapel">${secs.map((x, i) => teilHtml(s, nodes, akt, secs, aktSec, i, {})).join(BRUECKE)}</div></div></section>`;
+    const sec = Math.max(0, Math.min(aktSec, ui.abschnitt === undefined ? aktSec : ui.abschnitt)), mehr = sec < secs.length - 1;
+    const teil = teilHtml(s, nodes, akt, secs, aktSec, sec, { id: 'pzteil', zurueck: true, ziehen: true });
     brettPos = akt;
-    const hinweis = s.lauf ? '' : `<p class="karten-hinweis">Tippe auf das leuchtende Feld mit «${nodes[akt] && nodes[akt].art === 'tresor' ? 'Jetzt knacken' : 'Hier weiter'}», um zu spielen.</p>`;
-    return `<section class="karte weg-karte ${szene()}">${hinweis}<div class="lernweg" style="height:${H}px">
-      <svg class="wegpfad" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><g class="grund">${pfad}</g><g class="erledigt">${fertig}</g></svg>${knoten}${sp}</div></section>`;
+    const naechst = !mehr ? '' : sec < aktSec
+      ? `${BRUECKE}<button class="pz-teil pz-naechst offen" data-act="abschnitt" data-d="1"><svg class="pz-form" aria-hidden="true"></svg><span class="pz-nebel"></span><span class="pz-weiter">▼ Nächster Teil</span></button>`
+      : `${BRUECKE}<div class="pz-teil pz-naechst" aria-hidden="true"><svg class="pz-form"></svg><span class="pz-nebel"></span><span class="pz-weiter">▼ Hier geht es weiter</span></div>`;
+    return `<section class="weg-karte pz-karte ${szene()}">${teil}${naechst}</section>`;
+  }
+  // Drei Puzzle-Verbindungen je Kante (phil 2026-12-13), Lage in Anteilen der Breite
+  const PZ_LAGE = [0.2, 0.5, 0.8];
+  // Rand sanft gewellt (phil 2026-12-13): jede gerade Strecke wird in leichte Wellen zerlegt
+  function welle(x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); if (L < 8) return ` L${x2} ${y2}`;
+    const n = Math.max(1, Math.round(L / 70)), nx = -dy / L, ny = dx / L, amp = Math.min(5, L / n / 10); let d = '';
+    for (let i = 0; i < n; i++) {
+      const ax = x1 + dx * i / n, ay = y1 + dy * i / n, bx = x1 + dx * (i + 1) / n, by = y1 + dy * (i + 1) / n, s = i % 2 ? -1 : 1;
+      d += ` Q${((ax + bx) / 2 + nx * amp * s).toFixed(1)} ${((ay + by) / 2 + ny * amp * s).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+    }
+    return d;
+  }
+  // Kartenteile als Inseln (phil 2026-12-13): rundum sanft gewellter Rand, darunter eine Klippe, eine leuchtende Brücke führt zur nächsten Insel
+  function inselPfad(W, H, dy) {
+    const r = 34, y = v => v + dy;
+    return `M${r} ${y(0)}` + welle(r, y(0), W - r, y(0)) + ` Q${W} ${y(0)} ${W} ${y(r)}` + welle(W, y(r), W, y(H - r)) + ` Q${W} ${y(H)} ${W - r} ${y(H)}`
+      + welle(W - r, y(H), r, y(H)) + ` Q0 ${y(H)} 0 ${y(H - r)}` + welle(0, y(H - r), 0, y(r)) + ` Q0 ${y(0)} ${r} ${y(0)} Z`;
+  }
+  function puzzleFormen() {
+    document.querySelectorAll('.pz-teil').forEach((t, i) => {
+      const svg = t.querySelector('.pz-form'); if (!svg) return; const W = t.offsetWidth, H = t.offsetHeight;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+      svg.innerHTML = `<defs><linearGradient id="pzg${i}" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" class="pz-s1"/><stop offset="1" class="pz-s2"/></linearGradient></defs><path class="pz-klippe" d="${inselPfad(W, H, 12)}"/><path class="pz-rand" d="${inselPfad(W, H, 0)}" fill="url(#pzg${i})"/>`;
+    });
+  }
+  function teilEng(t) { const anz = t.querySelectorAll('.knoten').length, schritt = anz > 1 ? (t.offsetHeight - 50) * 0.66 / (anz - 1) : 999; t.classList.toggle('eng', schritt < 82); }
+  function karteAusrichten() {
+    const ue = $('.pz-ueber');
+    if (ue) { const h = Math.max(300, Math.min(760, window.innerHeight - 140)); ue.querySelectorAll('.pz-teil').forEach(x => { x.style.height = h + 'px'; teilEng(x); }); puzzleFormen(); return; }
+    // Das aktuelle Teil füllt den Bildschirm bis unten, darunter guckt das nächste Teil hervor. Im Teil wird nie gescrollt.
+    const f = $('#pzfahrt'), t = $('#pzteil'), box = f || t; if (!box) return;
+    const oben = box.getBoundingClientRect().top + window.scrollY;
+    const viele = f ? f.querySelectorAll('.pz-teil').length > 1 : t.classList.contains('hat-nase');
+    const br = $('.pz-bruecke'), unten = br ? br.offsetHeight + 74 : 24;
+    const h = Math.max(260, Math.min(1100, window.innerHeight - oben - (viele ? unten : 24)));
+    if (f) { f.style.height = (h + (viele ? unten - 14 : 14)) + 'px'; f.querySelectorAll('.pz-teil').forEach(x => { x.style.height = h + 'px'; teilEng(x); }); }
+    else { t.style.height = h + 'px'; teilEng(t); }
+    puzzleFormen();
   }
   function spielerZiehen() {
     const el = document.getElementById('spieler'); if (!el) return;
-    if (el.dataset.zug === '1') {
-      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
-      setTimeout(() => { el.style.left = el.dataset.zx + '%'; el.style.top = el.dataset.zy + 'px'; }, 650);
-    }
+    if (el.dataset.zug === '1') setTimeout(() => { el.style.left = el.dataset.zx + '%'; el.style.top = el.dataset.zy + '%'; }, 650);
   }
 
 
@@ -2596,6 +2976,10 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     L.TYPEN.forEach((t, i) => { if ((s.levels['g-' + t] || {}).status === 'bestanden') out.push({ i, ch: w[i] }); });
     return out;
   }
+  function wortKachel(s) {
+    const w = wortVon(), hat = buchstaben(s).map(b => b.i), alle = !!(s.tresor || {})[ich().t];
+    return wortPerm(w).map(i => `<span class="mlb ${alle || hat.includes(i) ? 'ja' : ''}">${alle || hat.includes(i) ? w[i] : '?'}</span>`).join('');
+  }
   function wortKarte(s) {
     const w = wortVon(), hat = buchstaben(s).map(b => b.i), perm = wortPerm(w), th = thema(), offen = hat.length === w.length, geknackt = !!(s.tresor || {})[ich().t];
     return `<div class="wortreihe">${perm.map(i => `<span class="wb ${hat.includes(i) ? 'ja' : ''}">${hat.includes(i) ? w[i] : '?'}</span>`).join('')}</div>
@@ -2704,7 +3088,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
       }
       if (kf.k >= w.length) {
         const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere();
-        ui = {}; renderTresor(); konfetti(true); return;
+        ui = {}; renderTresor(); konfetti(true); grossesFest(`${thema().tresor.name} geknackt!`, 'Mission geschafft, stark!', '🔓'); return;
       }
       renderKursflug(); funken(document.querySelectorAll('#kf-feld .kf-zelle')[kf.wahl]);
       setTimeout(() => { if (ui.kf === kf && kf.phase === 'treffer' && view === 'tresor') { kfNaechste(kf); kf.phase = 'flug'; kf.msg = ''; renderKursflug(); } }, 1400);
@@ -2718,38 +3102,47 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
 
   // Minispiele als Bewegungsspiele, eines nach je zwei Stationen und nach der letzten, der Fehlerdetektiv vor dem Tresor.
   // Wo zwei Spiele stehen, wechseln sie je Durchgang. Alle Zahlen stammen aus dem Pool.
+  // Je Platz eine Liste, gespielt wird je Durchgang das nächste Spiel der Liste. Das Duell steht als Endgegner ganz am Schluss nach dem Förderband, direkt vor dem Tresor (phil 2026-12-13). Innerhalb eines Durchgangs kommt keine Mechanik doppelt vor.
+  // Landung und Turm sind die Startspiele (phil 2026-12-13) und kommen darum sonst nicht vor. Die beiden Startspiele stehen in den Einstellungen (startSpiel1, startSpiel2).
   const SPIEL_N = {
-    1: { erweitern: { spiele: ['slalom'] }, vergleichen: { spiele: ['weiche'] }, dazwischen: { spiele: ['landung', 'faenger'] }, umfrage: { spiele: ['blasen', 'slalom'] }, detektiv: { spiele: ['detektiv'], gruppe: ['kuerzen', 'erweitern', 'bruchterm'] } },
-    2: { erweitern: { spiele: ['slalom'] }, vergleichen: { spiele: ['weiche'] }, anteil: { spiele: ['landung', 'faenger'] }, ordnen: { spiele: ['blasen', 'weiche'] }, detektiv: { spiele: ['detektiv'], gruppe: ['kuerzen', 'erweitern', 'bruchterm'] } },
-    3: { erweitern: { spiele: ['slalom'] }, umrechnen: { spiele: ['landung', 'weiche'] }, detektiv: { spiele: ['detektiv'], gruppe: ['kuerzen', 'erweitern'] } }
+    1: { erweitern: { spiele: ['wisch', 'slalom', 'faenger'] }, vergleichen: { spiele: ['weiche', 'blasen', 'wisch'] }, dazwischen: { spiele: ['slalom', 'faenger', 'blasen'] }, umfrage: { spiele: ['blasen', 'wisch', 'slalom'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } },
+    2: { erweitern: { spiele: ['wisch', 'slalom', 'faenger'] }, vergleichen: { spiele: ['weiche', 'blasen', 'wisch'] }, anteil: { spiele: ['slalom', 'faenger', 'blasen'] }, ordnen: { spiele: ['blasen', 'wisch', 'slalom'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } },
+    3: { erweitern: { spiele: ['wisch', 'slalom', 'faenger'] }, umrechnen: { spiele: ['weiche', 'blasen', 'wisch'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } }
   };
-  const SPIEL_GRUPPE = { get detektiv() { return ['kuerzen', 'erweitern', 'bruchterm'].filter(t => L.TYPEN.includes(t)); } };
+  const START_SLOTS = ['start1', 'start2'];
+  const startArt = k => einst[k === 'start1' ? 'startSpiel1' : 'startSpiel2'];
+  // Startspiele nehmen nur Zahlen der ersten beiden Stationen (Kürzen, Erweitern), damit niemand vor einer unbekannten Aufgabe steht
+  const startGruppe = () => L.TYPEN.slice(0, 2);
+  const SPIEL_GRUPPE = { get detektiv() { return DET_TYPEN.filter(t => L.TYPEN.includes(t)); } };
   const spielCfg = () => SPIEL_N[niv()] || SPIEL_N[1];
-  const miniTyp = () => { const c = spielCfg(), dg = (st().dg || 1) - 1, o = {}; Object.keys(c).forEach(k => { o[k] = c[k].spiele[dg % c[k].spiele.length]; }); return o; };
-  const miniGruppe = () => { const c = spielCfg(), o = {}; Object.keys(c).forEach(k => { o[k] = c[k].gruppe || typenBis(k); }); return o; };
-  const hatMini = t => t !== 'detektiv' && !!spielCfg()[t];
-  const MINI_ICON = { slalom: 'erweitern', weiche: 'vergleichen', faenger: 'dazwischen', blasen: 'sortier', landung: 'zahlenstrahl', detektiv: 'detektiv', zahlenstrahl: 'zahlenstrahl', sortier: 'sortier' };
+  const miniTyp = () => { const c = spielCfg(), dg = (st().dg || 1) - 1, o = {}; Object.keys(c).forEach(k => { o[k] = c[k].spiele[dg % c[k].spiele.length]; }); START_SLOTS.forEach(k => { if (startArt(k) && startArt(k) !== 'keins') o[k] = startArt(k); }); return o; };
+  const miniGruppe = () => { const c = spielCfg(), o = {}; Object.keys(c).forEach(k => { o[k] = k === 'detektiv' ? SPIEL_GRUPPE.detektiv : k === 'duell' ? L.TYPEN.slice() : (c[k].gruppe || typenBis(k)); }); START_SLOTS.forEach(k => { o[k] = startGruppe(); }); return o; };
+  const hatMini = t => t !== 'detektiv' && t !== 'duell' && (START_SLOTS.includes(t) ? !!startArt(t) && startArt(t) !== 'keins' : !!spielCfg()[t]);
+  const MINI_ICON = { boss: 'gegner', wisch: 'erweitern', turm: 'sortier', slalom: 'erweitern', weiche: 'vergleichen', faenger: 'dazwischen', blasen: 'sortier', landung: 'zahlenstrahl', detektiv: 'detektiv', zahlenstrahl: 'zahlenstrahl', sortier: 'sortier' };
   const MINI_INFO = {
-    detektiv: 'Jemand hat gerechnet. Stimmt die Lösung? Wenn nicht, finde den Fehler.',
+    detektiv: 'Rechnungen rollen auf dem Band zum Tresor. Tippe falsche Rechnungen weg, richtige lässt du durch.',
     zahlenstrahl: 'Wo liegt die Zahl? Tippe die Stelle auf dem Zahlenstrahl an.',
     sortier: 'Tippe die Zahlen von der kleinsten zur grössten an. Jede landet auf dem Zahlenstrahl.',
     slalom: 'Fahr durch das Tor mit der richtigen Lösung. Tippe auf eine Bahn.',
     weiche: 'Stell die Weiche auf die richtige Lösung, bevor du ankommst. Tippe auf eine Bahn.',
     faenger: 'Du fällst nach unten. Steuere ins Feld mit der richtigen Lösung.',
     blasen: 'Tippe die Blasen von der kleinsten zur grössten Zahl an.',
-    landung: 'Lande dort, wo die Zahl auf dem Zahlenstrahl liegt. Tippe ins Feld, um zu steuern.'
+    landung: 'Lande dort, wo die Zahl auf dem Zahlenstrahl liegt. Tippe ins Feld, um zu steuern.',
+    get boss() { return `Rätselduell gegen den ${gegnerAkk()}! Jede richtige Antwort ist ein Punkt für dich und nimmt ihm Energie. Antworte, bevor deine Zeit abläuft.`; },
+    wisch: 'Die Werte fliegen hoch. Wisch durch die richtige Lösung, bevor sie wieder herunterfällt.',
+    turm: 'Der Kran schwenkt einen Zahlenblock. Lass ihn fallen, wenn er grösser ist als der oberste Block, sonst wirf ihn weg.'
   };
   const MINI_NAMEN = {
-    aurora: { slalom: 'Trümmer-Slalom', weiche: 'Andock-Weiche', faenger: 'Meteor-Sturz', blasen: 'Signalblasen', landung: 'Mondlandung' },
-    tiefsee: { slalom: 'Korallen-Slalom', weiche: 'Strömungsweiche', faenger: 'Tauchgang', blasen: 'Luftblasen', landung: 'Tauchlandung' },
-    studio: { slalom: 'Level-Slalom', weiche: 'Datenweiche', faenger: 'Pixel-Drop', blasen: 'Pixelblasen', landung: 'Sprite-Landung' },
-    detektiv: { slalom: 'Gang-Slalom', weiche: 'Weichenrätsel', faenger: 'Falltür', blasen: 'Blasenschloss', landung: 'Pendellandung' }
+    aurora: { boss: 'Duell', wisch: 'Meteor-Klinge', turm: 'Antennenturm', slalom: 'Trümmer-Slalom', weiche: 'Andock-Weiche', faenger: 'Meteor-Sturz', blasen: 'Signalblasen', landung: 'Mondlandung' },
+    tiefsee: { boss: 'Duell', wisch: 'Quallen-Klinge', turm: 'Korallenturm', slalom: 'Korallen-Slalom', weiche: 'Strömungsweiche', faenger: 'Tauchgang', blasen: 'Luftblasen', landung: 'Tauchlandung' },
+    studio: { boss: 'Duell', wisch: 'Pixel-Klinge', turm: 'Pixelturm', slalom: 'Level-Slalom', weiche: 'Datenweiche', faenger: 'Pixel-Drop', blasen: 'Pixelblasen', landung: 'Sprite-Landung' },
+    detektiv: { boss: 'Duell', wisch: 'Spuren-Klinge', turm: 'Kistenturm', slalom: 'Gang-Slalom', weiche: 'Weichenrätsel', faenger: 'Falltür', blasen: 'Blasenschloss', landung: 'Pendellandung' }
   };
-  const artName = art => (MINI_NAMEN[ich().t || 'aurora'] || MINI_NAMEN.aurora)[art] || thema().mini[art] || art;
+  const artName = art => art === 'detektiv' ? 'Förderband' : (MINI_NAMEN[ich().t || 'aurora'] || MINI_NAMEN.aurora)[art] || thema().mini[art] || art;
   const miniName = typ => artName(miniTyp()[typ]);
   const poolItems = typ => pool.items.filter(i => i.typ === typ && !i.level.includes('schluss'));
   const wert = s => wertVon(String(s));
-  function miniOffen(s, typ) { if (typ === 'detektiv') return buchstaben(s).length === wortVon().length; return hatMini(typ) && !!(s.levels['g-' + typ] || {}).status; }
+  function miniOffen(s, typ) { if (START_SLOTS.includes(typ)) return hatMini(typ); if (typ === 'detektiv') return buchstaben(s).length === wortVon().length; if (typ === 'duell') return (s.mini || {})['mg-detektiv'] !== undefined; return hatMini(typ) && !!(s.levels['g-' + typ] || {}).status; }
 
   // gekürzter Bruch aus einer Prozentangabe wie 36% oder 12.5%
   function prozentAlsBruch(p) {
@@ -2761,9 +3154,11 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
 
   function baueMini(typ, artOv) {
     const art = artOv || miniTyp()[typ]; const g = { typ, art, runde: 0, punkte: 0, max: 0, zuege: 0, log: [] };
-    const gruppe = art === 'detektiv' ? (artOv ? SPIEL_GRUPPE.detektiv : (miniGruppe()[typ] || [typ])) : artOv ? L.TYPEN.slice() : typenBis(typ); g.gruppe = gruppe;
+    const gruppe = art === 'detektiv' ? (artOv ? SPIEL_GRUPPE.detektiv : (miniGruppe()[typ] || [typ])) : artOv ? L.TYPEN.slice() : (miniGruppe()[typ] || typenBis(typ)); g.gruppe = gruppe;
     if (BEWEGT.includes(art)) { baueBewegt(g, gruppe); return g; }
-    if (art === 'detektiv') {
+    if (NEU.includes(art)) { baueNeu(g, gruppe); return g; }
+    if (art === 'detektiv') { baueBand(g, gruppe); return g; }
+    if (art === 'detektiv_alt') {
       // je Typ ein Fall mit Fehler und einer ohne, danach gemischt
       const runden = [];
       gruppe.forEach(t => {
@@ -2851,7 +3246,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     return out;
   }
   // ---------- Runden für alle Lernziele ----------
-  // Jede Runde ist eine Auswahl aus 2 oder 3 Werten. Alle Zahlen, Terme und Falschwerte stammen aus dem Pool.
+  // Jede Runde ist eine Auswahl aus 2 bis 4 Werten, je nachdem, wie viele Falschwerte die Aufgabe im Pool hat. Alle Zahlen, Terme und Falschwerte stammen aus dem Pool.
   // Ein Spiel mischt alle Aufgabentypen der Stationen, die vor ihm liegen.
   function strFalsch(f, verbot) { const out = []; (f.fehler || []).forEach(e => { if (e.halbrichtig) return; (e.falschantworten || []).forEach(a => { if (typeof a === 'string' && !/…/.test(a) && !verbot.includes(a) && !out.includes(a)) out.push(a); }); }); return out; }
   const bruchHtml = (z, n) => `<span class="fr"><span>${pot(z)}</span><span>${pot(n)}</span></span>`;
@@ -2860,7 +3255,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     bruchterm: it => {
       const a = it.aufgabe.angabe, l = String(it.loesung_anzeige || it.loesung); const f = strFalsch(it, (it.zulaessig || []).concat([l])).filter(x => x.includes('/'));
       if (!f.length || !a.zaehler) return null;
-      return { prompt: `<span class="bw-pl">Vereinfacht</span><b class="bw-gross">${bruchHtml(a.zaehler, a.nenner)}</b>`, opts: [{ v: l, ok: true }, { v: mischen(f)[0], ok: false }].map(o => Object.assign(o, { html: anzeigeLoesung(o.v, true) })), weg: it.rechenweg || [], richtig: `${bruchHtml(a.zaehler, a.nenner)} = ${anzeigeLoesung(l, true)}` };
+      return { prompt: `<span class="bw-pl">Vereinfacht</span><b class="bw-gross">${bruchHtml(a.zaehler, a.nenner)}</b>`, opts: [{ v: l, ok: true }].concat(mischen(f).slice(0, 3).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: anzeigeLoesung(o.v, true) })), weg: it.rechenweg || [], richtig: `${bruchHtml(a.zaehler, a.nenner)} = ${anzeigeLoesung(l, true)}` };
     },
     vergleichen: it => {
       const t = mischen(it.teile || [])[0]; if (!t) return null;
@@ -2870,36 +3265,36 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
       const g = it.aufgabe.angabe.gegeben, w = String(it.aufgabe.angabe.wert); if (w.includes('…')) return null;
       const f = mischen((it.felder || []).filter(f => f.spalte !== g && !f.periodisch && !String(f.loesung).includes('…')))[0]; if (!f) return null;
       const fa = strFalsch(f, (f.zulaessig || []).concat([f.loesung])); if (!fa.length) return null;
-      return { prompt: `<span class="bw-pl">Gleich viel wie</span><b class="bw-gross">${zahl(w)}</b>`, opts: [{ v: f.loesung, ok: true }].concat(mischen(fa).slice(0, 2).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: zahl(o.v) })), weg: f.rechenweg || [], richtig: `${zahl(w)} = ${zahl(f.loesung)}` };
+      return { prompt: `<span class="bw-pl">Gleich viel wie</span><b class="bw-gross">${zahl(w)}</b>`, opts: [{ v: f.loesung, ok: true }].concat(mischen(fa).slice(0, 3).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: zahl(o.v) })), weg: f.rechenweg || [], richtig: `${zahl(w)} = ${zahl(f.loesung)}` };
     },
     dazwischen: (it, typItems) => {
       const l = it.loesung || {}, lo = wert(l.untere_grenze), hi = wert(l.obere_grenze); if (lo === null || hi === null || !Array.isArray(l.beispiel)) return null;
       const drin = mischen(l.beispiel.filter(b => { const v = wert(b); return v !== null && v > lo && v < hi; }))[0];
-      const aussen = mischen([...new Set([].concat(...typItems.map(x => (x.loesung || {}).beispiel || [])))].filter(b => { const v = wert(b); return v !== null && (v < lo - 1e-9 || v > hi + 1e-9); })).slice(0, 2);
+      const aussen = mischen([...new Set([].concat(...typItems.map(x => (x.loesung || {}).beispiel || [])))].filter(b => { const v = wert(b); return v !== null && (v < lo - 1e-9 || v > hi + 1e-9); })).slice(0, 3);
       if (!drin || !aussen.length) return null;
       return { prompt: `<span class="bw-pl">Liegt zwischen</span><span class="bw-paar">${zahl(l.untere_grenze)}<span class="bw-frage">und</span>${zahl(l.obere_grenze)}</span>`, opts: [{ v: drin, ok: true }].concat(aussen.map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: zahl(o.v) })), weg: [], richtig: `${zahl(l.untere_grenze)} &lt; ${zahl(drin)} &lt; ${zahl(l.obere_grenze)}` };
     },
     ordnen: it => {
-      const z = mischen(it.aufgabe.angabe.zahlen.filter(x => wert(x) !== null)).slice(0, 3); if (z.length < 2) return null;
+      const z = mischen(it.aufgabe.angabe.zahlen.filter(x => wert(x) !== null)).slice(0, 4); if (z.length < 2) return null;
       const gross = Math.random() < 0.5, ziel = z.reduce((a, b) => (gross ? wert(b) > wert(a) : wert(b) < wert(a)) ? b : a);
-      return { prompt: `<span class="bw-pl">Welche Zahl ist die</span><b class="bw-gross">${gross ? 'grösste' : 'kleinste'}</b>`, opts: z.map(x => ({ v: x, ok: x === ziel, html: zahl(x) })), weg: [], richtig: `${zahl(ziel)} ist die ${gross ? 'grösste' : 'kleinste'} der drei Zahlen` };
+      return { prompt: `<span class="bw-pl">Welche Zahl ist die</span><b class="bw-gross">${gross ? 'grösste' : 'kleinste'}</b>`, opts: z.map(x => ({ v: x, ok: x === ziel, html: zahl(x) })), weg: [], richtig: `${zahl(ziel)} ist die ${gross ? 'grösste' : 'kleinste'} der ${['', '', 'zwei', 'drei', 'vier'][z.length] || z.length} Zahlen` };
     },
     umfrage: it => {
       const a = it.aufgabe.angabe, f = mischen(it.felder || [])[0]; if (!f) return null;
       const fa = strFalsch(f, [f.loesung]); if (!fa.length) return null;
-      return { prompt: `<b class="bw-gross">${esc(f.prozent)} von ${esc(a.personen)} Personen</b>`, opts: [{ v: f.loesung, ok: true }].concat(mischen(fa).slice(0, 2).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: zahl(o.v) })), weg: f.rechenweg || [], richtig: `${esc(f.prozent)} von ${esc(a.personen)} sind ${esc(f.loesung)} Personen` };
+      return { prompt: `<b class="bw-gross">${esc(f.prozent)} von ${esc(a.personen)} Personen</b>`, opts: [{ v: f.loesung, ok: true }].concat(mischen(fa).slice(0, 3).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: zahl(o.v) })), weg: f.rechenweg || [], richtig: `${esc(f.prozent)} von ${esc(a.personen)} sind ${esc(f.loesung)} Personen` };
     },
     anteil: it => {
       const a = it.aufgabe.angabe, l = it.loesung || {}, hd = it.halbrichtig_darstellungen || {}; if (!l.einheit || !hd.wert) return null;
       const fa = []; (it.fehler || []).forEach(e => { if (e.halbrichtig) return; (e.falschantworten || []).forEach(x => { if (x && typeof x === 'object' && x.wert && x.einheit === l.einheit && x.wert !== hd.wert && !fa.includes(x.wert)) fa.push(x.wert); }); });
       if (!fa.length) return null; const ein = esc(l.einheit);
-      return { prompt: `<span class="bw-pl">Anteil</span><b class="bw-gross">${zahl(a.bruch)} von ${esc(a.ganzes)}</b>`, opts: [{ v: hd.wert, ok: true }].concat(mischen(fa).slice(0, 2).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: `${zahl(o.v)}&nbsp;${ein}` })), weg: it.rechenweg || [], richtig: `${zahl(a.bruch)} von ${esc(a.ganzes)} sind ${zahl(hd.wert)} ${ein}, also ${esc(it.loesung_anzeige || '')}` };
+      return { prompt: `<span class="bw-pl">Anteil</span><b class="bw-gross">${zahl(a.bruch)} von ${esc(a.ganzes)}</b>`, opts: [{ v: hd.wert, ok: true }].concat(mischen(fa).slice(0, 3).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: `${zahl(o.v)}&nbsp;${ein}` })), weg: it.rechenweg || [], richtig: `${zahl(a.bruch)} von ${esc(a.ganzes)} sind ${zahl(hd.wert)} ${ein}, also ${esc(it.loesung_anzeige || '')}` };
     }
   };
   function rGleich(it) {
     const a = it.aufgabe.angabe; if (!a || !a.bruch || typeof it.loesung !== 'string') return null;
     const v = wert(it.loesung); if (v === null) return null; const f = bruchFalsch(it, v); if (!f.length) return null;
-    return { prompt: `<span class="bw-pl">${it.typ === 'kuerzen' ? 'Gekürzt, gleich viel wie' : 'Erweitert, gleich viel wie'}</span><b class="bw-gross">${zahl(a.bruch)}</b>`, opts: [{ v: it.loesung, ok: true }, { v: mischen(f)[0], ok: false }].map(o => Object.assign(o, { html: zahl(o.v) })), weg: it.rechenweg || [], richtig: `${zahl(a.bruch)} = ${zahl(it.loesung)}` };
+    return { prompt: `<span class="bw-pl">${it.typ === 'kuerzen' ? 'Gekürzt, gleich viel wie' : 'Erweitert, gleich viel wie'}</span><b class="bw-gross">${zahl(a.bruch)}</b>`, opts: [{ v: it.loesung, ok: true }].concat(mischen(f).slice(0, 3).map(v => ({ v, ok: false }))).map(o => Object.assign(o, { html: zahl(o.v) })), weg: it.rechenweg || [], richtig: `${zahl(a.bruch)} = ${zahl(it.loesung)}` };
   }
   // Typen bis und mit der Station, nach der das Spiel steht
   function typenBis(slot) { const T = L.TYPEN; const i = T.indexOf(slot); return i < 0 ? T.slice() : T.slice(0, i + 1); }
@@ -2917,11 +3312,12 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     return runden;
   }
   // Zahlen für Blasen und Landung aus allen bisherigen Typen, ohne Terme mit Variablen
-  function zahlenAus(typen) {
-    const z = {}; const add = (t, x) => { if (typeof x !== 'string' || /…|\.\.\./.test(x)) return; const v = wert(x); if (v === null || !isFinite(v)) return; (z[t] = z[t] || []).push(x); };
+  function zahlenAus(typen, einfach) {
+    // einfach, für die Startspiele, nur Brüche mit Nenner bis 12 (Auswahl aus dem Pool, keine neuen Zahlen)
+    const z = {}; const add = (t, x) => { if (typeof x !== 'string' || /…|\.\.\./.test(x)) return; if (einfach) { const m = x.match(/^[−-]?\d+\/(\d+)$/); if (!m || +m[1] > 12) return; } const v = wert(x); if (v === null || !isFinite(v)) return; (z[t] = z[t] || []).push(x); };
     typen.forEach(t => poolItems(t).forEach(it => {
       const a = it.aufgabe.angabe || {};
-      if (t === 'kuerzen' || t === 'erweitern') add(t, a.bruch);
+      if (t === 'kuerzen' || t === 'erweitern') { add(t, a.bruch); if (t === 'kuerzen') add(t, it.loesung); }
       else if (t === 'vergleichen') (a.paare || []).forEach(p => p.forEach(x => add(t, x)));
       else if (t === 'umrechnen') { if (a.gegeben !== 'bruch') add(t, a.wert); (it.felder || []).forEach(f => { if (f.spalte !== 'bruch' && typeof f.loesung === 'string') add(t, f.loesung); }); }
       else if (t === 'dazwischen') { add(t, a.untere_grenze); add(t, a.obere_grenze); }
@@ -2933,11 +3329,11 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     return z;
   }
   function baueSpur(art, typen) {
-    const runden = mischRunden(typen, Math.max(einst.spielRunden, typen.length), 3);
+    const runden = mischRunden(typen, Math.max(einst.spielRunden, typen.length), einst[art + 'Werte'] || 4);
     return art === 'slalom' ? { modus: 'tor', achse: 'y', runden } : art === 'weiche' ? { modus: 'ziel', achse: 'x', runden } : { modus: 'ziel', achse: 'y', runden };
   }
-  function baueBlasen(typen) {
-    const z = zahlenAus(typen), ord = mischen(poolItems('ordnen')), andere = Object.keys(z).filter(t => t !== 'ordnen');
+  function baueBlasen(typen, einfach) {
+    const z = zahlenAus(typen, einfach), ord = mischen(poolItems('ordnen')), andere = Object.keys(z).filter(t => t !== 'ordnen');
     const runden = [];
     for (let k = 0; k < 3; k++) {
       const werte = new Set(), wahl = [];
@@ -2950,8 +3346,8 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     }
     return { runden, max: runden.reduce((a, r) => a + Math.max(0, r.blasen.length - 1), 0) };
   }
-  function landWerte(typen, anzahl) {
-    const z = zahlenAus(typen); Object.keys(z).forEach(t => { z[t] = z[t].filter(x => { const v = wert(x); return v > -1 && v < 2 && Math.abs(v) > 0.001 && Math.abs(v - 1) > 0.001; }); });
+  function landWerte(typen, anzahl, einfach) {
+    const z = zahlenAus(typen, einfach); Object.keys(z).forEach(t => { z[t] = z[t].filter(x => { const v = wert(x); return v > -1 && v < 2 && Math.abs(v) > 0.001 && Math.abs(v - 1) > 0.001; }); });
     const reihe = mischen(Object.keys(z).filter(t => z[t].length)), out = [], werte = new Set(); let i = 0;
     while (out.length < anzahl && i < 200 && reihe.length) { const x = z[reihe[i % reihe.length]].shift(); i++; if (!x) continue; const v = wert(x), k = v.toFixed(4); if (werte.has(k)) continue; werte.add(k); out.push({ label: x, v, lo: v < 0 ? -1 : 0, hi: v < 0 ? 1 : v <= 1 ? 1 : 2 }); }
     return out;
@@ -2969,8 +3365,9 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     return mischen(gewaehlt).slice(0, anzahl).map(x => { const v = wert(x); return { label: x, v, lo: v < 0 ? -1 : 0, hi: v < 0 ? 1 : v <= 1 ? 1 : 2 }; });
   }
   function baueBewegt(g, gruppe) {
-    if (g.art === 'blasen') { const b = baueBlasen(gruppe); g.runden = b.runden; g.max = b.max; }
-    else if (g.art === 'landung') { g.runden = landWerte(gruppe, einst.landRunden); g.max = g.runden.length * 3; }
+    const einfach = START_SLOTS.includes(g.typ);
+    if (g.art === 'blasen') { const b = baueBlasen(gruppe, einfach); g.runden = b.runden; g.max = b.max; }
+    else if (g.art === 'landung') { g.runden = landWerte(gruppe, einst.landRunden, einfach); g.max = g.runden.length * 3; }
     else { const sp = baueSpur(g.art, gruppe); g.runden = sp.runden; g.modus = sp.modus; g.achse = sp.achse; g.max = g.runden.length; }
     g.bw = { phase: 'start', t: 0, spur: 0, x: 0.5 };
   }
@@ -3024,7 +3421,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   function landFeld(r) {
     const bw = ui.mg.bw, X = v => (v - r.lo) / (r.hi - r.lo) * 100;
     const schritt = (r.hi - r.lo) <= 1 ? 0.5 : 1; let ticks = '';
-    for (let v = r.lo; v <= r.hi + 1e-9; v += schritt) { const ganz = Math.abs(v - Math.round(v)) < 1e-9; ticks += `<span class="ld-t ${ganz ? 'g' : ''}" style="left:${X(v)}%">${ganz ? `<i>${v < 0 ? '−' + (-v) : v}</i>` : ''}</span>`; }
+    for (let v = r.lo; v <= r.hi + 1e-9; v += 0.5) { const ganz = Math.abs(v - Math.round(v)) < 1e-9; ticks += `<span class="ld-t ${ganz ? 'g' : 'h'}" style="left:${X(v)}%"><i>${v < 0 ? '−' + (-v) : v}</i></span>`; } // ganze Zahlen und Hälften als Gerüst (phil 2026-12-13)
     const ziel = bw.phase === 'ok' ? `<span class="ld-ziel" style="left:${X(r.v)}%"><i>${vz(r.label)}</i></span>` : '';
     let h = `<div class="bw-prompt"><span class="bw-pl">Lande bei</span><b class="bw-gross">${zahl(r.label)}</b></div><div class="bw-feld landfeld" id="bw-feld" role="group" aria-label="Landefeld, tippe, wohin die Kapsel fliegen soll"><div class="ld-linie">${ticks}${ziel}</div>`;
     h += `<div class="ld-kapsel" id="bw-mov">${figurSvg(ich().b, 40)}<span class="ld-flamme"></span></div></div>`;
@@ -3134,18 +3531,24 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     }
   }
   function miniSterne(g) {
+    if (g.sterneFix !== undefined) return g.sterneFix;
     const q = g.punkte / Math.max(1, g.max);
     return q >= 0.85 ? 3 : q >= 0.6 ? 2 : q >= 0.3 ? 1 : 0;
   }
   function anzeigeLoesung(t, term) {
     t = String(t);
+    if (/^[−-]?\d+\/\d+$/.test(t)) return zahl(t);
     if (term || /[a-z]/.test(t) || /[()]/.test(t)) {
       let z = t, n = ''; try { const sp = E.splitBruch(E.norm(t)); z = sp[0]; n = sp[1]; } catch (e) { /* bleibt */ }
       const unklammer = x => { x = String(x || ''); return x[0] === '(' && x[x.length - 1] === ')' ? x.slice(1, -1) : x; };
-      return n ? `<span class="fr"><span>${feldText(unklammer(z), true)}</span><span>${feldText(unklammer(n), true)}</span></span>` : `<span class="nr">${feldText(z, true)}</span>`;
+      // Minus vor dem ganzen Bruch steht links vom Bruchstrich, nie im Zähler (phil 2026-12-13)
+      let vzM = ''; if (n && /^[−-]/.test(String(z)) && !/^[−-]/.test(String(n))) { const rest = String(z).slice(1); if (!/[+−-]/.test(unklammer(rest)) || /^\(.*\)$/.test(rest)) { vzM = '<span class="vz">−</span>'; z = rest; } }
+      const fr = `<span class="fr"><span>${feldText(unklammer(z), true)}</span><span>${feldText(unklammer(n), true)}</span></span>`;
+      return n ? (vzM ? `<span class="zb">${vzM}${fr}</span>` : fr) : `<span class="nr">${feldText(z, true)}</span>`;
     }
     return zahl(t);
   }
+  window.__anz = (t, term) => anzeigeLoesung(t, term); // nur für Tests
   window.__mini = typ => { const g = baueMini(typ); return { art: g.art, n: g.runden.length, typen: g.runden.map(r => r.typ || (r.blasen ? r.blasen.map(b => b.label).join(' ') : r.label)), gruppe: g.gruppe }; }; // nur für Tests
   function miniStart(typ) { ui = { mg: baueMini(typ) }; view = 'mini'; render(); window.scrollTo(0, 0); }
   function testSpiel(art) {
@@ -3154,16 +3557,399 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     ui = { mg: baueMini(art, art), mgTest: true }; view = 'mini'; render(); window.scrollTo(0, 0);
   }
 
+  // ---------- Fehlerdetektiv als Förderband ----------
+  // Rechnungen rollen zum Tresor. Gefälschte wegtippen, richtige durchlassen. Alle Zahlen und Falschantworten stammen aus dem Pool.
+  const DET_TYPEN = ['kuerzen', 'erweitern', 'bruchterm', 'umrechnen', 'anteil', 'umfrage'];
+  const detHinweisOk = e => !e.halbrichtig && !e.erkennung && e.regel && !/0$/.test(e.regel) && e.hinweis;
+  const detEinheit = it => String(it.loesung_anzeige || '').replace(/^[\s\d.,\/−-]+/, '').trim();
+  function detKarte(it, t, falsch) {
+    // liefert Gleichung links = rechts, bei falsch mit einer typischen Falschantwort aus derselben Aufgabe
+    const a = it.aufgabe.angabe || {}, wahl = (liste) => mischen(liste)[0];
+    const fStr = (fe, verbot) => { const out = []; (fe || []).filter(detHinweisOk).forEach(e => (e.falschantworten || []).forEach(x => { if (typeof x === 'string' && !/…/.test(x) && !verbot.includes(x)) out.push({ v: x, e }); })); return out; };
+    if (t === 'kuerzen' || t === 'erweitern') {
+      if (!a.bruch || typeof it.loesung !== 'string') return null;
+      const k = { links: zahl(a.bruch), titel: t === 'kuerzen' ? 'vollständig gekürzt' : `mit ${esc(a.faktor)} erweitert` };
+      if (!falsch) return Object.assign(k, { rechts: zahl(it.loesung) });
+      const f = wahl(fStr(it.fehler, [it.loesung].concat(it.zulaessig || [])).filter(x => /^[−-]?\d+\/\d+$/.test(x.v))); if (!f) return null;
+      return Object.assign(k, { rechts: zahl(f.v), e: f.e });
+    }
+    if (t === 'bruchterm') {
+      if (!a.zaehler) return null; const l = String(it.loesung_anzeige || it.loesung);
+      const k = { links: `<span class="fr"><span>${pot(a.zaehler)}</span><span>${pot(a.nenner)}</span></span>`, titel: 'gekürzt und vereinfacht' };
+      if (!falsch) return Object.assign(k, { rechts: anzeigeLoesung(l, true) });
+      const f = wahl(fStr(it.fehler, [l].concat(it.zulaessig || []))); if (!f) return null;
+      return Object.assign(k, { rechts: anzeigeLoesung(f.v, true), e: f.e });
+    }
+    if (t === 'umrechnen') {
+      const w = String(a.wert || ''); if (!w || w.includes('…')) return null;
+      const felder = mischen((it.felder || []).filter(f => f.spalte !== a.gegeben && !f.periodisch && typeof f.loesung === 'string' && !f.loesung.includes('…')));
+      for (const fd of felder) {
+        const k = { links: zahl(w), titel: 'umgerechnet' };
+        if (!falsch) return Object.assign(k, { rechts: zahl(fd.loesung) });
+        const f = wahl(fStr(fd.fehler, [fd.loesung].concat(fd.zulaessig || []))); if (f) return Object.assign(k, { rechts: zahl(f.v), e: f.e });
+      }
+      return null;
+    }
+    if (t === 'umfrage') {
+      const felder = mischen(it.felder || []);
+      for (const fd of felder) {
+        const k = { links: `<span class="nr">${esc(fd.prozent)} von ${esc(a.personen)}</span>`, titel: 'Personen berechnet' };
+        if (!falsch) return Object.assign(k, { rechts: `${zahl(fd.loesung)}` });
+        const f = wahl(fStr(fd.fehler, [fd.loesung])); if (f) return Object.assign(k, { rechts: zahl(f.v), e: f.e });
+      }
+      return null;
+    }
+    if (t === 'anteil') {
+      const l = it.loesung || {}, hd = it.halbrichtig_darstellungen || {}, richtig = hd.wert || l.zahl; if (!richtig || !a.bruch) return null;
+      const ein = esc(detEinheit(it)), mit = v => `${zahl(v)}${ein ? '&nbsp;' + ein : ''}`;
+      const k = { links: `<span class="zb">${zahl(a.bruch)}<span class="nr">&nbsp;von ${esc(a.ganzes)}</span></span>`, titel: 'Anteil berechnet' };
+      if (!falsch) return Object.assign(k, { rechts: mit(richtig) });
+      const fa = []; (it.fehler || []).filter(detHinweisOk).forEach(e => (e.falschantworten || []).forEach(x => { if (x && typeof x === 'object' && x.wert && x.wert !== richtig && (!l.einheit || x.einheit === l.einheit)) fa.push({ v: x.wert, e }); }));
+      const f = wahl(fa); if (!f) return null;
+      return Object.assign(k, { rechts: mit(f.v), e: f.e });
+    }
+    return null;
+  }
+  function baueBand(g, gruppe) {
+    const typen = gruppe.filter(t => DET_TYPEN.includes(t)), N = einst.detRechnungen;
+    const nFalsch = Math.round(N * einst.detAnteilFalsch / 100), arten = mischen(Array.from({ length: N }, (_, i) => i < nFalsch));
+    const quellen = {}; typen.forEach(t => { quellen[t] = mischen(poolItems(t)); });
+    const karten = []; let reihe = mischen(typen), k = 0, versuche = 0;
+    while (karten.length < N && versuche < 600 && typen.length) {
+      const t = reihe[k % reihe.length]; k++; if (k % reihe.length === 0) reihe = mischen(typen); versuche++;
+      const falsch = arten[karten.length], it = quellen[t].shift(); if (!it) { quellen[t] = mischen(poolItems(t)); continue; }
+      let c = null; try { c = detKarte(it, t, falsch); } catch (e) { c = null; }
+      if (!c) continue;
+      karten.push(Object.assign(c, { id: karten.length, typ: t, falsch, hinweis: c.e ? c.e.hinweis : '', begruendung: c.e ? c.e.begruendung : '' }));
+    }
+    g.runden = karten; g.max = karten.length; g.log = [];
+    g.band = { phase: 'start', leben: einst.detLeben, dauer: einst.detSekunden * 1000, aktiv: [], naechste: 0, erledigt: 0, msg: '', hilfe: false };
+  }
+  window.__band = () => { const g = ui.mg; if (!g || !g.band) return null; const b = g.band; // nur für Tests
+    return { phase: b.phase, leben: b.leben, erledigt: b.erledigt, n: g.runden.length, punkte: g.punkte, aktiv: b.aktiv.map(a => ({ id: a.k.id, p: a.p, falsch: a.k.falsch })), typen: g.runden.map(k => k.typ) }; };
+  const herz = n => '<span class="db-leben" aria-label="' + n + ' Leben">' + '♥'.repeat(Math.max(0, n)) + '<span class="leer">' + '♥'.repeat(Math.max(0, einst.detLeben - n)) + '</span></span>';
+  function renderBand() {
+    const g = ui.mg, b = g.band;
+    let h = kopf(esc(artName(g.art)), true) + `<main><section class="karte ${szene()} bewegt bw-detektiv">`;
+    if (!g.runden.length) { app.innerHTML = h + `<p>Für dieses Niveau gibt es dafür keine passenden Aufgaben.</p><div class="knoepfe mitte"><button class="btn" data-act="home">Zur Karte</button></div></section></main>`; return; }
+    if (b.phase === 'start') {
+      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}<p class="bw-info">${esc(MINI_INFO.detektiv)}</p><p class="bw-info klein">${g.runden.length} Rechnungen, ${einst.detLeben} Leben. Ein Leben geht verloren, wenn eine falsche Rechnung in den Tresor rutscht oder wenn du eine richtige Rechnung wegtippst. Das Band wird immer schneller.</p><button class="btn prim gross" data-act="bandLos">Los</button></div></section></main>`;
+      return;
+    }
+    h += `<div class="bw-kopf"><span id="db-zahl">${Math.min(b.erledigt + 1, g.runden.length)} von ${g.runden.length}</span>${herz(b.leben)}<span class="bw-pkt" id="db-pkt">${g.punkte} richtig</span><button class="bw-hilfe" data-act="bandHilfe" aria-label="Erklärung und Pause">?</button></div>`;
+    h += `<p class="bw-info klein bw-hilfetext" id="db-hilfe" ${b.hilfe ? '' : 'hidden'}>Pause. ${esc(MINI_INFO.detektiv)} Tippe nochmals auf «?», um weiterzuspielen.</p>`;
+    h += `<p class="kf-status" id="db-status">${esc(b.msg || 'Tippe falsche Rechnungen weg.')}</p>`;
+    h += `<div class="bw-feld db-feld" id="db-feld" role="group" aria-label="Förderband, tippe eine Rechnung an, um sie wegzuwerfen"><div class="db-band"></div><div class="db-tresor" aria-hidden="true"><svg viewBox="0 0 120 100" width="56" height="48">${safeSvg(false)}</svg></div></div>`;
+    app.innerHTML = h + '</section></main>';
+    const feld = $('#db-feld');
+    feld.addEventListener('pointerdown', ev => { const el = ev.target.closest('[data-db]'); if (el) { ev.preventDefault(); bandTipp(+el.dataset.db); } });
+    b.aktiv.forEach(a => { a.el = bandKarteEl(a.k); feld.appendChild(a.el); });
+    bandPos(); if (b.phase === 'lauf') bandStart();
+  }
+  function bandKarteEl(k) {
+    const el = document.createElement('button'); el.className = 'db-karte'; el.dataset.db = k.id; el.type = 'button';
+    el.innerHTML = `<small>${esc(k.titel)}</small><span class="db-gl">${k.links}<span class="eq">=</span>${k.rechts}</span>`;
+    return el;
+  }
+  function bandMasse() {
+    const feld = $('#db-feld'); if (!feld) return null; const tr = feld.querySelector('.db-tresor');
+    return { W: feld.clientWidth, H: feld.clientHeight, ziel: feld.clientWidth - (tr ? tr.offsetWidth : 56) - 6 };
+  }
+  function bandPos() {
+    const g = ui.mg, b = g.band, m = bandMasse(); if (!m) return;
+    b.aktiv.forEach(a => { if (!a.el) return; const w = a.el.offsetWidth; const x = -w + a.p * (m.ziel); a.el.style.transform = `translate(${Math.round(x)}px,${Math.round((m.H - a.el.offsetHeight) / 2 - 6)}px)`; });
+  }
+  function bandSpawn() {
+    const g = ui.mg, b = g.band, feld = $('#db-feld'); if (!feld || b.naechste >= g.runden.length) return;
+    const k = g.runden[b.naechste++], el = bandKarteEl(k); feld.appendChild(el);
+    b.aktiv.push({ k, p: 0, el });
+  }
+  function bandStart() {
+    const g = ui.mg, b = g.band; if (b.raf) cancelAnimationFrame(b.raf); let vor = null;
+    const schritt = t => {
+      if (view !== 'mini' || ui.mg !== g || b.phase !== 'lauf' || !$('#db-feld')) return;
+      let dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; if (b.hilfe) dt = 0;
+      const m = bandMasse();
+      // nächste Rechnung, sobald die letzte genug Abstand hat
+      const letzte = b.aktiv[b.aktiv.length - 1];
+      if (!letzte || (letzte.el && letzte.p * m.ziel - letzte.el.offsetWidth > Math.max(24, m.W * 0.08) + 0 && letzte.p > 0.42)) bandSpawn();
+      b.aktiv.forEach(a => { a.p += dt / b.dauer; });
+      bandPos();
+      const angekommen = b.aktiv.filter(a => a.p >= 1);
+      angekommen.forEach(a => bandEntscheid(a, false));
+      if (b.phase !== 'lauf') return;
+      b.raf = requestAnimationFrame(schritt);
+    };
+    b.raf = requestAnimationFrame(schritt);
+  }
+  function bandTipp(id) {
+    const g = ui.mg, b = g.band; if (!g || b.phase !== 'lauf' || b.hilfe) return;
+    const a = b.aktiv.find(x => x.k.id === id); if (a) bandEntscheid(a, true);
+  }
+  function bandStatus(text, ok) { const s = $('#db-status'); if (s) { s.textContent = text; s.className = 'kf-status ' + (ok ? 'ok' : 'no'); } }
+  function bandEntscheid(a, weg) {
+    const g = ui.mg, b = g.band, k = a.k, el = a.el;
+    b.aktiv = b.aktiv.filter(x => x !== a); b.erledigt++;
+    const gut = weg === k.falsch;
+    g.log.push({ k, weg, gut });
+    if (gut) {
+      g.punkte++; b.dauer = Math.max(einst.detMinSekunden * 1000, b.dauer * (1 - einst.detTempo / 100));
+      b.msg = weg ? ['Erwischt!', 'Fehler entlarvt!', 'Scharfes Auge!', 'Weg damit!'][g.punkte % 4] : 'Richtig durchgelassen.';
+      if (el) { if (weg) { const t0 = el.style.transform; el.style.transition = 'transform .65s cubic-bezier(.3,.1,.6,1), opacity .65s'; void el.offsetWidth; el.style.transform = t0 + ' translate(-140px,-150px) rotate(-38deg) scale(.35)'; el.style.opacity = '0'; funken(el, 16); } else el.classList.add('db-rein'); }
+    } else {
+      b.leben--; b.msg = weg ? 'Die Rechnung war richtig. Ein Leben weg.' : 'Eine falsche Rechnung ist in den Tresor gerutscht. Ein Leben weg.';
+      if (el) { el.classList.add('db-falsch'); wackeln($('#db-feld')); }
+    }
+    if (el) setTimeout(() => el.remove(), 700);
+    bandStatus(b.msg, gut);
+    const z = $('#db-zahl'); if (z) z.textContent = `${Math.min(b.erledigt + 1, g.runden.length)} von ${g.runden.length}`;
+    const p = $('#db-pkt'); if (p) p.textContent = `${g.punkte} richtig`;
+    const l = document.querySelector('.db-leben'); if (l) l.outerHTML = herz(b.leben);
+    if (b.leben <= 0 || b.erledigt >= g.runden.length) {
+      b.phase = 'ende'; if (b.leben <= 0) bandStatus('Keine Leben mehr.', false);
+      setTimeout(() => { if (ui.mg === g && view === 'mini') miniEnde(); }, 1100);
+    }
+  }
+  function bandBericht(g) {
+    const zeilen = g.log.filter(x => x.k.falsch || x.weg);
+    if (!zeilen.length) return '';
+    return `<section class="karte db-bericht"><strong>Die falschen Rechnungen</strong>${zeilen.map(x => {
+      const st = x.k.falsch ? (x.weg ? ['ok', 'Erwischt'] : ['no', 'Durchgerutscht']) : ['no', 'War richtig, aber weggetippt'];
+      return `<div class="db-zeile ${st[0]}"><span class="db-marke">${st[1]}</span><span class="db-gl">${x.k.links}<span class="eq">${x.k.falsch ? '≠' : '='}</span>${x.k.rechts}</span>${x.k.falsch && x.k.hinweis ? `<span class="klein">${esc(x.k.hinweis)}</span>` : ''}</div>`;
+    }).join('')}</section>`;
+  }
+
+  // ---------- Neue Spiele V13, Boss-Kampf, Wisch-Klinge, Turmbau ----------
+  // Boss und Klinge nehmen Runden mit bis zu 4 Werten aus dem Pool (wie Slalom). Der Turm nimmt nur Zahlen aus dem Pool.
+  const NEU = ['boss', 'wisch', 'turm'];
+  // Extraleben fürs Duell, je eines für jedes Minispiel dieses Durchgangs mit genug Sternen, höchstens extraLebenMax (phil 2026-12-13)
+  const extraLeben = s => Math.min(einst.extraLebenMax, Object.entries((s || st()).mini || {}).filter(([k, v]) => k !== 'mg-duell' && (v || 0) >= einst.extraLebenSterne).length);
+  // Gegner im Duell je Mission (phil 2026-12-13), das Wort Boss erscheint nirgends
+  const GEGNER = { aurora: 'Störsender', tiefsee: 'Riesenkrake', studio: 'Glitch', detektiv: 'Meisterdieb' };
+  const gegner = () => GEGNER[ich().t] || GEGNER.aurora;
+  const gegnerAkk = () => gegner() === 'Riesenkrake' ? 'Riesenkraken' : gegner();
+  const herzen = (n, max, basis) => { basis = basis || max; const rot = Math.min(Math.max(0, n), basis), gold = Math.max(0, n - basis); return '<span class="db-leben" aria-label="' + n + ' Leben">' + '♥'.repeat(rot) + (gold ? '<span class="gold">' + '♥'.repeat(gold) + '</span>' : '') + '<span class="leer">' + '♥'.repeat(Math.max(0, max - n)) + '</span></span>'; };
+  function baueNeu(g, gruppe) {
+    const extra = g.art === 'boss' && g.typ === 'duell' ? extraLeben() : 0;
+    g.x = { phase: 'start', leben: einst.spielLeben + extra, extra, lebenMax: einst.spielLeben + extra, msg: '', erkl: '' };
+    if (g.art === 'boss') { g.runden = mischRunden(gruppe, 40, einst.bossWerte); Object.assign(g.x, { hp: einst.bossTreffer, combo: 0, t: 0 }); g.max = 0; }
+    else if (g.art === 'wisch') { g.runden = mischRunden(gruppe, Math.max(einst.spielRunden, gruppe.length), einst.wischWerte); g.max = g.runden.length; }
+    else {
+      const z = zahlenAus(gruppe, START_SLOTS.includes(g.typ)), alle = [], werte = new Set();
+      Object.keys(z).forEach(t => z[t].forEach(x => { const v = wert(x), k = v.toFixed(5); if (werte.has(k)) return; werte.add(k); alle.push({ label: x, v }); }));
+      alle.sort((a, b) => a.v - b.v); g.zahlen = alle; g.runden = alle.length >= 6 ? [1] : [];
+      const basis = alle[Math.floor(alle.length * 0.1)];
+      Object.assign(g.x, { turm: basis ? [{ z: basis, dx: 0 }] : [], benutzt: new Set(basis ? [basis.label] : []), block: null, t: 0 }); g.max = 0;
+    }
+  }
+  function neuKopf(g, links) {
+    return `<div class="bw-kopf"><span>${links}</span>${herzen(g.x.leben, g.x.lebenMax, einst.spielLeben)}<span class="bw-pkt" id="nx-pkt">${g.punkte} richtig</span><button class="bw-hilfe" data-act="neuHilfe" aria-label="Erklärung und Pause">?</button></div><p class="bw-info klein bw-hilfetext" id="nx-hilfe" ${g.x.hilfe ? '' : 'hidden'}>Pause. ${esc(MINI_INFO[g.art])} Tippe nochmals auf «?», um weiterzuspielen.</p>`;
+  }
+  // nur für Tests, zeigt nichts, was nicht ohnehin im Pool steht
+  window.__bossOk = () => { const g = ui.mg; const r = g.runden[g.runde % g.runden.length]; return r.opts.findIndex(o => o.ok); };
+  window.__wischOk = () => { const g = ui.mg; const r = g.runden[g.runde]; return r ? r.opts.findIndex(o => o.ok) : -1; };
+  window.__turm = () => { const g = ui.mg, x = g && g.x; if (!x || !x.turm) return null; const o = x.turm[x.turm.length - 1]; return { phase: x.phase, block: !!x.block, passt: !!x.block && x.block.v > o.z.v, dx: x.dx || 0, obenDx: o.dx, hoehe: x.turm.length - 1 }; };
+  function renderNeu() {
+    const g = ui.mg, x = g.x;
+    let h = kopf(esc(artName(g.art)), true) + `<main><section class="karte ${szene()} bewegt bw-${g.art}">`;
+    if (!g.runden.length) { app.innerHTML = h + `<p>Für dieses Niveau gibt es dafür keine passenden Aufgaben.</p><div class="knoepfe mitte"><button class="btn" data-act="home">Zur Karte</button></div></section></main>`; return; }
+    if (x.phase === 'start') {
+      const info = g.art === 'boss' ? `Der ${gegner()} hat ${einst.bossTreffer} Energie, du hast ${einst.spielLeben} Leben${x.extra ? ` und ${x.extra} goldene${x.extra === 1 ? 's' : ''} Extraleben aus den Minispielen` : ''}. Drei richtige Antworten in Folge geben eine Kombo, dann zählt jede Antwort doppelt.` : g.art === 'wisch' ? `${g.runden.length} Runden, ${einst.spielLeben} Leben. Wisch mit dem Finger durch die richtige Lösung. Eine falsche kostet ein Leben.` : `Baue ${einst.turmHoehe} Blöcke hoch. ${einst.spielLeben} Leben. Ein falscher Block oder ein passender, den du wegwirfst, kostet ein Leben.`;
+      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}<p class="bw-info">${esc(MINI_INFO[g.art])}</p><p class="bw-info klein">${esc(info)}</p><button class="btn prim gross" data-act="neuLos">Los</button></div></section></main>`;
+      return;
+    }
+    if (g.art === 'boss') h += bossHtml(g); else if (g.art === 'wisch') h += wischHtml(g); else h += turmHtml(g);
+    app.innerHTML = h + '</section></main>';
+    if (g.art === 'boss') bossNach(g); else if (g.art === 'wisch') wischNach(g); else turmNach(g);
+  }
+  function neuPunkte(g) { const p = $('#nx-pkt'); if (p) p.textContent = `${g.punkte} richtig`; const l = document.querySelector('.bw-kopf .db-leben'); if (l) l.outerHTML = herzen(g.x.leben, g.x.lebenMax, einst.spielLeben); }
+  function neuStatus(t, ok) { const s = $('#nx-status'); if (s) { s.textContent = t; s.className = 'kf-status ' + (ok === undefined ? '' : ok ? 'ok' : 'no'); } }
+  function neuEnde(g, sieg, warte) {
+    g.x.phase = 'ende'; g.sieg = sieg;
+    const verl = Math.max(0, g.x.lebenMax - g.x.leben - (g.x.extra || 0)); // Extraleben dürfen verloren gehen, ohne Sterne zu kosten
+    g.sterneFix = sieg ? (verl === 0 ? 3 : verl === 1 ? 2 : 1) : (g.art === 'boss' ? (g.x.hp <= einst.bossTreffer / 2 ? 1 : 0) : g.art === 'turm' ? (g.x.turm.length - 1 >= einst.turmHoehe / 2 ? 1 : 0) : (g.punkte >= g.max / 2 ? 1 : 0));
+    setTimeout(() => { if (ui.mg === g && view === 'mini') miniEnde(); }, warte || 1200);
+  }
+  function neuFalschErkl(r) { return `<b>So stimmt es, ${r.richtig}.</b>${r.weg.length ? `<div class="rw">${r.weg.slice(0, 3).map(z => `<div>${textMitBruechen(z)}</div>`).join('')}</div>` : ''}`; }
+
+  // Boss-Kampf
+  const BOSS_SVG = `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="38" ry="5" fill="#0005"/><path d="M20 70 Q14 30 40 18 L48 4 L54 16 Q60 12 66 16 L72 4 L80 18 Q106 30 100 70 Q98 98 60 100 Q22 98 20 70Z" fill="#7b3fe4" stroke="#2b1460" stroke-width="3"/><circle cx="44" cy="52" r="11" fill="#fff"/><circle cx="76" cy="52" r="11" fill="#fff"/><circle cx="46" cy="54" r="5" fill="#1b1030"/><circle cx="74" cy="54" r="5" fill="#1b1030"/><path d="M34 38 L54 46 M86 38 L66 46" stroke="#2b1460" stroke-width="4" stroke-linecap="round"/><path d="M40 78 Q60 90 80 78 L76 84 L70 80 L64 86 L58 80 L52 86 L46 80 L42 84Z" fill="#fff" stroke="#2b1460" stroke-width="2"/></svg>`;
+  function bossHtml(g) {
+    const x = g.x, r = g.runden[g.runde % g.runden.length], aus = x.phase === 'treffer' || x.phase === 'fehl';
+    let h = neuKopf(g, `Kombo ${x.combo >= 3 ? '🔥 ' : ''}${x.combo}`);
+    h += `<div class="bs-arena"><div class="bs-hp"><span style="width:${Math.max(0, x.hp) / einst.bossTreffer * 100}%"></span><b>${esc(gegner())}, Energie ${Math.max(0, x.hp)} / ${einst.bossTreffer}</b></div><div class="bs-boss" id="bs-boss">${BOSS_SVG}</div><div class="bs-zeitlabel">Zeit für deine Antwort</div><div class="bs-angriff"><span id="bs-ladung"></span></div></div>`;
+    h += `<p class="kf-status ${x.phase === 'treffer' ? 'ok' : x.phase === 'fehl' ? 'no' : ''}" id="nx-status">${esc(x.msg || 'Antworte, bevor deine Zeit abläuft.')}</p>`;
+    h += `<div class="bw-prompt">${r.prompt}</div><div class="bs-opts n${r.opts.length}">${r.opts.map((o, i) => `<button class="btn bs-opt${aus && o.ok ? ' ok' : ''}${aus && x.wahl === i && !o.ok ? ' no' : ''}" data-boss="${i}" ${aus ? 'disabled' : ''}>${o.html}</button>`).join('')}</div>`;
+    if (x.phase === 'fehl') h += `<div class="fb no kf-fb">${x.erkl}</div><div class="knoepfe mitte"><button class="btn prim gross" data-act="neuWeiter">Weiter</button></div>`;
+    return h;
+  }
+  function bossNach(g) {
+    const x = g.x; if (x.phase !== 'lauf') return; if (x.raf) cancelAnimationFrame(x.raf); let vor = null;
+    const schritt = t => {
+      if (view !== 'mini' || ui.mg !== g || x.phase !== 'lauf' || !$('#bs-ladung')) return;
+      let dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; if (x.hilfe) dt = 0; x.t += dt;
+      const p = Math.min(1, x.t / (einst.bossSekunden * 1000)); const l = $('#bs-ladung'); l.style.width = (p * 100) + '%'; l.classList.toggle('heiss', p > 0.75);
+      if (p >= 1) return bossAntwort(-1);
+      x.raf = requestAnimationFrame(schritt);
+    };
+    x.raf = requestAnimationFrame(schritt);
+  }
+  function bossAntwort(i) {
+    const g = ui.mg, x = g.x; if (x.phase !== 'lauf' || x.hilfe) return; const r = g.runden[g.runde % g.runden.length];
+    x.wahl = i; g.max++;
+    if (i >= 0 && r.opts[i].ok) {
+      g.punkte++; x.combo++; const schaden = x.combo >= 3 ? 2 : 1; x.hp -= schaden; x.phase = 'treffer';
+      x.msg = schaden === 2 ? 'Kombo! Das zählt doppelt.' : ['Punkt für dich!', 'Richtig!', 'Stark!', 'Genau!'][g.punkte % 4];
+      renderNeu(); const b = $('#bs-boss'); if (b) { b.classList.add('bs-au'); funken(b, schaden === 2 ? 26 : 16); }
+      if (x.hp <= 0) { x.msg = `Geschafft, dem ${gegner() === 'Riesenkrake' ? 'Riesenkraken' : gegner()} geht die Luft aus!`; neuStatus(x.msg, true); if (b) { b.classList.remove('bs-au'); b.classList.add('bs-weg'); setTimeout(() => funken(b, 30), 1500); } return neuEnde(g, true, 2600); }
+      setTimeout(() => { if (ui.mg === g && x.phase === 'treffer') { g.runde++; Object.assign(x, { phase: 'lauf', t: 0, msg: '', wahl: null }); renderNeu(); } }, 1000);
+    } else {
+      x.combo = 0; x.leben--; x.phase = 'fehl'; x.msg = i < 0 ? `Die Zeit ist um, der ${gegner()} ist schneller.` : `Daneben, diesmal ist der ${gegner()} schneller.`; x.erkl = neuFalschErkl(r);
+      renderNeu(); wackeln($('.bs-arena'));
+      if (x.leben <= 0) { const k = $('[data-act="neuWeiter"]'); if (k) k.textContent = 'Zum Ergebnis'; }
+    }
+  }
+
+  // Wisch-Klinge
+  function wischHtml(g) {
+    const x = g.x, r = g.runden[g.runde];
+    let h = neuKopf(g, `Runde ${g.runde + 1} von ${g.runden.length}`);
+    h += `<p class="kf-status ${x.phase === 'treffer' ? 'ok' : x.phase === 'fehl' ? 'no' : ''}" id="nx-status">${esc(x.msg || 'Wisch durch die richtige Lösung.')}</p><div class="bw-prompt">${r.prompt}</div>`;
+    h += `<div class="bw-feld wi-feld" id="wi-feld" role="group" aria-label="Spielfeld, wische oder tippe auf die richtige Lösung"><svg class="wi-spur" id="wi-spur"><polyline points=""/></svg></div>`;
+    if (x.phase === 'fehl') h += `<div class="fb no kf-fb">${x.erkl}</div><div class="knoepfe mitte"><button class="btn prim gross" data-act="neuWeiter">${x.leben <= 0 || g.runde + 1 >= g.runden.length ? 'Zum Ergebnis' : 'Weiter'}</button></div>`;
+    return h;
+  }
+  function wischNach(g) {
+    const x = g.x, feld = $('#wi-feld'); if (!feld) return; const r = g.runden[g.runde];
+    if (x.phase !== 'lauf') return;
+    const W = feld.clientWidth, H = feld.clientHeight, T = einst.wischSekunden * 1000;
+    // jede Option fliegt in einem Bogen hoch und fällt wieder, versetzt gestartet
+    x.flug = mischen(r.opts.map((o, i) => i)).map((i, k) => { const el = document.createElement('div'); el.className = 'wi-ding'; el.dataset.wi = i; el.innerHTML = r.opts[i].html; feld.appendChild(el);
+      const x0 = (0.15 + 0.7 * (k + 0.5) / r.opts.length) * W, x1 = Math.min(W * 0.9, Math.max(W * 0.1, x0 + (Math.random() - 0.5) * W * 0.3));
+      return { i, el, x0, x1, start: k * T * 0.22, weg: false }; });
+    const spur = []; let ziehen = false;
+    const treffe = (cx, cy) => { x.flug.forEach(f => { if (f.weg || x.phase !== 'lauf') return; const b = f.el.getBoundingClientRect(); if (cx >= b.left - 6 && cx <= b.right + 6 && cy >= b.top - 6 && cy <= b.bottom + 6) wischTreffer(g, f); }); };
+    const zeichne = () => { const pl = feld.querySelector('#wi-spur polyline'); if (pl) pl.setAttribute('points', spur.map(p => p.join(',')).join(' ')); };
+    feld.addEventListener('pointerdown', ev => { ev.preventDefault(); ziehen = true; spur.length = 0; const b = feld.getBoundingClientRect(); spur.push([ev.clientX - b.left, ev.clientY - b.top]); treffe(ev.clientX, ev.clientY); });
+    feld.addEventListener('pointermove', ev => { if (!ziehen) return; const b = feld.getBoundingClientRect(); spur.push([ev.clientX - b.left, ev.clientY - b.top]); if (spur.length > 10) spur.shift(); zeichne(); treffe(ev.clientX, ev.clientY); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => feld.addEventListener(e, () => { ziehen = false; spur.length = 0; zeichne(); }));
+    if (x.raf) cancelAnimationFrame(x.raf); let vor = null; x.t = 0;
+    const schritt = t => {
+      if (view !== 'mini' || ui.mg !== g || x.phase !== 'lauf' || !$('#wi-feld')) return;
+      let dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; if (x.hilfe) dt = 0; x.t += dt;
+      let alleUnten = true;
+      x.flug.forEach(f => {
+        if (f.weg) return; const p = (x.t - f.start) / T;
+        if (p < 0) { f.el.style.transform = `translate(-200px,${H + 50}px)`; alleUnten = false; return; }
+        if (p > 1) { f.weg = true; f.el.remove(); return; }
+        alleUnten = false;
+        const px = f.x0 + (f.x1 - f.x0) * p - f.el.offsetWidth / 2, py = H - 4 * p * (1 - p) * (H * 0.86) + 10;
+        f.el.style.transform = `translate(${Math.round(px)}px,${Math.round(py - f.el.offsetHeight / 2)}px)`;
+      });
+      if (alleUnten) { x.phase = 'fehl'; x.msg = 'Die richtige Lösung ist entwischt.'; x.erkl = neuFalschErkl(r); return renderNeu(); }
+      x.raf = requestAnimationFrame(schritt);
+    };
+    x.raf = requestAnimationFrame(schritt);
+  }
+  function wischTreffer(g, f) {
+    const x = g.x, r = g.runden[g.runde]; if (x.hilfe) return;
+    f.weg = true;
+    if (r.opts[f.i].ok) {
+      g.punkte++; x.phase = 'treffer'; x.msg = ['Zack!', 'Sauber geschnitten!', 'Treffer!', 'Stark!'][g.punkte % 4];
+      f.el.classList.add('wi-ok'); funken(f.el, 20); neuStatus(x.msg, true); neuPunkte(g);
+      setTimeout(() => { if (ui.mg !== g) return; g.runde++; if (g.runde >= g.runden.length) return neuEnde(g, true); Object.assign(x, { phase: 'lauf', msg: '' }); renderNeu(); }, 900);
+    } else {
+      x.leben--; f.el.classList.add('wi-no'); setTimeout(() => f.el.remove(), 500); neuStatus('Falsch geschnitten, ein Leben weg.', false); neuPunkte(g); wackeln($('#wi-feld'));
+      if (x.leben <= 0) { x.phase = 'fehl'; x.msg = 'Keine Leben mehr.'; x.erkl = neuFalschErkl(r); renderNeu(); }
+    }
+  }
+
+  // Turmbau
+  function turmHtml(g) {
+    const x = g.x, oben = x.turm[x.turm.length - 1];
+    let h = neuKopf(g, `Höhe ${x.turm.length - 1} von ${einst.turmHoehe}`);
+    h += `<p class="kf-status" id="nx-status">${esc(x.msg || 'Lass den Block fallen, wenn er grösser ist als der oberste.')}</p>`;
+    h += `<div class="bw-feld tu-feld" id="tu-feld" role="group" aria-label="Baustelle, tippe, um den Block fallen zu lassen"><div class="tu-kran"></div><div class="tu-seil" id="tu-seil"></div><div class="tu-block tu-haengt" id="tu-haengt"></div><div class="tu-turm" id="tu-turm"></div><div class="tu-boden"></div></div>`;
+    h += `<div class="knoepfe mitte"><button class="btn prim gross" data-act="turmFall">⬇ Fallen lassen</button><button class="btn gross" data-act="turmWeg">✖ Weg damit</button></div>`;
+    return h;
+  }
+  const TU_H = 44;
+  function turmZeichne(g) {
+    const x = g.x, tt = $('#tu-turm'); if (!tt) return;
+    const kamera = Math.max(0, x.turm.length - 4) * TU_H;
+    tt.innerHTML = x.turm.map((b, i) => `<div class="tu-block ${i === 0 ? 'basis' : ''}" style="bottom:${i * TU_H - kamera + 14}px;margin-left:${Math.round(b.dx)}px">${zahl(b.z.label)}</div>`).join('');
+    const hb = $('#tu-haengt'); if (hb && x.block) hb.innerHTML = zahl(x.block.label);
+  }
+  function turmNaechster(g) {
+    const x = g.x, oben = x.turm[x.turm.length - 1].z, frei = g.zahlen.filter(z => !x.benutzt.has(z.label));
+    const groesser = frei.filter(z => z.v > oben.v + 1e-9), kleiner = frei.filter(z => z.v < oben.v - 1e-9);
+    if (!groesser.length) return null;
+    // meist ein passender Block, knapp grösser, damit der Turm lange wachsen kann, sonst ein kleinerer
+    const z = (Math.random() < 0.62 || !kleiner.length) ? mischen(groesser.slice(0, 5))[0] : mischen(kleiner.slice(-6))[0];
+    x.benutzt.add(z.label); return z;
+  }
+  function turmNach(g) {
+    const x = g.x; if (x.phase !== 'lauf') return turmZeichne(g);
+    if (!x.block) { x.block = turmNaechster(g); if (!x.block) { turmZeichne(g); return neuEnde(g, true); } }
+    turmZeichne(g);
+    const feld = $('#tu-feld'); feld.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) return; ev.preventDefault(); turmFall(); });
+    if (x.raf) cancelAnimationFrame(x.raf); let vor = null;
+    const schritt = t => {
+      if (view !== 'mini' || ui.mg !== g || !$('#tu-feld')) return;
+      let dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; if (x.hilfe) dt = 0;
+      const W = feld.clientWidth, hb = $('#tu-haengt'), seil = $('#tu-seil');
+      if (x.phase === 'lauf') {
+        x.t += dt; x.dx = Math.sin(x.t / (einst.turmSekunden * 1000) * Math.PI * 2) * W * 0.32;
+        hb.style.transform = `translate(calc(-50% + ${Math.round(x.dx)}px), 0)`; hb.style.top = '46px'; seil.style.transform = `translateX(${Math.round(x.dx)}px)`;
+      } else if (x.phase === 'fall') {
+        x.fy += dt * 0.9; const ziel = feld.clientHeight - (Math.min(x.turm.length, 4) * TU_H + 14) - TU_H - 46;
+        hb.style.transform = `translate(calc(-50% + ${Math.round(x.dx)}px), ${Math.round(Math.min(x.fy, x.fallZiel || ziel + 60))}px)`;
+        if (x.fy >= (x.fallZiel || ziel)) return turmLandung(g, ziel);
+      } else return;
+      x.raf = requestAnimationFrame(schritt);
+    };
+    x.raf = requestAnimationFrame(schritt);
+  }
+  function turmFall() {
+    const g = ui.mg, x = g.x; if (!g || g.art !== 'turm' || x.phase !== 'lauf' || x.hilfe) return;
+    const oben = x.turm[x.turm.length - 1], passt = x.block.v > oben.z.v, trifft = Math.abs(x.dx - oben.dx) < 62;
+    x.phase = 'fall'; x.fy = 0; x.fallZiel = passt && trifft ? null : 9999; x.passt = passt; x.trifft = trifft;
+    if (!passt || !trifft) setTimeout(() => turmLandung(g, 0), 650);
+  }
+  function turmLandung(g, ziel) {
+    const x = g.x; if (x.phase !== 'fall') return; const oben = x.turm[x.turm.length - 1], b = x.block; g.max++;
+    if (x.passt && x.trifft) {
+      g.punkte++; x.turm.push({ z: b, dx: x.dx }); x.msg = `Passt, ${String(b.label).replace(/-/g, '−')} ist grösser.`;
+      x.block = null; x.phase = 'lauf'; renderNeu(); funken(document.querySelector('#tu-turm .tu-block:last-child'), 14); neuStatus(x.msg, true);
+      if (x.turm.length - 1 >= einst.turmHoehe) { x.phase = 'ende'; neuStatus('Turm fertig!', true); return neuEnde(g, true); }
+      return;
+    }
+    if (!x.passt) { x.leben--; x.msg = `${String(b.label).replace(/-/g, '−')} ist nicht grösser als ${String(oben.z.label).replace(/-/g, '−')}. Ein Leben weg.`; }
+    else { g.punkte++; x.msg = 'Der Block hätte gepasst, aber er ist danebengefallen. Ziele genauer.'; x.benutzt.delete(b.label); }
+    x.block = null; x.phase = 'lauf'; renderNeu(); neuStatus(x.msg, x.passt); wackeln($('#tu-feld'));
+    if (x.leben <= 0) { x.phase = 'ende'; neuStatus('Keine Leben mehr.', false); neuEnde(g, false); }
+  }
+  function turmWeg() {
+    const g = ui.mg, x = g.x; if (!g || g.art !== 'turm' || x.phase !== 'lauf' || x.hilfe || !x.block) return;
+    const oben = x.turm[x.turm.length - 1], b = x.block; g.max++;
+    if (b.v < oben.z.v) { g.punkte++; x.msg = `Richtig, ${String(b.label).replace(/-/g, '−')} ist kleiner.`; x.block = null; renderNeu(); neuStatus(x.msg, true); }
+    else { x.leben--; x.msg = `Schade, ${String(b.label).replace(/-/g, '−')} ist grösser und hätte gepasst. Ein Leben weg.`; x.block = null; renderNeu(); neuStatus(x.msg, false); wackeln($('#tu-feld')); if (x.leben <= 0) { x.phase = 'ende'; neuEnde(g, false); } }
+  }
+
   function renderMini() {
     const g = ui.mg, th = thema();
     if (BEWEGT.includes(g.art) && !g.fertig) return renderBewegt();
-    let h = kopf(esc(artName(g.art)), true) + `<main><section class="karte ${szene()} mg-kopf"><div class="klein hell">${g.art === 'detektiv' ? 'Fehlerdetektiv' : 'Minispiel'} · ${esc((g.gruppe || [g.typ]).map(t => L.TYPNAME[t] || t).join(', '))}</div>${sprechblase(g.fertig ? (g.endSpruch || (g.endSpruch = miniSterne(g) >= 2 ? spruch('richtig') : 'Geschafft, weiter gehts!')) : MINI_INFO[g.art], 52)}</section>`;
+    if (g.art === 'detektiv' && !g.fertig) return renderBand();
+    if (NEU.includes(g.art) && !g.fertig) return renderNeu();
+    let h = kopf(esc(artName(g.art)), true) + `<main><section class="karte ${szene()} mg-kopf"><div class="klein hell">Minispiel · ${esc((g.gruppe || [g.typ]).map(t => L.TYPNAME[t] || t).join(', '))}</div>${sprechblase(g.fertig ? (g.endSpruch || (g.endSpruch = miniSterne(g) >= 2 ? spruch('richtig') : 'Geschafft, weiter gehts!')) : MINI_INFO[g.art], 52)}</section>`;
     if (g.fertig) {
       const n = miniSterne(g);
-      h += `<section class="karte mitte ende ok"><p class="gross jubel">${['Minispiel beendet', 'Gut gemacht!', 'Stark!', 'Perfekt!'][n]}</p><div class="gsterne">${animSterne(n)}</div>
-        <p>${g.art === 'zahlenstrahl' || g.art === 'landung' ? `${g.punkte} von ${g.max} Punkten.` : g.art === 'sortier' || g.art === 'blasen' ? `${g.punkte} von ${g.max} Schritten auf Anhieb richtig.` : `${g.punkte} von ${g.max} richtig.`}</p>
-        ${ui.mgTest ? '<p class="klein">Im Test wird nichts gespeichert.</p><div class="knoepfe mitte"><button class="btn prim" data-act="miniNochmal">Nochmals</button><button class="btn" data-act="lpZurueck">Zur Lehrpersonenseite</button></div>' : `<div class="knoepfe mitte">${einst.fixeAbfolge ? weiterKnopf(true) : (() => { const LL = L.levelListe(einst); const i = LL.findIndex(l => l.id === 'g-' + g.typ); const nx = LL.slice(i + 1).find(l => L.levelOffen(st(), einst, l.id)); return nx ? `<button class="btn prim gross" data-act="level" data-id="${nx.id}">Weiter zu ${esc(missionVon(nx).m)}</button>` : ''; })()}
-        <button class="btn" data-act="miniNochmal">Nochmals spielen</button><button class="btn" data-act="home">Zur Karte</button></div>`}</section>`;
+      h += `<section class="karte mitte ende ok mg-ende ${szene()} st${n}"><div class="mge-schein"></div><p class="mge-titel jubel">${['Fertig gespielt', 'Gut gemacht!', 'Stark!', 'Perfekt!'][n]}</p><div class="gsterne mge-sterne">${animSterne(n)}</div>
+        <p>${g.art === 'zahlenstrahl' || g.art === 'landung' ? `${g.punkte} von ${g.max} Punkten.` : g.art === 'sortier' || g.art === 'blasen' ? `${g.punkte} von ${g.max} Schritten auf Anhieb richtig.` : g.art === 'boss' ? `${g.sieg ? `Du hast das Duell gegen den ${gegnerAkk()} gewonnen!` : `Diesmal war der ${gegner()} schneller.`} ${g.punkte} von ${g.max} Antworten richtig.` : g.art === 'wisch' ? `${g.punkte} von ${g.max} Runden getroffen.` : g.art === 'turm' ? `${g.sieg ? 'Turm fertig gebaut!' : 'Der Turm ist ' + (g.x.turm.length - 1) + ' Blöcke hoch.'} ${g.punkte} von ${g.max} Entscheidungen richtig.` : g.art === 'detektiv' ? `${g.punkte} von ${g.max} Rechnungen richtig beurteilt.${g.band && g.band.leben <= 0 ? ' Keine Leben mehr.' : ''}` : `${g.punkte} von ${g.max} richtig.`}</p>
+        ${ui.mgTest ? '<p class="klein">Im Test wird nichts gespeichert.</p><div class="knoepfe mitte"><button class="btn" data-act="miniNochmal">Nochmals spielen</button><button class="btn prim" data-act="lpZurueck">Weiter</button></div>' : `<div class="knoepfe mitte"><button class="btn gross" data-act="miniNochmal">Nochmals spielen</button>${(einst.fixeAbfolge ? weiterKnopf(true, true) : (() => { const LL = L.levelListe(einst); const i = LL.findIndex(l => l.id === 'g-' + g.typ); const nx = LL.slice(i + 1).find(l => L.levelOffen(st(), einst, l.id)); return nx ? `<button class="btn prim gross" data-act="level" data-id="${nx.id}">Weiter</button>` : ''; })()) || '<button class="btn prim gross" data-act="home">Weiter</button>'}
+        <button class="btn" data-act="home">Zur Karte</button></div>`}</section>`;
+      if (g.art === 'detektiv') h += bandBericht(g);
+      if (g.extraNeu) h = h.replace('<div class="gsterne">', `<p class="extra-neu"><span class="db-leben"><span class="gold">♥</span></span> Extraleben fürs Duell verdient! Jetzt ${extraLeben()} von ${einst.extraLebenMax}.</p><div class="gsterne">`);
       app.innerHTML = h + '</main>'; return;
     }
     h += '<section class="karte">';
@@ -3218,15 +4004,47 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     if (r.tipp !== undefined) marks += `<line x1="${x(r.tipp)}" x2="${x(r.tipp)}" y1="30" y2="60" class="tipp"/><circle cx="${x(r.tipp)}" cy="60" r="7" class="tipp"/><circle cx="${x(r.v)}" cy="60" r="9" class="ziel"/><text x="${x(r.v)}" y="24" class="lb ziel">${esc(String(r.label).replace(/-/g, '−'))}</text>`;
     return `<svg class="strahl spiel" viewBox="0 0 ${W} 106" data-strahl="1" data-lo="${r.lo}" data-hi="${r.hi}" role="img" aria-label="Zahlenstrahl zum Antippen"><rect x="0" y="0" width="${W}" height="106" fill="transparent"/><line x1="${X0 - 10}" x2="${X1 + 10}" y1="60" y2="60" class="ax"/>${t}${marks}</svg>`;
   }
+  // Pokal-Effekt nach einem bestandenen Minispiel (phil 2026-12-13), etwa 2 Sekunden, ohne Ton, Tippen schliesst
+  const POKAL_SVG = `<svg viewBox="0 0 120 130" width="140" height="150" aria-hidden="true"><path d="M30 14 H90 V44 A30 30 0 0 1 30 44 Z" fill="#ffc93c" stroke="#b07800" stroke-width="3"/><path d="M30 22 H14 A12 12 0 0 0 30 52 M90 22 H106 A12 12 0 0 1 90 52" fill="none" stroke="#b07800" stroke-width="5"/><rect x="54" y="72" width="12" height="20" fill="#e0a92a"/><rect x="36" y="92" width="48" height="12" rx="3" fill="#ffc93c" stroke="#b07800" stroke-width="3"/><rect x="28" y="104" width="64" height="14" rx="4" fill="#8a5a00"/><path d="M42 22 Q46 40 58 50" stroke="#fff6" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+  function pokalEffekt(n, extra) {
+    if (n < 1) return;
+    const box = document.createElement('div'); box.className = 'pokal-ov' + (reduziert() ? ' still' : ''); box.setAttribute('role', 'status');
+    let h = `<div class="pk-schein"></div><div class="pk-pokal">${POKAL_SVG}</div>`;
+    for (let i = 0; i < n; i++) { const w = (i - (n - 1) / 2) * 0.9 - Math.PI / 2; h += `<span class="pk-stern" style="--x:${Math.round(Math.cos(w) * 190)}px;--y:${Math.round(Math.sin(w) * 230 - 40)}px;--d:${0.55 + i * 0.32}s">★</span>`; }
+    const dauer = 0.55 + n * 0.32 + 0.6;
+    if (extra) h += `<span class="pk-herz" style="--d:${dauer}s">♥</span><div class="pk-text" style="--d:${dauer + 0.5}s"><b>+1 Extraleben fürs Duell</b><span>${extra.jetzt} von ${extra.max} Extraleben</span></div>`;
+    h += `<div class="pk-text pk-sterne" style="--d:${0.55 + n * 0.32}s"><b>${'★'.repeat(n)}</b></div>`;
+    box.innerHTML = h; document.body.appendChild(box);
+    const zu = () => { box.classList.add('weg'); setTimeout(() => box.remove(), 400); };
+    box.addEventListener('pointerdown', zu);
+    if (n >= 3 && !reduziert()) [0, 1, 2, 3].forEach(k => setTimeout(() => { if (!box.isConnected) return; const p = document.createElement('span'); p.className = 'pk-feuer'; p.style.left = (20 + Math.random() * 60) + '%'; p.style.top = (15 + Math.random() * 35) + '%'; box.appendChild(p); funken(p, 26); }, (dauer - 0.3 + k * 0.25) * 1000));
+    setTimeout(() => { if (box.isConnected) zu(); }, (dauer + (extra ? 2.2 : 1.2)) * 1000);
+  }
+  // Grosses Fest für Endgegner und Tresor (phil 2026-12-13): Druckwellen, Feuerwerk, Goldregen, Schriftzug
+  window.__fest = () => grossesFest('Endgegner besiegt!', 'Der Weg ist frei.', '🏆'); // nur für Tests
+  function grossesFest(titel, unter, sym) {
+    const box = document.createElement('div'); box.className = 'fest-ov' + (reduziert() ? ' still' : ''); box.setAttribute('role', 'status');
+    let h = '<div class="fe-schein"></div><span class="fe-welle"></span><span class="fe-welle w2"></span><span class="fe-welle w3"></span>';
+    h += `<div class="fe-sym">${sym}</div><div class="fe-text"><b>${esc(titel)}</b><span>${esc(unter)}</span></div>`;
+    for (let i = 0; i < 40; i++) h += `<i class="fe-gold" style="left:${Math.round(Math.random() * 100)}%;--d:${(Math.random() * 1.6).toFixed(2)}s;--t:${(2.2 + Math.random() * 1.6).toFixed(2)}s;--r:${Math.round(Math.random() * 720 - 360)}deg"></i>`;
+    box.innerHTML = h; document.body.appendChild(box);
+    const zu = () => { box.classList.add('weg'); setTimeout(() => box.remove(), 450); };
+    setTimeout(() => box.addEventListener('pointerdown', zu), 600);
+    if (!reduziert()) for (let k = 0; k < 9; k++) setTimeout(() => { if (!box.isConnected) return; const p = document.createElement('span'); p.className = 'pk-feuer'; p.style.left = (12 + Math.random() * 76) + '%'; p.style.top = (10 + Math.random() * 45) + '%'; box.appendChild(p); funken(p, 30); }, 500 + k * 380);
+    setTimeout(() => { if (box.isConnected) zu(); }, 5600);
+  }
   function miniEnde() {
     const g = ui.mg; g.fertig = true; const s = st(); s.mini = s.mini || {};
-    const n = miniSterne(g); const key = 'mg-' + g.typ;
+    const n = miniSterne(g); const key = 'mg-' + g.typ; const exVor = extraLeben(s);
     if (!ui.mgTest) { s.mini[key] = Math.max(s.mini[key] || 0, n); speichere(); }
+    g.extraNeu = !ui.mgTest && g.typ !== 'duell' && extraLeben(s) > exVor;
     renderMini(); window.scrollTo(0, 0);
-    if (n >= 2) setTimeout(() => konfetti(false), 150);
+    if (miniTyp()[g.typ] === 'boss' && g.typ === 'duell' && n >= 1 && !ui.mgTest) return grossesFest('Endgegner besiegt!', `Der Weg zu ${thema().tresor.ort} ist frei.`, '🏆');
+    pokalEffekt(n, g.extraNeu ? { jetzt: extraLeben(s), max: einst.extraLebenMax } : null);
   }
   function miniKlick(ev, d) {
     const g = ui.mg; if (!g || g.fertig) return false;
+    if (d.boss !== undefined) { bossAntwort(+d.boss); return true; }
     if (d.sb !== undefined) {
       const r = g.runden[g.runde]; const k = r.karten[+d.sb]; if (!k || r.gelegt.includes(k.id)) return true;
       const rest = r.karten.filter(x => !r.gelegt.includes(x.id)); const min = Math.min(...rest.map(x => x.v));
@@ -3312,27 +4130,66 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
       <button class="btn" data-act="code">Code einfügen</button>`}</main>`;
   }
 
-  function renderHome() { renderHomeInner(); spielerZiehen(); }
+  // Kamerafahrt (phil 2026-12-13). Beim ersten Öffnen fährt die Karte fliessend über alle Teile bis ans Ende und zurück zum aktuellen Teil.
+  // Ist ein Teil fertig, fährt sie fliessend zum nächsten Teil. Danach sieht man nur noch dieses Teil. Tippen beendet die Fahrt, der Tipp zählt trotzdem.
+  let tourGemacht = false, letzterTeil = null;
+  function karteFahren() {
+    const stapel = $('#pzstapel'); if (!stapel || !fahrt) return;
+    const schritt = stapel.querySelector('.pz-teil').offsetHeight + (stapel.querySelector('.pz-bruecke') || { offsetHeight: 0 }).offsetHeight, { stopps, dauer } = fahrt;
+    let leg = 0, aus = false;
+    const los = () => document.removeEventListener('pointerdown', stopp, true);
+    const fertig = () => { if (aus) return; aus = true; los(); fahrt = null; if (view === 'home' && stapel.isConnected) render(); };
+    // Beim Tippen erst nach dem Klick neu zeichnen, damit ein Tipp auf ein Feld nicht verloren geht
+    function stopp() { if (aus) return; aus = true; los(); fahrt = null; setTimeout(() => { if (view === 'home' && stapel.isConnected) render(); }, 450); }
+    document.addEventListener('pointerdown', stopp, true);
+    const setze = y => { stapel.style.transform = `translateY(${-y}px)`; };
+    setze(stopps[0] * schritt);
+    const weg = () => { if (aus) return true; if (stapel.isConnected) return false; aus = true; los(); fahrt = null; if (view === 'home') render(); return true; };
+    const weiter = () => {
+      if (weg()) return;
+      if (leg >= stopps.length - 1) return setTimeout(fertig, 200);
+      const a = stopps[leg] * schritt, b = stopps[leg + 1] * schritt, d = dauer[leg]; let t0 = null;
+      const bild = ts => {
+        if (weg()) return; if (t0 === null) t0 = ts;
+        const p = Math.min(1, (ts - t0) / d), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; setze(a + (b - a) * e);
+        if (p < 1) requestAnimationFrame(bild); else { leg++; setTimeout(weiter, 450); }
+      };
+      requestAnimationFrame(bild);
+    };
+    setTimeout(weiter, fahrt.warte || 500);
+  }
+  let rsZeit = null; window.addEventListener('resize', () => { clearTimeout(rsZeit); rsZeit = setTimeout(() => { if (view === 'home') karteAusrichten(); }, 120); });
+  function renderHome() {
+    if (!fahrt && ui.abschnitt === undefined && !ui.uebersicht) {
+      const b = brett(st()), { secs, aktSec } = aktTeil(b.nodes, b.akt), schl = ich().t + '|' + niv() + '|' + st().dg;
+      if (!reduziert() && secs.length > 1) {
+        if (!tourGemacht) { const z = [0, secs.length - 1, aktSec].filter((x, i, l) => i === 0 || x !== l[i - 1]); fahrt = { stopps: z, dauer: z.slice(1).map((x, i) => Math.max(1600, Math.abs(x - z[i]) * 1100)), warte: 900 }; }
+        else if (letzterTeil && letzterTeil.schl === schl && letzterTeil.sec < aktSec) fahrt = { stopps: [letzterTeil.sec, aktSec], dauer: [1600], warte: 800 };
+        if (fahrt && fahrt.stopps.length < 2) fahrt = null;
+      }
+      tourGemacht = true; letzterTeil = { schl, sec: aktSec };
+    }
+    renderHomeInner(); karteAusrichten();
+    if (fahrt && !fahrt.laeuft) { fahrt.laeuft = true; karteFahren(); } else if (!fahrt) spielerZiehen();
+  }
   function renderHomeInner() {
     const s = st(); const LL = L.levelListe(einst);
-    const meist = L.TYPEN.filter(t => s.abzeichen[t]).length;
+    const meist = L.TYPEN.filter(t => s.abzeichen[t]).length, sumSt = LL.reduce((x, l) => x + ((s.levels[l.id] || {}).sterne || 0), 0);
     let html = kopf(esc(thema().titel)) + `<main>
-      <section class="karte stat kompakt">
-        <div class="stat-kopf"><button class="mini-av" data-act="profil" aria-label="Mein Profil">${avatarSvg(ich().a, 36)}</button>
-          <div class="sk-text"><b>${esc(ich().n || 'Ohne Rufname')}</b><span class="klein">Niveau ${ROEM[niv()]}${s.dg > 1 ? ' · Durchgang ' + s.dg : ''} · Rekord ${s.rekord.best}</span></div><span class="pkt">${s.punkte} Punkte</span></div>
-        <div class="medreihe">${abzeichenListe(s).map(x => `<span class="mr" title="${esc(x.name)}">${medaille(x.k, x.ok, 24)}</span>`).join('')}</div>
-        <div class="balken d" role="progressbar" aria-valuenow="${meist}" aria-valuemax="${L.TYPEN.length}"><span style="width:${meist / L.TYPEN.length * 100}%"></span></div>
-        <div class="zeile"><span class="klein">${meist} von ${L.TYPEN.length} Typen gemeistert${L.stufeAbgeschlossen(s, einst) ? ', Stufe abgeschlossen' : ''}</span><button class="btn mini" data-act="profil">Mein Profil</button></div>
+      <section class="mleiste ${szene()}">
+        <button class="ml-av" data-act="profil" aria-label="Mein Profil">${avatarSvg(ich().a, 58)}</button>
+        <div class="ml-mitte"><div class="ml-name"><b>${esc(ich().n || 'Ohne Rufname')}</b><span>Niveau ${ROEM[niv()]}${s.dg > 1 ? ' · Durchgang ' + s.dg : ''}</span></div>
+          <div class="ml-wort" title="Lösungswort für ${esc(thema().tresor.fuer)}"><span class="ml-schl" aria-hidden="true">🔐</span>${wortKachel(s)}</div></div>
+        <div class="ml-rechts"><span class="ml-chip" title="Sterne">⭐ ${sumSt}</span><span class="ml-chip" title="Punkte">${s.punkte} P</span><span class="ml-chip" title="Gemeisterte Typen">🏅 ${meist}/${L.TYPEN.length}</span></div>
       </section>`;
     if (s.lauf) html += `<section class="karte hl"><div>${s.lauf.art === 'aufwaermen' ? 'Dein Aufwärmen ist noch nicht fertig.' : `Du warst mitten in «${esc(s.lauf.name)}».`}<div class="klein">Startest du ein anderes Level, wird dieses abgebrochen.</div></div>
       <div class="knoepfe"><button class="btn prim" data-act="weiterLauf">Weitermachen</button><button class="btn" data-act="abbrechen">Abbrechen</button></div></section>`;
     else if (L.aufwaermenFaellig(stand, einst)) html += `<section class="karte hl"><div>Zum Start ein kurzes Aufwärmen mit ${(n => n === 1 ? 'einer Aufgabe' : n + ' Aufgaben')(Math.min(einst.aufwMax, Object.keys(s.aufw).length))}.</div><button class="btn prim" data-act="aufw">Aufwärmen</button></section>`;
     if (!s.lauf && L.durchgangMoeglich(s, einst)) html += `<section class="karte hl dg-karte"><div>Du hast den ganzen Weg geschafft.<div class="klein">Spiel einen neuen Durchgang mit anderen Aufgaben und vergleiche dich mit diesem.</div></div><button class="btn prim" data-act="dgFrage">Neuer Durchgang</button></section>`;
-    html += `<section class="karte wortkarte"><div class="zeile"><b>Lösungswort für ${esc(thema().tresor.fuer)}</b></div>${wortKarte(s)}</section>`;
     html += lernweg(s);
     if (einst.geschaffteWiederholen && L.levelListe(einst).some(l => l.art === 'geblockt' && (s.levels[l.id] || {}).status === 'bestanden')) html += `<p class="klein mitte uebtipp">Tipp, tippe auf eine geschaffte Station, um nur diesen Aufgabentyp nochmals zu üben.</p>`;
-    html += `<section class="karte">
-      <div class="zeile"><strong>Fortsetzungscode</strong></div>
+    html += `<section class="karte codekarte ${szene()}">
+      <div class="zeile"><strong><span aria-hidden="true">💾 </span>Fortsetzungscode</strong></div>
       <p class="klein">Mit dem Code holst du deinen Stand auf ein anderes Gerät oder nach dem Löschen zurück.</p>
       <div class="knoepfe"><button class="btn" data-act="zeigeCode">Code anzeigen</button><button class="btn" data-act="code">Code einfügen</button></div>
       <div id="codebox">${ui.codeSichtbar ? codeBox() : ''}</div></section></main>`;
@@ -3710,7 +4567,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
     h += `<section class="karte"><strong>Testmodus</strong><p class="klein">${stand.testmarke ? 'Aktiv. Der Fortsetzungscode trägt die Testmarke T.' : 'Aus. Er wird aktiv, sobald du ein Level hier direkt startest.'}</p>
       ${stand.testmarke ? '<button class="btn" data-act="testAus">Testmodus beenden</button>' : ''}
       ${L.abweichend(einst) ? '<p class="warn">Einige Einstellungen weichen vom Standard ab.</p>' : ''}</section>`;
-    h += `<section class="karte"><strong>Spiele testen</strong><p class="klein">Startet ein Spiel sofort, mit Aufgaben des aktuellen Niveaus. Es wird nichts gespeichert.</p><div class="knoepfe wrap">${[['kursflug', 'Kursflug'], ['slalom', 'Gleichwert-Slalom'], ['weiche', 'Vergleichsweiche'], ['faenger', 'Sturzflug'], ['blasen', 'Zahlenblasen'], ['landung', 'Zahlenstrahl-Landung'], ['detektiv', 'Fehlerdetektiv']].map(([a, t]) => `<button class="btn" data-act="lpSpiel" data-art="${a}">${t}</button>`).join('')}</div></section>`;
+    h += `<section class="karte"><strong>Spiele testen</strong><p class="klein">Startet ein Spiel sofort, mit Aufgaben des aktuellen Niveaus. Es wird nichts gespeichert.</p><div class="knoepfe wrap">${[['kursflug', 'Kursflug'], ['slalom', 'Gleichwert-Slalom'], ['weiche', 'Vergleichsweiche'], ['faenger', 'Sturzflug'], ['blasen', 'Zahlenblasen'], ['landung', 'Zahlenstrahl-Landung'], ['boss', 'Duell (Endgegner)'], ['wisch', 'Wisch-Klinge'], ['turm', 'Turmbau'], ['detektiv', 'Förderband']].map(([a, t]) => `<button class="btn" data-act="lpSpiel" data-art="${a}">${t}</button>`).join('')}</div></section>`;
     h += `<section class="karte"><strong>Level direkt starten</strong><div class="knoepfe wrap">${L.levelListe(einst).map(l => `<button class="btn" data-act="lpLevel" data-id="${l.id}">${esc(l.name)}</button>`).join('')}</div></section>`;
     h += '<section class="karte"><strong>Fehlerprofil auf diesem Gerät</strong><table class="tab klein"><tr><th>Typ</th><th>falsch</th><th>halbrichtig</th><th>häufigste Regeln</th></tr>' +
       L.TYPEN.map(t => { const p = s.profil[t] || { f: 0, h: 0, r: {} }; const top = Object.entries(p.r).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + ' ' + v + '×').join(', '); return `<tr><td>${L.TYPNAME[t]}</td><td>${p.f}</td><td>${p.h}</td><td>${top || '–'}</td></tr>`; }).join('') + '</table></section>';
@@ -3720,6 +4577,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
       if (e.g !== grp) { grp = e.g; h += `<div class="eg">${esc(grp)}</div>`; }
       const v = einst[e.k]; const ab = v !== e.d ? ' ab' : '';
       if (e.t === 'ja') h += `<label class="es${ab}"><span>${esc(e.l)}</span><input type="checkbox" data-einst="${e.k}" ${v ? 'checked' : ''}></label>`;
+      else if (e.t === 'wahl') h += `<label class="es${ab}"><span>${esc(e.l)}</span><select data-einst="${e.k}" data-wahl="1">${e.o.map(o => `<option value="${o}" ${o === v ? 'selected' : ''}>${esc(o === 'keins' ? 'kein Spiel' : (MINI_NAMEN.aurora[o] && ({ slalom: 'Slalom', weiche: 'Weiche', faenger: 'Sturzflug', blasen: 'Zahlenblasen', landung: 'Zahlenstrahl-Landung', boss: 'Duell', wisch: 'Wisch-Klinge', turm: 'Turmbau' })[o]) || o)}</option>`).join('')}</select></label>`;
       else h += `<div class="es${ab}"><span>${esc(e.l)}</span><span class="num"><button class="btn mini" data-einstm="${e.k}" data-d="-1">−</button><b>${v}</b><button class="btn mini" data-einstm="${e.k}" data-d="1">+</button></span></div>`;
     });
     h += `<div class="knoepfe"><button class="btn" data-act="einstReset">Alle auf Standard</button></div></section>
@@ -3770,6 +4628,9 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
       case 'niveau': return niveauWaehlen(+d.n);
       case 'niveauWahl': ui = {}; view = 'start'; render(); return window.scrollTo(0, 0);
       case 'home': ui = {}; view = 'home'; return render();
+      case 'uebersicht': ui = { uebersicht: true }; tourGemacht = true; render(); { const h = $('#pzhier'); if (h) window.scrollTo(0, Math.max(0, h.getBoundingClientRect().top + window.scrollY - 90)); } return;
+      case 'uebersichtZu': ui = {}; render(); return window.scrollTo(0, 0);
+      case 'abschnitt': { const b = brett(st()), { aktSec } = aktTeil(b.nodes, b.akt); const jetzt = ui.abschnitt === undefined ? aktSec : ui.abschnitt; ui = { abschnitt: Math.max(0, Math.min(aktSec, jetzt + (+d.d))) }; tourGemacht = true; return render(); }
       case 'dgFrage': if (!L.durchgangMoeglich(st(), einst)) { view = 'home'; return render(); } ui = {}; view = 'durchgang'; render(); return window.scrollTo(0, 0);
       case 'dgStart': if (L.durchgangMoeglich(st(), einst)) { L.neuerDurchgang(stand, einst); brettPos = null; speichere(); } ui = {}; view = 'home'; render(); return window.scrollTo(0, 0);
       case 'ftStart': { L.abbrechen(stand); const l = L.starteFehlertraining(pool, stand, einst); if (!l) { st().fehlertraining = { erledigt: true }; speichere(); ui = {}; view = 'home'; return render(); } speichere(); return starteAnsicht(); }
@@ -3796,6 +4657,13 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
       case 'miniNochmal': if (ui.mgTest) { const a = ui.mg.art; return testSpiel(a); } return miniStart(ui.mg.typ);
       case 'lpSpiel': return testSpiel(d.art);
       case 'bwSchnell': if (ui.mg && ui.mg.bw && ui.mg.bw.phase === 'lauf') { ui.mg.bw.schnell = true; const k = $('[data-act="bwSchnell"]'); if (k) k.classList.add('an'); } return;
+      case 'bandLos': ui.mg.band.phase = 'lauf'; renderBand(); { const f = $('.bw-kopf'); if (f) f.scrollIntoView({ block: 'start' }); } return;
+      case 'bandHilfe': { const b = ui.mg.band; b.hilfe = !b.hilfe; const t = $('#db-hilfe'); if (t) t.hidden = !b.hilfe; return; }
+      case 'neuLos': ui.mg.x.phase = 'lauf'; renderNeu(); { const f = $('.bw-kopf'); if (f) f.scrollIntoView({ block: 'start' }); } return;
+      case 'neuHilfe': { const x = ui.mg.x; x.hilfe = !x.hilfe; const t = $('#nx-hilfe'); if (t) t.hidden = !x.hilfe; return; }
+      case 'neuWeiter': { const g = ui.mg, x = g.x; if (x.leben <= 0) return neuEnde(g, false); g.runde++; if (g.art === 'wisch' && g.runde >= g.runden.length) return neuEnde(g, true); Object.assign(x, { phase: 'lauf', t: 0, msg: '', erkl: '', wahl: null }); return renderNeu(); }
+      case 'turmFall': return turmFall();
+      case 'turmWeg': return turmWeg();
       case 'bwHilfe': ui.mg.bw.hilfe = !ui.mg.bw.hilfe; return renderBewegt();
       case 'kfSchnell': if (ui.kf && ui.kf.phase === 'flug') { ui.kf.schnell = true; const k = $('[data-act="kfSchnell"]'); if (k) k.classList.add('an'); } return;
       case 'bwLos': ui.mg.bw.phase = 'lauf'; renderBewegt(); { const f = $('.bw-kopf'); if (f) f.scrollIntoView({ block: 'start' }); } return;
@@ -3815,7 +4683,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
       case 'trZurueck': ui.tr.gewaehlt.pop(); return renderTresor();
       case 'trPruefen': {
         const w = wortVon(); const versuch = ui.tr.gewaehlt.map(i => w[i]).join('');
-        if (versuch === w) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); renderTresor(); konfetti(true); return; }
+        if (versuch === w) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); renderTresor(); konfetti(true); grossesFest(`${thema().tresor.name} geknackt!`, 'Mission geschafft, stark!', '🔓'); return; }
         ui.tr.fehl++; ui.tr.gewaehlt = [];
         ui.tr.msg = ui.tr.fehl >= 3 ? `Tipp, das Wort beginnt mit ${w[0]} und endet mit ${w[w.length - 1]}.` : ui.tr.fehl >= 2 ? `Tipp, das Wort beginnt mit ${w[0]}.` : 'Das war es noch nicht. Probier eine andere Reihenfolge.';
         return renderTresor();
@@ -3860,7 +4728,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   });
   app.addEventListener('change', ev => {
     const k = ev.target.dataset.einst; if (!k) return;
-    einst[k] = ev.target.checked; konsistent(); themaPruefen(); speichere(); renderLP();
+    einst[k] = ev.target.dataset.wahl ? ev.target.value : ev.target.checked; konsistent(); themaPruefen(); speichere(); renderLP();
   });
   app.addEventListener('keydown', ev => { if (ev.target.id === 'lpcode' && ev.key === 'Enter') $('[data-act="lpLogin"]').click(); });
   document.addEventListener('keydown', ev => {
@@ -3911,6 +4779,13 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
   async function init() {
     app.innerHTML = '<main class="karte mitte"><p>Lädt …</p></main>';
     einst = Object.assign({}, L.DEFAULTS, lade(KEY_EINST) || {});
+    // erste Testversion 13 hatte schnellere Startwerte, diese auf die neuen Standardwerte heben (phil 2026-12-13 zu schnell)
+    if (einst.wischSekunden === 5 || einst.wischSekunden === 8) einst.wischSekunden = L.DEFAULTS.wischSekunden;
+    if (einst.turmSekunden === 3) einst.turmSekunden = L.DEFAULTS.turmSekunden;
+    if (einst.extraLebenSterne === 2) einst.extraLebenSterne = L.DEFAULTS.extraLebenSterne;
+    // Schlusslevel und Fehlertraining sind seit 2026-12-13 vorerst von der Karte genommen (phil), einmalig auch bei gespeicherten Einstellungen
+    if (!einst.v13Karte) { einst.schlusslevel = false; einst.fehlertrainingKarte = false; einst.v13Karte = true; }
+    if (einst.startSpiel1 === 'blasen' && einst.startSpiel2 === 'landung') { einst.startSpiel1 = L.DEFAULTS.startSpiel1; einst.startSpiel2 = L.DEFAULTS.startSpiel2; }
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
     stand = lade(KEY_STAND) || L.neuerStand();
     if (stand.niveau) {
