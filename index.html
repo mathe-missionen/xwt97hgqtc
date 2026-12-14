@@ -1067,6 +1067,76 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
 .gl-hinweis{margin:clamp(14px,3vh,24px) 0 8px;font-size:.85rem;color:#aab2cf}
 @media (max-width:360px){#app.game-look .gl-niveaus .nv-sterne{font-size:1.15rem;min-width:0}#app.game-look .gl-niveaus .nv-text b{font-size:1.1rem}#app.game-look .gl-niveaus .nv-karte{gap:12px;padding:10px 14px}}
 @media (max-height:520px){.gl-titel{font-size:2rem}.gl-start{padding:12px 4px}}
+/* V18 Minispiele auf dem PC grösser, Rand dunkel (phil 2026-12-14). Nur Bildschirme mit Maus, Handy und Tablet unverändert */
+@media (hover:hover) and (pointer:fine) and (min-width:1024px){
+  html:has(#app.mg-look){font-size:20px}
+  html:has(#app.mg-look),body:has(#app.mg-look){min-height:100%;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 72% 12%,#fffa,transparent),radial-gradient(1.5px 1.5px at 40% 64%,#fff7,transparent),radial-gradient(1px 1px at 88% 48%,#fff9,transparent),radial-gradient(2px 2px at 22% 82%,#fff6,transparent),radial-gradient(130% 90% at 50% 0%,#2a2470 0%,#141542 45%,#090a1f 100%) fixed;color:#e9ecf6}
+  #app.mg-look{max-width:min(1120px,94vw);padding-bottom:16px}
+  #app.mg-look .kopf h1{color:#fff;font-size:1.3rem}
+  #app.mg-look .zur{color:#fff;background:#ffffff14;border-radius:10px}
+  #app.mg-look .karte:not(.szene){background:#ffffff0d;border-color:#7c8cff44;color:#e9ecf6}
+  #app.mg-look .bw-feld.v{height:clamp(300px,46vh,600px)}
+  #app.mg-look .bw-feld.h{height:clamp(240px,44vh,500px)}
+  #app.mg-look .kf-feld{height:clamp(220px,44vh,480px)}
+  #app.mg-look .wi-feld{height:clamp(340px,52vh,580px)}
+  #app.mg-look .tu-feld{height:clamp(360px,52vh,600px)}
+  #app.mg-look .db-feld{height:clamp(230px,38vh,400px)}
+  #app.mg-look .bw-start .figur{width:96px;height:auto}
+}
+/* V18 Karte auf dem PC, ruhiger dunkler Sternenhimmel aussen, Lichtschein um die Karte (phil 2026-12-14) */
+@media (hover:hover) and (pointer:fine) and (min-width:1024px){
+  html:has(#app.karte-look){font-size:17px}
+  #app.karte-look{max-width:760px}
+  #app.karte-look .pz-karte{box-shadow:0 0 0 1px #ffffff14,0 0 40px #7c8cff40,0 18px 50px #000a}
+  #app.karte-look .mleiste{box-shadow:0 0 24px #7c8cff33}
+}
+/* V18 PC, Hintergrund fast schwarz, Spielfeld mit Leuchtrahmen in Missionsfarbe (phil 2026-12-14) */
+@media (hover:hover) and (pointer:fine) and (min-width:1024px){
+  html:has(#app.mg-look),body:has(#app.mg-look){background:radial-gradient(1.5px 1.5px at 12% 18%,#ffffff55,transparent),radial-gradient(1px 1px at 72% 12%,#ffffff66,transparent),radial-gradient(1.5px 1.5px at 40% 84%,#ffffff44,transparent),radial-gradient(1px 1px at 88% 48%,#ffffff55,transparent),radial-gradient(1.5px 1.5px at 6% 66%,#ffffff44,transparent),#05060c fixed}
+  #app.mg-look main > .karte.szene,#app.mg-look .pz-karte,#app.mg-look .mleiste{border:2px solid var(--akz,#7c8cff);box-shadow:0 0 0 1px #ffffff22,0 0 26px color-mix(in srgb,var(--akz,#7c8cff) 60%,transparent),0 0 70px color-mix(in srgb,var(--akz,#7c8cff) 25%,transparent)}
+}
+/* V18 Worträtsel mit Leuchtkapseln im Tresor (phil 2026-12-14) */
+.kap-feld{height:clamp(220px,38vh,340px);cursor:default}
+.kapsel{position:absolute;transform:translate(-50%,0);width:58px;height:58px;border-radius:50%;border:2px solid #fff;background:radial-gradient(circle at 35% 30%,#fff8d6,#ffd34d 45%,#e0a400);color:#3b2a00;font:inherit;font-weight:900;font-size:1.6rem;cursor:pointer;box-shadow:0 0 18px #ffd34d,0 0 40px #ffd34d66;animation:kapSchweb 2.8s ease-in-out var(--d,0s) infinite;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.kapsel.tipp{box-shadow:0 0 0 4px #fff,0 0 30px #fff,0 0 60px #ffd34d;animation:kapSchweb 2.8s ease-in-out infinite,kapTipp .9s ease-in-out infinite}
+.kapsel.abprall{animation:kapAbprall .45s ease-out}
+.kapsel.geholt{animation:kapWeg .42s ease-in forwards;pointer-events:none}
+.kap-figur{position:absolute;left:50%;bottom:8px;margin-left:-27px;transition:transform .38s cubic-bezier(.3,.7,.4,1);z-index:3;pointer-events:none}
+.kap-wort .wb{transition:background .2s}
+@keyframes kapSchweb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-10px)}}
+@keyframes kapTipp{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+@keyframes kapAbprall{0%{transform:translate(-50%,0)}25%{transform:translate(calc(-50% - 10px),-6px) rotate(-12deg)}50%{transform:translate(calc(-50% + 9px),0) rotate(10deg);background:radial-gradient(circle,#ffb3b3,#ff5f6d)}75%{transform:translate(calc(-50% - 5px),-3px) rotate(-5deg)}100%{transform:translate(-50%,0)}}
+@keyframes kapWeg{to{transform:translate(-50%,-40px) scale(.2);opacity:0}}
+@media (max-width:600px){.kapsel{width:48px;height:48px;font-size:1.3rem}.kap-feld{height:clamp(200px,34vh,300px)}}
+@media (prefers-reduced-motion:reduce){.kapsel,.kapsel.tipp{animation:none}.kap-figur{transition:none}}
+@media (max-width:600px){.tresor:has(.kap-feld){padding:10px 12px}.tresor:has(.kap-feld) h2{font-size:1.15rem;margin:0 0 4px}.tresor:has(.kap-feld) .sprech .sf{display:none}.tresor:has(.kap-feld) .sprech{display:block}.tresor:has(.kap-feld) .sb-text{font-size:.88rem;padding:6px 10px}.kap-feld{height:clamp(170px,32vh,280px)}.kap-wort{margin:6px 0}}
+/* V18 Abspann und Missionsabzeichen (phil 2026-12-14) */
+.abspann{gap:6px}
+.as-gegner svg{width:96px;height:88px;animation:asWeg 1.8s ease-in .2s forwards;filter:drop-shadow(0 0 14px #ff5f6d88)}
+@keyframes asWeg{0%{opacity:1;transform:none}40%{transform:rotate(-8deg) scale(.95)}100%{opacity:0;transform:translateY(30px) scale(.4) rotate(20deg);filter:grayscale(1) blur(3px)}}
+.as-wort .wb{opacity:0;animation:asStein .5s cubic-bezier(.3,1.6,.5,1) var(--d) forwards;box-shadow:0 0 16px #ffd34d99}
+@keyframes asStein{from{opacity:0;transform:translateY(-16px) scale(.6)}to{opacity:1;transform:none}}
+.as-titel{opacity:0;animation:vsAuf .6s ease-out var(--d) forwards;font-size:clamp(1.3rem,4vh,1.9rem)!important}
+.abz{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 0}
+.abz-medaille{position:relative;width:180px;height:200px;display:flex;align-items:flex-start;justify-content:center}
+.abz-ring{position:absolute;top:0;left:50%;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:conic-gradient(from 0deg,#ffe58a,#e0a400,#fff3b0,#c98a00,#ffe58a);box-shadow:0 0 0 6px #ffd34d44,0 0 40px #ffd34d88;animation:abzDreh 14s linear infinite}
+.abz-av{position:relative;margin-top:15px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2b2f6e,#0b0e22);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:3px solid #fff6}
+.abz-band{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(#ff6b8a,#d6336c);color:#fff;font-weight:800;font-size:.9rem;padding:5px 16px;border-radius:8px;box-shadow:0 4px 12px #0006}
+@keyframes abzDreh{to{transform:rotate(360deg)}}
+.abz-titel{margin:4px 0 0;font-size:1.7rem;font-weight:900;background:linear-gradient(90deg,#ffd34d,#fff,#ffd34d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.abz-name{color:#c9cff0;font-size:.95rem}
+.abz-werte{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.abz-werte span{display:flex;flex-direction:column;align-items:center;min-width:86px;padding:8px 12px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff30;font-size:.75rem;color:#c9cff0}
+.abz-werte b{font-size:1.2rem;color:#fff}
+.abz-wort{margin:4px 0}
+.abz-knoepfe{margin-top:6px}
+.tresor .btn.abz-karte{background:#ffffff1f;color:#fff;border:1px solid #ffffff80}
+@media (max-width:600px){.abz-medaille{width:150px;height:166px}.abz-ring{width:140px;height:140px;margin-left:-70px}.abz-av{width:114px;height:114px;margin-top:13px}.abz-titel{font-size:1.35rem}.abz-werte span{min-width:72px;padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){.abz-ring,.as-gegner svg,.as-wort .wb,.as-titel{animation:none;opacity:1}}
+.as-gegner svg{animation:asWeg 2s ease-in 1.6s forwards}
+.abspann{min-height:calc(100vh - 60px);min-height:calc(100dvh - 60px)}
+@media (max-height:700px){.abz{gap:5px}.abz-medaille{width:120px;height:134px}.abz-ring{width:112px;height:112px;margin-left:-56px}.abz-av{width:92px;height:92px;margin-top:10px}.abz-band{font-size:.78rem;padding:3px 10px}.abz-titel{font-size:1.2rem}.abz-werte span{padding:4px 8px}.abz-werte b{font-size:1rem}.abz .wb{width:30px;height:36px;font-size:1rem}.abz-knoepfe .btn.gross{min-height:44px;padding:6px 18px}}
+@media (max-width:600px){.abz-knoepfe{flex-direction:column;align-items:center;gap:8px}.abz-knoepfe .btn{min-width:220px}}
 </style>
 </head>
 <body>
@@ -1610,7 +1680,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     { g: 'Rückmeldung und Speicher', k: 'rechenwegKnopf', l: 'Rechenweg nach richtiger Lösung auf Knopfdruck', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'begruendungAuto', l: 'Begründung nach richtigem zweitem Versuch automatisch', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'speichernNachErstem', l: 'Speichern nach dem ersten Versuch', t: 'ja', d: true },
-    { g: 'Lösungswort', k: 'kursflug', l: 'Kursflug als Spiel für das Lösungswort, im ersten Durchgang und danach in jedem zweiten (sonst Buchstaben ordnen)', t: 'ja', d: true },
+    { g: 'Lösungswort', k: 'kursflug', l: 'Kursflug beim Tresor, im ersten Durchgang und danach in jedem zweiten (aus heisst nur Worträtsel mit Leuchtkapseln, phil 2026-12-14)', t: 'ja', d: false },
     { g: 'Lösungswort', k: 'kfSekunden', l: 'Kursflug, Sekunden bis ein Tor bei der Figur ankommt (mehr heisst langsamer)', t: 'zahl', d: 10, min: 4, max: 20 },
     { g: 'Lösungswort', k: 'kfWerte', l: 'Kursflug, höchstens so viele Werte je Tor (weniger, wenn der Pool zu wenig Falschwerte hat)', t: 'zahl', d: 4, min: 2, max: 4 },
     { g: 'Minispiele', k: 'spielSekunden', l: 'Slalom, Weiche und Fänger, Sekunden bis zur Entscheidung (mehr heisst langsamer)', t: 'zahl', d: 8, min: 4, max: 20 },
@@ -3202,22 +3272,76 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
       <div class="klein">${geknackt ? `${esc(th.tresor.name)} geknackt!` : offen ? `Alle Buchstaben gesammelt. Tippe auf der Karte auf «${esc(th.tresor.ort)}».` : `Für jede Station, die du schaffst, gibt es einen Buchstaben. ${hat.length} von ${w.length} gesammelt.`}</div>`;
   }
 
+  // Feste Lage der Kapseln im Feld, zwei Reihen, leicht versetzt
+  function kapselLage(n) {
+    const reihe1 = Math.ceil(n / 2), out = [];
+    for (let k = 0; k < n; k++) { const r = k < reihe1 ? 0 : 1, m = r ? n - reihe1 : reihe1, p = r ? k - reihe1 : k; out.push([Math.round((p + 0.5) / m * 84 + 8), r ? 50 + (k % 2) * 8 : 10 + ((k + 1) % 2) * 8]); }
+    return out;
+  }
+  // Abspann nach dem geknackten Tresor (phil 2026-12-14), etwa 6 Sekunden, überspringbar, danach das Missionsabzeichen
+  function renderAbspann() {
+    const th = thema(), w = wortVon(), z = [th.tresor.ok, th.alles].filter(Boolean), t0 = 0.4 + w.length * 0.18 + 0.6;
+    app.innerHTML = `<div class="vs abspann ${szene()}"><button class="vs-skip" data-act="abspannWeiter">Überspringen ›</button>
+      <div class="as-gegner" aria-hidden="true">${BOSS_SVG}</div>
+      <div class="wortreihe as-wort">${[...w].map((c, i) => `<span class="wb ja" style="--d:${(0.4 + i * 0.18).toFixed(2)}s">${c}</span>`).join('')}</div>
+      <h2 class="vs-titel as-titel" style="--d:${t0.toFixed(2)}s">${esc(th.tresor.name)} geknackt!</h2>
+      <div class="vs-zeilen">${z.map((p, i) => `<p style="--d:${(t0 + 0.9 + i * 1.6).toFixed(2)}s">${esc(p)}</p>`).join('')}</div>
+      <div class="knoepfe mitte vs-los" style="--d:${(t0 + 0.9 + z.length * 1.6 + 0.4).toFixed(2)}s"><button class="btn prim gross" data-act="abspannWeiter">Weiter</button></div></div>`;
+    window.scrollTo(0, 0);
+  }
+  // Missionsabzeichen als Schlussbildschirm
+  function abzeichenHtml() {
+    const s = st(), th = thema(), w = wortVon(), LL = L.levelListe(einst);
+    const meist = L.TYPEN.filter(t => s.abzeichen[t]).length, sumSt = LL.reduce((x, l) => x + ((s.levels[l.id] || {}).sterne || 0), 0);
+    return `<div class="abz">
+      <div class="abz-medaille"><div class="abz-ring"></div><div class="abz-av">${avatarSvg(ich().a, 96)}</div><div class="abz-band">${esc(th.name)}</div></div>
+      <h2 class="abz-titel">Mission geschafft!</h2>
+      <div class="abz-name">${esc(ich().n || 'Ohne Rufname')} · Niveau ${ROEM[niv()]}${s.dg > 1 ? ' · Durchgang ' + s.dg : ''}</div>
+      <div class="abz-werte"><span><b>⭐ ${sumSt}</b>Sterne</span><span><b>${s.punkte}</b>Punkte</span><span><b>🏅 ${meist}/${L.TYPEN.length}</b>gemeistert</span></div>
+      <div class="wortreihe abz-wort">${[...w].map(c => `<span class="wb ja">${c}</span>`).join('')}</div>
+      <div class="knoepfe mitte abz-knoepfe">${weiterKnopf(true)}<button class="btn abz-karte" data-act="home">Zur Karte</button></div></div>`;
+  }
   // Tresor
   function renderTresor() {
     const s = st(), th = thema(), w = wortVon(); const perm = wortPerm(w);
-    if (!ui.tr) ui.tr = { gewaehlt: [], fehl: 0, msg: '' };
-    const tr = ui.tr, offen = !!(s.tresor || {})[ich().t];
-    if (ui.kfTest || (!offen && kursflugAktiv())) return renderKursflug();
+    if (!ui.tr) ui.tr = { gewaehlt: [], fehl: 0, fehlFolge: 0, msg: '' };
+    const tr = ui.tr, offen = ui.abzTest || (!ui.trTest && !!(s.tresor || {})[ich().t]);
+    const kfDurch = (s.kfDurch || {})[ich().t] === (s.dg || 1); // Kursflug in diesem Durchgang geschafft, jetzt Worträtsel (V18)
+    if (ui.kfTest || (!offen && kursflugAktiv() && !kfDurch)) return renderKursflug();
     let h = kopf(esc(th.tresor.ort), true) + `<main><section class="karte ${szene()} tresor">`;
-    if (offen) h += `<svg class="safe offen" viewBox="0 0 120 100" aria-hidden="true">${safeSvg(true)}</svg><h2>Geschafft!</h2>${sprechblase(th.tresor.ok, 64)}<div class="wortreihe">${[...w].map(c => `<span class="wb ja">${c}</span>`).join('')}</div><div class="knoepfe mitte">${weiterKnopf(true)}<button class="btn" data-act="home">Zur Karte</button></div>`;
+    if (offen && ui.abspann) return renderAbspann();
+    if (offen) h += abzeichenHtml();
     else {
-      const frei = perm.filter(i => !tr.gewaehlt.includes(i));
-      h += `<svg class="safe" viewBox="0 0 120 100" aria-hidden="true">${safeSvg(false)}</svg><h2>${esc(th.tresor.name)}</h2>${sprechblase(tr.msg || tresorText(), 60)}
-        <div class="wortreihe eingabe">${[...w].map((c, k) => `<span class="wb ${tr.gewaehlt[k] !== undefined ? 'ja' : 'leer'}">${tr.gewaehlt[k] !== undefined ? w[tr.gewaehlt[k]] : ''}</span>`).join('')}</div>
-        <div class="wortreihe pool">${frei.map(i => `<button class="wb taste" data-tr="${i}">${w[i]}</button>`).join('')}</div>
-        <div class="knoepfe mitte"><button class="btn" data-act="trZurueck" ${tr.gewaehlt.length ? '' : 'disabled'}>Letzten löschen</button><button class="btn prim" data-act="trPruefen" ${tr.gewaehlt.length === w.length ? '' : 'disabled'}>Öffnen</button></div>`;
+      // Worträtsel mit Leuchtkapseln (phil 2026-12-14). Kapseln in der richtigen Reihenfolge antippen, die Figur holt sie ins Wort.
+      const lage = kapselLage(perm.length), naechst = w[tr.gewaehlt.length];
+      const tippI = tr.fehlFolge >= 2 ? perm.find(i => !tr.gewaehlt.includes(i) && w[i] === naechst) : -1;
+      h += `<h2>${esc(th.tresor.name)}</h2>${sprechblase(tr.msg || `Du hast alle Buchstaben. Tippe die Kapseln in der richtigen Reihenfolge an, dann ist ${th.tresor.fuer} geknackt.`, 52)}
+        <div class="wortreihe eingabe kap-wort">${[...w].map((c, k) => `<span class="wb ${tr.gewaehlt[k] !== undefined ? 'ja' : 'leer'}">${tr.gewaehlt[k] !== undefined ? w[tr.gewaehlt[k]] : ''}</span>`).join('')}</div>
+        <div class="bw-feld kap-feld" id="kap-feld" role="group" aria-label="Buchstaben-Kapseln, tippe sie in der richtigen Reihenfolge an">
+        ${perm.map((i, k) => tr.gewaehlt.includes(i) ? '' : `<button class="kapsel${i === tippI ? ' tipp' : ''}" data-kap="${i}" style="left:${lage[k][0]}%;top:${lage[k][1]}%;--d:${(k * 0.37 % 2).toFixed(2)}s">${w[i]}</button>`).join('')}
+        <div class="kap-figur" id="kap-figur">${figurSvg(ich().b, 54)}</div></div>`;
     }
     app.innerHTML = h + '</section></main>';
+  }
+  function kapselTipp(i, el) {
+    const tr = ui.tr, w = wortVon(); if (!tr || tr.sperre) return;
+    if (w[i] === w[tr.gewaehlt.length]) {
+      tr.sperre = true; tr.fehlFolge = 0;
+      const fig = $('#kap-figur'), feld = $('#kap-feld');
+      if (fig && feld && el) { const f = feld.getBoundingClientRect(), k = el.getBoundingClientRect(), g = fig.getBoundingClientRect(); fig.style.transform = `translate(${Math.round(k.left + k.width / 2 - (g.left + g.width / 2))}px, ${Math.round(k.top + k.height / 2 - (g.top + g.height / 2))}px)`; el.classList.add('geholt'); funken(el, 12); }
+      setTimeout(() => {
+        tr.sperre = false; tr.gewaehlt.push(i);
+        if (tr.gewaehlt.length === w.length && ui.trTest) { ui = { abspann: true, abzTest: true }; renderTresor(); return; }
+        if (tr.gewaehlt.length === w.length) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); ui = { abspann: true }; renderTresor(); return; }
+        tr.msg = ['Passt!', 'Genau, weiter so.', 'Stark, der nächste.', 'Richtig!'][tr.gewaehlt.length % 4]; renderTresor();
+      }, 420);
+    } else {
+      tr.fehl++; tr.fehlFolge = (tr.fehlFolge || 0) + 1;
+      tr.msg = tr.fehlFolge >= 2 ? 'Tipp, die leuchtende Kapsel ist die nächste.' : 'Die passt hier noch nicht. Probier eine andere.';
+      if (el) { el.classList.remove('abprall'); void el.offsetWidth; el.classList.add('abprall'); }
+      if (tr.fehlFolge >= 2) setTimeout(() => { if (view === 'tresor' && ui.tr === tr) renderTresor(); }, 450);
+      else { const sb = document.querySelector('.tresor .sb-text'); if (sb) sb.lastChild.textContent = tr.msg; }
+    }
   }
   // ---------- Kursflug, Spiel für das Lösungswort ----------
   // Werte nur aus Umrechnen-Aufgaben des Pools. Falschwerte nur aus den vorberechneten Falschantworten derselben Aufgabe und Spalte.
@@ -3257,7 +3381,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
       app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}<p class="bw-info"><b>${esc(tresorText())}</b></p><p class="bw-info">Flieg durch das Tor mit der richtigen Lösung. Jedes Tor setzt den nächsten Buchstaben.</p><p class="bw-info klein">Tippe auf eine Bahn. Mit «Schneller» bist du sofort am Tor. Fehler kosten nichts.</p><button class="btn prim gross" data-act="kfLos">Los</button></div></section></main>`;
       return;
     }
-    h += `<div class="wortreihe kf-wort">${[...w].map((c, i) => `<span class="wb ${i < kf.k ? 'ja' : 'leer'}${i === kf.k - 1 && kf.phase === 'treffer' ? ' kf-neu' : ''}">${i < kf.k ? c : ''}</span>`).join('')}</div>`;
+    { const pm = wortPerm(w); h += `<div class="wortreihe kf-wort">${pm.map((i, k) => `<span class="wb ${k < kf.k ? 'ja' : 'leer'}${k === kf.k - 1 && kf.phase === 'treffer' ? ' kf-neu' : ''}">${k < kf.k ? w[i] : ''}</span>`).join('')}</div>`; }
     if (kf.phase !== 'start') h += `<p class="kf-status ${kf.phase === 'treffer' ? 'ok' : kf.phase === 'fehl' ? 'no' : ''}">${esc(kf.msg || `Noch ${w.length - kf.k} ${w.length - kf.k === 1 ? 'Buchstabe' : 'Buchstaben'}. Steuere zur richtigen Lösung.`)}</p>`;
     h += `<div class="bw-prompt kf-ziel">${kf.a.prompt}</div>`;
     h += `<div class="kf-feld" id="kf-feld" style="--n:${n}" role="group" aria-label="Flugbahn, tippe auf eine Bahn, um dorthin zu steuern">`;
@@ -3297,14 +3421,14 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
   function kfAuswerten() {
     const kf = ui.kf, w = wortVon(); kf.wahl = kf.spur;
     if (kf.a.opts[kf.spur].ok) {
-      kf.k++; kf.phase = 'treffer'; kf.msg = `Richtig! Der Buchstabe ${w[kf.k - 1]} rastet ein.`;
+      kf.k++; kf.phase = 'treffer'; kf.msg = `Richtig! Der Buchstabe ${w[wortPerm(w)[kf.k - 1]]} leuchtet auf.`;
       if (kf.k >= w.length && ui.kfTest) {
         app.innerHTML = kopf('Kursflug testen', true) + `<main><section class="karte ${szene()} tresor"><h2>Test fertig</h2><div class="wortreihe">${[...w].map(c => `<span class="wb ja">${c}</span>`).join('')}</div><p class="klein">Im Test wird nichts gespeichert, der Tresor bleibt, wie er war.</p><div class="knoepfe mitte"><button class="btn prim" data-act="lpSpiel" data-art="kursflug">Nochmals</button><button class="btn" data-act="lpZurueck">Zur Lehrpersonenseite</button></div></section></main>`;
         konfetti(true); return;
       }
       if (kf.k >= w.length) {
-        const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere();
-        ui = {}; renderTresor(); konfetti(true); grossesFest(`${thema().tresor.name} geknackt!`, 'Mission geschafft, stark!', '🔓'); return;
+        const s = st(); s.kfDurch = Object.assign({}, s.kfDurch, { [ich().t]: s.dg || 1 }); speichere();
+        ui = { tr: { gewaehlt: [], fehl: 0, fehlFolge: 0, msg: 'Alle Buchstaben leuchten. Jetzt bring sie in die richtige Reihenfolge. Tippe die Kapseln der Reihe nach an.' } }; renderTresor(); konfetti(false); return;
       }
       renderKursflug(); funken(document.querySelectorAll('#kf-feld .kf-zelle')[kf.wahl]);
       setTimeout(() => { if (ui.kf === kf && kf.phase === 'treffer' && view === 'tresor') { kfNaechste(kf); kf.phase = 'flug'; kf.msg = ''; renderKursflug(); } }, 1400);
@@ -4174,7 +4298,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
       const n = miniSterne(g);
       h += `<section class="karte mitte ende ok mg-ende ${szene()} st${n}"><div class="mge-schein"></div><p class="mge-titel jubel">${['Fertig gespielt', 'Gut gemacht!', 'Stark!', 'Perfekt!'][n]}</p><div class="gsterne mge-sterne">${animSterne(n)}</div>
         <p>${g.art === 'zahlenstrahl' || g.art === 'landung' ? `${g.punkte} von ${g.max} Punkten.` : g.art === 'sortier' || g.art === 'blasen' ? `${g.punkte} von ${g.max} Schritten auf Anhieb richtig.` : g.art === 'boss' ? `${g.sieg ? 'Du hast den Endboss besiegt!' : esc(gegnerInfo().niederlage)} ${g.punkte} von ${g.max} Antworten richtig.` : g.art === 'wisch' ? `${g.punkte} von ${g.max} Runden getroffen.` : g.art === 'turm' ? `${g.sieg ? 'Turm fertig gebaut!' : 'Der Turm ist ' + (g.x.turm.length - 1) + ' Blöcke hoch.'} ${g.punkte} von ${g.max} Entscheidungen richtig.` : g.art === 'detektiv' ? `${g.punkte} von ${g.max} Rechnungen richtig beurteilt.${g.band && g.band.leben <= 0 ? ' Keine Leben mehr.' : ''}` : `${g.punkte} von ${g.max} richtig.`}</p>
-        ${ui.mgTest ? '<p class="klein">Im Test wird nichts gespeichert.</p><div class="knoepfe mitte"><button class="btn" data-act="miniNochmal">Nochmals spielen</button><button class="btn prim" data-act="lpZurueck">Weiter</button></div>' : `<div class="knoepfe mitte"><button class="btn gross" data-act="miniNochmal">Nochmals spielen</button>${(einst.fixeAbfolge ? weiterKnopf(true, true) : (() => { const LL = L.levelListe(einst); const i = LL.findIndex(l => l.id === 'g-' + g.typ); const nx = LL.slice(i + 1).find(l => L.levelOffen(st(), einst, l.id)); return nx ? `<button class="btn prim gross" data-act="level" data-id="${nx.id}">Weiter</button>` : ''; })()) || '<button class="btn prim gross" data-act="home">Weiter</button>'}
+        ${ui.mgTest ? `<p class="klein">Im Test wird nichts gespeichert.</p><div class="knoepfe mitte"><button class="btn" data-act="miniNochmal">Nochmals spielen</button>${g.art === 'boss' ? '<button class="btn prim" data-act="trTest">Weiter zum Tresor</button>' : '<button class="btn prim" data-act="lpZurueck">Weiter</button>'}</div>` : `<div class="knoepfe mitte"><button class="btn gross" data-act="miniNochmal">Nochmals spielen</button>${(einst.fixeAbfolge ? weiterKnopf(true, true) : (() => { const LL = L.levelListe(einst); const i = LL.findIndex(l => l.id === 'g-' + g.typ); const nx = LL.slice(i + 1).find(l => L.levelOffen(st(), einst, l.id)); return nx ? `<button class="btn prim gross" data-act="level" data-id="${nx.id}">Weiter</button>` : ''; })()) || '<button class="btn prim gross" data-act="home">Weiter</button>'}
         <button class="btn" data-act="home">Zur Karte</button></div>`}</section>`;
       if (g.art === 'detektiv') h += bandBericht(g);
       if (g.extraNeu) h = h.replace('<div class="gsterne">', `<p class="extra-neu"><span class="db-leben"><span class="gold">♥</span></span> Extraleben für den Boss verdient! Jetzt ${extraLeben()} von ${einst.extraLebenMax}.</p><div class="gsterne">`);
@@ -4318,6 +4442,8 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     ui.scroll = window.scrollY;
     if (view !== 'ende') document.querySelectorAll('.konfetti').forEach(k => k.remove());
     app.classList.toggle('game-look', ['start', 'intro', 'vorspann'].includes(view)); // dunkler Game-Look im Anfangsbereich (V16)
+    app.classList.toggle('mg-look', ['mini', 'tresor', 'home'].includes(view)); // V18 auch die Karte (phil 2026-12-14)
+    app.classList.toggle('karte-look', view === 'home'); // Minispiele auf dem PC grösser und dunkel (V18, nur CSS mit Maus)
     ({ durchgang: renderDurchgang, fehler: renderFehler, mini: renderMini, tresor: renderTresor, intro: renderIntro, vorspann: renderVorspann, briefing: renderBriefing, profil: renderProfil, sammlung: renderProfil, start: renderStart, home: renderHome, aufgabe: renderAufgabe, ende: renderEnde, lp: renderLP, code: renderCode, aufwIntro: renderAufwIntro })[view]();
   }
 
@@ -4836,6 +4962,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     const d = b.dataset;
     if (view === 'mini' && miniKlick(ev, d)) return;
     if (d.tr !== undefined) { ui.tr.gewaehlt.push(+d.tr); return renderTresor(); }
+    if (d.kap !== undefined) return kapselTipp(+d.kap, b);
     if (d.thema) {
       const neu = d.thema; const bl = THEMEN[neu].begl;
       stand.ich = Object.assign({}, stand.ich, { t: neu }); if (!bl[stand.ich.b]) stand.ich.b = view === 'intro' ? undefined : Object.keys(bl)[0];
@@ -4918,10 +5045,12 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
       case 'kfWeiter': kfNaechste(ui.kf); ui.kf.phase = 'flug'; ui.kf.msg = ''; return renderKursflug();
       case 'kfHoch': return kfSteuern(ui.kf.spur - 1);
       case 'kfRunter': return kfSteuern(ui.kf.spur + 1);
+      case 'abspannWeiter': ui = { abzNeu: true, abzTest: ui.abzTest }; renderTresor(); if (!reduziert()) konfetti(true); return window.scrollTo(0, 0);
+      case 'trTest': ui = { trTest: true }; view = 'tresor'; render(); return window.scrollTo(0, 0);
       case 'trZurueck': ui.tr.gewaehlt.pop(); return renderTresor();
       case 'trPruefen': {
         const w = wortVon(); const versuch = ui.tr.gewaehlt.map(i => w[i]).join('');
-        if (versuch === w) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); renderTresor(); konfetti(true); grossesFest(`${thema().tresor.name} geknackt!`, 'Mission geschafft, stark!', '🔓'); return; }
+        if (versuch === w) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); ui = { abspann: true }; renderTresor(); return; }
         ui.tr.fehl++; ui.tr.gewaehlt = [];
         ui.tr.msg = ui.tr.fehl >= 3 ? `Tipp, das Wort beginnt mit ${w[0]} und endet mit ${w[w.length - 1]}.` : ui.tr.fehl >= 2 ? `Tipp, das Wort beginnt mit ${w[0]}.` : 'Das war es noch nicht. Probier eine andere Reihenfolge.';
         return renderTresor();
