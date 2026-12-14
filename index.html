@@ -1680,6 +1680,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     { g: 'Rückmeldung und Speicher', k: 'rechenwegKnopf', l: 'Rechenweg nach richtiger Lösung auf Knopfdruck', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'begruendungAuto', l: 'Begründung nach richtigem zweitem Versuch automatisch', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'speichernNachErstem', l: 'Speichern nach dem ersten Versuch', t: 'ja', d: true },
+    { g: 'Karte', k: 'fahrtSperre', l: 'Kamerafahrt über die Karte lässt sich nicht durch Tippen überspringen (phil 2026-12-14)', t: 'ja', d: true },
     { g: 'Lösungswort', k: 'kursflug', l: 'Kursflug beim Tresor, im ersten Durchgang und danach in jedem zweiten (aus heisst nur Worträtsel mit Leuchtkapseln, phil 2026-12-14)', t: 'ja', d: false },
     { g: 'Lösungswort', k: 'kfSekunden', l: 'Kursflug, Sekunden bis ein Tor bei der Figur ankommt (mehr heisst langsamer)', t: 'zahl', d: 10, min: 4, max: 20 },
     { g: 'Lösungswort', k: 'kfWerte', l: 'Kursflug, höchstens so viele Werte je Tor (weniger, wenn der Pool zu wenig Falschwerte hat)', t: 'zahl', d: 4, min: 2, max: 4 },
@@ -4492,11 +4493,13 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     const stapel = $('#pzstapel'); if (!stapel || !fahrt) return;
     const schritt = stapel.querySelector('.pz-teil').offsetHeight + (stapel.querySelector('.pz-bruecke') || { offsetHeight: 0 }).offsetHeight, { stopps, dauer } = fahrt;
     let leg = 0, aus = false;
-    const los = () => document.removeEventListener('pointerdown', stopp, true);
-    const fertig = () => { if (aus) return; aus = true; los(); fahrt = null; if (view === 'home' && stapel.isConnected) render(); };
+    // phil 2026-12-14: Fahrt nicht überspringbar (Einstellung fahrtSperre), Tipps werden während der Fahrt abgefangen
+    const sperre = ev => { if (ev.target.closest && ev.target.closest('.lp-band')) { if (ev.type === 'pointerdown') stopp(); return; } ev.preventDefault(); ev.stopPropagation(); };
+    const los = () => { document.removeEventListener('pointerdown', stopp, true); document.removeEventListener('pointerdown', sperre, true); document.removeEventListener('click', sperre, true); };
+    const fertig = () => { if (aus) return; aus = true; setTimeout(los, 350); fahrt = null; if (view === 'home' && stapel.isConnected) render(); };
     // Beim Tippen erst nach dem Klick neu zeichnen, damit ein Tipp auf ein Feld nicht verloren geht
     function stopp() { if (aus) return; aus = true; los(); fahrt = null; setTimeout(() => { if (view === 'home' && stapel.isConnected) render(); }, 450); }
-    document.addEventListener('pointerdown', stopp, true);
+    if (einst.fahrtSperre) { document.addEventListener('pointerdown', sperre, true); document.addEventListener('click', sperre, true); } else document.addEventListener('pointerdown', stopp, true);
     const setze = y => { stapel.style.transform = `translateY(${-y}px)`; };
     setze(stopps[0] * schritt);
     const weg = () => { if (aus) return true; if (stapel.isConnected) return false; aus = true; los(); fahrt = null; if (view === 'home') render(); return true; };
