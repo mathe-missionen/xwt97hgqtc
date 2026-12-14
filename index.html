@@ -2183,6 +2183,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     { g: 'Levelaufbau', k: 'schlusslevel', l: 'Schlusslevel vorhanden (phil 2026-12-13 vorerst aus)', t: 'ja', d: false },
     { g: 'Levelaufbau', k: 'fehlertrainingKarte', l: 'Fehlertraining als Feld auf der Karte (die Fehler werden immer gesammelt)', t: 'ja', d: false },
     { g: 'Levelaufbau', k: 'stufenwechsel', l: 'Stufenwechsel erlaubt', t: 'ja', d: true },
+    { g: 'Levelaufbau', k: 'sterneAusgleich', l: 'Avatarteile auf jedem Niveau gleich erreichbar (Sterne werden nach Anzahl Stationen und Minispielen des Niveaus auf Niveau I umgerechnet)', t: 'ja', d: true },
     { g: 'Levelaufbau', k: 'neuerDurchgang', l: 'Neuer Durchgang nach dem Schlusslevel, mit Vergleich zum letzten Durchgang', t: 'ja', d: true },
     { g: 'Geblockte Levels', k: 'minLaenge', l: 'Mindestlänge', t: 'zahl', d: 6, min: 2, max: 12 },
     { g: 'Geblockte Levels', k: 'maxLaenge', l: 'Höchstlänge', t: 'zahl', d: 12, min: 4, max: 20 },
@@ -2707,20 +2708,26 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
   }
   // Höchste je erreichte Sternzahl (Levels plus Minispiele) über alle Niveaus und Durchgänge.
   // Sie bestimmt die freigeschalteten Profilteile und sinkt nie, auch nicht nach Neuer Durchgang oder Niveauwechsel.
-  function sterneMax(stand) {
+  // Mit Einstellung sterneAusgleich zählen die Sterne jedes Niveaus anteilig wie auf Niveau I, damit jedes Niveau alle Profilteile erreicht (phil 2026-12-14)
+  function sterneFaktor(n, s) {
+    if (s && s.sterneAusgleich === false) return 1;
+    const g = k => (TYPEN_N[k] || TYPEN_N[1]).length + (MINI_NACH_N[k] || MINI_NACH_N[1]).length;
+    return g(1) / g(n);
+  }
+  function sterneMax(stand, s) {
     const alt = (stand.ich && stand.ich.fs) || 0; let m = alt;
-    Object.values(stand.niveaus || {}).forEach(st => {
-      if (!st) return;
+    Object.entries(stand.niveaus || {}).forEach(([n, st]) => {
+      if (!st) return; const f = sterneFaktor(+n, s);
       const lv = Object.values(st.levels || {}).reduce((a, x) => a + ((x && x.sterne) || 0), 0);
       const mi = Object.values(st.mini || {}).reduce((a, x) => a + (x || 0), 0);
-      m = Math.max(m, lv + mi);
-      const v = st.vorher; if (v) m = Math.max(m, Object.values(v.l || {}).reduce((a, x) => a + ((x && x[0]) || 0), 0) + (v.m || 0));
+      m = Math.max(m, Math.round((lv + mi) * f));
+      const v = st.vorher; if (v) m = Math.max(m, Math.round((Object.values(v.l || {}).reduce((a, x) => a + ((x && x[0]) || 0), 0) + (v.m || 0)) * f));
     });
     if (m > alt && stand.ich) stand.ich.fs = m;
     return m;
   }
   function neuerDurchgang(stand, s) {
-    sterneMax(stand);
+    sterneMax(stand, s);
     const st = ns(stand);
     if (stufeAbgeschlossen(st, s)) st.abzeichen.stufe = true;
     if ((st.levels.s || {}).status === 'bestanden') st.abzeichen.schluss = true;
@@ -3681,7 +3688,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
   }
   // Avatar-Editor mit Reitern (V15), gesperrte Teile nur als Anzahl, Rufname nur im Profil
   function avatarEditor(mitName) {
-    const a = Object.assign({}, AV_START, ich().a || {}); const tot = L.sterneMax(stand); const tab = AV[ui.avTab] ? ui.avTab : 'c';
+    const a = Object.assign({}, AV_START, ich().a || {}); const tot = L.sterneMax(stand, einst); const tab = AV[ui.avTab] ? ui.avTab : 'c';
     let h = `<div class="av-edit2"><div class="av-prev ${szene()}">${avatarSvg(a, 140)}</div>`;
     h += '<div class="av-tabs" role="tablist">' + Object.entries(AV).map(([k, gr]) => `<button class="av-tab${k === tab ? ' an' : ''}" data-avtab="${k}" role="tab" aria-selected="${k === tab}">${gr.name}</button>`).join('') + '</div>';
     const gr = AV[tab], offen = gr.opt.filter(o => tot >= o.ab), zu = gr.opt.length - offen.length;
@@ -3697,7 +3704,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     return h + '</div>';
   }
   function avatarZufall() {
-    const tot = L.sterneMax(stand), neu = {};
+    const tot = L.sterneMax(stand, einst), neu = {};
     Object.entries(AV).forEach(([k, gr]) => { const o = gr.opt.filter(x => tot >= x.ab); neu[k] = o[Math.floor(Math.random() * o.length)].id; });
     stand.ich = Object.assign({}, stand.ich, { a: neu }); speichere();
   }
@@ -5090,7 +5097,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
       <button class="btn prim gross" data-p="weiter">▶ Weiterspielen</button>
       ${karte || !stand.niveau ? '' : '<button class="btn pause-b" data-p="karte">🗺️ Zur Karte</button>'}
       ${mehr ? '<button class="btn pause-b" data-p="mission">🚪 Mission verlassen</button>' : ''}
-      ${einst.stufenwechsel ? '<button class="btn pause-b" data-p="niveau">⭐ Niveau wechseln</button>' : ''}
+      ${einst.stufenwechsel ? '<button class="btn pause-b" data-p="niveau">Niveau wechseln</button>' : ''}
       <button class="btn pause-b" data-p="welt">🏠 Startseite</button>
       <p class="pause-hinweis">Dein Fortschritt bleibt gespeichert.</p></div>`;
     o.addEventListener('click', ev => {
@@ -5253,10 +5260,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
       <div class="knoepfe mitte"><button class="btn prim gross" data-act="kwProfilZu">Fertig</button></div></main>`;
   }
 
-  // Namen der drei Niveaus auf der Startseite
-  const NIVEAU_NAME = { 1: 'Meistern', 2: 'Trainieren', 3: 'Entdecken' };
-  // Niveau I ist das anspruchsvollste, darum drei Sterne
-  const NIVEAU_STERNE = { 1: 3, 2: 2, 3: 1 };
+  // Niveaus neutral und sachlich, nur «Niveau I/II/III», keine Zusatzwörter, keine Sterne, keine Rangfolge (phil 2026-12-14)
   function niveauBanner() {
     return `<svg class="nv-banner" viewBox="0 0 360 120" aria-hidden="true">
       <defs><linearGradient id="nvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6cf7"/><stop offset="1" stop-color="#7c4dff"/></linearGradient></defs>
@@ -5272,11 +5276,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     const TY = L.typenVon(n);
     const gespielt = sn && (sn.punkte > 0 || Object.keys(sn.levels || {}).length > 0);
     const meist = gespielt ? TY.filter(t => (sn.abzeichen || {})[t]).length : 0;
-    const aktuell = stand.niveau === n || (!stand.niveau && n === 1);
-    const sterne = [1, 2, 3].map(i => `<span class="${i <= NIVEAU_STERNE[n] ? 'ja' : ''}">★</span>`).join('');
+    const aktuell = stand.niveau === n; // ohne Wahl ist kein Niveau vorgewählt (phil 2026-12-14)
     return `<button class="nv-karte nv${n} ${aktuell ? 'an' : ''}" data-act="niveau" data-n="${n}">
-      <span class="nv-sterne" aria-hidden="true">${sterne}</span>
-      <span class="nv-text"><b>${NIVEAU_NAME[n]} (${ROEM[n]})</b>
+      <span class="nv-text"><b>Niveau ${ROEM[n]}</b>
       ${gespielt ? `<span class="nv-stand">${meist} von ${TY.length} Typen gemeistert</span><span class="nv-balken"><span style="width:${meist / TY.length * 100}%"></span></span>` : ''}</span>
       ${stand.niveau === n ? '<span class="nv-marke">Aktuell</span>' : ''}</button>`;
   }
@@ -5286,7 +5288,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     app.innerHTML = oben + `<main class="nv-seite gl-start"><button class="kw-zur gl-kap" data-act="kwKapitel">‹ Zurück</button>
       <h1 id="titel" class="gl-titel">M2.1a Brüche</h1>
       <p class="gl-unter">Spiel · Wähle dein Niveau</p>
-      <div class="niveaus gl-niveaus">${[3, 2, 1].map(niveauKarte).join('')}</div>
+      <div class="niveaus gl-niveaus">${[1, 2, 3].map(niveauKarte).join('')}</div>
       ${ui.ladeFehler ? `<div class="meldung">${esc(ui.ladeFehler)}</div>` : ''}
       ${stand.niveau ? '<p class="gl-hinweis">Dein Stand auf jedem Niveau bleibt gespeichert.</p><button class="btn gl-zurueck" data-act="home">Zurück zur Karte</button>' : '<button class="gl-link" data-act="code">Ich habe schon einen Fortsetzungscode</button>'}<p class="copy">${esc(einst.copyright)}</p></main>`;
   }
@@ -6112,11 +6114,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
   function renderTrZiel() { ui.trSheet = trB; renderTrStart(); }
   function renderTrNiveau() {
     const oben = kopf('').replace(/<header class="kopf">[\s\S]*?<\/header>/, '');
-    const karte = k => { const sterne = [1, 2, 3].map(i => `<span class="${i <= NIVEAU_STERNE[k] ? 'ja' : ''}">★</span>`).join('');
-      return `<button class="nv-karte nv${k} ${trNiv() === k ? 'an' : ''}" data-trn="${k}"><span class="nv-sterne" aria-hidden="true">${sterne}</span><span class="nv-text"><b>${NIVEAU_NAME[k]} (${ROEM[k]})</b></span>${trNiv() === k ? '<span class="nv-marke">Aktuell</span>' : ''}</button>`; };
+    const karte = k => {
+      return `<button class="nv-karte nv${k} ${trNiv() === k ? 'an' : ''}" data-trn="${k}"><span class="nv-text"><b>Niveau ${ROEM[k]}</b></span>${trNiv() === k ? '<span class="nv-marke">Aktuell</span>' : ''}</button>`; };
     app.innerHTML = oben + `<main class="nv-seite gl-start"><button class="kw-zur gl-kap" data-act="kwKapitel">‹ Zurück</button>
       <h1 id="titel" class="gl-titel">Training</h1><p class="gl-unter">Wähle dein Niveau</p>
-      <div class="niveaus gl-niveaus">${[3, 2, 1].map(karte).join('')}</div><p class="gl-hinweis">Gilt auch fürs Spiel.</p></main>`;
+      <div class="niveaus gl-niveaus">${[1, 2, 3].map(karte).join('')}</div><p class="gl-hinweis">Gilt auch fürs Spiel.</p></main>`;
   }
   // Eingaben der neuen Antwortformate nach FORMAT.md Teil B, alles andere wie im Spiel
   function trNeueEingabe(item) {
