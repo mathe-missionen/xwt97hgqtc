@@ -1198,6 +1198,25 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
 .vsx .vs-gfig svg{width:clamp(64px,12vh,120px);height:clamp(58px,11vh,110px)}
 .vsx-aurora .vs-gfig svg{width:clamp(90px,18vh,150px);height:clamp(82px,16.5vh,137px)}
 @media (max-height:560px){.vsx .vs-gfig svg{width:50px;height:46px}}
+/* V22 Pausenknopf und Pausenmenü */
+.kopf h1{flex:1;min-width:0}
+.pause-k{flex:none;min-height:44px;padding:0 16px 0 12px;border-radius:22px;border:2px solid #ffffff55;background:#1b2140;color:#fff;display:flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-weight:700;font-size:.95rem;box-shadow:0 2px 8px #0002}
+.pause-k i{display:flex;flex-direction:column;gap:3px}.pause-k i span{display:block;width:18px;height:3px;border-radius:2px;background:currentColor}
+.pause-k:hover{filter:brightness(1.08)}
+#app.game-look .pause-k,#app.mg-look .pause-k{box-shadow:0 0 12px color-mix(in srgb,var(--akz,#8ab4ff) 50%,transparent)}
+#app.pausiert *{animation-play-state:paused!important}
+.pause-ov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:#05060cd0;animation:pauseEin .18s ease-out}
+@supports (backdrop-filter:blur(4px)) or (-webkit-backdrop-filter:blur(4px)){.pause-ov{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}}
+@keyframes pauseEin{from{opacity:0}to{opacity:1}}
+.pause-box{width:min(360px,100%);display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:center;padding:20px 18px 16px;border-radius:20px;background:#11142a;color:#e9ecf6;border:2px solid var(--akz);box-shadow:0 0 30px color-mix(in srgb,var(--akz) 45%,transparent);max-height:100%;overflow:auto}
+.pause-icon{display:flex;gap:6px;justify-content:center;color:var(--akz)}.pause-icon span{width:8px;height:26px;border-radius:3px}
+.pause-box h2{margin:2px 0 0;font-size:1.6rem;color:#fff;letter-spacing:.5px}
+.pause-wo{margin:0 0 6px;font-size:.85rem;color:#ffffffaa}
+.pause-box .btn{width:100%;min-height:50px;justify-content:center;margin:0}
+.pause-b{background:#ffffff10;color:#fff;border:1px solid #ffffff38}
+.pause-b:hover{background:#ffffff1f}
+.pause-hinweis{margin:6px 0 0;font-size:.8rem;color:#ffffff99}
+@media (prefers-reduced-motion:reduce){.pause-ov{animation:none}}
 </style>
 </head>
 <body>
@@ -3523,15 +3542,15 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     tor.style.transform = `translateX(${Math.round(start - (start - ziel) * p)}px)`;
   }
   function kfStart() {
-    const kf = ui.kf; if (kf.raf) cancelAnimationFrame(kf.raf);
+    const kf = ui.kf; if (kf.raf) cancelP(kf.raf);
     let vor = null;
     const schritt = t => {
       if (view !== 'tresor' || ui.kf !== kf || kf.phase !== 'flug' || !$('#kf-tor')) return;
       if (vor !== null) kf.t += Math.min(50, t - vor) * (kf.schnell ? 10 : 1); vor = t; kfPos();
       if (kf.t >= einst.kfSekunden * 1000) return kfAuswerten();
-      kf.raf = requestAnimationFrame(schritt);
+      kf.raf = rafP(schritt);
     };
-    kf.raf = requestAnimationFrame(schritt);
+    kf.raf = rafP(schritt);
   }
   function kfSteuern(sp) {
     const kf = ui.kf; if (!kf || kf.phase !== 'flug') return;
@@ -3915,7 +3934,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     }
   }
   function bwStart() {
-    const g = ui.mg, bw = g.bw; if (bw.raf) cancelAnimationFrame(bw.raf); let vor = null;
+    const g = ui.mg, bw = g.bw; if (bw.raf) cancelP(bw.raf); let vor = null;
     const dauer = g.art === 'landung' ? einst.landSekunden * 1000 : g.art === 'blasen' ? Infinity : einst.spielSekunden * 1000;
     const schritt = t => {
       if (view !== 'mini' || ui.mg !== g || bw.phase !== 'lauf' || !$('#bw-feld')) return;
@@ -3924,9 +3943,9 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
       if (g.art === 'landung') { const zx = bw.zielX === undefined ? bw.x : bw.zielX; const sp = bw.schnell ? 1 : dt / 1400; bw.x += Math.max(-sp, Math.min(sp, zx - bw.x)); }
       bwPos();
       if (bw.t >= dauer) return bwAuswerten();
-      bw.raf = requestAnimationFrame(schritt);
+      bw.raf = rafP(schritt);
     };
-    bw.raf = requestAnimationFrame(schritt);
+    bw.raf = rafP(schritt);
   }
   function bwFeldEreignisse() {
     const g = ui.mg, feld = $('#bw-feld'); if (!feld) return;
@@ -4125,7 +4144,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     b.aktiv.push({ k, p: 0, el });
   }
   function bandStart() {
-    const g = ui.mg, b = g.band; if (b.raf) cancelAnimationFrame(b.raf); let vor = null;
+    const g = ui.mg, b = g.band; if (b.raf) cancelP(b.raf); let vor = null;
     const schritt = t => {
       if (view !== 'mini' || ui.mg !== g || b.phase !== 'lauf' || !$('#db-feld')) return;
       let dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; if (b.hilfe) dt = 0;
@@ -4138,9 +4157,9 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
       const angekommen = b.aktiv.filter(a => a.p >= 1);
       angekommen.forEach(a => bandEntscheid(a, false));
       if (b.phase !== 'lauf') return;
-      b.raf = requestAnimationFrame(schritt);
+      b.raf = rafP(schritt);
     };
-    b.raf = requestAnimationFrame(schritt);
+    b.raf = rafP(schritt);
   }
   function bandTipp(id) {
     const g = ui.mg, b = g.band; if (!g || b.phase !== 'lauf' || b.hilfe) return;
@@ -4255,15 +4274,15 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     return h;
   }
   function bossNach(g) {
-    const x = g.x; if (x.phase !== 'lauf') return; if (x.raf) cancelAnimationFrame(x.raf); let vor = null;
+    const x = g.x; if (x.phase !== 'lauf') return; if (x.raf) cancelP(x.raf); let vor = null;
     const schritt = t => {
       if (view !== 'mini' || ui.mg !== g || x.phase !== 'lauf' || !$('#bs-ladung')) return;
       let dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; if (x.hilfe) dt = 0; x.t += dt;
       const p = Math.min(1, x.t / (einst.bossSekunden * 1000)); const l = $('#bs-ladung'); l.style.width = (p * 100) + '%'; l.classList.toggle('heiss', p > 0.75);
       if (p >= 1) return bossAntwort(-1);
-      x.raf = requestAnimationFrame(schritt);
+      x.raf = rafP(schritt);
     };
-    x.raf = requestAnimationFrame(schritt);
+    x.raf = rafP(schritt);
   }
   function bossAntwort(i) {
     const g = ui.mg, x = g.x; if (x.phase !== 'lauf' || x.hilfe) return; const r = g.runden[g.runde % g.runden.length];
@@ -4304,7 +4323,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     feld.addEventListener('pointerdown', ev => { ev.preventDefault(); ziehen = true; spur.length = 0; const b = feld.getBoundingClientRect(); spur.push([ev.clientX - b.left, ev.clientY - b.top]); treffe(ev.clientX, ev.clientY); });
     feld.addEventListener('pointermove', ev => { if (!ziehen) return; const b = feld.getBoundingClientRect(); spur.push([ev.clientX - b.left, ev.clientY - b.top]); if (spur.length > 10) spur.shift(); zeichne(); treffe(ev.clientX, ev.clientY); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => feld.addEventListener(e, () => { ziehen = false; spur.length = 0; zeichne(); }));
-    if (x.raf) cancelAnimationFrame(x.raf); let vor = null; x.t = 0;
+    if (x.raf) cancelP(x.raf); let vor = null; x.t = 0;
     const schritt = t => {
       if (view !== 'mini' || ui.mg !== g || x.phase !== 'lauf' || !$('#wi-feld')) return;
       let dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; if (x.hilfe) dt = 0; x.t += dt;
@@ -4318,9 +4337,9 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
         f.el.style.transform = `translate(${Math.round(px)}px,${Math.round(py - f.el.offsetHeight / 2)}px)`;
       });
       if (alleUnten) { x.phase = 'fehl'; x.msg = 'Die richtige Lösung ist entwischt.'; x.erkl = neuFalschErkl(r); return renderNeu(); }
-      x.raf = requestAnimationFrame(schritt);
+      x.raf = rafP(schritt);
     };
-    x.raf = requestAnimationFrame(schritt);
+    x.raf = rafP(schritt);
   }
   function wischTreffer(g, f) {
     const x = g.x, r = g.runden[g.runde]; if (x.hilfe) return;
@@ -4364,7 +4383,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     if (!x.block) { x.block = turmNaechster(g); if (!x.block) { turmZeichne(g); return neuEnde(g, true); } }
     turmZeichne(g);
     const feld = $('#tu-feld'); feld.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) return; ev.preventDefault(); turmFall(); });
-    if (x.raf) cancelAnimationFrame(x.raf); let vor = null;
+    if (x.raf) cancelP(x.raf); let vor = null;
     const schritt = t => {
       if (view !== 'mini' || ui.mg !== g || !$('#tu-feld')) return;
       let dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; if (x.hilfe) dt = 0;
@@ -4377,9 +4396,9 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
         hb.style.transform = `translate(calc(-50% + ${Math.round(x.dx)}px), ${Math.round(Math.min(x.fy, x.fallZiel || ziel + 60))}px)`;
         if (x.fy >= (x.fallZiel || ziel)) return turmLandung(g, ziel);
       } else return;
-      x.raf = requestAnimationFrame(schritt);
+      x.raf = rafP(schritt);
     };
-    x.raf = requestAnimationFrame(schritt);
+    x.raf = rafP(schritt);
   }
   function turmFall() {
     const g = ui.mg, x = g.x; if (!g || g.art !== 'turm' || x.phase !== 'lauf' || x.hilfe) return;
@@ -4563,10 +4582,39 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
   function kopf(titel, zurueck) {
     const test = stand && stand.testmarke ? '<div class="testband">Testmodus, die Ergebnisse sind als Test markiert</div>' : '';
     const sp = speicherOk ? '' : '<div class="warn">Speichern auf diesem Gerät klappt gerade nicht. Kopiere nach jeder Station den Fortsetzungscode.</div>';
-    return `${test}<header class="kopf">${zurueck ? '<button class="zur" data-act="home" aria-label="Zur Übersicht">‹</button>' : ''}<h1 id="titel">${titel}</h1></header>${sp}`;
+    return `${test}<header class="kopf"><h1 id="titel">${titel}</h1>${zurueck ? '<button class="pause-k" data-act="pause" aria-label="Menü öffnen"><i aria-hidden="true"><span></span><span></span><span></span></i>Menü</button>' : ''}</header>${sp}`;
+  }
+  // Pausenmenü statt Zurück-Pfeil (V22, phil 2026-12-14). Liegt ausserhalb von #app, damit Neuzeichnen es nicht entfernt. Spiele mit Zeit halten an.
+  let pauseAn = false;
+  const rafP = cb => { const h = { id: 0, weg: false }; const w = t => { if (h.weg) return; if (pauseAn) h.id = requestAnimationFrame(w); else cb(t); }; h.id = requestAnimationFrame(w); return h; };
+  const cancelP = h => { if (h && typeof h === 'object') { h.weg = true; cancelAnimationFrame(h.id); } else if (h) cancelAnimationFrame(h); };
+  function pauseZu() { pauseAn = false; app.classList.remove('pausiert'); const o = document.getElementById('pause-ov'); if (o) o.remove(); }
+  function pauseOeffnen() {
+    if (document.getElementById('pause-ov')) return;
+    pauseAn = true; app.classList.add('pausiert');
+    const karte = view === 'home', mehr = aktiveThemen().length > 1;
+    const o = document.createElement('div'); o.id = 'pause-ov'; o.className = 'pause-ov';
+    o.innerHTML = `<div class="pause-box ${szene()}" role="dialog" aria-modal="true" aria-labelledby="pause-t">
+      <h2 id="pause-t">Menü</h2><p class="pause-wo">Das Spiel ist pausiert.<br>${esc(thema().titel)} · Niveau ${ROEM[niv()]}</p>
+      <button class="btn prim gross" data-p="weiter">▶ Weiterspielen</button>
+      ${karte ? '' : '<button class="btn pause-b" data-p="karte">🗺️ Zur Karte</button>'}
+      ${mehr ? '<button class="btn pause-b" data-p="mission">🚪 Mission verlassen</button>' : ''}
+      ${einst.stufenwechsel ? '<button class="btn pause-b" data-p="niveau">⭐ Niveau wechseln</button>' : ''}
+      <p class="pause-hinweis">Dein Fortschritt bleibt gespeichert.</p></div>`;
+    o.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-p]');
+      if (!b) { if (ev.target === o) pauseZu(); return; }
+      const p = b.dataset.p; pauseZu();
+      if (p === 'karte') { ui = {}; view = 'home'; render(); window.scrollTo(0, 0); }
+      else if (p === 'mission') { ui = { schritt: 0 }; view = 'intro'; render(); window.scrollTo(0, 0); }
+      else if (p === 'niveau') { ui = {}; view = 'start'; render(); window.scrollTo(0, 0); }
+    });
+    document.body.appendChild(o);
+    const w = o.querySelector('[data-p="weiter"]'); if (w) w.focus({ preventScroll: true });
   }
 
   function render() {
+    if (pauseAn && !document.getElementById('pause-ov')) pauseZu();
     ui.scroll = window.scrollY;
     if (view !== 'ende') document.querySelectorAll('.konfetti').forEach(k => k.remove());
     app.classList.toggle('game-look', ['start', 'intro', 'vorspann'].includes(view)); // dunkler Game-Look im Anfangsbereich (V16)
@@ -4662,7 +4710,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
   function renderHomeInner() {
     const s = st(); const LL = L.levelListe(einst);
     const meist = L.TYPEN.filter(t => s.abzeichen[t]).length, sumSt = LL.reduce((x, l) => x + ((s.levels[l.id] || {}).sterne || 0), 0);
-    let html = kopf(esc(thema().titel)) + `<main>
+    let html = kopf(esc(thema().titel), true) + `<main>
       <section class="mleiste ${szene()}">
         ${ich().avOffen && brett(st()).akt > 0 ? `<button class="ml-av av-neu" data-act="avNeu" aria-label="Avatar gestalten">${avatarSvg(ich().a, 58)}<span class="av-neu-marke">Neu</span></button>` : `<button class="ml-av" data-act="profil" aria-label="Mein Profil">${avatarSvg(ich().a, 58)}</button>`}
         <div class="ml-mitte"><div class="ml-name"><b>${esc(ich().n || 'Ohne Rufname')}</b><span>Niveau ${ROEM[niv()]}${s.dg > 1 ? ' · Durchgang ' + s.dg : ''}</span></div>
@@ -5117,6 +5165,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     switch (d.act) {
       case 'niveau': return niveauWaehlen(+d.n);
       case 'niveauWahl': ui = {}; view = 'start'; render(); return window.scrollTo(0, 0);
+      case 'pause': return pauseOeffnen();
       case 'home': ui = {}; view = 'home'; return render();
       case 'uebersicht': ui = { uebersicht: true }; tourGemacht = true; render(); { const h = $('#pzhier'); if (h) window.scrollTo(0, Math.max(0, h.getBoundingClientRect().top + window.scrollY - 90)); } return;
       case 'uebersichtZu': ui = {}; render(); return window.scrollTo(0, 0);
