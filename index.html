@@ -1137,6 +1137,64 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
 .abspann{min-height:calc(100vh - 60px);min-height:calc(100dvh - 60px)}
 @media (max-height:700px){.abz{gap:5px}.abz-medaille{width:120px;height:134px}.abz-ring{width:112px;height:112px;margin-left:-56px}.abz-av{width:92px;height:92px;margin-top:10px}.abz-band{font-size:.78rem;padding:3px 10px}.abz-titel{font-size:1.2rem}.abz-werte span{padding:4px 8px}.abz-werte b{font-size:1rem}.abz .wb{width:30px;height:36px;font-size:1rem}.abz-knoepfe .btn.gross{min-height:44px;padding:6px 18px}}
 @media (max-width:600px){.abz-knoepfe{flex-direction:column;align-items:center;gap:8px}.abz-knoepfe .btn{min-width:220px}}
+
+/* V20 Vorspann je Mission mit eigener Szene */
+.vsx{isolation:isolate}
+.vsx .vs-titel,.vsx .vs-zeilen,.vsx .vs-gegner,.vsx .vs-los,.vsx-crawl,.vsx-term,.vsx-uhr{position:relative;z-index:2}
+.vsx-fx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.vsx .vs-gegner,.vsx .vs-los{z-index:5}
+/* Gateway, Lauftext in den Sternenhimmel */
+.vs.vsx-aurora{background:radial-gradient(ellipse at 50% 120%,#1b2350 0,#070a1c 55%,#020308 100%)}
+.vsx-stern{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:vsxWarp var(--dur) linear infinite}
+@keyframes vsxWarp{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:.9}100%{transform:translate(var(--x),var(--y)) scale(1.4);opacity:0}}
+.vsx-aurora{justify-content:flex-start}
+.vsx-aurora .vs-gegner{margin-top:auto;margin-bottom:auto}
+.vsx-crawl{--H:calc(100vh - 150px);position:absolute;left:0;right:0;bottom:0;height:var(--H);perspective:320px;perspective-origin:50% 20%;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);z-index:1;pointer-events:none}
+@supports (height:100dvh){.vsx-crawl{--H:calc(100dvh - 150px)}}
+.vsx-ebene{position:absolute;left:0;right:0;bottom:0;height:calc(var(--H)*1.7);transform-origin:50% 100%;transform:rotateX(28deg)}
+.vsx-lauf{position:absolute;left:max(6%,calc(50% - 300px));right:max(6%,calc(50% - 300px));top:100%;text-align:center;animation:vsxLauf var(--dur) linear .8s both,vsxFunk 4.3s steps(1) 2s infinite}
+.vsx-lauf p{font-size:clamp(1.15rem,3.4vh,1.6rem);line-height:1.4;margin:0 0 1.1em;color:var(--akz);text-shadow:0 0 12px color-mix(in srgb,var(--akz) 60%,transparent)}
+.vsx-lauf p b{color:#fff}
+@keyframes vsxLauf{from{transform:translateY(0)}to{transform:translateY(calc(-100% - var(--H)*1.7))}}
+@keyframes vsxFunk{0%,100%{opacity:1}62%{opacity:.35}64%{opacity:1}66%{opacity:.5}68%{opacity:1}}
+/* Abyssa, aufsteigend mit Blasen und Lichtstrahlen */
+.vs.vsx-tiefsee{background:linear-gradient(#0b4a6b 0,#06283f 40%,#020a14 100%)}
+.vsx-strahl{position:absolute;top:-10%;width:16%;height:90%;background:linear-gradient(#bff6ff33,transparent);transform-origin:50% 0;transform:skewX(-14deg);animation:vsxStrahl 7s ease-in-out infinite}
+@keyframes vsxStrahl{0%,100%{opacity:.25;transform:skewX(-14deg)}50%{opacity:.7;transform:skewX(-6deg)}}
+.vsx-blase{position:absolute;bottom:-30px;width:var(--g);height:var(--g);border-radius:50%;border:1.5px solid #bff6ffaa;background:radial-gradient(circle at 30% 30%,#ffffff88 0 12%,transparent 30%);animation:vsxBlase var(--dur) linear infinite}
+@keyframes vsxBlase{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}50%{transform:translate(10px,-55vh)}100%{transform:translate(-6px,-115vh);opacity:.2}}
+.vsx .vsx-steig p{font-size:clamp(1rem,2.8vh,1.2rem);margin:10px 0;opacity:0;animation:vsxSteig 1.4s cubic-bezier(.2,.8,.3,1) both}
+@keyframes vsxSteig{0%{opacity:0;transform:translateY(46px) scale(.96)}60%{opacity:1}100%{opacity:1;transform:none}}
+.vsx-arm{position:absolute;bottom:4%;left:0;width:max(110%,520px);opacity:0;animation:vsxArm 3.2s ease-in-out both;filter:drop-shadow(0 0 10px #000)}
+@keyframes vsxArm{0%{opacity:0;transform:translateX(-100%) rotate(6deg)}20%{opacity:.95}80%{opacity:.95}100%{opacity:0;transform:translateX(110vw) rotate(-4deg)}}
+/* Pixelwerk, getippter Startbildschirm mit Glitch */
+.vs.vsx-studio{background:#07040c}
+.vsx-studio .vsx-fx{background:repeating-linear-gradient(#ffffff06 0 2px,transparent 2px 4px)}
+.vsx-pixel{position:absolute;width:var(--g);height:var(--g);background:var(--akz);opacity:0;animation:vsxPixel 4.6s steps(1) infinite}
+@keyframes vsxPixel{0%,100%{opacity:0}40%{opacity:.7;transform:translateX(6px)}44%{opacity:0}70%{opacity:.4;transform:translateX(-8px)}72%{opacity:0}}
+.vsx-term{width:min(600px,100%);text-align:left;border:2px solid var(--akz);border-radius:12px;background:#0d0716;box-shadow:0 0 24px color-mix(in srgb,var(--akz) 45%,transparent);animation:vsxGlitch 3.7s steps(1) 1.5s infinite;margin-top:8px}
+.vsx-tbar{display:flex;gap:6px;align-items:center;padding:7px 10px;border-bottom:1px solid #ffffff22}
+.vsx-tbar span{width:10px;height:10px;border-radius:50%;background:#ffffff33}.vsx-tbar b{margin-left:8px;font:600 .8rem ui-monospace,Menlo,monospace;color:#ffffff99}
+.vsx-tinhalt{padding:10px 14px 12px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.vsx-tinhalt p{font-size:clamp(.86rem,2.3vh,1.02rem);line-height:1.45;margin:0 0 8px;color:#f2e9ff}
+.vsx-tinhalt p b{color:var(--akz)}
+.vsx-tinhalt i{font-style:normal;opacity:0;animation:vsxTipp .01s linear both}
+@keyframes vsxTipp{to{opacity:1}}
+.vsx-sys{color:#9be7a8!important;font-size:.9em!important;margin-bottom:4px!important}.vsx-sys.fehler{color:#ff6b7d!important}
+.vsx-cursor{display:inline-block;width:.6em;height:1.1em;background:var(--akz);vertical-align:-3px;opacity:0;animation:vsxCursor 1s steps(1) infinite}
+@keyframes vsxCursor{0%{opacity:1}50%{opacity:0}}
+@keyframes vsxGlitch{0%,100%{transform:none;filter:none}88%{transform:translate(-5px,1px) skewX(-6deg);filter:drop-shadow(4px 0 #ff2bd6) drop-shadow(-4px 0 #29e7ff)}90%{transform:translate(4px,-1px) skewX(4deg)}92%{transform:none;filter:none}}
+/* Escape Room, Taschenlampe im dunklen Raum */
+.vs.vsx-detektiv{background:#1a1712;background-image:linear-gradient(#00000055 2px,transparent 2px),linear-gradient(90deg,#00000044 2px,transparent 2px);background-size:64px 32px,128px 64px}
+.vsx .vsx-raum p{font-size:clamp(1rem,2.8vh,1.2rem);opacity:1;animation:none;margin:8px 0}
+.vsx-dunkel{position:absolute;left:-100%;top:-100%;width:300%;height:300%;z-index:3;pointer-events:none;background:radial-gradient(ellipse min(34vw,190px) min(14vh,95px) at 50% 50%,#ffd27a2e 0,#ffd27a10 40%,transparent 55%,#000000f5 100%)}
+.vsx-uhr{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:4;font:700 1.3rem ui-monospace,Menlo,monospace;color:#ff5f5f;text-shadow:0 0 10px #ff5f5f;letter-spacing:2px}
+@media (prefers-reduced-motion:reduce){.vsx-lauf{position:static}.vsx-ebene{position:static;height:auto;transform:none}.vsx-crawl{position:static;height:auto;-webkit-mask-image:none;mask-image:none}.vsx-dunkel,.vsx-fx{display:none}}
+.vsx-tiefsee .vs-zeilen{text-align:center}
+.vsx-studio .vs-gfig svg{width:clamp(44px,8vh,90px);height:clamp(40px,7.5vh,84px)}
+@media (max-height:700px){.vsx-tinhalt p{font-size:.84rem;line-height:1.38;margin-bottom:6px}.vsx-tbar{padding:5px 10px}.vsx-studio .vs-gegner{margin-top:0}}
+@media (min-width:700px) and (min-height:700px){.vsx .vsx-steig p,.vsx .vsx-raum p{font-size:1.3rem}.vsx .vs-zeilen{max-width:620px}.vsx-term{width:min(700px,100%)}.vsx-tinhalt p{font-size:1.1rem}.vsx .vs-titel{font-size:1.7rem}}
+@media (max-height:560px){.vsx .vs-titel{font-size:1.05rem;margin:2px 0}.vsx .vsx-steig p,.vsx .vsx-raum p{font-size:.88rem;margin:5px 0;line-height:1.3}.vsx-tbar{display:none}.vsx-tinhalt{padding:8px 10px}.vsx-tinhalt p{font-size:.78rem;margin-bottom:4px}.vsx .vs-gfig svg{width:44px;height:40px}.vsx .vs-gegner b{font-size:1.1rem}.vsx .vs-gegner span{font-size:.7rem}}
 </style>
 </head>
 <body>
@@ -1680,6 +1738,7 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
     { g: 'Rückmeldung und Speicher', k: 'rechenwegKnopf', l: 'Rechenweg nach richtiger Lösung auf Knopfdruck', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'begruendungAuto', l: 'Begründung nach richtigem zweitem Versuch automatisch', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'speichernNachErstem', l: 'Speichern nach dem ersten Versuch', t: 'ja', d: true },
+    { g: 'Karte', k: 'vorspannSperre', l: 'Vorspann je Mission lässt sich nicht überspringen, Weiter erscheint am Schluss (phil 2026-12-14)', t: 'ja', d: true },
     { g: 'Karte', k: 'fahrtSperre', l: 'Kamerafahrt über die Karte lässt sich nicht durch Tippen überspringen (phil 2026-12-14)', t: 'ja', d: true },
     { g: 'Lösungswort', k: 'kursflug', l: 'Kursflug beim Tresor, im ersten Durchgang und danach in jedem zweiten (aus heisst nur Worträtsel mit Leuchtkapseln, phil 2026-12-14)', t: 'ja', d: false },
     { g: 'Lösungswort', k: 'kfSekunden', l: 'Kursflug, Sekunden bis ein Tor bei der Figur ankommt (mehr heisst langsamer)', t: 'zahl', d: 10, min: 4, max: 20 },
@@ -3168,13 +3227,69 @@ html:has(#app.game-look),body:has(#app.game-look){min-height:100%;background:rad
   }
 
   // Vorspann nach der Missionswahl (V16), etwa 6 Sekunden, Zeilen erscheinen nacheinander, dann der Gegner. Überspringbar.
+  // Vorspann je Mission mit eigener Szene (V20). Gateway Lauftext ins All, Abyssa aufsteigend mit Blasen, Pixelwerk getippt mit Glitch, Escape Room im Taschenlampenlicht
+  const zw = (a, b) => a + Math.random() * (b - a);
+  function tippHtml(html, start, dt) { // Zeichen einzeln einblenden, Tags bleiben
+    let t = start, out = '';
+    for (const teil of html.split(/(<[^>]+>)/)) {
+      if (teil.startsWith('<')) { out += teil; continue; }
+      for (const c of teil) { out += c === ' ' ? ' ' : `<i style="animation-delay:${t.toFixed(2)}s">${esc(c)}</i>`; t += dt; }
+    }
+    return [out, t];
+  }
+  function vsSzene(t, th, z) {
+    if (t === 'tiefsee') {
+      const dz = 2.3, t0 = 0.9;
+      const blasen = Array.from({ length: 22 }, () => `<span class="vsx-blase" style="left:${zw(2, 98).toFixed(1)}%;--g:${zw(6, 18).toFixed(0)}px;--dur:${zw(5, 10).toFixed(1)}s;animation-delay:-${zw(0, 10).toFixed(1)}s"></span>`).join('');
+      const strahlen = [12, 34, 58, 80].map((x, i) => `<span class="vsx-strahl" style="left:${x}%;animation-delay:-${i * 1.7}s"></span>`).join('');
+      const ende = t0 + z.length * dz + 1.4;
+      const arm = `<svg class="vsx-arm" style="animation-delay:${(ende - 2.8).toFixed(2)}s" viewBox="0 0 400 120" aria-hidden="true"><path d="M0 70 C60 20 120 110 190 64 S300 20 340 52 S385 80 398 60" fill="none" stroke="#b04fb8" stroke-width="30" stroke-linecap="round"/><path d="M20 76 C70 40 120 104 190 74 S300 36 340 62" fill="none" stroke="#f3c6f0" stroke-width="9" stroke-dasharray="1 18" stroke-linecap="round"/></svg>`;
+      return { fx: strahlen + blasen + arm, inhalt: `<div class="vs-zeilen vsx-steig">${z.map((p, i) => `<p style="animation-delay:${(t0 + i * dz).toFixed(2)}s">${p}</p>`).join('')}</div>`, ende };
+    }
+    if (t === 'studio') {
+      let zeit = 0.9, zeilen = '';
+      const kopfz = [['Pixelwerk startet …', 'ok'], ['Spiel laden … FEHLER', 'fehler']];
+      for (const [k, c] of kopfz) { const [h, e] = tippHtml(k, zeit, 0.035); zeilen += `<p class="vsx-sys ${c}">› ${h}</p>`; zeit = e + 0.3; }
+      for (const p of z) { const [h, e] = tippHtml(p, zeit, 0.018); zeilen += `<p>${h}</p>`; zeit = e + 0.35; }
+      const pixel = Array.from({ length: 14 }, () => `<span class="vsx-pixel" style="left:${zw(0, 96).toFixed(1)}%;top:${zw(0, 96).toFixed(1)}%;--g:${zw(8, 26).toFixed(0)}px;animation-delay:${zw(0, 4).toFixed(1)}s"></span>`).join('');
+      return { fx: pixel, inhalt: `<div class="vsx-term"><div class="vsx-tbar"><span></span><span></span><span></span><b>pixelwerk</b></div><div class="vsx-tinhalt">${zeilen}<span class="vsx-cursor" style="animation-delay:${zeit.toFixed(2)}s"></span></div></div>`, ende: zeit + 0.3 };
+    }
+    if (t === 'detektiv') {
+      const ende = 1 + z.length * 2.3 + 0.9;
+      return { fx: '', inhalt: `<div class="vsx-uhr" aria-hidden="true">60:00</div><div class="vs-zeilen vsx-raum">${z.map(p => `<p>${p}</p>`).join('')}</div><div class="vsx-dunkel" aria-hidden="true"></div>`, ende };
+    }
+    // aurora, Gateway 2
+    const sterne = Array.from({ length: 46 }, () => `<span class="vsx-stern" style="--x:${zw(-50, 50).toFixed(1)}vw;--y:${zw(-50, 50).toFixed(1)}vh;--dur:${zw(3, 7).toFixed(1)}s;animation-delay:-${zw(0, 7).toFixed(1)}s"></span>`).join('');
+    const dur = 4 + z.length * 3;
+    return { fx: sterne, inhalt: `<div class="vsx-crawl"><div class="vsx-ebene"><div class="vsx-lauf" style="--dur:${dur.toFixed(1)}s">${z.map(p => `<p>${p}</p>`).join('')}</div></div></div>`, ende: 0.8 + dur * 0.72 };
+  }
   function renderVorspann() {
-    const th = thema(), z = th.intro.kurz || [], t0 = 0.7, dz = 1.5, dg = t0 + z.length * dz;
-    app.innerHTML = `<div class="vs ${szene()}"><button class="vs-skip" data-act="vsWeiter">Überspringen ›</button>
-      <div class="vs-bild">${illustration(ich().t)}</div><h2 class="vs-titel">${esc(th.intro.h)}</h2>
-      <div class="vs-zeilen">${z.map((p, i) => `<p style="--d:${(t0 + i * dz).toFixed(2)}s">${p}</p>`).join('')}</div>
+    const th = thema(), t = ich().t || 'aurora', z = th.intro.kurz || [];
+    const sz = vsSzene(t, th, z), dg = sz.ende;
+    app.innerHTML = `<div class="vs vsx vsx-${t} ${szene()}">${einst.vorspannSperre ? '' : '<button class="vs-skip" data-act="vsWeiter">Überspringen ›</button>'}
+      <div class="vsx-fx" aria-hidden="true">${sz.fx}</div><h2 class="vs-titel">${esc(th.intro.h)}</h2>${sz.inhalt}
       <div class="vs-gegner" style="--d:${dg.toFixed(2)}s"><div class="vs-gfig">${BOSS_SVG}</div><span>Dein Gegner</span><b>${esc(gegner())}</b></div>
-      <div class="knoepfe mitte vs-los" style="--d:${(dg + 1).toFixed(2)}s"><button class="btn prim gross" data-act="vsWeiter">Weiter</button></div></div>`;
+      <div class="knoepfe mitte vs-los" style="--d:${(dg + 0.9).toFixed(2)}s"><button class="btn prim gross" data-act="vsWeiter">Weiter</button></div></div>`;
+    if (t === 'detektiv') vsTaschenlampe();
+  }
+  function vsTaschenlampe() { // Lichtkegel liest die Zeilen von links nach rechts, dann geht das Licht an
+    const vs = app.querySelector('.vsx'), d = vs && vs.querySelector('.vsx-dunkel'), uhr = vs && vs.querySelector('.vsx-uhr');
+    if (!vs) return;
+    let sek = 3600;
+    const iv = setInterval(() => { if (!document.body.contains(uhr)) return clearInterval(iv); sek--; uhr.textContent = `${String(Math.floor(sek / 60)).padStart(2, '0')}:${String(sek % 60).padStart(2, '0')}`; }, 1000);
+    if (reduziert() || !d.animate) { d.remove(); return; }
+    requestAnimationFrame(() => {
+      const r0 = vs.getBoundingClientRect(), mx = r0.width / 2, my = r0.height / 2;
+      const pos = (el, fx) => { const r = el.getBoundingClientRect(); return [r.left - r0.left + r.width * fx - mx, r.top - r0.top + r.height / 2 - my]; };
+      const ziele = [pos(vs.querySelector('.vs-titel'), .5)];
+      vs.querySelectorAll('.vsx-raum p').forEach(p => { ziele.push(pos(p, .12)); ziele.push(pos(p, .88)); });
+      const kf = [{ transform: 'translate(-40vw,-30vh)', offset: 0 }], n = ziele.length;
+      ziele.forEach((z2, i) => kf.push({ transform: `translate(${z2[0].toFixed(0)}px,${z2[1].toFixed(0)}px)`, offset: (i + 1) / (n + 1) }));
+      kf.push({ transform: 'translate(0,0) scale(4)', offset: 1 });
+      const dauer = 1000 + vs.querySelectorAll('.vsx-raum p').length * 2300 + 700;
+      d.animate(kf, { duration: dauer, easing: 'ease-in-out', fill: 'forwards' });
+      d.animate([{ opacity: 1 }, { opacity: 1, offset: .9 }, { opacity: 0 }], { duration: dauer + 300, fill: 'forwards' });
+    });
   }
   // Briefing vor einem Level
   function renderBriefing() {
