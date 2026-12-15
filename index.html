@@ -1661,6 +1661,57 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 
 /* Negativer Bruch im Eingabefeld, Minus vor dem Bruchstrich */
 .bf-neg>.vz{font-size:1.5em;font-weight:700;margin-right:4px}
+
+/* ---------- Vier neue Missionen (Test 2026-12-15) ---------- */
+.szene.th-berg{background:radial-gradient(2px 2px at 14% 22%,#ffffffaa,transparent),radial-gradient(2.5px 2.5px at 66% 14%,#ffffff99,transparent),radial-gradient(2px 2px at 84% 58%,#ffffff88,transparent),radial-gradient(2px 2px at 36% 76%,#ffffff88,transparent),radial-gradient(120% 80% at 80% 0%,#557399 0%,#283651 55%,#141b2c 100%);border-color:#557399}
+.szene.th-berg .wegpfad .erledigt path{stroke:#9fd8ff}
+.szene.th-festival{background:radial-gradient(60% 40% at 20% 0%,#ffd34d22,transparent),radial-gradient(60% 40% at 80% 0%,#ff4fa322,transparent),radial-gradient(120% 80% at 50% 0%,#5a1f6b 0%,#2a1040 55%,#120a20 100%);border-color:#5a2a7a}
+.szene.th-festival .wegpfad .erledigt path{stroke:#ffd34d}
+.szene.th-insel{background:radial-gradient(3px 3px at 20% 30%,#ffffff44,transparent),radial-gradient(2px 2px at 70% 64%,#ffffff33,transparent),radial-gradient(120% 80% at 20% 0%,#2a7a96 0%,#143f5e 55%,#0a2136 100%);border-color:#2a6f8a}
+.szene.th-insel .wegpfad .erledigt path{stroke:#ff9a5a}
+.szene.th-sport{background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 40px),radial-gradient(120% 80% at 50% 0%,#24603f 0%,#143a29 55%,#0a2018 100%);border-color:#2b6a46}
+.szene.th-sport .wegpfad .erledigt path{stroke:#ff7a3d}
+.th-berg{--akz:#9fd8ff}.th-festival{--akz:#ffd34d}.th-insel{--akz:#ff9a5a}.th-sport{--akz:#ff9d4a}
+/* Vorspann Firnweiss */
+.vs.vsx-berg{background:linear-gradient(#5b6b86 0,#2b3550 55%,#151a2b 100%)}
+.vsx-flocke{position:absolute;left:-12px;width:var(--g);height:var(--g);border-radius:50%;background:#fff;opacity:.85;animation:vsxFlocke var(--dur) linear infinite}
+@keyframes vsxFlocke{from{transform:translate(0,0)}to{transform:translate(calc(100vw + 40px),6vh)}}
+.vsx-seil{position:absolute;left:-5%;right:-5%;top:14px;height:2px;background:#c9d2e3aa;transform:rotate(-3deg)}
+.vsx .vsx-wind p{font-size:clamp(1rem,2.8vh,1.2rem);margin:10px 0;opacity:0;animation:vsxWind 1.3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes vsxWind{0%{opacity:0;transform:translateX(-70px) skewX(-8deg);filter:blur(6px)}60%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+.vsx-gondel{position:absolute;top:6px;right:12%;width:clamp(44px,7vh,64px);z-index:1;transform-origin:50% 0;opacity:0;animation:vsxEin .8s ease-out both,vsxPendel 2.4s ease-in-out infinite}
+@keyframes vsxEin{from{opacity:0}to{opacity:1}}
+@keyframes vsxPendel{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+/* Vorspann Nachtklang */
+.vs.vsx-festival{background:radial-gradient(ellipse at 50% 110%,#3a1a5a 0,#140a24 55%,#07040c 100%)}
+.vsx-kegel{position:absolute;top:-4%;left:var(--x);width:26%;height:112%;background:linear-gradient(var(--f),transparent 85%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:50% 0;opacity:.32;animation:vsxKegel var(--dur) ease-in-out infinite alternate}
+@keyframes vsxKegel{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.vsx-eq{position:absolute;left:0;right:0;bottom:0;height:14%;display:flex;align-items:flex-end;gap:3px;padding:0 4px;opacity:.5}
+.vsx-eq span{flex:1;height:100%;background:linear-gradient(to top,#ff4fa3,#ffd34d);transform-origin:50% 100%;animation:vsxEq var(--dur) ease-in-out infinite alternate}
+@keyframes vsxEq{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+.vsx .vsx-licht p{font-size:clamp(1rem,2.8vh,1.2rem);margin:10px 0;animation:vsxLicht 1.1s ease-out both}
+@keyframes vsxLicht{0%{opacity:.06;text-shadow:none}50%{opacity:1;text-shadow:0 0 22px #ffd34d}100%{opacity:1;text-shadow:0 0 8px #ffd34d66}}
+/* Vorspann Klippnest */
+.vs.vsx-insel{background:radial-gradient(ellipse at 70% 92%,#ff9a5a55 0,transparent 45%),linear-gradient(#3d5f9a 0,#1f3a6b 50%,#0b1d38 100%)}
+.vsx-welle{position:absolute;left:0;bottom:0;width:200%;animation:vsxWelle 8s linear infinite}
+@keyframes vsxWelle{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.vsx-vogel{position:absolute;left:-40px;width:var(--g);animation:vsxVogel var(--dur) linear infinite}
+.vsx-vogel path{stroke:#cfe0ff}
+@keyframes vsxVogel{0%{transform:translate(0,0)}50%{transform:translate(55vw,-12px)}100%{transform:translate(calc(100vw + 80px),6px)}}
+.vsx .vsx-treib p{font-size:clamp(1rem,2.8vh,1.2rem);margin:10px 0;opacity:0;animation:vsxTreibR 1.5s cubic-bezier(.2,.8,.3,1) both;text-shadow:0 1px 6px #0008}
+.vsx .vsx-treib p:nth-child(even){animation-name:vsxTreibL}
+@keyframes vsxTreibR{0%{opacity:0;transform:translate(90px,8px) rotate(4deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes vsxTreibL{0%{opacity:0;transform:translate(-90px,8px) rotate(-4deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+/* Vorspann Silberbach */
+.vs.vsx-sport{background:radial-gradient(ellipse at 50% 0,#22406b 0,#0d1a30 60%,#060b16 100%)}
+.vsx-tafel{position:relative;z-index:2;width:min(600px,100%);border:3px solid #39424f;border-radius:8px;background-color:#0a0c10;background-image:radial-gradient(#ffffff12 1px,transparent 1.6px);background-size:6px 6px;padding:10px 16px;text-align:left;margin-top:8px;box-shadow:0 0 24px #ff8a0033}
+.vsx-tafel p{font-family:ui-monospace,Menlo,Consolas,monospace;color:#ffb347;text-shadow:0 0 8px #ff8a00aa;font-size:clamp(.86rem,2.3vh,1.04rem);line-height:1.45;margin:6px 0;opacity:0;animation:vsxLed 1.2s steps(12) both}
+.vsx-tafel p b{color:#fff3c4}
+@keyframes vsxLed{0%{opacity:1;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+.vsx-stopp{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:4;font:700 1.3rem ui-monospace,Menlo,monospace;color:#7ef0ff;text-shadow:0 0 10px #7ef0ff;letter-spacing:2px}
+.vsx-schatten{position:absolute;bottom:16%;left:-120px;width:90px;opacity:0;animation:vsxHusch 1.4s ease-in both}
+@keyframes vsxHusch{0%{opacity:0;transform:translateX(0)}12%{opacity:.55}88%{opacity:.55}100%{opacity:0;transform:translateX(calc(100vw + 240px))}}
+@media (prefers-reduced-motion:reduce){.vsx-flocke,.vsx-kegel,.vsx-eq,.vsx-vogel,.vsx-schatten{display:none}.vsx-welle{animation:none}.vsx-tafel p{clip-path:none}}
 </style>
 </head>
 <body>
@@ -2257,6 +2308,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Wählbare Missionen', k: 'mTiefsee', l: 'Tiefseelabor Abyssa', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mAurora', l: 'Raumstation Gateway 2', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mDetektiv', l: 'Escape Room Zahlenwerk', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'neueMissionen', l: 'Kapitel M2.1b nutzt die vier neuen Missionen statt der bisherigen (Test phil 2026-12-15)', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'mBerg', l: 'Neu, Bergstation Firnweiss', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'mFestival', l: 'Neu, Open Air Nachtklang', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'mInsel', l: 'Neu, Vogelinsel Klippnest', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'mSport', l: 'Neu, Jugendspiele Silberbach', t: 'ja', d: true },
     { g: 'Levelaufbau', k: 'anzahlGemischt', l: 'Anzahl gemischter Levels je Stufe', t: 'zahl', d: 2, min: 0, max: 4 },
     { g: 'Levelaufbau', k: 'zwischenlevel', l: 'Gemischtes Zwischenlevel nach etwa der Hälfte der geblockten Levels', t: 'ja', d: false },
     { g: 'Levelaufbau', k: 'zwischenJeTyp', l: 'Zwischenlevel, Aufgaben je bisherigem Typ', t: 'zahl', d: 2, min: 1, max: 3 },
@@ -2932,7 +2988,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   // spielAusTraining: true nimmt stattdessen die Trainingsaufgaben (Notlösung ohne Spielpool).
   let KAP = 'M2.1a';
   const KAP_CFG = {
-    'M2.1a': { name: 'Brüche', keyStand: 'm21a_stand_v1', keyTr: 'm21a_training_v1', pool: 'pool_N', training: 'training_N', bilder: 'training_bilder/' },
+    'M2.1a': { name: 'Brüche', keyStand: 'm21a_stand_v1', keyTr: 'm21a_training_v1', pool: 'pool_N', training: 'training_N', bilder: 'training_bilder/',
+      // Auftragssatz je Station für Missionen mit Kontextsatz (neue Missionen 2026-12-15)
+      auftrag: { kuerzen: 'Kürze die Brüche so weit wie möglich.', erweitern: 'Erweitere die Brüche genau wie verlangt.', bruchterm: 'Kürze und vereinfache die Bruchterme.', vergleichen: 'Finde heraus, welche Zahl grösser ist.', umrechnen: 'Rechne zwischen Bruch, Dezimalzahl und Prozent um.', dazwischen: 'Finde Brüche, die genau dazwischen liegen.', ordnen: 'Bring die Zahlen in die richtige Reihenfolge.', umfrage: 'Rechne aus, wie viele Personen was gewählt haben.', anteil: 'Bestimme jeweils den Anteil vom Ganzen.' } },
     'M2.1b': { name: 'Rechnen mit Brüchen', keyStand: 'm21b_stand_v1', keyTr: 'm21b_training_v1', training: 'M2.1b/training_M2.1b_N', bilder: 'M2.1b/bilder/', pool: 'M2.1b/pool_M2.1b_N', generisch: true,
       // Verbindung zu M2.1a (V25c). Gastkapitel fürs Üben, Repetition und Einstieg der Station b2
       gast: 'M2.1a', rep: ['kuerzen', 'erweitern', 'hauptnenner', 'gleichnamig'], einstieg: { level: 'g-b2', typen: ['hauptnenner', 'gleichnamig'] },
@@ -2951,7 +3009,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       reihenfolge: '2, 3, 4, 5, 7, 8, 9, 10, 11',
       typZiel: { b2: 2, anteil: 3, b4: 4, b5: 5, b7: 7, b8: 8, b9: 9, b10: 10, b11: 11 },
       // Lösungswort je Mission und Niveau, ein Buchstabe je Station (9, 9, 6)
-      worte: { aurora: { 1: 'RAUMFAHRT', 2: 'RAUMFAHRT', 3: 'SIGNAL' }, tiefsee: { 1: 'TAUCHBOOT', 2: 'TAUCHBOOT', 3: 'LAGUNE' }, studio: { 1: 'PIXELWELT', 2: 'PIXELWELT', 3: 'ARCADE' }, detektiv: { 1: 'GEHEIMNIS', 2: 'GEHEIMNIS', 3: 'TRESOR' } },
+      // Vier neue Missionen (Test phil 2026-12-15, Einstellung neueMissionen). slot = Platz der Station in den Missionstexten, auftrag = Auftragssatz des Kapitels
+      themen: 'neu',
+      slot: { b2: 'kuerzen', anteil: 'anteil', b4: 'erweitern', b5: 'bruchterm', b7: 'vergleichen', b8: 'umrechnen', b9: 'dazwischen', b10: 'ordnen', b11: 'umfrage' },
+      auftrag: { b2: 'Addiere und subtrahiere die Brüche.', anteil: 'Bestimme jeweils den Anteil vom Ganzen.', b4: 'Rechne die Terme mit Klammern aus.', b5: 'Multipliziere die Brüche.', b7: 'Dividiere durch den Bruch.', b8: 'Rechne Punkt vor Strich.', b9: 'Addiere und subtrahiere die Brüche mit Variablen.', b10: 'Multipliziere die Brüche mit Variablen.', b11: 'Multipliziere die Brüche mit Summen im Zähler.' },
+      worte: { berg: { 1: 'GLETSCHER', 2: 'GLETSCHER', 3: 'GONDEL' }, festival: { 1: 'MUSIKFEST', 2: 'MUSIKFEST', 3: 'LIEDER' }, insel: { 1: 'VOGELNEST', 2: 'VOGELNEST', 3: 'WELLEN' }, sport: { 1: 'ZIELLINIE', 2: 'ZIELLINIE', 3: 'SPRINT' }, aurora: { 1: 'RAUMFAHRT', 2: 'RAUMFAHRT', 3: 'SIGNAL' }, tiefsee: { 1: 'TAUCHBOOT', 2: 'TAUCHBOOT', 3: 'LAGUNE' }, studio: { 1: 'PIXELWELT', 2: 'PIXELWELT', 3: 'ARCADE' }, detektiv: { 1: 'GEHEIMNIS', 2: 'GEHEIMNIS', 3: 'TRESOR' } },
       spiele: {
         1: { anteil: { spiele: ['wisch', 'slalom', 'faenger'] }, b5: { spiele: ['weiche', 'faenger', 'slalom'] }, b8: { spiele: ['slalom', 'weiche', 'wisch'] }, b11: { spiele: ['faenger', 'wisch', 'weiche'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } },
         2: { anteil: { spiele: ['wisch', 'slalom', 'faenger'] }, b5: { spiele: ['weiche', 'faenger', 'slalom'] }, b8: { spiele: ['slalom', 'weiche', 'wisch'] }, b11: { spiele: ['faenger', 'wisch', 'weiche'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } },
@@ -3706,11 +3768,133 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     detektiv: { wort3: 'KLICK', wort2: 'AUSGANG', anteil: ['Lagerraum', 'Im Lagerraum ist alles in Teile zerlegt. Bestimme jeweils den Anteil vom Ganzen.'] }
   };
   Object.entries(NIVEAU2).forEach(([k, v]) => { if (!THEMEN[k]) return; THEMEN[k].wort2 = v.wort2; THEMEN[k].wort3 = v.wort3; THEMEN[k].module.anteil = v.anteil; });
+  // ---------- Vier neue Missionen (Test phil 2026-12-15), zuerst nur im Spiel M2.1b ----------
+  // Texte aus dem Doc «Vier neue Missionen mit Geschichte». Station = Kontextsatz der Mission (module) plus Auftragssatz des Kapitels (KAP_CFG[..].auftrag).
+  // module ist nach den Aufgabentypen von M2.1a benannt, KAP_CFG[..].slot ordnet die Stationen anderer Kapitel diesen Plätzen zu.
+  Object.assign(THEMEN, {
+    berg: {
+      name: 'Bergstation Firnweiss', kurz: 'Föhnsturm auf 3100 Metern. Die Seilbahn steht, und die Sonne geht bald unter.', titel: 'Mission Firnweiss', kontext: true,
+      intro: { kurz: ['Föhnsturm über der Bergstation <b>Firnweiss</b>. Die Seilbahn hat automatisch gestoppt.', 'Die Messpunkte auf dem Gletscher senden nur noch Unsinn. Ohne sie gibt die Steuerung die Gondel nicht frei.', 'Löse die Aufgaben, sammle die Buchstaben und bring die letzte Gondel ins Tal, bevor es dunkel wird.'], h: '3100 Meter über Meer, 16:40 Uhr', p: ['Du machst einen Schnuppertag in der Gletscherforschung. Die Bergstation <b>Firnweiss</b> misst, wie schnell das Eis schmilzt.', 'Am Nachmittag kommt der Föhn. Der Sturm drückt so stark, dass die Seilbahn automatisch stoppt.', '<b class="gross">Die letzte Gondel fährt nur, wenn alle Messpunkte wieder senden.</b>', 'Bergführerin Sina Caduff kümmert sich um die Gäste. Die Messpunkte übernimmst du. Jeder gibt dir einen Buchstaben für den Freigabecode.', '<span class="klein">Sonnenuntergang ist um 17:12 Uhr. Sina hat das schon dreimal gesagt.</span>'] },
+      avatar: 'Bergausrüstung', station: 'Messpunkt', okTitel: 'Messpunkt sendet.', sTitel: 'Gipfelfunk steht.',
+      startklar: 'Zuerst ein kurzer Testgang im Schnee. Halten deine Schuhe?', vollgas: 'Die Schuhe halten. Jetzt los zum ersten Messpunkt.',
+      inseln: ['Bergstation', 'Gletscherrand', 'Eishöhle', 'Wetterturm', 'Gipfelgrat', 'Seilbahnsteuerung'],
+      gegner: { name: 'Föhnsturm', akk: 'Föhnsturm', auftritt: 'Der Föhnsturm drückt gegen die Seilbahnsteuerung. Jede richtige Antwort nimmt ihm eine Böe.', sieg: 'Der Föhnsturm flaut ab. Über dem Gletscher wird es still.', niederlage: 'Der Föhnsturm bläst noch. Du kannst es nochmals versuchen.', band: 'Der Sturm wirbelt falsche Messwerte durch die Leitung. Tippe sie weg, bevor sie bei der Seilbahnsteuerung ankommen.' },
+      wort: 'SEILBAHN', wort2: 'GONDELN', wort3: 'STURM',
+      tresor: { fuer: 'den Freigabecode', name: 'Freigabecode', ort: 'Seilbahnsteuerung', zu: 'zur Seilbahnsteuerung', text: 'Die Seilbahnsteuerung will einen Code aus acht Buchstaben. Du hast alle. Bring sie in die richtige Reihenfolge, bevor es dunkel wird.', ok: 'Die Gondel ruckt an und schwebt ins Tal. Sina schaut auf die Uhr. «Zwei Minuten vor Sonnenuntergang. Knapp, aber sauber.»' },
+      okSpruch: ['{m} sendet wieder.', '{m} läuft. Weiter zum nächsten Messpunkt.'], nichtSpruch: ['{m} rauscht noch. Wir messen nochmals.', 'Noch nicht stabil. Mungg hat sich schon mal hingesetzt.'],
+      alles: 'Die Gondel ist unten, der Föhn hat sich verzogen. Im Messbuch der Station steht heute ein neuer Name. Mungg hat das Buch angeknabbert, aber nur am Rand.',
+      fertig: 'Die Gondel ist unten, der Föhn hat sich verzogen. Im Messbuch der Station steht heute ein neuer Name. Mungg hat das Buch angeknabbert, aber nur am Rand.',
+      mini: { zahlenstrahl: 'Wetterballon orten', detektiv: 'Falsche Werte finden', sortier: 'Schneeproben ordnen' },
+      module: {
+        kuerzen: ['Wetterturm', 'Der Wetterturm zeigt nur noch wirre Werte.'], erweitern: ['Gletscherkamera', 'Die Kamera am Gletscher sieht nur noch grobe Flecken.'],
+        bruchterm: ['Eisbohrung', 'Die Bohrung im Eis hängt an langen Formeln fest.'], vergleichen: ['Schneepegel', 'Der Schneepegel weiss nicht mehr, was viel und was wenig ist.'],
+        umrechnen: ['Funkmast', 'Der Funkmast mischt alle Schreibweisen durcheinander.'], dazwischen: ['Hangsensor', 'Der Hangsensor meldet nur noch Grenzen, nichts dazwischen.'],
+        ordnen: ['Solarfeld', 'Schnee liegt auf dem Solarfeld, die Reihenfolge der Platten stimmt nicht mehr.'], umfrage: ['Berghaus', 'Im Berghaus warten die Gäste. Der Sturm hat ihre Umfragebögen verweht.'],
+        anteil: ['Proviantlager', 'Der Proviant muss bis morgen reichen. Alles wird eingeteilt.'],
+        m1: ['Systemcheck 1', 'Alle Messpunkte senden zum ersten Mal gleichzeitig. Halten sie?'], m2: ['Systemcheck 2', 'Letzter Check. Hält er, bleibt nur noch der Föhnsturm.'],
+        z: ['Zwischencheck', 'Kurzer Check aller Messpunkte, die schon senden.'], s: ['Gipfelfunk', 'Bonusmission. Die härtesten Aufgaben, damit der Funk bis ins Tal reicht.']
+      },
+      begl: {
+        mungg: { form: 'murmeltier', farbe: '#a8743f', name: 'Mungg', art: 'Murmeltier vom Gletscherrand', wesen: 'pfeift bei jeder Gefahr, auch bei kleinen', gruss: 'Ich bin Mungg. Ich pfeife, wenn Gefahr droht. Heute pfeife ich schon den ganzen Tag. Fangen wir an.', richtig: ['Pfiff der Freude.', 'Sitzt.', 'Sauber.'] },
+        boee: { form: 'drohne', farbe: '#3fa7e0', name: 'Böe', art: 'Wetterdrohne', wesen: 'mutig, wird vom Wind herumgeschubst', gruss: 'Böe, Wetterdrohne. Ich fliege in jeden Sturm. Meistens fliege ich dann seitwärts. Los gehts.', richtig: ['Kurs gehalten.', 'Volltreffer.', 'Genau.'] },
+        sila: { form: 'kristall', farbe: '#6fc8e8', name: 'Sila', art: 'Eiskristall-KI der Station', wesen: 'ruhig, kühl, genau', gruss: 'Hier ist Sila, die Stations-KI. Ich messe seit zwölf Jahren Eis. Heute messen wir zusammen.', richtig: ['Präzise.', 'Klarer Wert.', 'Stimmt genau.'] }
+      }
+    },
+    festival: {
+      name: 'Open Air Nachtklang', kurz: 'Konzert um 21 Uhr. Ein lebendiger Kabelsalat hat die ganze Bühnentechnik verknotet.', titel: 'Mission Nachtklang', kontext: true,
+      intro: { kurz: ['Open Air <b>Nachtklang</b>, 18 Uhr. In drei Stunden spielt die Hauptband.', 'Ein <b>Kabelsalat</b> ist aus der Kabelkiste gekrochen. Er verknotet alles, was er findet.', 'Löse die Aufgaben, sammle die Buchstaben und gib um 21 Uhr das Startsignal.'], h: 'Seebühne, drei Stunden bis zum Konzert', p: ['Du bist zum ersten Mal im Helferteam vom Open Air <b>Nachtklang</b>. Eigentlich solltest du Bändel verteilen.', 'Dann geht hinter der Bühne das Licht aus. In der Kabelkiste bewegt sich etwas.', '<b class="gross">Ein Kabelsalat ist lebendig geworden. Und er mag Stecker.</b>', 'Tontechnikerin Noor Ahmadi braucht jemanden, der Zahlen versteht. Jeder Posten läuft wieder, wenn du seine Aufgaben löst. Jeder gibt dir einen Buchstaben für das Startsignal.', '<span class="klein">Die Bändel verteilt jetzt jemand anderes.</span>'] },
+      avatar: 'Crew-Outfit', station: 'Posten', okTitel: 'Posten läuft.', sTitel: 'Zugabe gespielt.',
+      startklar: 'Zuerst ein kurzer Rundgang hinter der Bühne. Passt dein Crew-Outfit?', vollgas: 'Alles sitzt. Jetzt los zum ersten Posten.',
+      inseln: ['Eingang', 'Foodcourt', 'Backstage', 'Lichtturm', 'Seebühne', 'Mischpult'],
+      gegner: { name: 'Kabelsalat', akk: 'Kabelsalat', auftritt: 'Der Kabelsalat hat sich um das Mischpult gewickelt. Jede richtige Antwort löst einen Knoten.', sieg: 'Der Kabelsalat entknotet sich und rollt sich brav in seine Kiste.', niederlage: 'Der Kabelsalat zieht die Knoten wieder fest. Du kannst es nochmals versuchen.', band: 'Der Kabelsalat schickt falsche Lösungen durch die Leitungen. Tippe sie weg, bevor sie beim Mischpult ankommen.' },
+      wort: 'FESTIVAL', wort2: 'KONZERT', wort3: 'LICHT',
+      tresor: { fuer: 'das Startsignal', name: 'Startsignal', ort: 'Mischpult', zu: 'zum Mischpult', text: 'Das Mischpult will ein Startsignal aus acht Buchstaben. Du hast alle. Bring sie in die richtige Reihenfolge, das Publikum wartet.', ok: 'Das Licht geht an, der erste Ton rollt über den See. Noor hebt den Daumen. Mehr Lob gibt es bei ihr nicht.' },
+      okSpruch: ['{m} läuft. Nächster Posten.', '{m} ist bereit für die Show.'], nichtSpruch: ['{m} brummt noch. Wir versuchen es nochmals.', 'Noch nicht sauber. Echo spielt so lange Wartemusik.'],
+      alles: 'Die Hauptband spielt, der See leuchtet, und der Kabelsalat schläft in seiner Kiste. Auf deinem Crew-Shirt steht jetzt dein Name. Mit Filzstift, aber gross.',
+      fertig: 'Die Hauptband spielt, der See leuchtet, und der Kabelsalat schläft in seiner Kiste. Auf deinem Crew-Shirt steht jetzt dein Name. Mit Filzstift, aber gross.',
+      mini: { zahlenstrahl: 'Scheinwerfer ausrichten', detektiv: 'Falsche Töne finden', sortier: 'Setliste ordnen' },
+      module: {
+        kuerzen: ['Lichtturm', 'Die Scheinwerfer im Lichtturm leuchten in alle Richtungen.'], erweitern: ['Bühnenboden', 'Die Bühnenteile passen nicht mehr ins Raster.'],
+        bruchterm: ['Tonstudio', 'An der Wand im Tonstudio hängen lange Formeln.'], vergleichen: ['Pegelanzeige', 'Die Pegelanzeige weiss nicht mehr, was laut und was leise ist.'],
+        umrechnen: ['Ticketkasse', 'Die Ticketkasse mischt alle Schreibweisen durcheinander.'], dazwischen: ['Bühnenlift', 'Der Bühnenlift hält nur noch ganz oben oder ganz unten.'],
+        ordnen: ['Setliste', 'Die Setliste ist durcheinander, das Schlusslied käme zuerst.'], umfrage: ['Infostand', 'Am Infostand liegen Umfragen vom Publikum. Der Kabelsalat hat die Zahlen verschluckt.'],
+        anteil: ['Foodcourt', 'Im Foodcourt wird alles eingeteilt, bis zur letzten Portion.'],
+        m1: ['Soundcheck 1', 'Alle Posten laufen zum ersten Mal zusammen. Klingt es?'], m2: ['Soundcheck 2', 'Letzter Soundcheck. Danach bleibt nur noch der Kabelsalat.'],
+        z: ['Zwischencheck', 'Kurzer Check aller Posten, die schon laufen.'], s: ['Zugabe', 'Bonusmission. Die härtesten Aufgaben, für alle, die eine Zugabe wollen.']
+      },
+      begl: {
+        echo: { form: 'kristall', farbe: '#c45ee0', name: 'Echo', art: 'KI im Mischpult', wesen: 'wiederholt gern das letzte Wort', gruss: 'Ich bin Echo, die KI im Mischpult. Ich höre alles. Wirklich alles. Fangen wir an. An.', richtig: ['Klingt gut.', 'Sauber, sauber.', 'Treffer.'] },
+        spot: { form: 'drohne', farbe: '#e0a526', name: 'Spot', art: 'Scheinwerfer-Drohne', wesen: 'will immer im Mittelpunkt stehen', gruss: 'Spot hier, Scheinwerfer-Drohne. Ich leuchte dir den Weg. Manchmal auch mir selbst.', richtig: ['Rampenlicht für dich.', 'Glänzend.', 'Genau so.'] },
+        kiste: { form: 'robo', farbe: '#5a6270', name: 'Kiste', art: 'Roadie-Roboter', wesen: 'stark, ruhig, redet wenig', gruss: 'Kiste. Ich trage Boxen, seit es Boxen gibt. Sag, wohin.', richtig: ['Läuft.', 'Steht.', 'Passt.'] }
+      }
+    },
+    insel: {
+      name: 'Vogelinsel Klippnest', kurz: 'Ein Müllstrudel treibt in die Bucht. Morgen früh springen dort die Jungvögel ins Wasser.', titel: 'Mission Klippnest', kontext: true,
+      intro: { kurz: ['Vogelinsel <b>Klippnest</b>, mitten im Meer. Hier brüten tausende Seevögel.', 'Ein Sturm hat einen <b>Müllstrudel</b> in die Bucht getrieben. Morgen früh lernen die Jungvögel dort schwimmen.', 'Löse die Aufgaben, sammle die Buchstaben und starte das Sammelboot, bevor die Sonne aufgeht.'], h: 'Zwölf Kilometer vor der Küste, 19 Uhr', p: ['Du verbringst eine Schnupperwoche auf der Vogelinsel <b>Klippnest</b>. Es gibt einen Leuchtturm, eine Forschungsstation und sehr viele Vögel.', 'Am Nachmittag zieht ein Sturm vorbei. Danach treibt ein Müllstrudel in der Bucht, ein Teppich aus Netzen, Flaschen und Folie.', '<b class="gross">Morgen früh springen die Jungvögel zum ersten Mal ins Wasser. Genau dort.</b>', 'Vogelwart Mateo Rossi repariert das Sammelboot. Die Station übernimmst du. Jede Station gibt dir einen Buchstaben für den Startcode.', '<span class="klein">Die Vögel wissen von all dem nichts. Laut sind sie trotzdem.</span>'] },
+      avatar: 'Wetterjacke', station: 'Station', okTitel: 'Station läuft.', sTitel: 'Die Bucht ist sauber.',
+      startklar: 'Zuerst ein kurzer Gang über die Klippe. Hält deine Wetterjacke dicht?', vollgas: 'Die Jacke hält. Jetzt los zur ersten Station.',
+      inseln: ['Anlegesteg', 'Leuchtturm', 'Vogelfelsen', 'Forschungsstation', 'Strand', 'Bootshaus'],
+      gegner: { name: 'Müllstrudel', akk: 'Müllstrudel', auftritt: 'Der Müllstrudel treibt vor dem Bootshaus. Jede richtige Antwort holt ein Stück Müll aus dem Wasser.', sieg: 'Der Müllstrudel ist eingesammelt. Die Bucht glitzert wieder.', niederlage: 'Der Müllstrudel treibt noch in der Bucht. Du kannst es nochmals versuchen.', band: 'Der Müllstrudel spült falsche Lösungen an den Strand. Tippe sie weg, bevor sie beim Bootshaus ankommen.' },
+      wort: 'SEEVOGEL', wort2: 'SEEHUND', wort3: 'WELLE',
+      tresor: { fuer: 'den Startcode', name: 'Startcode', ort: 'Bootshaus', zu: 'zum Bootshaus', text: 'Das Sammelboot startet nur mit einem Code aus acht Buchstaben. Du hast alle. Bring sie in die richtige Reihenfolge, die Nacht ist kurz.', ok: 'Der Motor springt an, das Boot fährt in die Bucht. Mateo winkt vom Steg. Lund tut so, als hätte er gesteuert.' },
+      okSpruch: ['{m} läuft wieder.', '{m} ist bereit. Weiter zur nächsten Station.'], nichtSpruch: ['{m} hakt noch. Wir versuchen es nochmals.', 'Noch nicht fertig. Gischt sammelt so lange Muscheln.'],
+      alles: 'Am Morgen springen die Jungvögel in eine saubere Bucht. Der Müll liegt sortiert im Bootshaus. Auf der Liste der Inselhelfer steht ein neuer Name. Lund hat ihn bunt angemalt.',
+      fertig: 'Am Morgen springen die Jungvögel in eine saubere Bucht. Der Müll liegt sortiert im Bootshaus. Auf der Liste der Inselhelfer steht ein neuer Name. Lund hat ihn bunt angemalt.',
+      mini: { zahlenstrahl: 'Boje setzen', detektiv: 'Falsche Zählungen finden', sortier: 'Funde sortieren' },
+      module: {
+        kuerzen: ['Leuchtturm', 'Das Licht im Leuchtturm blinkt viel zu umständlich.'], erweitern: ['Vogelzählung', 'Die Vogelzählung kennt nur grobe Schritte, die Küken fehlen.'],
+        bruchterm: ['Labor', 'Im Labor stehen lange Formeln an der Tafel.'], vergleichen: ['Gezeitenuhr', 'Die Gezeitenuhr weiss nicht mehr, ob das Wasser steigt oder fällt.'],
+        umrechnen: ['Funkstation', 'Die Funkstation empfängt alles in der falschen Schreibweise.'], dazwischen: ['Netzlager', 'Die Netze haben nur grosse Maschen. Gesucht ist, was dazwischen liegt.'],
+        ordnen: ['Fundkiste', 'In der Fundkiste liegt alles durcheinander.'], umfrage: ['Besucherzentrum', 'Im Besucherzentrum liegen Umfragen der Gäste. Der Sturm hat die Zahlen weggeweht.'],
+        anteil: ['Futterküche', 'In der Futterküche wird jede Portion eingeteilt.'],
+        m1: ['Probefahrt 1', 'Alle Stationen laufen zum ersten Mal gleichzeitig. Hält das Netz?'], m2: ['Probefahrt 2', 'Letzte Probefahrt. Danach bleibt nur noch der Müllstrudel.'],
+        z: ['Zwischencheck', 'Kurzer Check aller Stationen, die schon laufen.'], s: ['Offenes Meer', 'Bonusmission. Die härtesten Aufgaben, für den Müll weit draussen.']
+      },
+      begl: {
+        lund: { form: 'lund', farbe: '#ff6a2a', name: 'Lund', art: 'Papageitaucher', wesen: 'stolz auf seinen bunten Schnabel', gruss: 'Ich bin Lund, Papageitaucher. Bunter Schnabel, kurze Flügel, grosse Pläne. Los.', richtig: ['Bunt und richtig.', 'Treffer.', 'Stark.'] },
+        gischt: { form: 'drohne', farbe: '#1fb5a8', name: 'Gischt', art: 'Strand-Drohne', wesen: 'sammelt alles, auch Muscheln', gruss: 'Gischt, Strand-Drohne. Ich sammle Müll. Und Muscheln. Die Muscheln behalte ich.', richtig: ['Eingesammelt.', 'Sauber.', 'Genau.'] },
+        kaja: { form: 'hund', farbe: '#2b2b2b', name: 'Kaja', art: 'Stationshündin', wesen: 'kennt jeden Stein der Insel', gruss: 'Kaja, Stationshündin. Ich kenne jeden Stein hier. Die Vögel kennen mich auch. Sie mögen mich nicht.', richtig: ['Kaja wedelt.', 'Gut gemacht.', 'Pfote hoch.'] }
+      }
+    },
+    sport: {
+      name: 'Jugendspiele Silberbach', kurz: 'Morgen ist Finaltag. Heute Abend ist das Maskottchen durchgedreht.', titel: 'Mission Silberbach', kontext: true,
+      intro: { kurz: ['Morgen ist Finaltag der <b>Jugendspiele Silberbach</b>. Heute Abend sollte nur noch das Maskottchen getestet werden.', '<b>Wirbel</b>, der neue Maskottchen-Roboter, ist durchgedreht. Er rast durch die Arena und bringt alles durcheinander.', 'Löse die Aufgaben, sammle die Buchstaben und starte die Zeitmessung neu, bevor morgen das erste Rennen beginnt.'], h: 'Arena Silberbach, Vorabend des Finaltags', p: ['Du hilfst bei den <b>Jugendspielen Silberbach</b> in der Zeitmessung. Morgen sind die Finals im Laufen, Schwimmen, Klettern und Rollstuhlbasketball.', 'Heute Abend wurde das neue Maskottchen eingeschaltet, ein Roboter im Eichhörnchenkostüm. Er heisst <b>Wirbel</b>. Der Name passt leider.', '<b class="gross">Wirbel hat alle Anzeigetafeln, Startlisten und Uhren durcheinandergebracht.</b>', 'Wettkampfleiter Can Yilmaz sucht seinen Laptop. Die Anlagen übernimmst du. Jede gibt dir einen Buchstaben für den Neustartcode.', '<span class="klein">Wirbel winkt allen zu. Er meint es nett.</span>'] },
+      avatar: 'Trainingsanzug', station: 'Anlage', okTitel: 'Anlage bereit.', sTitel: 'Neuer Rekord.',
+      startklar: 'Zuerst eine kurze Aufwärmrunde. Sitzt dein Trainingsanzug?', vollgas: 'Warm genug. Jetzt los zur ersten Anlage.',
+      inseln: ['Eingang', 'Sprintbahn', 'Schwimmhalle', 'Kletterwand', 'Sporthalle', 'Zielturm'],
+      gegner: { name: 'Wirbel', akk: 'Wirbel', auftritt: 'Wirbel tanzt vor dem Zielturm und lässt niemanden vorbei. Jede richtige Antwort bringt ihn einen Schritt zur Ruhe.', sieg: 'Wirbel bleibt stehen, verbeugt sich und schaltet in den Schlafmodus.', niederlage: 'Wirbel dreht noch eine Runde. Du kannst es nochmals versuchen.', band: 'Wirbel streut falsche Lösungen auf die Bahn. Tippe sie weg, bevor sie beim Zielturm ankommen.' },
+      wort: 'MEDAILLE', wort2: 'REKORDE', wort3: 'FINAL',
+      tresor: { fuer: 'den Neustartcode', name: 'Neustartcode', ort: 'Zielturm', zu: 'zum Zielturm', text: 'Der Zielturm will einen Code aus acht Buchstaben. Du hast alle. Bring sie in die richtige Reihenfolge, bevor das erste Rennen beginnt.', ok: 'Alle Uhren springen auf null. Can findet seinen Laptop, unter Wirbel. Wirbel schlägt zur Entschuldigung ein Rad.' },
+      okSpruch: ['{m} ist bereit.', '{m} läuft. Nächste Anlage.'], nichtSpruch: ['{m} spinnt noch. Wir versuchen es nochmals.', 'Noch nicht bereit. Kilo macht so lange Dehnübungen.'],
+      alles: 'Der Finaltag läuft ohne Pannen. Wirbel verteilt brav Wasser an der Ziellinie. Bei der Siegerehrung ruft Can das Helferteam auf die Bühne. Du stehst ganz vorne.',
+      fertig: 'Der Finaltag läuft ohne Pannen. Wirbel verteilt brav Wasser an der Ziellinie. Bei der Siegerehrung ruft Can das Helferteam auf die Bühne. Du stehst ganz vorne.',
+      mini: { zahlenstrahl: 'Weitsprung messen', detektiv: 'Falsche Zeiten finden', sortier: 'Ranglisten ordnen' },
+      module: {
+        kuerzen: ['Sprintbahn', 'Auf der Sprintbahn zeigen die Uhren wirre Zeiten.'], erweitern: ['Kletterwand', 'Die Griffe an der Kletterwand sitzen im falschen Raster.'],
+        bruchterm: ['Taktikraum', 'An der Taktiktafel stehen lange Formeln.'], vergleichen: ['Weitsprung', 'Die Messung im Weitsprung weiss nicht mehr, was weiter ist.'],
+        umrechnen: ['Kiosk', 'Am Kiosk stehen alle Preise in verschiedenen Schreibweisen.'], dazwischen: ['Hochsprung', 'Die Latte im Hochsprung springt nur noch ganz hoch oder ganz tief.'],
+        ordnen: ['Startlisten', 'Wirbel hat die Startlisten gemischt.'], umfrage: ['Tribüne', 'Auf der Tribüne wurden Umfragen gemacht. Wirbel hat die Zahlen weggewischt.'],
+        anteil: ['Verpflegung', 'In der Verpflegung wird alles eingeteilt, bis zum letzten Riegel.'],
+        m1: ['Generalprobe 1', 'Alle Anlagen laufen zum ersten Mal zusammen. Halten die Uhren?'], m2: ['Generalprobe 2', 'Letzte Probe. Danach steht nur noch Wirbel vor dem Zielturm.'],
+        z: ['Zwischencheck', 'Kurzer Check aller Anlagen, die schon bereit sind.'], s: ['Rekordversuch', 'Bonusmission. Die härtesten Aufgaben, für einen neuen Rekord.']
+      },
+      begl: {
+        zack: { form: 'drohne', farbe: '#ff7a3d', name: 'Zack', art: 'Zielfoto-Drohne', wesen: 'schnell, ungeduldig', gruss: 'Zack, Zielfoto-Drohne. Ich sehe jede Hundertstelsekunde. Warten kann ich schlecht. Los.', richtig: ['Zielfoto sagt ja.', 'Blitzsauber.', 'Zack, richtig.'] },
+        kilo: { form: 'robo', farbe: '#2bb673', name: 'Kilo', art: 'Trainingsroboter', wesen: 'motiviert alles, auch Tische', gruss: 'Kilo, Trainingsroboter. Ich motiviere alles, was sich bewegt. Und manches, was sich nicht bewegt.', richtig: ['Starke Leistung.', 'Weiter so.', 'Das sitzt.'] },
+        funke: { form: 'kristall', farbe: '#ffb020', name: 'Funke', art: 'KI der Anzeigetafel', wesen: 'zeigt Gefühle in Grossbuchstaben', gruss: 'HALLO. Ich bin Funke, die KI der Anzeigetafel. Ich schreibe immer gross. Ich FREUE mich.', richtig: ['SUPER.', 'RICHTIG.', 'Rekordverdächtig.'] }
+      }
+    }
+  });
   const THEMA_REIHE = ['studio', 'tiefsee', 'aurora', 'detektiv'];
-  const THEMA_KEY = { studio: 'mStudio', tiefsee: 'mTiefsee', aurora: 'mAurora', detektiv: 'mDetektiv' };
-  function aktiveThemen() { const a = THEMA_REIHE.filter(t => einst[THEMA_KEY[t]]); return a.length ? a : ['studio']; }
+  const THEMA_REIHE_NEU = ['berg', 'festival', 'insel', 'sport'];
+  const THEMA_KEY = { studio: 'mStudio', tiefsee: 'mTiefsee', aurora: 'mAurora', detektiv: 'mDetektiv', berg: 'mBerg', festival: 'mFestival', insel: 'mInsel', sport: 'mSport' };
+  // Kapitel mit themen 'neu' nutzen die vier neuen Missionen, solange die Einstellung neueMissionen an ist
+  const themenReihe = () => KAPC().themen === 'neu' && einst.neueMissionen ? THEMA_REIHE_NEU : THEMA_REIHE;
+  function aktiveThemen() { const r = themenReihe(), a = r.filter(t => einst[THEMA_KEY[t]]); return a.length ? a : [r[0]]; }
   function themaPruefen() {
     if (!stand.ich) return; const a = aktiveThemen();
+    // Mission aus der anderen Reihe (z. B. alter Spielstand M2.1b), dann Mission neu wählen lassen, mit Vorspann und Einführung
+    if (stand.ich.t && !themenReihe().includes(stand.ich.t)) { stand.ich.t = undefined; stand.ich.b = undefined; return; }
     if (stand.ich.t && !a.includes(stand.ich.t)) { stand.ich.t = a[0]; stand.ich.b = Object.keys(THEMEN[a[0]].begl)[0]; }
   }
   const ALLE_BEGL = {}; Object.values(THEMEN).forEach(t => Object.assign(ALLE_BEGL, t.begl));
@@ -3719,7 +3903,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   // Lösungswort je Niveau, Niveau II hat sieben Stationen (sieben Buchstaben), Niveau III fünf Stationen (fünf Buchstaben)
   const wortVon = () => ((KAPC().worte || {})[ich().t] || {})[niv()] || (niv() === 2 && thema().wort2) || (niv() === 3 && thema().wort3) || thema().wort;
   const tresorText = () => thema().tresor.text.replace('acht Buchstaben', (ZAHLWORT[wortVon().length] || wortVon().length) + ' Buchstaben');
-  const missionVon = l => { const m = thema().module[l.typ || l.id]; return m ? { m: m[0], t: m[1] } : { m: l.name, t: '' }; };
+  // Neue Missionen (kontext) haben je Station einen Kontextsatz, der Auftragssatz kommt aus dem Kapitel
+  const missionVon = l => { const th = thema(), k = l.typ || l.id, m = th.module[th.kontext ? ((KAPC().slot || {})[k] || k) : k]; if (!m) return { m: l.name, t: '' }; const auf = th.kontext ? (KAPC().auftrag || {})[k] : ''; return { m: m[0], t: auf ? m[1] + ' ' + auf : m[1] }; };
   const begl = () => thema().begl[ich().b] || Object.values(thema().begl)[0];
   const SPRUCH = {
     zweiter: ['Korrigiert. Genau so arbeiten Profis.', 'Zweiter Anlauf, sitzt.'],
@@ -3757,6 +3942,13 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <circle cx="39" cy="45" r="5" fill="#20283a"/><circle cx="61" cy="45" r="5" fill="#20283a"/><circle cx="40.5" cy="43.5" r="1.6" fill="#fff"/><circle cx="62.5" cy="43.5" r="1.6" fill="#fff"/>
       <ellipse cx="50" cy="58" rx="6" ry="4.5" fill="#20283a"/><path d="M44 66 Q50 71 56 66" stroke="#20283a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
       <path d="M30 76 L50 82 L70 76 L70 84 L50 90 L30 84 Z" fill="#c0392b"/><circle cx="50" cy="86" r="3.5" fill="#ffd34d"/>`;
+    else if (b.form === 'murmeltier') inner = `<ellipse cx="50" cy="66" rx="26" ry="27" fill="${f}"/><ellipse cx="50" cy="72" rx="15" ry="17" fill="#e8d3b0"/>
+      <circle cx="32" cy="32" r="6.5" fill="${f}"/><circle cx="68" cy="32" r="6.5" fill="${f}"/><circle cx="32" cy="32" r="3.2" fill="#6b4529"/><circle cx="68" cy="32" r="3.2" fill="#6b4529"/><ellipse cx="50" cy="44" rx="21" ry="18" fill="${f}"/>
+      <circle cx="42" cy="41" r="4.2" fill="#20283a"/><circle cx="58" cy="41" r="4.2" fill="#20283a"/><circle cx="43.3" cy="39.6" r="1.4" fill="#fff"/><circle cx="59.3" cy="39.6" r="1.4" fill="#fff"/><ellipse cx="50" cy="51" rx="9" ry="6.5" fill="#e8d3b0"/><ellipse cx="50" cy="48.5" rx="3.2" ry="2.3" fill="#20283a"/>
+      <rect x="47" y="54" width="6" height="5" rx="1" fill="#fff" stroke="#c9b28a" stroke-width=".8"/><path d="M38 64 Q42 71 47 67 M62 64 Q58 71 53 67" stroke="#6b4529" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="91" rx="7" ry="4" fill="#6b4529"/><ellipse cx="62" cy="91" rx="7" ry="4" fill="#6b4529"/>`;
+    else if (b.form === 'lund') inner = `<path d="M38 90 l-7 5 h14 Z M58 90 l-7 5 h14 Z" fill="#ff7a2a"/><ellipse cx="50" cy="64" rx="24" ry="28" fill="#20283a"/><ellipse cx="53" cy="70" rx="14" ry="19" fill="#f3f1ea"/><path d="M28 56 Q20 72 33 84" stroke="#0f1420" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="47" cy="36" r="19" fill="#20283a"/><ellipse cx="45" cy="38" rx="13" ry="12" fill="#f3f1ea"/><circle cx="43" cy="36" r="3.8" fill="#20283a"/><circle cx="44.2" cy="34.8" r="1.3" fill="#fff"/><path d="M38 32 l-5 -3" stroke="#e24b4b" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M55 30 Q76 34 72 46 Q63 49 55 44 Z" fill="${f}"/><path d="M55 30 Q62 28 64 35 L55 38 Z" fill="#3b6fd8"/><path d="M58 41 Q64 43 69 43" stroke="#ffd34d" stroke-width="2" fill="none"/>`;
     else inner = `<line x1="24" y1="30" x2="38" y2="38" stroke="#5b6475" stroke-width="3"/><line x1="76" y1="30" x2="62" y2="38" stroke="#5b6475" stroke-width="3"/>
       <ellipse cx="22" cy="28" rx="12" ry="3" fill="#9aa3b5"/><ellipse cx="78" cy="28" rx="12" ry="3" fill="#9aa3b5"/>
       <circle cx="50" cy="56" r="27" fill="${f}"/><path d="M27 60 A23 23 0 0 0 73 60 Z" fill="#000" opacity=".12"/>
@@ -3770,6 +3962,23 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   const szene = () => 'szene th-' + (ich().t || 'aurora');
 
   function illustration(t) {
+    // Vier neue Missionen (2026-12-15), eigene einfache Bilder
+    if (t === 'berg') return `<svg class="station" viewBox="0 0 320 150" aria-hidden="true"><path d="M0 150 L66 62 L104 100 L168 28 L236 108 L278 76 L320 116 V150 Z" fill="#3b4a66"/><path d="M148 52 L168 28 L190 54 L180 50 L170 58 L160 50 Z" fill="#eef4ff"/><path d="M52 80 L66 62 L80 80 L72 76 L66 82 L60 76 Z" fill="#eef4ff"/>
+      <path d="M0 130 Q160 114 320 130 V150 H0 Z" fill="#dfe9f7"/><rect x="20" y="104" width="44" height="26" rx="3" fill="#7a5236"/><path d="M14 106 L42 88 L70 106 Z" fill="#c0392b"/><rect x="30" y="112" width="10" height="9" fill="#ffd166"/>
+      <line x1="42" y1="94" x2="316" y2="44" stroke="#1d2433" stroke-width="2"/><g transform="translate(206 64) rotate(-10)"><line x1="0" y1="-4" x2="0" y2="8" stroke="#1d2433" stroke-width="2"/><rect x="-17" y="8" width="34" height="25" rx="5" fill="#e8572a"/><rect x="-13" y="12" width="11" height="9" rx="2" fill="#bfe6ff"/><rect x="2" y="12" width="11" height="9" rx="2" fill="#bfe6ff"/></g>
+      <g stroke="#ffffffaa" stroke-width="2.5" stroke-linecap="round"><path d="M96 34 h34"/><path d="M230 26 h46"/><path d="M250 92 h40"/><path d="M80 120 h30"/></g><g fill="#fff"><circle cx="120" cy="60" r="2"/><circle cx="290" cy="64" r="2.5"/><circle cx="24" cy="44" r="2"/><circle cx="150" cy="96" r="2"/></g></svg>`;
+    if (t === 'festival') return `<svg class="station" viewBox="0 0 320 150" aria-hidden="true"><path d="M60 40 L100 130 L20 130 Z" fill="#ffd34d" opacity=".18"/><path d="M260 40 L300 130 L220 130 Z" fill="#ff4fa3" opacity=".2"/><path d="M160 34 L196 120 L124 120 Z" fill="#7ef0ff" opacity=".16"/>
+      <rect x="60" y="30" width="200" height="8" fill="#3a3f6b"/><rect x="60" y="30" width="8" height="92" fill="#3a3f6b"/><rect x="252" y="30" width="8" height="92" fill="#3a3f6b"/><g fill="#ffd34d"><circle cx="100" cy="40" r="5"/><circle cx="160" cy="40" r="5"/><circle cx="220" cy="40" r="5"/></g>
+      <rect x="50" y="104" width="220" height="18" fill="#2a1d4a"/><g fill="#ff4fa3"><rect x="120" y="76" width="7" height="28"/><rect x="132" y="66" width="7" height="38"/><rect x="144" y="84" width="7" height="20"/><rect x="156" y="60" width="7" height="44"/><rect x="168" y="72" width="7" height="32"/><rect x="180" y="80" width="7" height="24"/><rect x="192" y="68" width="7" height="36"/></g>
+      <g fill="#120a20"><circle cx="30" cy="140" r="12"/><circle cx="62" cy="138" r="11"/><circle cx="96" cy="142" r="12"/><circle cx="132" cy="138" r="11"/><circle cx="168" cy="141" r="12"/><circle cx="204" cy="138" r="11"/><circle cx="240" cy="142" r="12"/><circle cx="276" cy="139" r="11"/><circle cx="308" cy="141" r="12"/></g><path d="M226 128 l6 -18 M232 110 l8 4" stroke="#120a20" stroke-width="5" stroke-linecap="round"/></svg>`;
+    if (t === 'insel') return `<svg class="station" viewBox="0 0 320 150" aria-hidden="true"><circle cx="260" cy="40" r="18" fill="#ffb37a" opacity=".85"/><path d="M0 120 Q40 60 90 70 Q120 40 150 72 L170 120 Z" fill="#4a5a4f"/><path d="M60 74 l4 -4 M80 68 l4 -4 M110 56 l4 -4" stroke="#f3f1ea" stroke-width="3" stroke-linecap="round"/>
+      <rect x="196" y="58" width="16" height="62" fill="#f3f1ea"/><rect x="196" y="72" width="16" height="9" fill="#e24b4b"/><rect x="196" y="94" width="16" height="9" fill="#e24b4b"/><rect x="192" y="50" width="24" height="10" rx="2" fill="#20283a"/><path d="M216 54 L300 34 L300 70 Z" fill="#ffd166" opacity=".3"/>
+      <path d="M0 118 Q20 112 40 118 T80 118 T120 118 T160 118 T200 118 T240 118 T280 118 T320 118 V150 H0 Z" fill="#2a6fb0"/><path d="M220 128 q12 -6 24 0 q12 -6 24 0 q8 4 0 8 q-24 4 -48 0 q-8 -4 0 -8 Z" fill="#6b7a6e"/><rect x="230" y="126" width="9" height="4" rx="2" fill="#6fd0ff"/><circle cx="256" cy="129" r="2.5" fill="#e24b4b"/>
+      <g stroke="#20283a" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M40 30 q6 -6 12 0 q6 -6 12 0"/><path d="M120 22 q5 -5 10 0 q5 -5 10 0"/><path d="M160 40 q4 -4 8 0 q4 -4 8 0"/></g></svg>`;
+    if (t === 'sport') return `<svg class="station" viewBox="0 0 320 150" aria-hidden="true"><ellipse cx="160" cy="128" rx="170" ry="36" fill="#c0563a"/><ellipse cx="160" cy="128" rx="130" ry="22" fill="#2f8a4a"/><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"><ellipse cx="160" cy="128" rx="160" ry="32"/><ellipse cx="160" cy="128" rx="148" ry="28"/><ellipse cx="160" cy="128" rx="138" ry="25"/></g>
+      <rect x="92" y="14" width="136" height="64" rx="6" fill="#0a0c10" stroke="#39424f" stroke-width="4"/><text x="160" y="42" font-size="18" fill="#ffb347" font-family="monospace" font-weight="700" text-anchor="middle">--:--.--</text><text x="160" y="64" font-size="11" fill="#7ef0ff" font-family="monospace" text-anchor="middle">FINALTAG</text><rect x="156" y="78" width="8" height="22" fill="#39424f"/>
+      <g transform="translate(262 92)"><path d="M14 20 Q36 16 34 -6 Q30 -24 18 -18 Q26 -6 20 6 Z" fill="#c8742e"/><circle r="16" fill="#e0913f"/><path d="M-12 -10 L-14 -22 L-4 -14 Z M12 -10 L14 -22 L4 -14 Z" fill="#e0913f"/><rect x="-10" y="-6" width="20" height="10" rx="4" fill="#1d2433"/><circle cx="-4" cy="-1" r="2" fill="#7ef0ff"/><circle cx="4" cy="-1" r="2" fill="#7ef0ff"/></g>
+      <g fill="#ffd34d"><circle cx="40" cy="30" r="3"/><circle cx="280" cy="24" r="2.5"/><circle cx="60" cy="60" r="2"/></g></svg>`;
     if (t === 'tiefsee') return `<svg class="station" viewBox="0 0 320 150" aria-hidden="true"><g fill="#7fe3ff" opacity=".35"><circle cx="40" cy="30" r="4"/><circle cx="52" cy="14" r="2.5"/><circle cx="280" cy="40" r="3.5"/><circle cx="270" cy="20" r="2"/></g>
       <path d="M0 132 Q80 118 160 128 T320 124 V150 H0 Z" fill="#0b2c3f"/><g transform="translate(160 100)"><path d="M-70 26 A70 52 0 0 1 70 26 Z" fill="#cfe7f2" opacity=".9"/><path d="M-56 26 A56 40 0 0 1 56 26 Z" fill="#14506b"/>
       <rect x="-40" y="-2" width="14" height="14" rx="7" fill="#ffd166"/><rect x="-6" y="-12" width="14" height="14" rx="7" fill="#ffd166"/><rect x="28" y="-2" width="14" height="14" rx="7" fill="#ffd166"/><rect x="-3" y="-56" width="6" height="18" fill="#9aa3b5"/><circle cy="-60" r="5" fill="#ff6b4a"/></g>
@@ -3905,6 +4114,30 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     return [out, t];
   }
   function vsSzene(t, th, z) {
+    // Vier neue Missionen (2026-12-15). Firnweiss Schnee und Böen, Nachtklang Scheinwerfer und Equalizer, Klippnest Flaschenpost über Wellen, Silberbach Anzeigetafel mit Stoppuhr
+    if (t === 'berg') {
+      const dz = 2.3, t0 = 0.9, ende = t0 + z.length * dz + 1.2;
+      const flocken = Array.from({ length: 44 }, () => `<span class="vsx-flocke" style="top:${zw(-5, 100).toFixed(1)}%;--g:${zw(2, 6).toFixed(1)}px;--dur:${zw(1.4, 3.6).toFixed(1)}s;animation-delay:-${zw(0, 4).toFixed(1)}s"></span>`).join('');
+      const gondel = `<svg class="vsx-gondel" style="animation-delay:${(ende - 1.6).toFixed(2)}s,${(ende - 1.6).toFixed(2)}s" viewBox="0 0 120 90" aria-hidden="true"><line x1="60" y1="0" x2="60" y2="30" stroke="#c9d2e3" stroke-width="3"/><rect x="34" y="30" width="52" height="42" rx="8" fill="#e8572a" stroke="#1d2433" stroke-width="3"/><rect x="40" y="37" width="17" height="15" rx="3" fill="#bfe6ff"/><rect x="63" y="37" width="17" height="15" rx="3" fill="#bfe6ff"/></svg>`;
+      return { fx: `<div class="vsx-seil"></div>` + flocken, inhalt: gondel + `<div class="vs-zeilen vsx-wind">${z.map((p, i) => `<p style="animation-delay:${(t0 + i * dz).toFixed(2)}s">${p}</p>`).join('')}</div>`, ende };
+    }
+    if (t === 'festival') {
+      const dz = 2.3, t0 = 0.9, ende = t0 + z.length * dz + 1.1;
+      const kegel = [8, 30, 52, 74].map((x, i) => `<span class="vsx-kegel" style="--x:${x}%;--dur:${(3.2 + i * 0.7).toFixed(1)}s;--f:${['#fff3b0', '#ff9be0', '#9ff3ff', '#fff3b0'][i]};animation-delay:-${(i * 1.3).toFixed(1)}s"></span>`).join('');
+      const eq = '<div class="vsx-eq">' + Array.from({ length: 24 }, () => `<span style="--dur:${zw(0.35, 0.9).toFixed(2)}s;animation-delay:-${zw(0, 1).toFixed(2)}s"></span>`).join('') + '</div>';
+      return { fx: kegel + eq, inhalt: `<div class="vs-zeilen vsx-licht">${z.map((p, i) => `<p style="animation-delay:${(t0 + i * dz).toFixed(2)}s">${p}</p>`).join('')}</div>`, ende };
+    }
+    if (t === 'insel') {
+      const dz = 2.3, t0 = 0.9, ende = t0 + z.length * dz + 1.2;
+      const welle = (c, h, d, o) => `<svg class="vsx-welle" style="height:${h};animation-duration:${d}s;opacity:${o}" viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 20 Q50 4 100 20 T200 20 T300 20 T400 20 T500 20 T600 20 T700 20 T800 20 V40 H0 Z" fill="${c}"/></svg>`;
+      const voegel = Array.from({ length: 6 }, (x, i) => `<svg class="vsx-vogel" style="top:${zw(6, 40).toFixed(0)}%;--g:${zw(18, 34).toFixed(0)}px;--dur:${zw(7, 12).toFixed(1)}s;animation-delay:-${(i * 2.1).toFixed(1)}s" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 8 Q6 1 12 7 Q18 1 23 8" stroke="#10203a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`).join('');
+      return { fx: voegel + welle('#2a6fb0', '16%', 9, .9) + welle('#1b4f86', '10%', 6, 1), inhalt: `<div class="vs-zeilen vsx-treib">${z.map((p, i) => `<p style="animation-delay:${(t0 + i * dz).toFixed(2)}s">${p}</p>`).join('')}</div>`, ende };
+    }
+    if (t === 'sport') {
+      const dz = 2.3, t0 = 1, ende = t0 + z.length * dz + 1;
+      const schatten = [t0 + 0.8, t0 + dz * 2 + 0.6].map(d => `<svg class="vsx-schatten" style="animation-delay:${d.toFixed(2)}s" viewBox="0 0 120 110" aria-hidden="true"><path d="M76 92 Q114 88 110 50 Q106 16 82 22 Q98 40 88 60 Q82 72 70 76 Z M30 40 L27 18 L44 32 Z M76 40 L79 18 L62 32 Z" fill="#000"/><circle cx="53" cy="62" r="30" fill="#000"/></svg>`).join('');
+      return { fx: schatten, inhalt: `<div class="vsx-stopp" aria-hidden="true">00:00.00</div><div class="vsx-tafel">${z.map((p, i) => `<p style="animation-delay:${(t0 + i * dz).toFixed(2)}s">${p}</p>`).join('')}</div>`, ende };
+    }
     if (t === 'tiefsee') {
       const dz = 2.3, t0 = 0.9;
       const blasen = Array.from({ length: 22 }, () => `<span class="vsx-blase" style="left:${zw(2, 98).toFixed(1)}%;--g:${zw(6, 18).toFixed(0)}px;--dur:${zw(5, 10).toFixed(1)}s;animation-delay:-${zw(0, 10).toFixed(1)}s"></span>`).join('');
@@ -3943,8 +4176,13 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <div class="vs-gegner" style="--d:${dg.toFixed(2)}s"><div class="vs-gfig">${bossSvg()}</div><span>Dein Gegner</span><b>${esc(gegner())}</b></div>
       <div class="knoepfe mitte vs-los" style="--d:${(dg + 0.9).toFixed(2)}s"><button class="btn prim gross" data-act="vsWeiter">Weiter</button></div></div>`;
     if (t === 'detektiv') vsTaschenlampe();
+    if (t === 'sport') vsStoppuhr();
     // ab dem zweiten Mal (phil 2026-12-14): läuft normal ab, Tippen irgendwo oder Knopf überspringt
     const vsK = app.querySelector('.vs-skip'); if (vsK) app.querySelector('.vsx').addEventListener('click', ev => { if (!ev.target.closest('button')) vsK.click(); });
+  }
+  function vsStoppuhr() { // Silberbach, Stoppuhr springt wild hin und her
+    const uhr = app.querySelector('.vsx-stopp'); if (!uhr || reduziert()) return;
+    const iv = setInterval(() => { if (!document.body.contains(uhr)) return clearInterval(iv); const s = Math.floor(Math.random() * 60), h = Math.floor(Math.random() * 100), m = Math.floor(Math.random() * 3); uhr.textContent = `0${m}:${String(s).padStart(2, '0')}.${String(h).padStart(2, '0')}`; }, 140);
   }
   function vsTaschenlampe() { // Lichtkegel liest die Zeilen von links nach rechts, dann geht das Licht an
     const vs = app.querySelector('.vsx'), d = vs && vs.querySelector('.vsx-dunkel'), uhr = vs && vs.querySelector('.vsx-uhr');
@@ -4106,7 +4344,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       // Worträtsel mit Leuchtkapseln (phil 2026-12-14). Kapseln in der richtigen Reihenfolge antippen, die Figur holt sie ins Wort.
       const lage = kapselLage(perm.length), naechst = w[tr.gewaehlt.length];
       const tippI = tr.fehlFolge >= 2 ? perm.find(i => !tr.gewaehlt.includes(i) && w[i] === naechst) : -1;
-      h += `<h2>${esc(th.tresor.name)}</h2>${sprechblase(tr.msg || `Du hast alle Buchstaben. Tippe die Kapseln in der richtigen Reihenfolge an, dann ist ${th.tresor.fuer} geknackt.`, 52)}
+      h += `<h2>${esc(th.tresor.name)}</h2>${sprechblase(tr.msg || `Du hast alle Buchstaben. Tippe die Kapseln in der richtigen Reihenfolge an, dann ist ${th.tresor.fuer.replace(/^den /, 'der ')} geknackt.`, 52)}
         <div class="wortreihe eingabe kap-wort">${[...w].map((c, k) => `<span class="wb ${tr.gewaehlt[k] !== undefined ? 'ja' : 'leer'}">${tr.gewaehlt[k] !== undefined ? w[tr.gewaehlt[k]] : ''}</span>`).join('')}</div>
         <div class="bw-feld kap-feld" id="kap-feld" role="group" aria-label="Buchstaben-Kapseln, tippe sie in der richtigen Reihenfolge an">
         ${perm.map((i, k) => tr.gewaehlt.includes(i) ? '' : `<button class="kapsel${i === tippI ? ' tipp' : ''}" data-kap="${i}" style="left:${lage[k][0]}%;top:${lage[k][1]}%;--d:${(k * 0.37 % 2).toFixed(2)}s">${w[i]}</button>`).join('')}
@@ -4272,6 +4510,12 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     studio: { boss: 'Boss', wisch: 'Pixel-Klinge', turm: 'Pixelturm', slalom: 'Level-Slalom', weiche: 'Datenweiche', faenger: 'Pixel-Drop', blasen: 'Pixelblasen', landung: 'Sprite-Landung' },
     detektiv: { boss: 'Boss', wisch: 'Spuren-Klinge', turm: 'Kistenturm', slalom: 'Gang-Slalom', weiche: 'Weichenrätsel', faenger: 'Falltür', blasen: 'Blasenschloss', landung: 'Pendellandung' }
   };
+  Object.assign(MINI_NAMEN, {
+    berg: { boss: 'Boss', wisch: 'Schnee-Klinge', turm: 'Steinmann', slalom: 'Ski-Slalom', weiche: 'Seilbahn-Weiche', faenger: 'Flockenfang', blasen: 'Schneebälle', landung: 'Ballonlandung' },
+    festival: { boss: 'Boss', wisch: 'Takt-Klinge', turm: 'Boxenturm', slalom: 'Bühnen-Slalom', weiche: 'Kabel-Weiche', faenger: 'Konfetti-Fang', blasen: 'Seifenblasen', landung: 'Spot-Landung' },
+    insel: { boss: 'Boss', wisch: 'Wellen-Klinge', turm: 'Steinturm', slalom: 'Bojen-Slalom', weiche: 'Hafen-Weiche', faenger: 'Muschelfang', blasen: 'Gischtblasen', landung: 'Möwenlandung' },
+    sport: { boss: 'Boss', wisch: 'Sprint-Klinge', turm: 'Podestturm', slalom: 'Hürden-Slalom', weiche: 'Bahn-Weiche', faenger: 'Ballfang', blasen: 'Jubelblasen', landung: 'Weitsprung' }
+  });
   const artName = art => art === 'detektiv' ? 'Förderband' : (MINI_NAMEN[ich().t || 'aurora'] || MINI_NAMEN.aurora)[art] || thema().mini[art] || art;
   const miniName = typ => artName(miniTyp()[typ]);
   const poolItems = typ => pool.items.filter(i => i.typ === typ && !i.level.includes('schluss'));
@@ -4965,6 +5209,24 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     studio: `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="38" ry="5" fill="#0005"/><g fill="#29e7ff" opacity="0.75"><rect x="40" y="12" width="8" height="8"/><rect x="48" y="12" width="8" height="8"/><rect x="56" y="12" width="8" height="8"/><rect x="64" y="12" width="8" height="8"/><rect x="24" y="20" width="8" height="8"/><rect x="32" y="20" width="8" height="8"/><rect x="40" y="20" width="8" height="8"/><rect x="48" y="20" width="8" height="8"/><rect x="56" y="20" width="8" height="8"/><rect x="64" y="20" width="8" height="8"/><rect x="72" y="20" width="8" height="8"/><rect x="80" y="20" width="8" height="8"/><rect x="16" y="28" width="8" height="8"/><rect x="24" y="28" width="8" height="8"/><rect x="32" y="28" width="8" height="8"/><rect x="40" y="28" width="8" height="8"/><rect x="48" y="28" width="8" height="8"/><rect x="56" y="28" width="8" height="8"/><rect x="64" y="28" width="8" height="8"/><rect x="72" y="28" width="8" height="8"/><rect x="80" y="28" width="8" height="8"/><rect x="88" y="28" width="8" height="8"/><rect x="8" y="36" width="8" height="8"/><rect x="16" y="36" width="8" height="8"/><rect x="24" y="36" width="8" height="8"/><rect x="32" y="36" width="8" height="8"/><rect x="40" y="36" width="8" height="8"/><rect x="48" y="36" width="8" height="8"/><rect x="56" y="36" width="8" height="8"/><rect x="64" y="36" width="8" height="8"/><rect x="72" y="36" width="8" height="8"/><rect x="80" y="36" width="8" height="8"/><rect x="88" y="36" width="8" height="8"/><rect x="96" y="36" width="8" height="8"/><rect x="8" y="44" width="8" height="8"/><rect x="16" y="44" width="8" height="8"/><rect x="24" y="44" width="8" height="8"/><rect x="32" y="44" width="8" height="8"/><rect x="40" y="44" width="8" height="8"/><rect x="48" y="44" width="8" height="8"/><rect x="56" y="44" width="8" height="8"/><rect x="64" y="44" width="8" height="8"/><rect x="72" y="44" width="8" height="8"/><rect x="80" y="44" width="8" height="8"/><rect x="88" y="44" width="8" height="8"/><rect x="96" y="44" width="8" height="8"/><rect x="8" y="52" width="8" height="8"/><rect x="16" y="52" width="8" height="8"/><rect x="24" y="52" width="8" height="8"/><rect x="32" y="52" width="8" height="8"/><rect x="40" y="52" width="8" height="8"/><rect x="48" y="52" width="8" height="8"/><rect x="56" y="52" width="8" height="8"/><rect x="64" y="52" width="8" height="8"/><rect x="72" y="52" width="8" height="8"/><rect x="80" y="52" width="8" height="8"/><rect x="88" y="52" width="8" height="8"/><rect x="96" y="52" width="8" height="8"/><rect x="8" y="60" width="8" height="8"/><rect x="16" y="60" width="8" height="8"/><rect x="24" y="60" width="8" height="8"/><rect x="32" y="60" width="8" height="8"/><rect x="40" y="60" width="8" height="8"/><rect x="48" y="60" width="8" height="8"/><rect x="56" y="60" width="8" height="8"/><rect x="64" y="60" width="8" height="8"/><rect x="72" y="60" width="8" height="8"/><rect x="80" y="60" width="8" height="8"/><rect x="88" y="60" width="8" height="8"/><rect x="96" y="60" width="8" height="8"/><rect x="16" y="68" width="8" height="8"/><rect x="24" y="68" width="8" height="8"/><rect x="32" y="68" width="8" height="8"/><rect x="40" y="68" width="8" height="8"/><rect x="48" y="68" width="8" height="8"/><rect x="56" y="68" width="8" height="8"/><rect x="64" y="68" width="8" height="8"/><rect x="72" y="68" width="8" height="8"/><rect x="80" y="68" width="8" height="8"/><rect x="88" y="68" width="8" height="8"/><rect x="16" y="76" width="8" height="8"/><rect x="24" y="76" width="8" height="8"/><rect x="40" y="76" width="8" height="8"/><rect x="48" y="76" width="8" height="8"/><rect x="56" y="76" width="8" height="8"/><rect x="64" y="76" width="8" height="8"/><rect x="80" y="76" width="8" height="8"/><rect x="88" y="76" width="8" height="8"/><rect x="16" y="84" width="8" height="8"/><rect x="48" y="84" width="8" height="8"/><rect x="56" y="84" width="8" height="8"/><rect x="88" y="84" width="8" height="8"/></g><g fill="#ffd54a" opacity="0.6"><rect x="48" y="12" width="8" height="8"/><rect x="56" y="12" width="8" height="8"/><rect x="64" y="12" width="8" height="8"/><rect x="72" y="12" width="8" height="8"/><rect x="32" y="20" width="8" height="8"/><rect x="40" y="20" width="8" height="8"/><rect x="48" y="20" width="8" height="8"/><rect x="56" y="20" width="8" height="8"/><rect x="64" y="20" width="8" height="8"/><rect x="72" y="20" width="8" height="8"/><rect x="80" y="20" width="8" height="8"/><rect x="88" y="20" width="8" height="8"/><rect x="24" y="28" width="8" height="8"/><rect x="32" y="28" width="8" height="8"/><rect x="40" y="28" width="8" height="8"/><rect x="48" y="28" width="8" height="8"/><rect x="56" y="28" width="8" height="8"/><rect x="64" y="28" width="8" height="8"/><rect x="72" y="28" width="8" height="8"/><rect x="80" y="28" width="8" height="8"/><rect x="88" y="28" width="8" height="8"/><rect x="96" y="28" width="8" height="8"/><rect x="16" y="36" width="8" height="8"/><rect x="24" y="36" width="8" height="8"/><rect x="32" y="36" width="8" height="8"/><rect x="40" y="36" width="8" height="8"/><rect x="48" y="36" width="8" height="8"/><rect x="56" y="36" width="8" height="8"/><rect x="64" y="36" width="8" height="8"/><rect x="72" y="36" width="8" height="8"/><rect x="80" y="36" width="8" height="8"/><rect x="88" y="36" width="8" height="8"/><rect x="96" y="36" width="8" height="8"/><rect x="104" y="36" width="8" height="8"/><rect x="16" y="44" width="8" height="8"/><rect x="24" y="44" width="8" height="8"/><rect x="32" y="44" width="8" height="8"/><rect x="40" y="44" width="8" height="8"/><rect x="48" y="44" width="8" height="8"/><rect x="56" y="44" width="8" height="8"/><rect x="64" y="44" width="8" height="8"/><rect x="72" y="44" width="8" height="8"/><rect x="80" y="44" width="8" height="8"/><rect x="88" y="44" width="8" height="8"/><rect x="96" y="44" width="8" height="8"/><rect x="104" y="44" width="8" height="8"/><rect x="16" y="52" width="8" height="8"/><rect x="24" y="52" width="8" height="8"/><rect x="32" y="52" width="8" height="8"/><rect x="40" y="52" width="8" height="8"/><rect x="48" y="52" width="8" height="8"/><rect x="56" y="52" width="8" height="8"/><rect x="64" y="52" width="8" height="8"/><rect x="72" y="52" width="8" height="8"/><rect x="80" y="52" width="8" height="8"/><rect x="88" y="52" width="8" height="8"/><rect x="96" y="52" width="8" height="8"/><rect x="104" y="52" width="8" height="8"/><rect x="16" y="60" width="8" height="8"/><rect x="24" y="60" width="8" height="8"/><rect x="32" y="60" width="8" height="8"/><rect x="40" y="60" width="8" height="8"/><rect x="48" y="60" width="8" height="8"/><rect x="56" y="60" width="8" height="8"/><rect x="64" y="60" width="8" height="8"/><rect x="72" y="60" width="8" height="8"/><rect x="80" y="60" width="8" height="8"/><rect x="88" y="60" width="8" height="8"/><rect x="96" y="60" width="8" height="8"/><rect x="104" y="60" width="8" height="8"/><rect x="24" y="68" width="8" height="8"/><rect x="32" y="68" width="8" height="8"/><rect x="40" y="68" width="8" height="8"/><rect x="48" y="68" width="8" height="8"/><rect x="56" y="68" width="8" height="8"/><rect x="64" y="68" width="8" height="8"/><rect x="72" y="68" width="8" height="8"/><rect x="80" y="68" width="8" height="8"/><rect x="88" y="68" width="8" height="8"/><rect x="96" y="68" width="8" height="8"/><rect x="24" y="76" width="8" height="8"/><rect x="32" y="76" width="8" height="8"/><rect x="48" y="76" width="8" height="8"/><rect x="56" y="76" width="8" height="8"/><rect x="64" y="76" width="8" height="8"/><rect x="72" y="76" width="8" height="8"/><rect x="88" y="76" width="8" height="8"/><rect x="96" y="76" width="8" height="8"/><rect x="24" y="84" width="8" height="8"/><rect x="56" y="84" width="8" height="8"/><rect x="64" y="84" width="8" height="8"/><rect x="96" y="84" width="8" height="8"/></g><g fill="#ff4fa3" opacity="1"><rect x="44" y="12" width="8" height="8"/><rect x="52" y="12" width="8" height="8"/><rect x="60" y="12" width="8" height="8"/><rect x="68" y="12" width="8" height="8"/><rect x="28" y="20" width="8" height="8"/><rect x="36" y="20" width="8" height="8"/><rect x="44" y="20" width="8" height="8"/><rect x="52" y="20" width="8" height="8"/><rect x="60" y="20" width="8" height="8"/><rect x="68" y="20" width="8" height="8"/><rect x="76" y="20" width="8" height="8"/><rect x="84" y="20" width="8" height="8"/><rect x="20" y="28" width="8" height="8"/><rect x="28" y="28" width="8" height="8"/><rect x="36" y="28" width="8" height="8"/><rect x="44" y="28" width="8" height="8"/><rect x="52" y="28" width="8" height="8"/><rect x="60" y="28" width="8" height="8"/><rect x="68" y="28" width="8" height="8"/><rect x="76" y="28" width="8" height="8"/><rect x="84" y="28" width="8" height="8"/><rect x="92" y="28" width="8" height="8"/><rect x="12" y="36" width="8" height="8"/><rect x="20" y="36" width="8" height="8"/><rect x="28" y="36" width="8" height="8"/><rect x="36" y="36" width="8" height="8"/><rect x="44" y="36" width="8" height="8"/><rect x="52" y="36" width="8" height="8"/><rect x="60" y="36" width="8" height="8"/><rect x="68" y="36" width="8" height="8"/><rect x="76" y="36" width="8" height="8"/><rect x="84" y="36" width="8" height="8"/><rect x="92" y="36" width="8" height="8"/><rect x="100" y="36" width="8" height="8"/><rect x="12" y="44" width="8" height="8"/><rect x="20" y="44" width="8" height="8"/><rect x="28" y="44" width="8" height="8"/><rect x="36" y="44" width="8" height="8"/><rect x="44" y="44" width="8" height="8"/><rect x="52" y="44" width="8" height="8"/><rect x="60" y="44" width="8" height="8"/><rect x="68" y="44" width="8" height="8"/><rect x="76" y="44" width="8" height="8"/><rect x="84" y="44" width="8" height="8"/><rect x="92" y="44" width="8" height="8"/><rect x="100" y="44" width="8" height="8"/><rect x="12" y="52" width="8" height="8"/><rect x="20" y="52" width="8" height="8"/><rect x="28" y="52" width="8" height="8"/><rect x="36" y="52" width="8" height="8"/><rect x="44" y="52" width="8" height="8"/><rect x="52" y="52" width="8" height="8"/><rect x="60" y="52" width="8" height="8"/><rect x="68" y="52" width="8" height="8"/><rect x="76" y="52" width="8" height="8"/><rect x="84" y="52" width="8" height="8"/><rect x="92" y="52" width="8" height="8"/><rect x="100" y="52" width="8" height="8"/><rect x="12" y="60" width="8" height="8"/><rect x="20" y="60" width="8" height="8"/><rect x="28" y="60" width="8" height="8"/><rect x="36" y="60" width="8" height="8"/><rect x="44" y="60" width="8" height="8"/><rect x="52" y="60" width="8" height="8"/><rect x="60" y="60" width="8" height="8"/><rect x="68" y="60" width="8" height="8"/><rect x="76" y="60" width="8" height="8"/><rect x="84" y="60" width="8" height="8"/><rect x="92" y="60" width="8" height="8"/><rect x="100" y="60" width="8" height="8"/><rect x="20" y="68" width="8" height="8"/><rect x="28" y="68" width="8" height="8"/><rect x="36" y="68" width="8" height="8"/><rect x="44" y="68" width="8" height="8"/><rect x="52" y="68" width="8" height="8"/><rect x="60" y="68" width="8" height="8"/><rect x="68" y="68" width="8" height="8"/><rect x="76" y="68" width="8" height="8"/><rect x="84" y="68" width="8" height="8"/><rect x="92" y="68" width="8" height="8"/><rect x="20" y="76" width="8" height="8"/><rect x="28" y="76" width="8" height="8"/><rect x="44" y="76" width="8" height="8"/><rect x="52" y="76" width="8" height="8"/><rect x="60" y="76" width="8" height="8"/><rect x="68" y="76" width="8" height="8"/><rect x="84" y="76" width="8" height="8"/><rect x="92" y="76" width="8" height="8"/><rect x="20" y="84" width="8" height="8"/><rect x="52" y="84" width="8" height="8"/><rect x="60" y="84" width="8" height="8"/><rect x="92" y="84" width="8" height="8"/></g><rect x="28" y="36" width="16" height="16" fill="#fff"/><rect x="34" y="42" width="8" height="8" fill="#1b1030"/><rect x="70" y="32" width="16" height="16" fill="#fff"/><rect x="74" y="38" width="8" height="8" fill="#1b1030"/><rect x="26" y="30" width="20" height="4" fill="#1b1030"/><rect x="68" y="26" width="20" height="4" fill="#1b1030"/><path d="M36 64h8v-4h8v4h8v-4h8v4h8v6H36z" fill="#1b1030"/><rect x="100" y="20" width="6" height="6" fill="#29e7ff"/><rect x="8" y="70" width="6" height="6" fill="#ff4fa3"/><rect x="104" y="60" width="4" height="4" fill="#ffd54a"/><rect x="0" y="46" width="120" height="3" fill="#07040c" opacity=".5"/></svg>`,
     detektiv: `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="38" ry="5" fill="#0005"/><g stroke="#20262b" stroke-width="3" stroke-linejoin="round"><path d="M22 40 L18 14 L42 28Z M98 40 L102 14 L78 28Z" fill="#8f9aa3"/><path d="M24 34 L22 20 L36 29Z M96 34 L98 20 L84 29Z" fill="#3a4148" stroke-width="0"/><path d="M60 22 Q102 22 104 60 Q104 96 60 98 Q16 96 16 60 Q18 22 60 22Z" fill="#b7c0c7"/><path d="M16 54 Q24 40 44 46 Q60 54 76 46 Q96 40 104 54 Q100 70 82 68 Q60 60 38 68 Q20 70 16 54Z" fill="#2a3036"/><path d="M60 64 Q82 66 84 82 Q80 96 60 96 Q40 96 36 82 Q38 66 60 64Z" fill="#eef1f3"/><path d="M28 30 Q60 0 92 30 Q60 22 28 30Z" fill="#1fb58f"/><path d="M24 32 Q60 20 96 32" fill="none" stroke-width="5"/></g><circle cx="60" cy="8" r="6" fill="#1fb58f" stroke="#20262b" stroke-width="3"/><circle cx="44" cy="56" r="7.5" fill="#fff"/><circle cx="76" cy="56" r="7.5" fill="#fff"/><circle cx="46" cy="57" r="3.8" fill="#14181c"/><circle cx="78" cy="57" r="3.8" fill="#14181c"/><path d="M34 47l16 4M86 47l-16 4" stroke="#eef1f3" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="74" rx="6" ry="4" fill="#20262b"/><path d="M48 84 Q60 92 74 82" fill="none" stroke="#20262b" stroke-width="3" stroke-linecap="round"/><path d="M70 84l3 4 3-5" fill="#fff" stroke="#20262b" stroke-width="1.5"/></svg>`
   };
+  // Gegnerfiguren der vier neuen Missionen (2026-12-15). Föhnsturm Wolke, Kabelsalat Kabelknäuel, Müllstrudel Teppich aus Netzen, Wirbel Roboter im Eichhörnchenkostüm
+  Object.assign(GEGNER_SVG, {
+    berg: `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="38" ry="5" fill="#0005"/><path d="M22 72 Q6 72 8 57 Q10 42 27 44 Q29 23 52 23 Q66 12 81 25 Q102 23 103 44 Q116 48 112 62 Q109 73 96 72 Z" fill="#8b97ad" stroke="#3a4458" stroke-width="3" stroke-linejoin="round"/><path d="M30 44 Q50 34 72 42" stroke="#c9d2e3" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="46" cy="55" rx="8" ry="7" fill="#fff"/><ellipse cx="74" cy="55" rx="8" ry="7" fill="#fff"/><circle cx="47" cy="57" r="3.4" fill="#1d2433"/><circle cx="73" cy="57" r="3.4" fill="#1d2433"/><path d="M36 45 L53 50 M84 45 L67 50" stroke="#3a4458" stroke-width="3.4" stroke-linecap="round"/><path d="M50 68 Q60 62 70 68" stroke="#3a4458" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g stroke="#dfe9f7" stroke-width="3" fill="none" stroke-linecap="round"><path d="M14 82 q14 -7 28 0"/><path d="M54 90 q16 -7 32 0"/><path d="M86 80 q10 -5 20 0"/></g><g fill="#fff"><circle cx="30" cy="95" r="2.5"/><circle cx="98" cy="93" r="2"/><circle cx="62" cy="99" r="2"/><circle cx="10" cy="32" r="2"/><circle cx="110" cy="28" r="2.5"/></g></svg>`,
+    festival: `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="38" ry="5" fill="#0005"/><circle cx="58" cy="58" r="34" fill="#2a2140"/><g fill="none" stroke-width="5.5" stroke-linecap="round"><path d="M28 50 Q58 18 90 52 Q72 92 40 78 Q24 64 44 42" stroke="#ff4f6d"/><path d="M32 72 Q62 98 88 66 Q96 40 68 28" stroke="#3fb6ff"/><path d="M40 32 Q80 38 84 82" stroke="#ffd34d"/><path d="M26 62 Q52 54 92 62" stroke="#47d7ac"/></g>
+      <rect x="37" y="45" width="16" height="13" rx="3" fill="#eef1f6" stroke="#1d2433" stroke-width="2.5"/><rect x="63" y="45" width="16" height="13" rx="3" fill="#eef1f6" stroke="#1d2433" stroke-width="2.5"/><circle cx="45" cy="52" r="3.2" fill="#1d2433"/><circle cx="71" cy="52" r="3.2" fill="#1d2433"/><path d="M48 68 Q58 75 68 68" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M88 74 Q104 80 104 92" stroke="#ff4f6d" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="98" y="90" width="12" height="9" rx="2" fill="#9aa3b5"/><path d="M112 88 l6 -5 M113 95 l7 1" stroke="#ffd34d" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M28 76 Q14 84 14 96" stroke="#3fb6ff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="8" y="94" width="12" height="9" rx="2" fill="#9aa3b5"/><path d="M6 92 l-4 -6 M6 100 l-6 2" stroke="#ffd34d" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+    insel: `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="40" ry="5" fill="#0005"/><path d="M10 88 Q16 58 38 62 Q50 44 70 54 Q92 44 106 64 Q118 76 108 92 Q60 102 10 88 Z" fill="#5f7a6e" stroke="#2c3b35" stroke-width="3" stroke-linejoin="round"/>
+      <g stroke="#b9d4c5" stroke-width="1.6" opacity=".75"><path d="M20 72 L102 90 M28 62 L98 72 M38 92 L70 54 M60 94 L92 56"/></g><rect x="20" y="72" width="20" height="8" rx="3" fill="#6fd0ff" transform="rotate(-20 30 76)"/><rect x="86" y="74" width="17" height="7" rx="3" fill="#9be7a8" transform="rotate(16 94 77)"/><path d="M30 92 q4 -6 8 0" stroke="#f3f1ea" stroke-width="3" fill="none"/>
+      <circle cx="49" cy="67" r="8.5" fill="#e24b4b" stroke="#2c3b35" stroke-width="2.5"/><circle cx="73" cy="67" r="8.5" fill="#2f7de1" stroke="#2c3b35" stroke-width="2.5"/><circle cx="50" cy="68" r="3.4" fill="#fff"/><circle cx="72" cy="68" r="3.4" fill="#fff"/><circle cx="50.5" cy="68.5" r="1.6" fill="#1d2433"/><circle cx="72.5" cy="68.5" r="1.6" fill="#1d2433"/>
+      <path d="M53 82 Q61 78 69 82" stroke="#2c3b35" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 98 q9 -6 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" stroke="#5fa8ff" stroke-width="3" fill="none"/></svg>`,
+    sport: `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="56" cy="104" rx="38" ry="5" fill="#0005"/><path d="M76 92 Q114 88 110 50 Q106 16 82 22 Q98 40 88 60 Q82 72 70 76 Z" fill="#c8742e" stroke="#5a3214" stroke-width="3" stroke-linejoin="round"/><path d="M90 40 q8 6 6 18 M98 34 q6 10 2 22" stroke="#e8a764" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M30 40 L27 18 L44 32 Z M76 40 L79 18 L62 32 Z" fill="#e0913f" stroke="#5a3214" stroke-width="3" stroke-linejoin="round"/><circle cx="53" cy="62" r="30" fill="#e0913f" stroke="#5a3214" stroke-width="3"/><ellipse cx="53" cy="74" rx="16" ry="13" fill="#f6d9b0"/>
+      <rect x="34" y="44" width="38" height="20" rx="8" fill="#1d2433"/><g stroke="#7ef0ff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M44 54 m-5 0 a5 5 0 1 1 5 5 a3 3 0 1 1 -3 -3"/><path d="M62 54 m-5 0 a5 5 0 1 1 5 5 a3 3 0 1 1 -3 -3"/></g>
+      <path d="M25 60 L10 42" stroke="#5a3214" stroke-width="5" stroke-linecap="round"/><circle cx="9" cy="40" r="5.5" fill="#e0913f" stroke="#5a3214" stroke-width="2.5"/><path d="M80 66 L94 52" stroke="#5a3214" stroke-width="5" stroke-linecap="round"/><path d="M53 32 v-10" stroke="#5a3214" stroke-width="3"/><circle cx="53" cy="19" r="4" fill="#ff4f6d"/></svg>`
+  });
   const bossSvg = (t = ich().t) => (einst.gegnerJeMission && GEGNER_SVG[t]) || BOSS_SVG;
   function bossHtml(g) {
     const x = g.x, r = g.runden[g.runde % g.runden.length], aus = x.phase === 'treffer' || x.phase === 'fehl';
