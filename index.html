@@ -6507,7 +6507,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function renderTrAufgabe() {
     const a = ui.trA, item = a.item, x = a.drill ? trDrill(a.n, a.drill) : trStufe(a.n, a.b, a.s);
-    let html = `<div class="tr-band"><header class="kopf"><h1 id="titel">${kapChip()}${a.ein ? 'Einstieg' : a.mix ? (trMix.rep ? 'Repetition' : 'Alles gemischt') : a.drill ? 'Fehler üben' : 'Training'}</h1>${trVonSpiel ? '<button class="pause-k tr-zs" data-act="trZumSpiel">‹ Zum Spiel</button>' : ''}<button class="pause-k" data-act="${a.mix ? 'trStart' : 'trAus'}">✕ Beenden</button></header>`;
+    let html = `<div class="tr-band"><header class="kopf"><h1 id="titel">${kapChip()}${a.ein ? 'Einstieg' : a.mix ? (trMix.rep ? 'Repetition' : 'Alles gemischt') : a.drill ? 'Fehler üben' : 'Training'}</h1>${trVonSpiel ? '<button class="pause-k tr-zs" data-act="trZumSpiel">‹ Zum Spiel</button>' : ''}<button class="pause-k" data-act="${a.mix ? 'trStart' : 'trAus'}">${gast && gast.ausSpiel ? '‹ Zum Spiel' : '✕ Beenden'}</button></header>`;
     // Handy, eine schmale Zeile statt Kasten (phil 2026-12-14)
     const miniDots = a.ein ? einDots() : a.mix ? trMix.liste.map((_, i) => `<span class="dot ${trMix.erg[i] ? (trMix.erg[i].ok ? 'ok' : 'no') : ''}"></span>`).join('') : trDots(x.f, einst.trKritAus);
     html += `<div class="tr-mini"><button class="tr-x" data-act="${a.mix ? 'trStart' : 'trAus'}" aria-label="Beenden">✕</button>${trVonSpiel ? '<button class="tr-x tr-xs" data-act="trZumSpiel" aria-label="Zum Spiel">‹ Spiel</button>' : ''}<span class="tr-mt">${kapChip()}<span class="tr-mi">${trIcon(a.b, 18)}</span><b>${esc(a.drill ? 'Fehler üben' : a.ein ? 'Einstieg' : (TR_KURZ[a.b] || TR_ZIELE[a.b] || ''))}</b><small>${a.ein ? `${Math.min(gast.ein.i + 1, einst.einstiegMax)}/${einst.einstiegMax}` : a.mix ? `${Math.min(trMix.i + 1, trMix.liste.length)}/${trMix.liste.length}` : TR_STUFE_NAME[a.s]}</small></span><span class="dots" aria-hidden="true">${miniDots}</span></div>`;
@@ -6581,7 +6581,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const next = st.slice(st.indexOf(a.s) + 1).find(s => !trStufe(a.n, a.b, s).g) || st.find(s => !trStufe(a.n, a.b, s).g);
     app.innerHTML = kwKopf(kapChip() + 'Training', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">${alle ? '🏆' : '⭐'}</div>
       <h2>${alle ? 'Neues Abzeichen!' : `+1 Stern, «${TR_STUFE_NAME[a.s]}» geschafft!`}</h2>${alle ? `<div class="tr-neuab">${trIcon(a.b, 54)}</div>` : ''}<p class="kw-intro">${esc(TR_ZIELE[a.b] || '')}, Niveau ${ROEM[a.n]}</p>
-      <div class="tr-knoepfe">${next ? `<button class="btn prim gross" data-trs="${next}">Weiter mit «${TR_STUFE_NAME[next]}»</button>` : ''}<button class="btn" data-trs="${a.s}">Diese Stufe weiter üben</button>${gast ? `<button class="btn" data-act="trAus">‹ Zurück zu ${esc(gast.von)}</button>` : '<button class="btn" data-act="trZur">Andere Schwierigkeit</button><button class="btn" data-act="trStart">Anderes Thema</button>'}${trVonSpiel ? '<button class="btn" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}</div></main>`;
+      <div class="tr-knoepfe">${next ? `<button class="btn prim gross" data-trs="${next}">Weiter mit «${TR_STUFE_NAME[next]}»</button>` : ''}<button class="btn" data-trs="${a.s}">Diese Stufe weiter üben</button>${gast ? `<button class="btn ${gast.ausSpiel ? 'prim' : ''}" data-act="trAus">${gast.ausSpiel ? '‹ Zurück zum Spiel' : '‹ Zurück zu ' + esc(gast.von)}</button>` : '<button class="btn" data-act="trZur">Andere Schwierigkeit</button><button class="btn" data-act="trStart">Anderes Thema</button>'}${trVonSpiel ? '<button class="btn" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}</div></main>`;
   }
 
   // ---------- Spiel und Training verbunden (V24, phil 2026-12-14) ----------
@@ -6784,8 +6784,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   // 1) Üben im Gastkapitel
   function gastThema(b, ausSpiel, r) {
     const n = trNiv() || niv();
-    const zur = ausSpiel ? (['ende', 'trEmpf'].includes(view) ? { view, ui } : { view: 'home', ui: {} }) : { view: 'trStart', ui: {} };
-    gastBetreten('thema', zur, n); gast.r = r;
+    const zur = ausSpiel ? { view: 'home', ui: {} } : { view: 'trStart', ui: {} }; // aus dem Spiel immer direkt zurück auf die Karte (phil 2026-12-15)
+    gastBetreten('thema', zur, n); gast.r = r; gast.ausSpiel = !!ausSpiel;
     trB = b; const s = trOffeneStufe(n, b) || trStufenVon(n, b)[0];
     trStarte(s);
   }
