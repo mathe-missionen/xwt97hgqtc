@@ -1654,6 +1654,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 /* Niveau im Profil (V25d) */
 .kw-nivw{display:flex;gap:8px;flex-wrap:wrap}.kw-nivw .btn{flex:1 1 0;min-width:90px}
 .warn-t{color:#b3261e}
+
+/* LP-Version, Knopf Zum Schluss */
+.lp-skip{position:fixed;left:8px;bottom:8px;z-index:60;font-size:12px;padding:4px 8px;border-radius:8px;border:1px dashed #c48a00;background:#fff8e0;color:#6b3f0f;opacity:.75}
+.lp-skip:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -5609,7 +5613,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (!ui.gesperrt) html += `<div class="aktion"><button class="btn prim gross" data-act="pruefen">Prüfen</button></div>${tastatur(item)}`;
     else html += `<div class="aktion"><button class="btn prim gross" data-act="weiter">Weiter</button></div>`;
     html += '</main>';
-    const y = window.scrollY; app.innerHTML = html; window.scrollTo(0, y);
+    const y = window.scrollY; app.innerHTML = html; window.scrollTo(0, y); lpSkip();
   }
 
   function angabe(item) {
@@ -5767,8 +5771,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     renderAufgabe();
     fbZeigen();
   }
-  function weiter() {
-    if (L.naechsteAufgabe(pool, stand, einst)) { speichere(); return starteAnsicht(); }
+  function weiter(lpEnde) {
+    if (!lpEnde && L.naechsteAufgabe(pool, stand, einst)) { speichere(); return starteAnsicht(); }
     const vorher = st(); const stufeV = L.stufeAbgeschlossen(vorher, einst); const schlussV = (vorher.levels.s || {}).status === 'bestanden';
     const stufeMedV = !!vorher.abzeichen.stufe, schlussMedV = !!vorher.abzeichen.schluss;
     const lidV = vorher.lauf && vorher.lauf.levelId; const warBest = !!lidV && (vorher.levels[lidV] || {}).status === 'bestanden';
@@ -6050,6 +6054,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       case 'weiterLauf': { const a = st().lauf.aktuell; if (!a || a.fertig) return weiter(); return starteAnsicht(); }
       case 'aufw': view = 'aufwIntro'; return render();
       case 'aufwStart': if (L.starteAufwaermen(pool, stand, einst)) { speichere(); return starteAnsicht(); } view = 'home'; return render();
+      case 'lpSchluss': return lpSchluss();
       case 'pruefen': return view === 'trAufgabe' ? trPruefen() : pruefen();
       case 'weiter': return view === 'trAufgabe' ? trWeiter() : weiter();
       case 'weg': ui.zeigeWeg = true; return renderAufgabe();
@@ -6166,13 +6171,15 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   document.addEventListener('keydown', ev => {
     if (view === 'mini' && ui.mg && ui.mg.bw && ui.mg.bw.phase === 'lauf' && /^Arrow/.test(ev.key)) { ev.preventDefault(); const g = ui.mg, k = ev.key; if (g.art === 'landung') return bwLandSchritt(k === 'ArrowLeft' ? -0.04 : k === 'ArrowRight' ? 0.04 : 0); const vor = g.achse === 'y' ? k === 'ArrowLeft' : k === 'ArrowUp', nach = g.achse === 'y' ? k === 'ArrowRight' : k === 'ArrowDown'; return bwSteuern(g.bw.spur + (vor ? -1 : nach ? 1 : 0)); }
     if (view === 'tresor' && ui.kf && ui.kf.phase === 'flug' && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) { ev.preventDefault(); return kfSteuern(ui.kf.spur + (ev.key === 'ArrowUp' ? -1 : 1)); }
-    if (view !== 'aufgabe' || ui.gesperrt || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'INPUT' || ev.metaKey || ev.ctrlKey) return;
+    // Laptop-Tastatur in Spiel, Training und Einstieg zusätzlich zur Bildschirmtastatur (phil 2026-12-15). Enter prüft, nach dem Prüfen geht Enter weiter
+    const trA = view === 'trAufgabe';
+    if ((view !== 'aufgabe' && !trA) || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'INPUT' || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     const k = ev.key;
-    if (k === 'Enter') { ev.preventDefault(); return pruefen(); }
-    if (!ui.eingabe || !ui.eingabe.fokus) return;
+    if (k === 'Enter') { ev.preventDefault(); if (ev.repeat) return; if (ui.gesperrt) { const w = $('[data-act="weiter"]'); if (w) w.click(); return; } return trA ? trPruefen() : pruefen(); }
+    if (ui.gesperrt || !ui.eingabe || !ui.eingabe.fokus) return;
     if (k === 'Backspace') { ev.preventDefault(); return taste('BS'); }
     if (k === 'Tab' || k === 'ArrowDown' || k === 'ArrowRight') { ev.preventDefault(); return taste('NEXT'); }
-    if (k === '/') { ev.preventDefault(); return taste('NEXT'); }
+    if (k === '/') { ev.preventDefault(); return taste(document.querySelector('.tastatur [data-key="/"]') ? '/' : 'NEXT'); } // beim Anteil mit Bruchtaste wird / getippt, sonst nächstes Feld
     if (/^[0-9a-z.,%+()*^-]$/.test(k)) { ev.preventDefault(); return taste(k); }
     if (k === '…') { ev.preventDefault(); return taste('…'); }
   });
@@ -6523,7 +6530,21 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     else html += `<div class="aktion tr-fest"><button class="btn prim gross" data-act="weiter">Weiter</button></div>`;
     if (ui.zoom) html += `<button type="button" class="tr-zov" data-zoomzu="1" aria-label="Bild schliessen">${trBild(ui.zoom, 'Abbildung vergrössert')}<span class="tr-zx">✕ Schliessen</span></button>`;
     html += '</main>';
-    const y = window.scrollY; app.innerHTML = html; window.scrollTo(0, y);
+    const y = window.scrollY; app.innerHTML = html; window.scrollTo(0, y); lpSkip();
+  }
+  // Nur Lehrpersonen-Version (phil 2026-12-15). Unauffälliger Knopf, springt direkt zum Ende der Station oder Runde, mit der Auswertung der bisher gelösten Aufgaben
+  function lpSkip() {
+    if (!trLP() || !['aufgabe', 'trAufgabe'].includes(view)) return;
+    if (view === 'trAufgabe' && !(ui.trA && (ui.trA.mix || ui.trA.drill || ui.trA.ein))) return;
+    app.insertAdjacentHTML('beforeend', '<button class="lp-skip" data-act="lpSchluss" title="Nur Lehrpersonen-Version">⏭ Zum Schluss</button>');
+  }
+  function lpSchluss() {
+    if (view === 'aufgabe') { const l = st().lauf; if (l) l.aktuell = null; return weiter(true); }
+    const a = ui.trA; if (!a) return;
+    if (a.ein) { gast.ein.i = einst.einstiegMax; return einWeiter(); }
+    zTrEnde();
+    if (a.mix) { const fertig = trMix.erg.length; trMix.liste = trMix.liste.slice(0, Math.max(1, fertig)); }
+    a.lpEnde = true; ui = { trFertig: a }; view = 'trFertig'; render(); window.scrollTo(0, 0);
   }
   function trPruefen() {
     const a = ui.trA, item = a.item;
@@ -6722,7 +6743,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function renderTrDrillFertig() {
     const a = ui.trFertig;
     app.innerHTML = kwKopf(kapChip() + 'Fehler üben', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">🎯</div>
-      <h2>Geschafft!</h2><p class="kw-intro">«${esc(regelName(a.drill))}» hast du jetzt im Griff.</p><p class="kw-intro klein">${einst.trKritRichtig} von ${einst.trKritAus} richtig, Niveau ${ROEM[a.n]}</p>
+      <h2>${a.lpEnde ? 'Ende' : 'Geschafft!'}</h2>${a.lpEnde ? '' : `<p class="kw-intro">«${esc(regelName(a.drill))}» hast du jetzt im Griff.</p>`}<p class="kw-intro klein">${einst.trKritRichtig} von ${einst.trKritAus} richtig, Niveau ${ROEM[a.n]}</p>
       <div class="tr-knoepfe">${trVonSpiel ? '<button class="btn prim gross" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}<button class="btn ${trVonSpiel ? '' : 'prim gross'}" data-act="trStart">Zum Training</button></div>${kwFuss()}</main>`;
   }
   function renderTrEmpf() {
