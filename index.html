@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Bruch-Missionen M2.1a</title>
 <style>:root{--r1:10px;--r2:16px;--r3:22px;--mm-nacht:#090a1f;--mm-tief:#141542;--mm-blau:#2a2470;--mm-gold:#ffd34d;--mm-gruen:#21a67a;--mm-orange:#f2a52a;--mm-hell:#e9ecf6;--mm-leise:#c9cff5;--bg:#f6f5f1;--karte:#fff;--text:#1d2433;--leise:#5b6475;--linie:#dcdad3;--prim:#2f5fd0;--primt:#fff;--ok:#1f8a4c;--okbg:#e5f4ea;--halb:#8f5200;--halbbg:#fdf1dc;--no:#c0392b;--nobg:#fbe6e3;--stern:#e6a700;--feld:#f0efe9;--fok:#2f5fd0;--hl:#fff6c9;--key:#ecebe5;--keyfn:#dcdde6;--blau:#2f5fd0;--grau:#7a7f8c;color-scheme:light dark}
@@ -1569,6 +1568,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
 #app.rahmen-look .btn.prim{background:var(--prim);color:#fff;border-color:color-mix(in srgb,var(--akz) 70%,#fff);box-shadow:0 0 14px color-mix(in srgb,var(--akz) 35%,transparent)}
 #app.rahmen-look .btn:not(.prim){background:#ffffff12;color:var(--mm-hell);border-color:#ffffff40}
 #app.rahmen-look :is(.karte:not(.szene),.fb,.meldung,.trsh,.tr-zov .tr-bild,.lp-box){--text:#1d2433;--leise:#5b6475;--linie:#dcdad3;--bg:#f6f5f1;--karte:#fff;--prim:#2f5fd0;color:var(--text)}
+/* Dunkelmodus des Geräts (phil 2026-12-15). Helle Karten behalten immer die helle Palette, sonst dunkle Felder mit dunkler Schrift */
+#app.rahmen-look :is(.karte:not(.szene),.fb,.meldung,.trsh,.tr-zov .tr-bild,.lp-box){--ok:#1f8a4c;--okbg:#e5f4ea;--halb:#8f5200;--halbbg:#fdf1dc;--no:#c0392b;--nobg:#fbe6e3;--stern:#e6a700;--feld:#f0efe9;--fok:#2f5fd0;--hl:#fff6c9;--key:#ecebe5;--keyfn:#dcdde6;--blau:#2f5fd0;--grau:#7a7f8c;color-scheme:light}
 #app.rahmen-look .karte:not(.szene){background:#fff;border-color:#ffffff22;box-shadow:0 10px 26px #0006}
 #app.rahmen-look .karte:not(.szene) .btn:not(.prim){background:#fff;color:#1d2433;border-color:#dcdad3}
 #app.rahmen-look .tastatur{--bg:transparent;background:linear-gradient(180deg,#14154200,var(--mm-tief) 14%)}
@@ -5317,7 +5318,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     const fertig = () => { if (aus) return; aus = true; setTimeout(los, 350); if (fahrt && fahrt.k) merkeGesehen(fahrt.k); fahrt = null; if (view === 'home' && stapel.isConnected) render(); };
     // Beim Tippen erst nach dem Klick neu zeichnen, damit ein Tipp auf ein Feld nicht verloren geht
     function stopp() { if (aus) return; aus = true; los(); fahrt = null; setTimeout(() => { if (view === 'home' && stapel.isConnected) render(); }, 450); }
-    const gesperrt = einst.fahrtSperre && !(fahrt.k && schonGesehen(fahrt.k));
+    const gesperrt = einst.fahrtSperre && !(fahrt.k && schonGesehen(fahrt.k) && !fahrt.k.startsWith('tour|'));
     if (!gesperrt) { const h = document.createElement('div'); h.className = 'fahrt-tipp'; h.textContent = 'Überspringen ›'; document.body.appendChild(h); const weg2 = () => { h.remove(); document.removeEventListener('pointerdown', weg2, true); }; document.addEventListener('pointerdown', weg2, true); const iv = setInterval(() => { if (aus) { clearInterval(iv); weg2(); } }, 200); }
     if (gesperrt) { document.addEventListener('pointerdown', sperre, true); document.addEventListener('click', sperre, true); } else document.addEventListener('pointerdown', stopp, true);
     const setze = y => { stapel.style.transform = `translateY(${-y}px)`; };
@@ -5343,7 +5344,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     if (!fahrt && ui.abschnitt === undefined && !ui.uebersicht) {
       const b = brett(st()), { secs, aktSec } = aktTeil(b.nodes, b.akt), schl = ich().t + '|' + niv() + '|' + st().dg;
       if (!reduziert() && secs.length > 1) {
-        if (!tourGemacht) { const z = [0, secs.length - 1, aktSec].filter((x, i, l) => i === 0 || x !== l[i - 1]); fahrt = { stopps: z, dauer: z.slice(1).map((x, i) => Math.max(1600, Math.abs(x - z[i]) * 1100)), warte: 900, k: 'tour|' + (ich().t || 'aurora') + '|' + niv() }; }
+        // phil 2026-12-15: grosse Fahrt nur beim allerersten Öffnen der Karte (je Mission und Niveau), nie mehr nach einem Neuladen und nie, wenn schon gespielt wurde
+        const tourK = 'tour|' + (ich().t || 'aurora') + '|' + niv(), gespielt = b.akt > 0 || Object.keys(st().levels || {}).length > 0;
+        if (!tourGemacht && !(stand && stand.gesehen && stand.gesehen[tourK]) && !gespielt) { const z = [0, secs.length - 1, aktSec].filter((x, i, l) => i === 0 || x !== l[i - 1]); fahrt = { stopps: z, dauer: z.slice(1).map((x, i) => Math.max(1600, Math.abs(x - z[i]) * 1100)), warte: 900, k: tourK }; merkeGesehen(tourK); }
         else if (letzterTeil && letzterTeil.schl === schl && letzterTeil.sec < aktSec) fahrt = { stopps: [letzterTeil.sec, aktSec], dauer: [1600], warte: 800, k: 'teil|' + (ich().t || 'aurora') + '|' + niv() + '|' + aktSec };
         if (fahrt && fahrt.stopps.length < 2) fahrt = null;
       }
