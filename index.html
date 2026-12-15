@@ -711,7 +711,25 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
 /* Kürzen-Schritt und Landung mit Strichen je Nenner, Demo (V25, phil 2026-12-15) */
 .kz-alt{color:var(--ok);font-weight:700}
 .kz-hin{margin:.4rem auto .2rem;text-align:center;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:var(--r1);padding:.35rem .7rem;width:fit-content}
-.kz-neu{margin-top:.2rem}
+.kz-neu{margin-top:.2rem;flex-wrap:nowrap}
+.kz-hin{font-size:.9rem;padding:.2rem .6rem}
+.aufg > .aktion.tr-fest{position:sticky;bottom:0;z-index:5}
+.kz-hin.zs-hin{color:#3a3f66;background:#eef0fb}
+.kz-hin.zs-falsch{color:var(--halb);background:#fff4e0}
+.ld-ziel.halb{background:#ff9f1c;box-shadow:0 0 12px #ff9f1c}.ld-ziel.halb i{background:#fff4e0;color:#8f5200}
+.ld-ziel.no{background:var(--no);box-shadow:0 0 12px var(--no)}.ld-ziel.no i{background:var(--nobg,#fde8e8);color:var(--no)}
+/* Landung, Spielfeld je nach Punkten getönt bis zur nächsten Runde, ruhig ohne Blinken (phil 2026-12-15) */
+.ld-tint{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;animation:ldtint .35s ease-out}
+@keyframes ldtint{from{opacity:0}to{opacity:1}}
+.ld-tint.ld-p0{background:rgba(255,80,80,.22)}
+.ld-tint.ld-p1{background:rgba(70,225,135,.12)}
+.ld-tint.ld-p2{background:rgba(70,225,135,.22)}
+.ld-tint.ld-p3{background:rgba(70,235,135,.32);box-shadow:inset 0 0 60px rgba(70,235,135,.6)}
+@media (prefers-reduced-motion:reduce){.ld-tint{animation:none}}
+.fb-ueben{display:block;margin:8px 0 0 auto;padding:4px 12px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;opacity:.85}
+/* kleine Bildschirme, Aufgabe über der Tastatur sichtbar (phil 2026-12-15) */
+@media (max-height:700px){.aufg .key{min-height:42px}.aufg .tastatur .kr .tr-pk{min-height:42px}.aufg .tastatur{gap:5px;padding-top:6px}.kz-hin{margin:.2rem auto}}
+@media (max-height:760px){.aufg .fort .dl{display:none}.aufg .serie{margin-top:0}.aufg .karte{padding-top:10px;padding-bottom:10px}.aufg .karte .auftrag{margin:0 0 4px}}
 .ld-t.f{top:-6px;height:14px;opacity:.75}
 .ld-tipp{position:absolute;top:-22px;width:44px;height:44px;margin-left:-22px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 14px #fff;animation:ldtipp .9s ease-out infinite}
 @keyframes ldtipp{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.3);opacity:0}}
@@ -2380,6 +2398,13 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Training', k: 'trMixAnzahl', l: 'Alles gemischt, Anzahl Aufgaben je Runde', t: 'zahl', d: 10, min: 5, max: 20 },
     { g: 'Training', k: 'trReihenfolge', l: 'Reihenfolge der Lernziele im Training (Blattnummern, mit Komma getrennt, fehlende kommen hinten)', t: 'text', d: '1, 2, 12, 3, 4, 5, 6, 7, 8, 9, 10, 11' },
     { g: 'Levelaufbau', k: 'niveauGlobal', l: 'Ein Niveau für alle Kapitel, Spiele und Trainings, im Profil einstellbar. Fortschritt bleibt je Kapitel und Niveau getrennt. LP-Version bleibt frei (phil 2026-12-15)', t: 'ja', d: true },
+    { g: 'Eingabe', k: 'themaUeben', l: 'In der Station «Dieses Thema üben» im Menü und nach einem Fehler, führt ins Training und zurück zur Aufgabe', t: 'ja', d: true },
+    { g: 'Eingabe', k: 'tastaturNachTipp', l: 'Bildschirmtastatur erst nach Tipp ins Feld, nach Prüfen wieder weg (Laptop-Tastatur geht immer)', t: 'ja', d: true },
+    { g: 'Zwei Schritte', k: 'zweiSchritt', l: 'Bruch mal Klammer in zwei Schritten, erst die Klammer, dann multiplizieren', t: 'ja', d: true },
+    { g: 'Zwei Schritte', k: 'zweiSchrittTypen', l: 'Aufgabentypen mit zwei Schritten (Namen aus dem Pool)', t: 'text', d: 'produkt_klammer' },
+    { g: 'Zwei Schritte', k: 'zweiSchrittAnzahl', l: 'Station, so viele Klammer-Aufgaben mit Zwischenfeld, danach ohne', t: 'zahl', d: 2, min: 0, max: 10 },
+    { g: 'Zwei Schritte', k: 'zweiSchrittStufen', l: 'Training, Schwierigkeiten mit Zwischenfeld', t: 'text', d: 'leicht, mittel' },
+    { g: 'Zwei Schritte', k: 'spaeterTypen', l: 'Diese Aufgabentypen kommen in der Station eine Schwierigkeit später', t: 'text', d: 'produkt_klammer' },
     { g: 'Kürzen', k: 'kuerzSchritt', l: 'Erst rechnen, dann kürzen. Richtig gerechnet, aber ungekürzt, gibt einen Hinweis und das Kürzen als zweiten Schritt', t: 'ja', d: true },
     { g: 'Kürzen', k: 'kuerzSchrittThemen', l: 'Themen mit Kürzen-Schritt (Nummern der Trainingsblätter, nur Addition und Subtraktion)', t: 'text', d: '2, 4, 9' },
     { g: 'Verbindung zu M2.1a', k: 'verweisM21a', l: 'Fehler in M2.1b, deren Ursache in M2.1a liegt. «Üben» führt zum M2.1a-Thema (Regel:Blatt, mit Komma getrennt). Fehlt das Thema auf dem Niveau, bleibt «Üben» in M2.1b (phil 2026-12-15)', t: 'text', d: 'AS1:11, AS2:11, G1:3, KS1:5, A1:6, A2:6' },
@@ -4869,9 +4894,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (fein && fein <= 20 && fein * (r.hi - r.lo) <= einst.landStricheMax) { // Striche im Abstand des Nenners, beschriftet nur ganze Zahlen (phil 2026-12-15, andere Abstände)
       for (let i = 0; i <= fein * (r.hi - r.lo); i++) { const v = r.lo + i / fein, ganz = i % fein === 0; ticks += `<span class="ld-t ${ganz ? 'g' : 'f'}" style="left:${X(v)}%">${ganz ? `<i>${v < 0 ? '−' + (-v) : Math.round(v)}</i>` : ''}</span>`; }
     } else for (let v = r.lo; v <= r.hi + 1e-9; v += (r.hi - r.lo) > 3 ? 1 : 0.5) { const ganz = Math.abs(v - Math.round(v)) < 1e-9; ticks += `<span class="ld-t ${ganz ? 'g' : 'h'}" style="left:${X(v)}%"><i>${v < 0 ? '−' + (-v) : v}</i></span>`; } // ganze Zahlen und Hälften als Gerüst (phil 2026-12-13)
-    const ziel = bw.phase === 'ok' || bw.phase === 'demoOk' ? `<span class="ld-ziel" style="left:${X(r.v)}%"><i>${vz(r.label)}</i></span>` : '';
+    const ziel = bw.phase === 'ok' || bw.phase === 'demoOk' ? `<span class="ld-ziel ${bw.phase === 'ok' ? (bw.ton || 'ok') : 'ok'}" style="left:${X(r.v)}%"><i>${vz(r.label)}</i></span>` : '';
     if (bw.phase === 'demo' && bw.zielX !== undefined) ticks += `<span class="ld-tipp" style="left:${X(r.v)}%"></span>`;
-    let h = `<div class="bw-prompt">${r.term ? `<span class="bw-pl">Rechne und lande beim Ergebnis</span><b class="bw-gross bw-term">${textMitBruechen(r.term)}</b>` : `<span class="bw-pl">Lande bei</span><b class="bw-gross">${zahl(r.label)}</b>`}</div><div class="bw-feld landfeld" id="bw-feld" role="group" aria-label="Landefeld, tippe, wohin die Kapsel fliegen soll"><div class="ld-linie">${ticks}${ziel}</div>`;
+    let h = `<div class="bw-prompt">${r.term ? `<span class="bw-pl">Rechne und lande beim Ergebnis</span><b class="bw-gross bw-term">${textMitBruechen(r.term)}</b>` : `<span class="bw-pl">Lande bei</span><b class="bw-gross">${zahl(r.label)}</b>`}</div><div class="bw-feld landfeld" id="bw-feld" role="group" aria-label="Landefeld, tippe, wohin die Kapsel fliegen soll">${bw.phase === 'ok' && bw.pkt !== undefined ? `<div class="ld-tint ld-p${bw.pkt}" aria-hidden="true"></div>` : ''}<div class="ld-linie">${ticks}${ziel}</div>`;
     h += `<div class="ld-kapsel" id="bw-mov">${figurSvg(ich().b, 40)}<span class="ld-flamme"></span></div></div>`;
     return h;
   }
@@ -4971,7 +4996,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (g.art === 'landung') {
       const v = r.lo + (bw.x - LD0) / (1 - 2 * LD0) * (r.hi - r.lo), fehler = Math.abs(v - r.v) / (r.hi - r.lo);
       const pkt = fehler <= 0.04 ? 3 : fehler <= 0.08 ? 2 : fehler <= 0.15 ? 1 : 0; g.punkte += pkt;
-      bw.phase = 'ok'; bw.ton = pkt === 0 ? 'no' : pkt === 1 ? 'halb' : 'ok'; bw.msg = ['Daneben.', 'Knapp daneben.', 'Nah dran!', 'Volltreffer!'][pkt] + (pkt ? ` Plus ${pkt}.` : '');
+      bw.phase = 'ok'; bw.pkt = pkt; bw.ton = pkt === 0 ? 'no' : 'ok'; // ohne Punkte rot, sonst grün, kräftiger je mehr Punkte (phil 2026-12-15) bw.msg = ['Daneben.', 'Knapp daneben.', 'Nah dran!', 'Volltreffer!'][pkt] + (pkt ? ` Plus ${pkt}.` : '');
       bw.erkl = pkt === 3 ? `Genau dort liegt ${zahl(r.label)}.` : `Die Zahl ${zahl(r.label)} liegt bei der Markierung.`;
       renderBewegt(); const k = $('#bw-mov'); if (pkt >= 2) funken(k, pkt === 3 ? 26 : 14); else wackeln($('#bw-feld'));
       return;
@@ -4990,7 +5015,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function bwNaechste() {
     const g = ui.mg; g.runde++;
     if (g.runde >= g.runden.length) return miniEnde();
-    Object.assign(g.bw, { phase: 'lauf', ton: '', t: 0, msg: '', erkl: '', wahl: null, zielX: undefined, x: 0.5, schnell: false });
+    Object.assign(g.bw, { phase: 'lauf', ton: '', pkt: undefined, t: 0, msg: '', erkl: '', wahl: null, zielX: undefined, x: 0.5, schnell: false });
     const r = g.runden[g.runde]; if (r.opts) g.bw.spur = Math.min(g.bw.spur, r.opts.length - 1);
     renderBewegt();
   }
@@ -5632,6 +5657,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     o.innerHTML = `<div class="pause-box ${szene()}" role="dialog" aria-modal="true" aria-labelledby="pause-t">
       <h2 id="pause-t">Menü</h2><p class="pause-wo">Das Spiel ist pausiert.<br>Kapitel ${esc(KAP)} ${esc(KAPC().name)}<br>${esc(thema().titel)} · Niveau ${ROEM[niv()]}</p>
       <button class="btn prim gross" data-p="weiter">▶ Weiterspielen</button>
+      ${themaBlatt() ? '<button class="btn pause-b" data-p="ueben">📘 Dieses Thema üben</button>' : ''}
       ${karte || !stand.niveau ? '' : '<button class="btn pause-b" data-p="karte">🗺️ Zur Karte</button>'}
       ${mehr ? '<button class="btn pause-b" data-p="mission">🚪 Mission verlassen</button>' : ''}
       ${einst.stufenwechsel ? '<button class="btn pause-b" data-p="niveau">Niveau wechseln</button>' : ''}
@@ -5641,7 +5667,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       const b = ev.target.closest('[data-p]');
       if (!b) { if (ev.target === o) pauseZu(); return; }
       const p = b.dataset.p; pauseZu();
-      if (p === 'karte') { ui = {}; view = 'home'; render(); window.scrollTo(0, 0); }
+      if (p === 'ueben') themaUeben();
+      else if (p === 'karte') { ui = {}; view = 'home'; render(); window.scrollTo(0, 0); }
       else if (p === 'mission') { ui = { schritt: 0 }; view = 'intro'; render(); window.scrollTo(0, 0); }
       else if (p === 'niveau') { ui = {}; view = 'start'; render(); window.scrollTo(0, 0); }
       else if (p === 'welt') { ui = {}; view = 'welt'; render(); window.scrollTo(0, 0); }
@@ -5955,17 +5982,28 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <p class="auftrag">${esc(item.aufgabe.auftrag)}</p>${angabe(item)}</section>`;
     if (ui.meldung) html += `<div class="meldung">${esc(ui.meldung)}</div>`;
     html += rueckmeldung(item);
-    if (!ui.gesperrt) html += `<div class="aktion"><button class="btn prim gross" data-act="pruefen">Prüfen</button></div>${tastatur(item)}`;
+    // Prüfen als breite Taste in der Tastatur, wie im Training (phil 2026-12-15, Aufgabe sichtbar lassen)
+    if (!ui.gesperrt) { const t = tastatur(item); html += t && !tastZu() ? tastMitPruefen(t) : `<div class="aktion tr-fest"><button class="btn prim gross" data-act="pruefen">Prüfen</button></div>${t ? '<p class="tr-tipp">Tippe ins Feld, dann erscheint die Tastatur.</p>' : ''}`; }
     else html += `<div class="aktion"><button class="btn prim gross" data-act="weiter">Weiter</button></div>`;
     html += '</main>';
-    const y = window.scrollY; app.innerHTML = html; window.scrollTo(0, y); lpSkip();
+    const y = window.scrollY; app.innerHTML = html; window.scrollTo(0, y); lpSkip(); fokusSichtbar();
+  }
+  // Tastatur erst nach Tipp ins Feld, nach Prüfen wieder weg (phil 2026-12-15). Laptop-Tastatur geht immer
+  const tastZu = () => (einst.tastaturNachTipp || trBildTast()) && !ui.tastAuf;
+  const tastMitPruefen = t => ((einst.tastaturNachTipp || trBildTast()) ? t.replace(/<div class="tastatur[^"]*">/, m => m + '<button type="button" class="tr-tzu" data-tastzu="1">Tastatur ausblenden ⌄</button>') : t).slice(0, -6) + '<div class="kr"><button type="button" class="btn prim tr-pk" data-act="pruefen">Prüfen</button></div></div>';
+  // Aktives Feld nie hinter der festen Tastatur
+  function fokusSichtbar() {
+    const f0 = $('.fld.fok'), f = f0 && (f0.closest('.bf-neg') || f0.closest('.bf') || f0), t = $('.tastatur'); if (!f || !t || !/sticky|fixed/.test(getComputedStyle(t).position)) return;
+    const fb = f.getBoundingClientRect().bottom, tt = t.getBoundingClientRect().top;
+    if (fb > tt - 8) window.scrollBy(0, fb - tt + 16);
   }
 
   function angabe(item) {
     if (item.v) return varianteAngabe(item);
     const g = item.aufgabe.angabe, e = ui.eingabe, term = istTerm(item);
     if (g && g.schluessel && item.typ !== 'anteil' && ui.kuerz) return kuerzZeile(item, term);
-    if (g && g.schluessel && item.typ !== 'anteil') return `<div class="gl gl-term"><span class="term-ang">${textMitBruechen(g.schluessel)}</span><span class="term-erg"><span class="eq">=</span>${bruchfeld('', term)}</span></div>${ui.gesperrt ? '' : `<p class="klein mitte gz-hinweis">${term ? 'Kein Bruch im Ergebnis? Dann lass den Nenner leer.' : 'Ist das Ergebnis eine ganze Zahl, lass den Nenner leer.'}</p>`}`;
+    if (g && g.schluessel && item.typ !== 'anteil' && zsAktiv(item)) return zsZeile(item, term);
+    if (g && g.schluessel && item.typ !== 'anteil') return `<div class="gl gl-term"><span class="term-ang">${textMitBruechen(g.schluessel)}</span><span class="term-erg"><span class="eq">=</span>${bruchfeld('', term)}</span></div>${ui.gesperrt ? '' : `<p class="klein mitte gz-hinweis">${term ? 'Kein Bruch? Dann schreib 1 in den Nenner.' : 'Ganze Zahl? Dann schreib 1 in den Nenner.'}</p>`}`;
     switch (item.typ) {
       case 'kuerzen': return `<div class="gl">${zahl(g.bruch)}<span class="eq">=</span>${bruchfeld('', term)}</div>`;
       case 'erweitern': return `<div class="gl">${zahl(g.bruch)}<span class="eq">=</span>${bruchfeld('', term)}</div>`;
@@ -6016,6 +6054,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (erg === 'halb' || erg === 'falsch') h += hinweisHtml(item, res);
     if (erg === 'zweiter' && einst.begruendungAuto && ui.res1 && ui.res1.begruendung) h += `<div class="bg"><strong>Warum</strong> ${esc(ui.res1.begruendung)}</div>`;
     if ((erg === 'halb' || erg === 'falsch') && res.begruendung) h += `<div class="bg"><strong>Warum</strong> ${esc(res.begruendung)}</div>`;
+    if ((erg === 'halb' || erg === 'falsch') && themaBlatt()) h += '<button type="button" class="fb-ueben" data-act="themaUeben">📘 Thema im Training üben ›</button>';
     h += '</div>';
     const auto = erg === 'halb' || erg === 'falsch';
     if (auto || ui.zeigeWeg) h += rechenweg(item, res);
@@ -6106,16 +6145,60 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function kuerzZeile(item, term) {
     const k = ui.kuerz, t = k.n ? (term ? `(${k.z})/(${k.n})` : `${k.z}/${k.n}`) : k.z;
-    return `<div class="gl gl-term"><span class="term-ang">${textMitBruechen(item.aufgabe.angabe.schluessel)}</span><span class="term-erg"><span class="eq">=</span><span class="kz-alt">${term ? textMitBruechen(t) : zahl(t)}</span></span></div>${ui.gesperrt ? '' : '<p class="kz-hin">✓ Richtig gerechnet. Jetzt noch kürzen.</p>'}<div class="gl kz-neu"><span class="eq">=</span>${bruchfeld('', term)}</div>`;
+    // kompakt in zwei Zeilen, damit die Aufgabe über der Tastatur sichtbar bleibt (phil 2026-12-15)
+    return `<div class="gl gl-term"><span class="term-ang">${textMitBruechen(item.aufgabe.angabe.schluessel)}</span></div>${ui.gesperrt ? '' : '<p class="kz-hin">✓ Richtig gerechnet. Jetzt noch kürzen.</p>'}<div class="gl kz-neu"><span class="eq">=</span><span class="kz-alt">${term ? textMitBruechen(t) : zahl(t)}</span><span class="eq">=</span>${bruchfeld('', term)}</div>`;
+  }
+  // Bruch mal Klammer in zwei Schritten (phil 2026-12-15). Erst die Klammer, dann multiplizieren. Der Wert der Klammer kommt aus dem Rechenweg im Pool
+  function zsDaten(item, training, vers) {
+    if (!einst.zweiSchritt || vers !== 1 || item.v) return null;
+    const typ = training ? item.typ : item.ftyp; if (!typ || !String(einst.zweiSchrittTypen || '').split(/[\s,]+/).includes(typ)) return null;
+    const T = String((item.aufgabe.angabe || {}).schluessel || ''), rw = String((item.rechenweg || [])[0] || ''); if (!T || !rw) return null;
+    const m1 = T.match(/^(.*?)\s*·\s*\(([^()]*)\)$/), m2 = T.match(/^\(([^()]*)\)\s*·\s*(.*)$/); if (!m1 && !m2) return null;
+    const A = (m1 ? m1[1] : m2[2]).trim(), X = m1 ? m1[2] : m2[1], ea = A.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'), num = '([−-]?\\d+(?:\\/\\d+)?)';
+    const re = m1 ? new RegExp('^' + ea + '\\s*·\\s*\\(?' + num + '\\)?$') : new RegExp('^\\(?' + num + '\\)?\\s*·\\s*' + ea + '$');
+    const teil = rw.split(' = ').map(x => x.trim()).find(x => re.test(x)); if (!teil) return null;
+    const K = teil.match(re)[1], v = wert(K); if (v === null) return null;
+    return { X, K, v, zeile: teil, phase: 1 };
+  }
+  function zsAktiv(item) {
+    if (ui.zs === undefined) {
+      const tr_ = view === 'trAufgabe'; let z = zsDaten(item, tr_, tr_ ? ui.trA.versuch : st().lauf.aktuell.versuch);
+      // Station, die ersten zweiSchrittAnzahl Klammer-Aufgaben mit Zwischenfeld, danach ohne. Training nur in den Stufen zweiSchrittStufen
+      if (z && tr_ && !String(einst.zweiSchrittStufen || '').split(/[\s,]+/).includes(item.stufe)) z = null;
+      if (z && !tr_) { const l = st().lauf, id = l.aktuell.itemId; l.zsIds = l.zsIds || []; if (!l.zsIds.includes(id)) { if (l.zsIds.length < einst.zweiSchrittAnzahl) l.zsIds.push(id); else z = null; } }
+      ui.zs = z;
+    }
+    return ui.zs;
+  }
+  // Schritt 1 prüfen. true = richtig, Schritt 2 folgt; false = falsch; null = leer
+  function zsSchritt1() {
+    const f = ui.eingabe.f; if (!f.z) return null;
+    const v = wert(f.n ? f.z + '/' + f.n : f.z), ok = v !== null && Math.abs(v - ui.zs.v) < 1e-9;
+    ui.zs.phase = 2; ui.zs.ok = ok; ui.zs.ant = f.n ? f.z + '/' + f.n : f.z;
+    return ok;
+  }
+  function zsLeeren() { const f = ui.eingabe.f; f.z = ''; f.n = ''; ui.eingabe.fokus = 'z'; ui.feldStatus = null; ui.meldung = null; ui.tastAuf = false; }
+  function zsZeile(item, term) {
+    const z = ui.zs, T = textMitBruechen(item.aufgabe.angabe.schluessel);
+    if (z.phase === 1) return `<div class="gl gl-term"><span class="term-ang">${T}</span></div>${ui.gesperrt ? '' : '<p class="kz-hin zs-hin">Rechne zuerst die Klammer.</p>'}<div class="gl kz-neu"><span class="term-ang">(${textMitBruechen(z.X)})</span><span class="eq">=</span>${bruchfeld('', term)}</div>`;
+    const hin = ui.gesperrt ? '' : z.ok ? '<p class="kz-hin">✓ Klammer richtig. Jetzt multiplizieren.</p>' : `<p class="kz-hin zs-falsch">Die Klammer gibt ${zahl(z.K)}. Jetzt multiplizieren.</p>`;
+    return `<div class="gl gl-term"><span class="term-ang">${T}</span></div>${hin}<div class="gl kz-neu"><span class="eq">=</span><span class="term-ang">${textMitBruechen(z.zeile)}</span><span class="eq">=</span>${bruchfeld('', term)}</div>`;
   }
   function pruefen() {
     const s = st(); const a = s.lauf.aktuell; const item = itemFuer(a);
+    let zsNeu = false;
+    if (ui.zs && ui.zs.phase === 1 && !ui.gesperrt) {
+      const ok = zsSchritt1(); if (ok === null) { ui.meldung = 'Gib zuerst eine Antwort ein.'; return renderAufgabe(); }
+      if (ok) { zsLeeren(); renderAufgabe(); return fbZeigen(); }
+      zsNeu = true; // Klammer falsch, zählt wie ein erster Versuch
+    }
     const lm = leerMeldung(item, ui.eingabe);
     if (lm) { ui.meldung = lm; return renderAufgabe(); }
     let res;
-    try { res = item.v ? pruefeVariante(item, ui.eingabe) : E.pruefe(item, antwortAus(item, ui.eingabe), regeln()); } catch (e) { res = { status: 'falsch', hinweis: 'Diese Eingabe kann ich nicht lesen. Prüfe die Schreibweise.' }; }
+    if (zsNeu) res = { status: 'falsch', regel: null, hinweis: 'Die Klammer stimmt noch nicht.' };
+    else try { res = item.v ? pruefeVariante(item, ui.eingabe) : E.pruefe(item, antwortAus(item, ui.eingabe), regeln()); } catch (e) { res = { status: 'falsch', hinweis: 'Diese Eingabe kann ich nicht lesen. Prüfe die Schreibweise.' }; }
     if (res.leer) { ui.meldung = res.hinweis || 'Gib zuerst eine Antwort ein.'; return renderAufgabe(); }
-    ui.meldung = null;
+    ui.meldung = null; ui.tastAuf = false;
     const vers = a.versuch;
     if (!item.wahl && kuerzStart(item, res, false)) { renderAufgabe(); return fbZeigen(); }
     const kzFehl = !!ui.kuerz && res.status !== 'richtig'; if (kzFehl) res = ui.kuerz.res; // Kürzen nicht geschafft, gerechnet war richtig, also halbrichtig
@@ -6133,6 +6216,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     }
     else if (vers === 1) ui.spruch1 = spruch('erst');
     if (!r.fertig && einst.speichernNachErstem) speichere();
+    if (zsNeu) { zsLeeren(); if (!r.fertig) ui.res1 = null; }
     renderAufgabe();
     fbZeigen();
   }
@@ -6357,7 +6441,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (view === 'mini' && ev.target.closest('[data-strahl]')) { miniKlick(ev, {}); return; }
     if (view === 'tresor' && ui.kf && ev.target.closest('#kf-feld')) { const f = $('#kf-feld').getBoundingClientRect(); kfSteuern(Math.floor((ev.clientY - f.top) / f.height * ui.kf.a.opts.length)); return; }
     // Handy, Bildaufgabe im Training: Tipp neben Feld und Tastatur blendet die Tastatur wieder aus (phil 2026-12-14)
-    if (view === 'trAufgabe' && ui.tastAuf && trBildTast() && !ev.target.closest('.tastatur, [data-fld], button')) { ui.tastAuf = false; return renderTrAufgabe(); }
+    if ((view === 'trAufgabe' || view === 'aufgabe') && ui.tastAuf && (einst.tastaturNachTipp || trBildTast()) && !ev.target.closest('.tastatur, [data-fld], button, a, input')) { ui.tastAuf = false; return renderAufgabe(); }
     const b = ev.target.closest('button, [data-fld]'); if (!b || b.disabled) return;
     const d = b.dataset;
     if (view === 'mini' && miniKlick(ev, d)) return;
@@ -6381,8 +6465,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       speichere(); return render();
     }
     if (d.key !== undefined) return taste(d.key);
-    if (d.fld) { if (!ui.gesperrt) { ui.eingabe.fokus = d.fld; if (view === 'trAufgabe') ui.tastAuf = true; renderAufgabe(); if (view === 'trAufgabe' && window.innerWidth <= 600) { const f = $('.fld.fok'); if (f) f.scrollIntoView({ block: 'center', behavior: reduziert() ? 'auto' : 'smooth' }); } } return; }
-    if (d.tastzu && view === 'trAufgabe') { ui.tastAuf = false; return renderTrAufgabe(); }
+    if (d.fld) { if (!ui.gesperrt) { ui.eingabe.fokus = d.fld; ui.tastAuf = true; renderAufgabe(); if (view === 'trAufgabe' && window.innerWidth <= 600) { const f = $('.fld.fok'); if (f) f.scrollIntoView({ block: 'center', behavior: reduziert() ? 'auto' : 'smooth' }); } } return; }
+    if (d.tastzu && (view === 'trAufgabe' || view === 'aufgabe')) { ui.tastAuf = false; return renderAufgabe(); }
     if (d.zoom && view === 'trAufgabe') { ui.zoom = d.zoom; return renderTrAufgabe(); }
     if (d.zoomzu && view === 'trAufgabe') { ui.zoom = null; return renderTrAufgabe(); }
     if (d.vgl !== undefined) { ui.eingabe.v[+d.vgl] = d.z; return renderAufgabe(); }
@@ -6499,6 +6583,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       case 'kwTraining': trVonSpiel = false; return trOeffnen();
       case 'trEmpf': ui = {}; view = 'trEmpf'; render(); return window.scrollTo(0, 0);
       case 'trZumSpiel': return trZumSpiel();
+      case 'themaUeben': return themaUeben();
       case 'trStart': zTrEnde(); if ((view === 'trZiel' || view === 'trStart') && trPools[trNiv()]) { ui = {}; view = 'trStart'; return render(); } return trOeffnen(trNiv());
       case 'trMix': return trMixStart();
       case 'trAus': { zTrEnde(); const b = ui.trA && ui.trA.b; ui = { trLetzt: b }; view = 'trStart'; render(); return window.scrollTo(0, 0); } // ✕ führt zur Themenübersicht (phil 2026-12-14)
@@ -6546,7 +6631,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (ui.gesperrt || !ui.eingabe || !ui.eingabe.fokus) return;
     if (k === 'Backspace') { ev.preventDefault(); return taste('BS'); }
     if (k === 'Tab' || k === 'ArrowDown' || k === 'ArrowRight') { ev.preventDefault(); return taste('NEXT'); }
-    if (k === '/') { ev.preventDefault(); return taste(document.querySelector('.tastatur [data-key="/"]') ? '/' : 'NEXT'); } // beim Anteil mit Bruchtaste wird / getippt, sonst nächstes Feld
+    if (k === '/') { ev.preventDefault(); return taste(tastatur(trA ? ui.trA.item : itemFuer(st().lauf.aktuell)).includes('data-key="/"') ? '/' : 'NEXT'); } // beim Anteil mit Bruchtaste wird / getippt, sonst nächstes Feld
     if (/^[0-9a-z.,%+()*^-]$/.test(k)) { ev.preventDefault(); return taste(k); }
     if (k === '…') { ev.preventDefault(); return taste('…'); }
   });
@@ -6767,9 +6852,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   // Bilder zur Aufgabe, bei der Zuordnung stehen sie bei den Knöpfen, bei der Umfrage-Tabelle braucht es sie nicht
   // Tastatur im Training mit breiter Taste «Prüfen» unten, so ist sie immer sichtbar (phil 2026-12-14)
   function trTastMitPruefen(item) {
-    let t = tastatur(item); if (!t) return '';
-    if (trBildTast()) t = t.replace(/<div class="tastatur[^"]*">/, m => m + '<button type="button" class="tr-tzu" data-tastzu="1">Tastatur ausblenden ⌄</button>');
-    return t.slice(0, -6) + '<div class="kr"><button type="button" class="btn prim tr-pk" data-act="pruefen">Prüfen</button></div></div>';
+    const t = tastatur(item); if (!t) return '';
+    return tastMitPruefen(t);
   }
   const trBildTast = () => !!(ui.trA && trBilder(ui.trA.item)) && window.innerWidth <= 600; // Handy mit Bild
   function trBilder(item) {
@@ -6892,12 +6976,12 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <section class="karte">${a.versuch === 2 && !ui.gesperrt ? '<div class="vsb">Zweiter Versuch</div>' : ''}<p class="auftrag">${esc(item.aufgabe.auftrag)}</p>${trBilder(item)}${trAngabe(item)}</section>`;
     if (ui.meldung) html += `<div class="meldung">${esc(ui.meldung)}</div>`;
     html += trRueckmeldung(item);
-    const tastZu = trBildTast() && !ui.tastAuf; // Handy mit Bild, Tastatur erst nach Tipp ins Feld (phil 2026-12-14)
-    if (!ui.gesperrt) html += `${tastZu || !tastatur(item) ? '<div class="aktion tr-fest"><button class="btn prim gross" data-act="pruefen">Prüfen</button></div>' : ''}${tastZu ? (tastatur(item) ? '<p class="tr-tipp">Tippe ins Feld, dann erscheint die Tastatur.</p>' : '') : trTastMitPruefen(item)}`;
+    const tastZu_ = tastZu(); // Tastatur erst nach Tipp ins Feld (phil 2026-12-14 Handy mit Bild, 2026-12-15 überall)
+    if (!ui.gesperrt) html += `${tastZu_ || !tastatur(item) ? '<div class="aktion tr-fest"><button class="btn prim gross" data-act="pruefen">Prüfen</button></div>' : ''}${tastZu_ ? (tastatur(item) ? '<p class="tr-tipp">Tippe ins Feld, dann erscheint die Tastatur.</p>' : '') : trTastMitPruefen(item)}`;
     else html += `<div class="aktion tr-fest"><button class="btn prim gross" data-act="weiter">Weiter</button></div>`;
     if (ui.zoom) html += `<button type="button" class="tr-zov" data-zoomzu="1" aria-label="Bild schliessen">${trBild(ui.zoom, 'Abbildung vergrössert')}<span class="tr-zx">✕ Schliessen</span></button>`;
     html += '</main>';
-    const y = window.scrollY; app.innerHTML = html; window.scrollTo(0, y); lpSkip();
+    const y = window.scrollY; app.innerHTML = html; window.scrollTo(0, y); lpSkip(); fokusSichtbar();
   }
   // Nur Lehrpersonen-Version (phil 2026-12-15). Unauffälliger Knopf, springt direkt zum Ende der Station oder Runde, mit der Auswertung der bisher gelösten Aufgaben
   function lpSkip() {
@@ -6915,11 +6999,16 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function trPruefen() {
     const a = ui.trA, item = a.item;
+    if (ui.zs && ui.zs.phase === 1 && !ui.gesperrt) {
+      const ok = zsSchritt1(); if (ok === null) { ui.meldung = 'Gib zuerst eine Antwort ein.'; return renderTrAufgabe(); }
+      if (ok || a.versuch < (einst.versuche || 1)) { if (!ok) a.versuch = 2; zsLeeren(); renderTrAufgabe(); return fbZeigen(); }
+    }
     const lm = trLeer(item, ui.eingabe);
     if (lm) { ui.meldung = lm; return renderTrAufgabe(); }
     let res;
     try { res = E.pruefe(item, trAntwort(item, ui.eingabe), regeln()); } catch (e) { res = { status: 'falsch', hinweis: 'Diese Eingabe kann ich nicht lesen. Prüfe die Schreibweise.' }; }
     if (res.leer) { ui.meldung = res.hinweis || 'Gib zuerst eine Antwort ein.'; return renderTrAufgabe(); }
+    ui.tastAuf = false;
     if (kuerzStart(item, res, true)) { renderTrAufgabe(); return fbZeigen(); }
     if (ui.kuerz && res.status !== 'richtig') { res = ui.kuerz.res; a.versuch = Math.max(a.versuch, einst.versuche || 1); }
     ui.meldung = null; ui.letzte = res; ui.feldStatus = trFeldStatus(item, res);
@@ -7127,7 +7216,28 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     tr.niveau = n; trSpeichern(); trB = +b; trVonSpiel = true;
     trStarte(s);
   }
-  function trZumSpiel() { trVonSpiel = false; if (pool) E.setzeMeta(pool.meta); ui = {}; view = 'home'; render(); window.scrollTo(0, 0); }
+  function trZumSpiel() {
+    trVonSpiel = false; if (pool) E.setzeMeta(pool.meta);
+    const z = trZurAufgabe; trZurAufgabe = null;
+    if (z && st().lauf && st().lauf.aktuell) return z === 'weiter' ? weiter() : starteAnsicht(); // zurück an dieselbe Stelle der Station
+    ui = {}; view = 'home'; render(); window.scrollTo(0, 0);
+  }
+  // Aus der Station direkt ins Training dieses Themas (phil 2026-12-15), im Menü und nach einem Fehler. «‹ Zum Spiel» führt zurück zur Aufgabe
+  let trZurAufgabe = null;
+  function themaBlatt() {
+    if (!einst.themaUeben || view !== 'aufgabe' || gast || !KAPC().keyTr) return 0;
+    const l = st().lauf; if (!l || !l.aktuell || l.art === 'aufwaermen') return 0;
+    const b = TYP_ZIEL[l.aktuell.typ], n = niv(); if (!b) return 0;
+    return !trPools[n] || trItems(n, b).length ? b : 0;
+  }
+  async function themaUeben() {
+    const b = themaBlatt(); if (!b) return;
+    const zur = ui.gesperrt ? 'weiter' : 'ansicht', n = niv();
+    if (!tr) trLaden();
+    try { await trPoolLaden(n); } catch (e) { return; }
+    if (!trItems(n, b).length) return;
+    trZurAufgabe = zur; trAusSpiel(b, trStufenVon(n, b)[0]);
+  }
 
   // ---------- Verbindung zu M2.1a (V25c, phil 2026-12-15) ----------
   // Das Training eines anderen Kapitels (KAPC().gast) kurz als Gast öffnen. Der Spielstand bleibt im eigenen Kapitel,
@@ -7269,7 +7379,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   // Spielpool eines Kapitels mit feinen Typen (V25b). Station aus typBlatt, feiner Typ bleibt in ftyp
   function spielpoolKapitel(p, c) {
     p.items = p.items.filter(i => c.typBlatt[i.typ]);
-    p.items.forEach(i => { i.ftyp = i.typ; i.typ = c.stationVon({ herkunft: { blatt: c.typBlatt[i.typ] } }); if (c.alleInStationen && !einst.schlusslevel) i.level = ['geblockt', 'gemischt']; });
+    const spaeter = String(einst.spaeterTypen || '').split(/[\s,]+/).filter(Boolean); // diese Typen eine Schwierigkeit später in der Station (phil 2026-12-15)
+    p.items.forEach(i => { i.ftyp = i.typ; i.typ = c.stationVon({ herkunft: { blatt: c.typBlatt[i.typ] } }); if (c.alleInStationen && !einst.schlusslevel) i.level = ['geblockt', 'gemischt']; if (spaeter.includes(i.ftyp) && +i.schwierigkeit >= 1) i.schwierigkeit = Math.min(3, +i.schwierigkeit + 1); });
   }
   // Fehlerregeln aus meta und Items merken (Name, unspezifisch, Hinweis) für die Fehleranalyse
   const REGEL = {}, REGEL_SONST = new Set();
