@@ -708,6 +708,15 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
 .knoten.geblockt.ok .kreis,.knoten.gemischt.ok .kreis,.knoten.zwischen.ok .kreis,.knoten.schluss.ok .kreis{background:var(--f)}
 
 .ld-t.h i{font-size:.72rem;opacity:.8}
+/* Kürzen-Schritt und Landung mit Strichen je Nenner, Demo (V25, phil 2026-12-15) */
+.kz-alt{color:var(--ok);font-weight:700}
+.kz-hin{margin:.4rem auto .2rem;text-align:center;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:var(--r1);padding:.35rem .7rem;width:fit-content}
+.kz-neu{margin-top:.2rem}
+.ld-t.f{top:-6px;height:14px;opacity:.75}
+.ld-tipp{position:absolute;top:-22px;width:44px;height:44px;margin-left:-22px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 14px #fff;animation:ldtipp .9s ease-out infinite}
+@keyframes ldtipp{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.bw-demo{font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--akz);color:#111;border-radius:var(--r1);padding:1px 10px}
+@media (prefers-reduced-motion:reduce){.ld-tipp{animation:none}}
 /* Endbildschirm der Minispiele */
 .mg-ende{position:relative;overflow:hidden;color:#fff;padding:26px 14px 22px;border:2px solid color-mix(in srgb,var(--akz) 60%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--akz) 35%,transparent)}
 .mg-ende>*{position:relative}
@@ -2371,6 +2380,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Training', k: 'trMixAnzahl', l: 'Alles gemischt, Anzahl Aufgaben je Runde', t: 'zahl', d: 10, min: 5, max: 20 },
     { g: 'Training', k: 'trReihenfolge', l: 'Reihenfolge der Lernziele im Training (Blattnummern, mit Komma getrennt, fehlende kommen hinten)', t: 'text', d: '1, 2, 12, 3, 4, 5, 6, 7, 8, 9, 10, 11' },
     { g: 'Levelaufbau', k: 'niveauGlobal', l: 'Ein Niveau für alle Kapitel, Spiele und Trainings, im Profil einstellbar. Fortschritt bleibt je Kapitel und Niveau getrennt. LP-Version bleibt frei (phil 2026-12-15)', t: 'ja', d: true },
+    { g: 'Kürzen', k: 'kuerzSchritt', l: 'Erst rechnen, dann kürzen. Richtig gerechnet, aber ungekürzt, gibt einen Hinweis und das Kürzen als zweiten Schritt', t: 'ja', d: true },
+    { g: 'Kürzen', k: 'kuerzSchrittThemen', l: 'Themen mit Kürzen-Schritt (Nummern der Trainingsblätter, nur Addition und Subtraktion)', t: 'text', d: '2, 4, 9' },
     { g: 'Verbindung zu M2.1a', k: 'verweisM21a', l: 'Fehler in M2.1b, deren Ursache in M2.1a liegt. «Üben» führt zum M2.1a-Thema (Regel:Blatt, mit Komma getrennt). Fehlt das Thema auf dem Niveau, bleibt «Üben» in M2.1b (phil 2026-12-15)', t: 'text', d: 'AS1:11, AS2:11, G1:3, KS1:5, A1:6, A2:6' },
     { g: 'Verbindung zu M2.1a', k: 'repM21a', l: 'Kachel «Repetition M2.1a» im M2.1b-Training (Kürzen, Erweitern, Hauptnenner, Gleichnamig), freiwillig', t: 'ja', d: true },
     { g: 'Verbindung zu M2.1a', k: 'repAnzahl', l: 'Repetition, Anzahl Aufgaben je Runde', t: 'zahl', d: 8, min: 5, max: 10 },
@@ -2408,6 +2419,14 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Minispiele', k: 'faengerWerte', l: 'Sturzflug, höchstens so viele Werte je Runde', t: 'zahl', d: 4, min: 2, max: 4 },
     { g: 'Minispiele', k: 'blasenSekunden', l: 'Zahlenblasen, Sekunden bis eine Blase oben ist (mehr heisst langsamer)', t: 'zahl', d: 14, min: 6, max: 30 },
     { g: 'Minispiele', k: 'landSekunden', l: 'Zahlenstrahl-Landung, Sekunden bis zur Landung (mehr heisst langsamer)', t: 'zahl', d: 10, min: 5, max: 20 },
+    { g: 'Minispiele', k: 'landSekundenRechnung', l: 'Zahlenstrahl-Landung mit Rechnung (Kapitel ab M2.1b), Sekunden bis zur Landung', t: 'zahl', d: 18, min: 8, max: 30 },
+    { g: 'Minispiele', k: 'landLeicht', l: 'Startklar (Landung) nimmt die leichten Trainingsaufgaben eines Themas, Zahlenstrahl passt sich dem Ergebnis an', t: 'ja', d: true },
+    { g: 'Minispiele', k: 'landLeichtThema', l: 'Startklar, Thema (Nummer des Trainingsblatts) für die leichten Rechnungen', t: 'zahl', d: 2, min: 1, max: 20 },
+    { g: 'Minispiele', k: 'landBereichMax', l: 'Startklar, grösstes Ergebnis (Zahlenstrahl höchstens bis dahin)', t: 'zahl', d: 3, min: 2, max: 10 },
+    { g: 'Minispiele', k: 'landStriche', l: 'Landung mit Rechnung, Striche im Abstand des Nenners', t: 'ja', d: true },
+    { g: 'Minispiele', k: 'landStricheMax', l: 'Landung, höchstens so viele Striche, sonst nur ganze und halbe', t: 'zahl', d: 36, min: 10, max: 60 },
+    { g: 'Minispiele', k: 'landDemo', l: 'Landung, kurze Demo vor der ersten Runde', t: 'ja', d: true },
+    { g: 'Minispiele', k: 'landDemoSekunden', l: 'Landung, Dauer der Demo in Sekunden', t: 'zahl', d: 3, min: 2, max: 8 },
     { g: 'Minispiele', k: 'landRunden', l: 'Zahlenstrahl-Landung, Runden je Spiel', t: 'zahl', d: 6, min: 3, max: 10 },
     { g: 'Minispiele', k: 'startSpiel1', l: 'Startklar, erstes Minispiel ganz am Anfang der Karte (nimmt nur einfache Brüche aus Kürzen und Erweitern)', t: 'wahl', d: 'landung', o: ['keins', 'slalom', 'weiche', 'faenger', 'blasen', 'landung', 'boss', 'wisch', 'turm'] },
     { g: 'Minispiele', k: 'startSpiel2', l: 'Vollgas, zweites Minispiel am Anfang der Karte', t: 'wahl', d: 'turm', o: ['keins', 'slalom', 'weiche', 'faenger', 'blasen', 'landung', 'boss', 'wisch', 'turm'] },
@@ -4751,8 +4770,23 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     }
     return { runden, max: runden.reduce((a, r) => a + Math.max(0, r.blasen.length - 1), 0) };
   }
+  // Startklar leichter (phil 2026-12-15). Rechnungen aus den leichten Trainingsaufgaben des Themas landLeichtThema, Zahlenstrahl passend zum Ergebnis
+  function landLeicht(anzahl) {
+    const p = trPools[niv()]; if (!p || !einst.landLeicht) return [];
+    const ks = new Set(), aus = stufe => mischen(p.items.filter(i => +((i.herkunft || {}).blatt) === +einst.landLeichtThema && i.stufe === stufe)).map(it => {
+      const a = it.aufgabe.angabe || {}, l = it.loesung;
+      if (!a.schluessel || typeof l !== 'string' || !/^[−-]?\d+(\/\d+)?$/.test(l.trim()) || /[a-z]/i.test(a.schluessel)) return null;
+      const v = wert(l); if (v === null || !isFinite(v) || Math.abs(v) < 0.001 || Math.abs(v) > einst.landBereichMax) return null;
+      const k = v.toFixed(5); if (ks.has(k)) return null; ks.add(k); return { label: l, term: a.schluessel, v };
+    }).filter(Boolean);
+    let out = aus('leicht'); if (out.length < anzahl) out = out.concat(aus('mittel'));
+    return out.slice(0, anzahl);
+  }
+  function landBereich(x) { const lo = Math.min(0, Math.floor(x.v)), hi = Math.max(lo + 1, Math.ceil(x.v), x.v < 0 ? 0 : 1); return Object.assign(x, { lo, hi }); }
   function landWerte(typen, anzahl, einfach) {
     if (generisch()) {
+      const leicht = einfach ? landLeicht(anzahl) : [];
+      if (leicht.length >= Math.min(3, anzahl)) return leicht.map(landBereich);
       const tw = mischen(termWerte(typen, einfach).filter(x => x.v > -1 && x.v < 2 && Math.abs(x.v) > 0.001 && Math.abs(x.v - 1) > 0.001));
       return tw.slice(0, anzahl).map(x => Object.assign(x, { lo: x.v < 0 ? -1 : 0, hi: x.v < 0 ? 1 : x.v <= 1 ? 1 : 2 }));
     }
@@ -4785,7 +4819,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   window.__bw = () => { const g = ui.mg; if (!g || !g.bw) return null; const r = g.runden[g.runde]; if (!r) return { leer: true }; // nur für Tests
     return { art: g.art, runde: g.runde, n: g.runden.length, phase: g.bw.phase, k: r.opts ? r.opts.length : 0, ok: r.opts ? r.opts.findIndex(o => o.ok) : -1, x: r.lo !== undefined ? LD0 + (r.v - r.lo) / (r.hi - r.lo) * (1 - 2 * LD0) : null, min: r.blasen ? r.blasen.filter(b => !r.gelegt.includes(b.id)).sort((a, b) => a.v - b.v).map(b => b.id)[0] : null, punkte: g.punkte }; };
   function renderBewegt() {
-    const g = ui.mg, bw = g.bw, r = g.runden[g.runde];
+    const g = ui.mg, bw = g.bw, r = g.art === 'landung' ? landR(g) : g.runden[g.runde], demo = bw.phase === 'demo' || bw.phase === 'demoOk';
     let h = kopf(esc(spielTitel(g)), true) + `<main><section class="karte ${szene()} bewegt bw-${g.art}">`;
     if (!r) { app.innerHTML = h + `<p>Für dieses Niveau gibt es dafür keine passenden Aufgaben.</p><div class="knoepfe mitte"><button class="btn" data-act="home">Zur Karte</button></div></section></main>`; return; }
     const warten = g.art !== 'blasen';
@@ -4793,8 +4827,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}${storyZeile(g)}<p class="bw-info">${esc(miniInfo(g.art))}</p><p class="bw-info klein">${g.runden.length} Runden.${warten ? ' Mit «Schneller» bist du sofort am Ziel.' : ''} Fehler kosten nichts.</p><button class="btn prim gross" data-act="bwLos">Los</button></div></section></main>`;
       return;
     }
-    h += `<div class="bw-kopf"><span>Runde ${g.runde + 1} von ${g.runden.length}</span><span class="bw-pkt">${g.punkte} ${g.art === 'landung' ? 'Punkte' : 'Treffer'}</span><button class="bw-hilfe" data-act="bwHilfe" aria-label="Erklärung">?</button></div>`;
-    if (bw.hilfe) h += `<p class="bw-info klein bw-hilfetext">${esc(miniInfo(g.art))}</p>`;
+    h += demo ? `<div class="bw-kopf"><span class="bw-demo">Demo</span><button class="btn klein" data-act="bwDemoWeg">Überspringen ›</button></div>` : `<div class="bw-kopf"><span>Runde ${g.runde + 1} von ${g.runden.length}</span><span class="bw-pkt">${g.punkte} ${g.art === 'landung' ? 'Punkte' : 'Treffer'}</span><button class="bw-hilfe" data-act="bwHilfe" aria-label="Erklärung">?</button></div>`;
+    if (bw.hilfe && !demo) h += `<p class="bw-info klein bw-hilfetext">${esc(miniInfo(g.art))}</p>`;
     h += `<p class="kf-status ${bw.phase === 'ok' ? (bw.ton || 'ok') : bw.phase === 'fehl' ? 'no' : ''}">${esc(bw.msg || ' ')}</p>`;
     if (g.art === 'blasen') h += blasenFeld(r);
     else if (g.art === 'landung') h += landFeld(r);
@@ -4802,6 +4836,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (bw.phase === 'fehl' || (bw.phase === 'ok' && g.art === 'landung') || bw.phase === 'rundeFertig') {
       if (bw.erkl) h += `<div class="fb ${bw.phase === 'fehl' ? 'no' : (bw.ton || 'ok')} kf-fb">${bw.erkl}</div>`;
       h += `<div class="knoepfe mitte"><button class="btn prim gross" data-act="bwWeiter">${g.runde + 1 >= g.runden.length ? 'Zum Ergebnis' : 'Weiter'}</button></div>`;
+    } else if (demo) { /* Demo, keine Steuerung */
     } else if (warten) {
       const schnell = `<button class="btn schneller ${bw.schnell ? 'an' : ''}" data-act="bwSchnell" aria-label="Schneller, sofort ans Ziel">⏩ Schneller</button>`;
       const pf = g.art === 'landung' || g.achse === 'y' ? `<button class="btn" data-act="bwLinks" aria-label="nach links">◀</button><button class="btn" data-act="bwRechts" aria-label="nach rechts">▶</button>` : `<button class="btn" data-act="bwHoch" aria-label="nach oben">▲</button><button class="btn" data-act="bwRunter" aria-label="nach unten">▼</button>`;
@@ -4829,9 +4864,13 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function landFeld(r) {
     const bw = ui.mg.bw, X = v => (v - r.lo) / (r.hi - r.lo) * 100;
-    const schritt = (r.hi - r.lo) <= 1 ? 0.5 : 1; let ticks = '';
-    for (let v = r.lo; v <= r.hi + 1e-9; v += 0.5) { const ganz = Math.abs(v - Math.round(v)) < 1e-9; ticks += `<span class="ld-t ${ganz ? 'g' : 'h'}" style="left:${X(v)}%"><i>${v < 0 ? '−' + (-v) : v}</i></span>`; } // ganze Zahlen und Hälften als Gerüst (phil 2026-12-13)
-    const ziel = bw.phase === 'ok' ? `<span class="ld-ziel" style="left:${X(r.v)}%"><i>${vz(r.label)}</i></span>` : '';
+    let ticks = '';
+    const nen = (String(r.label).match(/\/(\d+)$/) || [])[1], fein = nen && (r.term || r.demo) && einst.landStriche ? +nen : 0;
+    if (fein && fein <= 20 && fein * (r.hi - r.lo) <= einst.landStricheMax) { // Striche im Abstand des Nenners, beschriftet nur ganze Zahlen (phil 2026-12-15, andere Abstände)
+      for (let i = 0; i <= fein * (r.hi - r.lo); i++) { const v = r.lo + i / fein, ganz = i % fein === 0; ticks += `<span class="ld-t ${ganz ? 'g' : 'f'}" style="left:${X(v)}%">${ganz ? `<i>${v < 0 ? '−' + (-v) : Math.round(v)}</i>` : ''}</span>`; }
+    } else for (let v = r.lo; v <= r.hi + 1e-9; v += (r.hi - r.lo) > 3 ? 1 : 0.5) { const ganz = Math.abs(v - Math.round(v)) < 1e-9; ticks += `<span class="ld-t ${ganz ? 'g' : 'h'}" style="left:${X(v)}%"><i>${v < 0 ? '−' + (-v) : v}</i></span>`; } // ganze Zahlen und Hälften als Gerüst (phil 2026-12-13)
+    const ziel = bw.phase === 'ok' || bw.phase === 'demoOk' ? `<span class="ld-ziel" style="left:${X(r.v)}%"><i>${vz(r.label)}</i></span>` : '';
+    if (bw.phase === 'demo' && bw.zielX !== undefined) ticks += `<span class="ld-tipp" style="left:${X(r.v)}%"></span>`;
     let h = `<div class="bw-prompt">${r.term ? `<span class="bw-pl">Rechne und lande beim Ergebnis</span><b class="bw-gross bw-term">${textMitBruechen(r.term)}</b>` : `<span class="bw-pl">Lande bei</span><b class="bw-gross">${zahl(r.label)}</b>`}</div><div class="bw-feld landfeld" id="bw-feld" role="group" aria-label="Landefeld, tippe, wohin die Kapsel fliegen soll"><div class="ld-linie">${ticks}${ziel}</div>`;
     h += `<div class="ld-kapsel" id="bw-mov">${figurSvg(ich().b, 40)}<span class="ld-flamme"></span></div></div>`;
     return h;
@@ -4848,7 +4887,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     }
     const mov = $('#bw-mov'); if (!mov) return;
     if (g.art === 'landung') {
-      const p = Math.min(1, bw.t / (einst.landSekunden * 1000));
+      const p = Math.min(1, bw.t / landDauer(g));
       const x = bw.x * W - mov.offsetWidth / 2, y = p * (H - 46 - mov.offsetHeight);
       mov.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; return;
     }
@@ -4865,7 +4904,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function bwStart() {
     const g = ui.mg, bw = g.bw; if (bw.raf) cancelP(bw.raf); let vor = null;
-    const dauer = g.art === 'landung' ? einst.landSekunden * 1000 : g.art === 'blasen' ? Infinity : einst.spielSekunden * 1000;
+    const dauer = g.art === 'landung' ? landDauer(g) : g.art === 'blasen' ? Infinity : einst.spielSekunden * 1000;
     const schritt = t => {
       if (view !== 'mini' || ui.mg !== g || bw.phase !== 'lauf' || !$('#bw-feld')) return;
       let dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; if (bw.hilfe) dt = 0; bw.t += bw.schnell && g.art !== 'blasen' ? dt * 10 : dt;
@@ -4897,6 +4936,36 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function bwLandSchritt(d) { const g = ui.mg; if (!g || g.bw.phase !== 'lauf') return; g.bw.zielX = Math.min(1 - LD0, Math.max(LD0, (g.bw.zielX === undefined ? g.bw.x : g.bw.zielX) + d)); }
   const LD0 = 0.06; // Zahlenstrahl der Landung beginnt und endet 6 Prozent vom Rand
+  const landR = g => (g.bw.phase === 'demo' || g.bw.phase === 'demoOk') ? g.demo : g.runden[g.runde];
+  function landDauer(g) { const r = landR(g); return (r && r.demo ? einst.landDemoSekunden : r && r.term ? einst.landSekundenRechnung : einst.landSekunden) * 1000; }
+  // ---------- Kurze Demo vor der Landung (phil 2026-12-15) ----------
+  // Zahl aus dem Pool (keine eigene), am liebsten ein Viertel, Zehntel oder eine Hälfte. Die Kapsel fliegt allein dorthin, dann startet Runde 1
+  function landDemoWert(g) {
+    if (!einst.landDemo) return null;
+    const schon = new Set(g.runden.map(r => r.v.toFixed(5))), kand = [];
+    const nimm = x => { const m = String(x).trim().match(/^(\d+)\/(\d+)$/); if (!m) return; const v = +m[1] / +m[2]; if (v <= 0 || v >= 1 || +m[2] > 10 || schon.has(v.toFixed(5))) return; kand.push({ label: m[1] + '/' + m[2], v, n: +m[2] }); };
+    (pool && pool.items || []).forEach(it => { nimm(it.loesung); const a = (it.aufgabe || {}).angabe || {}; String(a.schluessel || '').split(/[^0-9/]+/).forEach(nimm); });
+    if (!kand.length) return null;
+    const rang = x => [4, 10, 2, 5, 3, 8].indexOf(x.n) < 0 ? 9 : [4, 10, 2, 5, 3, 8].indexOf(x.n);
+    kand.sort((a, b) => rang(a) - rang(b) || a.v - b.v);
+    const k = kand[0]; return { label: k.label, v: k.v, lo: 0, hi: 1, demo: true };
+  }
+  function landDemo() {
+    const g = ui.mg, bw = g.bw; if (bw.raf) cancelP(bw.raf);
+    Object.assign(bw, { phase: 'demo', t: 0, x: 0.5, zielX: undefined, msg: 'So geht\'s, schau kurz zu.', erkl: '' }); renderBewegt();
+    const r = g.demo, zx = LD0 + (r.v - r.lo) / (r.hi - r.lo) * (1 - 2 * LD0), dauer = landDauer(g); let vor = null;
+    const schritt = t => {
+      if (view !== 'mini' || ui.mg !== g || bw.phase !== 'demo' || !$('#bw-feld')) return;
+      const dt = vor === null ? 0 : Math.min(50, t - vor); vor = t; bw.t += dt;
+      if (bw.t > dauer * 0.2 && bw.zielX === undefined) { bw.zielX = zx; bw.msg = 'Tippe dorthin, wo ' + r.label + ' liegt.'; renderBewegt(); bw.raf = rafP(schritt); return; }
+      if (bw.zielX !== undefined) { const sp = dt / 900; bw.x += Math.max(-sp, Math.min(sp, zx - bw.x)); }
+      bwPos();
+      if (bw.t >= dauer) { bw.x = zx; bw.phase = 'demoOk'; bw.msg = 'Genau dort liegt ' + r.label + '. Jetzt du!'; renderBewegt(); funken($('#bw-mov'), 14); setTimeout(() => { if (ui.mg === g && bw.phase === 'demoOk' && view === 'mini') landDemoEnde(); }, 1500); return; }
+      bw.raf = rafP(schritt);
+    };
+    bw.raf = rafP(schritt);
+  }
+  function landDemoEnde() { const g = ui.mg, bw = g.bw; if (bw.raf) cancelP(bw.raf); Object.assign(bw, { phase: 'lauf', t: 0, x: 0.5, zielX: undefined, msg: '', erkl: '', schnell: false }); renderBewegt(); }
   function bwAuswerten() {
     const g = ui.mg, bw = g.bw, r = g.runden[g.runde];
     if (g.art === 'landung') {
@@ -5895,6 +5964,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function angabe(item) {
     if (item.v) return varianteAngabe(item);
     const g = item.aufgabe.angabe, e = ui.eingabe, term = istTerm(item);
+    if (g && g.schluessel && item.typ !== 'anteil' && ui.kuerz) return kuerzZeile(item, term);
     if (g && g.schluessel && item.typ !== 'anteil') return `<div class="gl gl-term"><span class="term-ang">${textMitBruechen(g.schluessel)}</span><span class="term-erg"><span class="eq">=</span>${bruchfeld('', term)}</span></div>${ui.gesperrt ? '' : `<p class="klein mitte gz-hinweis">${term ? 'Kein Bruch im Ergebnis? Dann lass den Nenner leer.' : 'Ist das Ergebnis eine ganze Zahl, lass den Nenner leer.'}</p>`}`;
     switch (item.typ) {
       case 'kuerzen': return `<div class="gl">${zahl(g.bruch)}<span class="eq">=</span>${bruchfeld('', term)}</div>`;
@@ -5937,7 +6007,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function rueckmeldung(item) {
     const a = st().lauf ? st().lauf.aktuell : null;
     let h = '';
-    if (!ui.gesperrt && ui.res1) h += `<div class="fb halb"><div class="fbt">${figurSvg(ich().b, 34)}Noch nicht ganz.</div><div class="bspruch"><b>${esc(begl().name)}</b> ${esc(ui.spruch1 || '')}</div>${hinweisHtml(item, ui.res1)}</div>`;
+    if (!ui.gesperrt && ui.res1 && !ui.kuerz) h += `<div class="fb halb"><div class="fbt">${figurSvg(ich().b, 34)}Noch nicht ganz.</div><div class="bspruch"><b>${esc(begl().name)}</b> ${esc(ui.spruch1 || '')}</div>${hinweisHtml(item, ui.res1)}</div>`;
     if (!ui.gesperrt) return h;
     const erg = ui.ergebnis; const res = ui.letzte;
     const titel = { richtig: 'Richtig!', zweiter: 'Richtig im zweiten Versuch.', halb: 'Halbrichtig.', falsch: 'Noch nicht richtig.' }[erg];
@@ -6021,6 +6091,23 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     return fs;
   }
 
+  // Erst rechnen, dann kürzen (phil 2026-12-15). Nur Addition und Subtraktion (Themen in kuerzSchrittThemen), nur Kapitel mit Spielpool nach Themen (M2.1b).
+  // Ungekürzt richtig heisst nicht falsch, sondern Hinweis und Kürzen als zweiter Schritt. Gelingt das Kürzen, zählt die Aufgabe wie richtig gelöst
+  function kuerzThema(item, training) {
+    const c = KAPC(); if (!einst.kuerzSchritt || !c.typBlatt) return false;
+    const b = training ? +((item.herkunft || {}).blatt) : (item.ftyp ? +c.typBlatt[item.ftyp] : 0);
+    return !!b && String(einst.kuerzSchrittThemen || '').split(/[^0-9]+/).filter(Boolean).map(Number).includes(b);
+  }
+  function kuerzStart(item, res, training) {
+    if (ui.kuerz || item.v || !res || res.status !== 'halbrichtig' || res.regel !== 'G1' || !kuerzThema(item, training)) return false;
+    const f = ui.eingabe.f; ui.kuerz = { z: f.z, n: f.n, res };
+    f.z = ''; f.n = ''; ui.eingabe.fokus = 'z'; ui.feldStatus = null; ui.meldung = null;
+    return true;
+  }
+  function kuerzZeile(item, term) {
+    const k = ui.kuerz, t = k.n ? (term ? `(${k.z})/(${k.n})` : `${k.z}/${k.n}`) : k.z;
+    return `<div class="gl gl-term"><span class="term-ang">${textMitBruechen(item.aufgabe.angabe.schluessel)}</span><span class="term-erg"><span class="eq">=</span><span class="kz-alt">${term ? textMitBruechen(t) : zahl(t)}</span></span></div>${ui.gesperrt ? '' : '<p class="kz-hin">✓ Richtig gerechnet. Jetzt noch kürzen.</p>'}<div class="gl kz-neu"><span class="eq">=</span>${bruchfeld('', term)}</div>`;
+  }
   function pruefen() {
     const s = st(); const a = s.lauf.aktuell; const item = itemFuer(a);
     const lm = leerMeldung(item, ui.eingabe);
@@ -6030,8 +6117,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (res.leer) { ui.meldung = res.hinweis || 'Gib zuerst eine Antwort ein.'; return renderAufgabe(); }
     ui.meldung = null;
     const vers = a.versuch;
-    if (vers === 1 && res.status !== 'richtig') flogAdd(s, a, item, res);
-    const r = L.versuch(pool, stand, item.wahl ? Object.assign({}, einst, { versuche: 1 }) : einst, res);
+    if (!item.wahl && kuerzStart(item, res, false)) { renderAufgabe(); return fbZeigen(); }
+    const kzFehl = !!ui.kuerz && res.status !== 'richtig'; if (kzFehl) res = ui.kuerz.res; // Kürzen nicht geschafft, gerechnet war richtig, also halbrichtig
+    if (vers === 1 && res.status !== 'richtig') { if (kzFehl) { const f = ui.eingabe.f, z = f.z, n = f.n; f.z = ui.kuerz.z; f.n = ui.kuerz.n; flogAdd(s, a, item, res); f.z = z; f.n = n; } else flogAdd(s, a, item, res); }
+    const r = L.versuch(pool, stand, item.wahl || kzFehl ? Object.assign({}, einst, { versuche: 1 }) : einst, res);
     if (vers === 1) ui.res1 = res; else ui.res2 = res;
     ui.letzte = res;
     ui.feldStatus = feldStatusAus(item, res);
@@ -6362,7 +6451,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       case 'turmWeg': return turmWeg();
       case 'bwHilfe': ui.mg.bw.hilfe = !ui.mg.bw.hilfe; return renderBewegt();
       case 'kfSchnell': if (ui.kf && ui.kf.phase === 'flug') { ui.kf.schnell = true; const k = $('[data-act="kfSchnell"]'); if (k) k.classList.add('an'); } return;
-      case 'bwLos': ui.mg.bw.phase = 'lauf'; renderBewegt(); { const f = $('.bw-kopf'); if (f) f.scrollIntoView({ block: 'start' }); } return;
+      case 'bwDemoWeg': if (ui.mg && ui.mg.bw && (ui.mg.bw.phase === 'demo' || ui.mg.bw.phase === 'demoOk')) landDemoEnde(); return;
+      case 'bwLos': if (ui.mg.art === 'landung' && (ui.mg.demo = landDemoWert(ui.mg))) { landDemo(); { const f = $('.bw-kopf'); if (f) f.scrollIntoView({ block: 'start' }); } return; }
+        ui.mg.bw.phase = 'lauf'; renderBewegt(); { const f = $('.bw-kopf'); if (f) f.scrollIntoView({ block: 'start' }); } return;
       case 'bwWeiter': { const g = ui.mg; if (g.art === 'blasen') { g.runde++; if (g.runde >= g.runden.length) return miniEnde(); Object.assign(g.bw, { phase: 'lauf', msg: '', erkl: '' }); return renderBewegt(); } return bwNaechste(); }
       case 'bwLinks': return ui.mg.art === 'landung' ? bwLandSchritt(-0.04) : bwSteuern(ui.mg.bw.spur - 1);
       case 'bwRechts': return ui.mg.art === 'landung' ? bwLandSchritt(0.04) : bwSteuern(ui.mg.bw.spur + 1);
@@ -6773,7 +6864,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function trRueckmeldung(item) {
     let h = '';
-    if (!ui.gesperrt && ui.res1) h += `<div class="fb halb"><div class="fbt">Noch nicht ganz. Du hast einen zweiten Versuch.</div>${trHinweis(item, ui.res1)}</div>`;
+    if (!ui.gesperrt && ui.res1 && !ui.kuerz) h += `<div class="fb halb"><div class="fbt">Noch nicht ganz. Du hast einen zweiten Versuch.</div>${trHinweis(item, ui.res1)}</div>`;
     if (!ui.gesperrt) return h;
     const erg = ui.ergebnis, res = ui.letzte;
     const titel = { richtig: 'Richtig!', zweiter: 'Richtig im zweiten Versuch.', halb: 'Halbrichtig.', falsch: 'Noch nicht richtig.' }[erg];
@@ -6829,6 +6920,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     let res;
     try { res = E.pruefe(item, trAntwort(item, ui.eingabe), regeln()); } catch (e) { res = { status: 'falsch', hinweis: 'Diese Eingabe kann ich nicht lesen. Prüfe die Schreibweise.' }; }
     if (res.leer) { ui.meldung = res.hinweis || 'Gib zuerst eine Antwort ein.'; return renderTrAufgabe(); }
+    if (kuerzStart(item, res, true)) { renderTrAufgabe(); return fbZeigen(); }
+    if (ui.kuerz && res.status !== 'richtig') { res = ui.kuerz.res; a.versuch = Math.max(a.versuch, einst.versuche || 1); }
     ui.meldung = null; ui.letzte = res; ui.feldStatus = trFeldStatus(item, res);
     if (res.status === 'richtig' || a.versuch >= (einst.versuche || 1)) {
       ui.gesperrt = true;
