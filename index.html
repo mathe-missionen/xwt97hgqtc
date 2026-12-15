@@ -526,7 +526,7 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
 .bw-gross,.bw-paar{font-size:1.5rem;font-weight:800;color:var(--text);background:var(--karte);border:2px solid var(--akz);border-radius:var(--r2);padding:4px 14px;box-shadow:0 0 18px color-mix(in srgb,var(--akz) 35%,transparent)}
 .bw-paar{display:inline-flex;align-items:center;gap:12px}
 .bw-frage{color:var(--akz);font-size:1.1rem}
-.bw-feld{position:relative;overflow:hidden;border-radius:var(--r2);border:2px solid color-mix(in srgb,var(--akz) 45%,transparent);margin:6px 0 10px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;background:#00000030}
+.bw-feld{position:relative;overflow:hidden;border-radius:var(--r2);border:2px solid #ffffff38;margin:6px 0 10px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;background:#12153a} /* neutral, nie grün oder rot vor der Rückmeldung (phil 2026-12-15) */
 .bw-feld.v{height:clamp(260px,44vh,400px)}.bw-feld.h{height:clamp(220px,36vh,320px)}
 .bw-feld::before{content:'';position:absolute;inset:-50%;background:radial-gradient(2px 2px at 20% 30%,#ffffff55,transparent),radial-gradient(1.5px 1.5px at 70% 60%,#ffffff44,transparent),radial-gradient(2px 2px at 45% 85%,color-mix(in srgb,var(--akz) 60%,transparent),transparent);background-size:120px 140px,90px 110px,160px 150px;pointer-events:none;animation:bwzug 7s linear infinite}
 .bw-feld.h::before{animation-name:bwzugx}
@@ -726,6 +726,11 @@ details.aufklapp>*:last-child:not(summary){margin-bottom:16px}
 .ld-tint.ld-p2{background:rgba(70,225,135,.22)}
 .ld-tint.ld-p3{background:rgba(70,235,135,.32);box-shadow:inset 0 0 60px rgba(70,235,135,.6)}
 @media (prefers-reduced-motion:reduce){.ld-tint{animation:none}}
+.bf-vz{display:inline-flex;align-items:center;gap:6px}
+.vz-k{min-width:38px;height:44px;padding:0 6px;border-radius:var(--r1);border:2px solid #c9cde3;background:#fff;color:#8a90a8;font:inherit;font-size:1.5rem;font-weight:800;line-height:1;cursor:pointer;touch-action:manipulation}
+.vz-k.neg{color:#1d2433;border-color:var(--fok);background:#eef2ff}
+.vz-k:disabled{opacity:.7;cursor:default}
+.kgegner{display:grid;place-items:center;width:100%;height:100%}.kgegner svg{width:86%;height:auto}
 .fb-ueben{display:block;margin:8px 0 0 auto;padding:4px 12px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;opacity:.85}
 /* kleine Bildschirme, Aufgabe über der Tastatur sichtbar (phil 2026-12-15) */
 @media (max-height:700px){.aufg .key{min-height:42px}.aufg .tastatur .kr .tr-pk{min-height:42px}.aufg .tastatur{gap:5px;padding-top:6px}.kz-hin{margin:.2rem auto}}
@@ -2399,6 +2404,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Training', k: 'trReihenfolge', l: 'Reihenfolge der Lernziele im Training (Blattnummern, mit Komma getrennt, fehlende kommen hinten)', t: 'text', d: '1, 2, 12, 3, 4, 5, 6, 7, 8, 9, 10, 11' },
     { g: 'Levelaufbau', k: 'niveauGlobal', l: 'Ein Niveau für alle Kapitel, Spiele und Trainings, im Profil einstellbar. Fortschritt bleibt je Kapitel und Niveau getrennt. LP-Version bleibt frei (phil 2026-12-15)', t: 'ja', d: true },
     { g: 'Eingabe', k: 'themaUeben', l: 'In der Station «Dieses Thema üben» im Menü und nach einem Fehler, führt ins Training und zurück zur Aufgabe', t: 'ja', d: true },
+    { g: 'Karte', k: 'fahrtMsJeTeil', l: 'Kamerafahrt beim ersten Öffnen, Millisekunden je Kartenteil', t: 'zahl', d: 550, min: 200, max: 1500 },
+    { g: 'Karte', k: 'teilFahrtMs', l: 'Sanftes Scrollen zum nächsten Kartenteil, Millisekunden', t: 'zahl', d: 1000, min: 300, max: 2500 },
+    { g: 'Karte', k: 'vorspannNurEinmal', l: 'Vorspann je Mission nur beim ersten Mal', t: 'ja', d: true },
+    { g: 'Eingabe', k: 'vorzeichenKnopf', l: 'Knopf + / − vor dem Ergebnisbruch bei Rechnungen (M2.1b), Minus-Taste geht weiter', t: 'ja', d: true },
     { g: 'Eingabe', k: 'tastaturNachTipp', l: 'Bildschirmtastatur erst nach Tipp ins Feld, nach Prüfen wieder weg (Laptop-Tastatur geht immer)', t: 'ja', d: true },
     { g: 'Zwei Schritte', k: 'zweiSchritt', l: 'Bruch mal Klammer in zwei Schritten, erst die Klammer, dann multiplizieren', t: 'ja', d: true },
     { g: 'Zwei Schritte', k: 'zweiSchrittTypen', l: 'Aufgabentypen mit zwei Schritten (Namen aus dem Pool)', t: 'text', d: 'produkt_klammer' },
@@ -3388,12 +3397,14 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const mark = ui.feldStatus && ui.feldStatus[k] ? ' st-' + ui.feldStatus[k] : '';
     return `<button type="button" class="fld ${cls || ''}${fok ? ' fok' : ''}${mark}" data-fld="${k}" aria-label="Eingabefeld">${feldText((e.f[k] || '').slice(ohneMinus ? 1 : 0), term)}${fok ? '<span class="caret"></span>' : ''}</button>`;
   }
-  function bruchfeld(pre, term) {
+  function bruchfeld(pre, term, mitVz) {
     const kz = /^\d$/.test(pre) ? 'z' + pre : pre + 'z', kn = /^\d$/.test(pre) ? 'n' + pre : pre + 'n';
     // Negativer Bruch (phil 2026-12-15). Das Minus steht vor dem Bruchstrich, gespeichert bleibt es vorne im Zähler. Bei Termen bleibt es im Zähler
     const neg = !term && /^-/.test(ui.eingabe.f[kz] || '');
     ui.bfInfo = ui.bfInfo || {}; ui.bfInfo[kz] = ui.bfInfo[kn] = { kz, term: !!term };
     const bf = `<span class="bf">${feld(kz, '', term, neg)}<span class="bs"></span>${feld(kn, '', term)}</span>`;
+    // Vorzeichen-Knopf vor dem Bruch, + und − im Wechsel, ohne Tastatur (phil 2026-12-15)
+    if (mitVz && !term && einst.vorzeichenKnopf && !ui.gesperrt) return `<span class="zb bf-vz"><button type="button" class="vz-k${neg ? ' neg' : ''}" data-vz="${kz}" aria-label="Vorzeichen, jetzt ${neg ? 'minus' : 'plus'}">${neg ? '−' : '+'}</button>${bf}</span>`;
     return neg ? `<span class="zb bf-neg"><span class="vz">−</span>${bf}</span>` : bf;
   }
   function tastatur(item) {
@@ -3557,7 +3568,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       const n = nodes[i]; const { offen, ok, x } = n;
       const f = TYPFARBE[n.art === 'mini' ? 'mini' : n.k] || '#888';
       const gesperrt = !offen && !ok;
-      const inhalt = gesperrt && n.k !== 'gegner' && n.k !== 'spiel' ? `<svg viewBox="0 0 40 40" class="ksym">${symbol('schloss', 'var(--grau)')}</svg>` : `<svg viewBox="0 0 40 40" class="ksym">${symbol(n.k, ok || n.k === 'spiel' ? '#fff' : f)}</svg>`;
+      const inhalt = n.k === 'gegner' && einst.gegnerJeMission ? `<span class="kgegner">${bossSvg()}</span>` : gesperrt && n.k !== 'gegner' && n.k !== 'spiel' ? `<svg viewBox="0 0 40 40" class="ksym">${symbol('schloss', 'var(--grau)')}</svg>` : `<svg viewBox="0 0 40 40" class="ksym">${symbol(n.k, ok || n.k === 'spiel' ? '#fff' : f)}</svg>`;
       const stc = ok ? 'ok' : x.status === 'offen' ? 'of' : offen ? 'frei' : 'zu';
       const istAkt = i === akt && !(ok && i === nodes.length - 1);
       const laeuft = n.art === 'level' && s.lauf && s.lauf.levelId === n.l.id;
@@ -5655,14 +5666,12 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const karte = view === 'home', mehr = aktiveThemen().length > 1;
     const o = document.createElement('div'); o.id = 'pause-ov'; o.className = 'pause-ov';
     o.innerHTML = `<div class="pause-box ${szene()}" role="dialog" aria-modal="true" aria-labelledby="pause-t">
-      <h2 id="pause-t">Menü</h2><p class="pause-wo">Das Spiel ist pausiert.<br>Kapitel ${esc(KAP)} ${esc(KAPC().name)}<br>${esc(thema().titel)} · Niveau ${ROEM[niv()]}</p>
+      <h2 id="pause-t">Pause</h2><p class="pause-wo">${esc(KAP)} · ${esc(thema().titel)} · Niveau ${ROEM[niv()]}</p>
       <button class="btn prim gross" data-p="weiter">▶ Weiterspielen</button>
       ${themaBlatt() ? '<button class="btn pause-b" data-p="ueben">📘 Dieses Thema üben</button>' : ''}
-      ${karte || !stand.niveau ? '' : '<button class="btn pause-b" data-p="karte">🗺️ Zur Karte</button>'}
-      ${mehr ? '<button class="btn pause-b" data-p="mission">🚪 Mission verlassen</button>' : ''}
-      ${einst.stufenwechsel ? '<button class="btn pause-b" data-p="niveau">Niveau wechseln</button>' : ''}
-      <button class="btn pause-b" data-p="welt">🏠 Startseite</button>
-      <p class="pause-hinweis">Dein Fortschritt bleibt gespeichert.</p></div>`;
+      ${karte || !stand.niveau ? (karte && mehr ? '<button class="btn pause-b" data-p="mission">🚪 Mission wechseln</button>' : '') : '<button class="btn pause-b" data-p="karte">🗺️ Zur Karte</button>'}
+      ${einst.stufenwechsel && !nivGlobalAn() ? '<button class="btn pause-b" data-p="niveau">Niveau wechseln</button>' : ''}
+      <button class="btn pause-b" data-p="welt">🏠 Startseite</button></div>`;
     o.addEventListener('click', ev => {
       const b = ev.target.closest('[data-p]');
       if (!b) { if (ev.target === o) pauseZu(); return; }
@@ -5860,7 +5869,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 
   // Kamerafahrt (phil 2026-12-13). Beim ersten Öffnen fährt die Karte fliessend über alle Teile bis ans Ende und zurück zum aktuellen Teil.
   // Ist ein Teil fertig, fährt sie fliessend zum nächsten Teil. Danach sieht man nur noch dieses Teil. Tippen beendet die Fahrt, der Tipp zählt trotzdem.
-  let tourGemacht = false, letzterTeil = null;
+  let tourGemacht = false, letzterTeil = (() => { try { return JSON.parse(localStorage.getItem('mm_letzter_teil_v1')); } catch (e) { return null; } })();
   function karteFahren() {
     const stapel = $('#pzstapel'); if (!stapel || !fahrt) return;
     const schritt = stapel.querySelector('.pz-teil').offsetHeight + (stapel.querySelector('.pz-bruecke') || { offsetHeight: 0 }).offsetHeight, { stopps, dauer } = fahrt;
@@ -5899,11 +5908,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       if (!reduziert() && secs.length > 1) {
         // phil 2026-12-15: grosse Fahrt nur beim allerersten Öffnen der Karte (je Mission und Niveau), nie mehr nach einem Neuladen und nie, wenn schon gespielt wurde
         const tourK = 'tour|' + (ich().t || 'aurora') + '|' + niv(), gespielt = b.akt > 0 || Object.keys(st().levels || {}).length > 0;
-        if (!tourGemacht && !(stand && stand.gesehen && stand.gesehen[tourK]) && !gespielt) { const z = [0, secs.length - 1, aktSec].filter((x, i, l) => i === 0 || x !== l[i - 1]); fahrt = { stopps: z, dauer: z.slice(1).map((x, i) => Math.max(1600, Math.abs(x - z[i]) * 1100)), warte: 900, k: tourK }; merkeGesehen(tourK); }
-        else if (letzterTeil && letzterTeil.schl === schl && letzterTeil.sec < aktSec) fahrt = { stopps: [letzterTeil.sec, aktSec], dauer: [1600], warte: 800, k: 'teil|' + (ich().t || 'aurora') + '|' + niv() + '|' + aktSec };
+        if (!tourGemacht && !(stand && stand.gesehen && stand.gesehen[tourK]) && !gespielt) { const z = [0, secs.length - 1, aktSec].filter((x, i, l) => i === 0 || x !== l[i - 1]); fahrt = { stopps: z, dauer: z.slice(1).map((x, i) => Math.max(800, Math.abs(x - z[i]) * einst.fahrtMsJeTeil)), warte: 450, k: tourK }; merkeGesehen(tourK); }
+        else if (letzterTeil && letzterTeil.schl === KAP + '|' + schl && letzterTeil.sec < aktSec) fahrt = { stopps: [letzterTeil.sec, aktSec], dauer: [einst.teilFahrtMs], warte: 300, k: 'teil|' + (ich().t || 'aurora') + '|' + niv() + '|' + aktSec };
         if (fahrt && fahrt.stopps.length < 2) fahrt = null;
       }
-      tourGemacht = true; letzterTeil = { schl, sec: aktSec };
+      tourGemacht = true; letzterTeil = { schl: KAP + '|' + schl, sec: aktSec }; try { localStorage.setItem('mm_letzter_teil_v1', JSON.stringify(letzterTeil)); } catch (e) { }
     }
     renderHomeInner(); karteAusrichten();
     if (fahrt && !fahrt.laeuft) { fahrt.laeuft = true; karteFahren(); } else if (!fahrt) spielerZiehen();
@@ -6003,7 +6012,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const g = item.aufgabe.angabe, e = ui.eingabe, term = istTerm(item);
     if (g && g.schluessel && item.typ !== 'anteil' && ui.kuerz) return kuerzZeile(item, term);
     if (g && g.schluessel && item.typ !== 'anteil' && zsAktiv(item)) return zsZeile(item, term);
-    if (g && g.schluessel && item.typ !== 'anteil') return `<div class="gl gl-term"><span class="term-ang">${textMitBruechen(g.schluessel)}</span><span class="term-erg"><span class="eq">=</span>${bruchfeld('', term)}</span></div>${ui.gesperrt ? '' : `<p class="klein mitte gz-hinweis">${term ? 'Kein Bruch? Dann schreib 1 in den Nenner.' : 'Ganze Zahl? Dann schreib 1 in den Nenner.'}</p>`}`;
+    if (g && g.schluessel && item.typ !== 'anteil') return `<div class="gl gl-term"><span class="term-ang">${textMitBruechen(g.schluessel)}</span><span class="term-erg"><span class="eq">=</span>${bruchfeld('', term, true)}</span></div>${ui.gesperrt ? '' : `<p class="klein mitte gz-hinweis">${term ? 'Kein Bruch? Dann schreib 1 in den Nenner.' : 'Ganze Zahl? Dann schreib 1 in den Nenner.'}</p>`}`;
     switch (item.typ) {
       case 'kuerzen': return `<div class="gl">${zahl(g.bruch)}<span class="eq">=</span>${bruchfeld('', term)}</div>`;
       case 'erweitern': return `<div class="gl">${zahl(g.bruch)}<span class="eq">=</span>${bruchfeld('', term)}</div>`;
@@ -6146,7 +6155,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function kuerzZeile(item, term) {
     const k = ui.kuerz, t = k.n ? (term ? `(${k.z})/(${k.n})` : `${k.z}/${k.n}`) : k.z;
     // kompakt in zwei Zeilen, damit die Aufgabe über der Tastatur sichtbar bleibt (phil 2026-12-15)
-    return `<div class="gl gl-term"><span class="term-ang">${textMitBruechen(item.aufgabe.angabe.schluessel)}</span></div>${ui.gesperrt ? '' : '<p class="kz-hin">✓ Richtig gerechnet. Jetzt noch kürzen.</p>'}<div class="gl kz-neu"><span class="eq">=</span><span class="kz-alt">${term ? textMitBruechen(t) : zahl(t)}</span><span class="eq">=</span>${bruchfeld('', term)}</div>`;
+    return `<div class="gl gl-term"><span class="term-ang">${textMitBruechen(item.aufgabe.angabe.schluessel)}</span></div>${ui.gesperrt ? '' : '<p class="kz-hin">✓ Richtig gerechnet. Jetzt noch kürzen.</p>'}<div class="gl kz-neu"><span class="eq">=</span><span class="kz-alt">${term ? textMitBruechen(t) : zahl(t)}</span><span class="eq">=</span>${bruchfeld('', term, true)}</div>`;
   }
   // Bruch mal Klammer in zwei Schritten (phil 2026-12-15). Erst die Klammer, dann multiplizieren. Der Wert der Klammer kommt aus dem Rechenweg im Pool
   function zsDaten(item, training, vers) {
@@ -6180,9 +6189,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function zsLeeren() { const f = ui.eingabe.f; f.z = ''; f.n = ''; ui.eingabe.fokus = 'z'; ui.feldStatus = null; ui.meldung = null; ui.tastAuf = false; }
   function zsZeile(item, term) {
     const z = ui.zs, T = textMitBruechen(item.aufgabe.angabe.schluessel);
-    if (z.phase === 1) return `<div class="gl gl-term"><span class="term-ang">${T}</span></div>${ui.gesperrt ? '' : '<p class="kz-hin zs-hin">Rechne zuerst die Klammer.</p>'}<div class="gl kz-neu"><span class="term-ang">(${textMitBruechen(z.X)})</span><span class="eq">=</span>${bruchfeld('', term)}</div>`;
+    if (z.phase === 1) return `<div class="gl gl-term"><span class="term-ang">${T}</span></div>${ui.gesperrt ? '' : '<p class="kz-hin zs-hin">Rechne zuerst die Klammer.</p>'}<div class="gl kz-neu"><span class="term-ang">(${textMitBruechen(z.X)})</span><span class="eq">=</span>${bruchfeld('', term, true)}</div>`;
     const hin = ui.gesperrt ? '' : z.ok ? '<p class="kz-hin">✓ Klammer richtig. Jetzt multiplizieren.</p>' : `<p class="kz-hin zs-falsch">Die Klammer gibt ${zahl(z.K)}. Jetzt multiplizieren.</p>`;
-    return `<div class="gl gl-term"><span class="term-ang">${T}</span></div>${hin}<div class="gl kz-neu"><span class="eq">=</span><span class="term-ang">${textMitBruechen(z.zeile)}</span><span class="eq">=</span>${bruchfeld('', term)}</div>`;
+    return `<div class="gl gl-term"><span class="term-ang">${T}</span></div>${hin}<div class="gl kz-neu"><span class="eq">=</span><span class="term-ang">${textMitBruechen(z.zeile)}</span><span class="eq">=</span>${bruchfeld('', term, true)}</div>`;
   }
   function pruefen() {
     const s = st(); const a = s.lauf.aktuell; const item = itemFuer(a);
@@ -6461,10 +6470,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (d.thema) {
       const neu = d.thema; const bl = THEMEN[neu].begl;
       stand.ich = Object.assign({}, stand.ich, { t: neu }); if (!bl[stand.ich.b]) stand.ich.b = view === 'intro' ? undefined : Object.keys(bl)[0];
-      if (view === 'intro') { ui = { schritt: 1 }; view = 'vorspann'; speichere(); render(); return window.scrollTo(0, 0); }
+      if (view === 'intro') { ui = { schritt: 1 }; view = einst.vorspannNurEinmal && schonGesehen('vs|' + neu) ? 'intro' : 'vorspann'; speichere(); render(); return window.scrollTo(0, 0); }
       speichere(); return render();
     }
     if (d.key !== undefined) return taste(d.key);
+    if (d.vz && !ui.gesperrt) { const f = ui.eingabe.f, k = d.vz; f[k] = /^-/.test(f[k] || '') ? f[k].slice(1) : '-' + (f[k] || ''); ui.feldStatus = null; return renderAufgabe(); }
     if (d.fld) { if (!ui.gesperrt) { ui.eingabe.fokus = d.fld; ui.tastAuf = true; renderAufgabe(); if (view === 'trAufgabe' && window.innerWidth <= 600) { const f = $('.fld.fok'); if (f) f.scrollIntoView({ block: 'center', behavior: reduziert() ? 'auto' : 'smooth' }); } } return; }
     if (d.tastzu && (view === 'trAufgabe' || view === 'aufgabe')) { ui.tastAuf = false; return renderAufgabe(); }
     if (d.zoom && view === 'trAufgabe') { ui.zoom = d.zoom; return renderTrAufgabe(); }
@@ -6493,7 +6503,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       case 'home': ui = {}; view = 'home'; return render();
       case 'uebersicht': ui = { uebersicht: true }; tourGemacht = true; render(); { const h = $('#pzhier'); if (h) window.scrollTo(0, Math.max(0, h.getBoundingClientRect().top + window.scrollY - 90)); } return;
       case 'uebersichtZu': ui = {}; render(); return window.scrollTo(0, 0);
-      case 'abschnitt': { const b = brett(st()), { aktSec } = aktTeil(b.nodes, b.akt); const jetzt = ui.abschnitt === undefined ? aktSec : ui.abschnitt; ui = { abschnitt: Math.max(0, Math.min(aktSec, jetzt + (+d.d))) }; tourGemacht = true; return render(); }
+      case 'abschnitt': { const b = brett(st()), { aktSec } = aktTeil(b.nodes, b.akt); const jetzt = ui.abschnitt === undefined ? aktSec : ui.abschnitt; const neu = Math.max(0, Math.min(aktSec, jetzt + (+d.d))); ui = { abschnitt: neu }; tourGemacht = true; if (neu !== jetzt && !reduziert() && !fahrt) fahrt = { stopps: [jetzt, neu], dauer: [einst.teilFahrtMs], warte: 50 }; return render(); }
       case 'dgFrage': if (!L.durchgangMoeglich(st(), einst)) { view = 'home'; return render(); } ui = {}; view = 'durchgang'; render(); return window.scrollTo(0, 0);
       case 'dgStart': if (L.durchgangMoeglich(st(), einst)) { L.neuerDurchgang(stand, einst); brettPos = null; speichere(); } ui = {}; view = 'home'; render(); return window.scrollTo(0, 0);
       case 'ftStart': { L.abbrechen(stand); const l = L.starteFehlertraining(pool, stand, einst); if (!l) { st().fehlertraining = { erledigt: true }; speichere(); ui = {}; view = 'home'; return render(); } speichere(); return starteAnsicht(); }
