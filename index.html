@@ -1640,6 +1640,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 .trh .trh-lang{font-size:1rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:600px){.gl-term .term-ang{font-size:1.1rem}.fa-bsp{font-size:.85rem}}
 .bw-gross.bw-term{background:#fff;color:#1d2433}.bw-gross.bw-term .fr span{color:inherit}
+/* Startspiele mit Rechenaufgabe (V25, M2.1b) */
+.tu-block.tu-mitterm{width:auto;min-width:110px;padding:0 10px;height:auto;min-height:42px}.tu-term{font-size:.95rem;white-space:nowrap}.tu-term .fr{font-size:.85em}
 </style>
 </head>
 <body>
@@ -2922,9 +2924,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       // Lösungswort je Mission und Niveau, ein Buchstabe je Station (9, 9, 6)
       worte: { aurora: { 1: 'RAUMFAHRT', 2: 'RAUMFAHRT', 3: 'SIGNAL' }, tiefsee: { 1: 'TAUCHBOOT', 2: 'TAUCHBOOT', 3: 'LAGUNE' }, studio: { 1: 'PIXELWELT', 2: 'PIXELWELT', 3: 'ARCADE' }, detektiv: { 1: 'GEHEIMNIS', 2: 'GEHEIMNIS', 3: 'TRESOR' } },
       spiele: {
-        1: { anteil: { spiele: ['wisch', 'slalom', 'faenger'] }, b5: { spiele: ['weiche', 'blasen', 'wisch'] }, b8: { spiele: ['slalom', 'faenger', 'blasen'] }, b11: { spiele: ['faenger', 'wisch', 'weiche'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } },
-        2: { anteil: { spiele: ['wisch', 'slalom', 'faenger'] }, b5: { spiele: ['weiche', 'blasen', 'wisch'] }, b8: { spiele: ['slalom', 'faenger', 'blasen'] }, b11: { spiele: ['faenger', 'wisch', 'weiche'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } },
-        3: { anteil: { spiele: ['wisch', 'slalom', 'faenger'] }, b5: { spiele: ['weiche', 'blasen', 'wisch'] }, b8: { spiele: ['slalom', 'faenger', 'blasen'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } }
+        1: { anteil: { spiele: ['wisch', 'slalom', 'faenger'] }, b5: { spiele: ['weiche', 'faenger', 'slalom'] }, b8: { spiele: ['slalom', 'weiche', 'wisch'] }, b11: { spiele: ['faenger', 'wisch', 'weiche'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } },
+        2: { anteil: { spiele: ['wisch', 'slalom', 'faenger'] }, b5: { spiele: ['weiche', 'faenger', 'slalom'] }, b8: { spiele: ['slalom', 'weiche', 'wisch'] }, b11: { spiele: ['faenger', 'wisch', 'weiche'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } },
+        3: { anteil: { spiele: ['wisch', 'slalom', 'faenger'] }, b5: { spiele: ['weiche', 'faenger', 'slalom'] }, b8: { spiele: ['slalom', 'weiche', 'wisch'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } }
       } }
   };
   const KAPC = () => KAP_CFG[KAP] || KAP_CFG['M2.1a'];
@@ -4418,6 +4420,18 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     return runden;
   }
   // Zahlen für Blasen und Landung aus allen bisherigen Typen, ohne Terme mit Variablen
+  // Kapitel mit Rechenaufgaben (generisch, V25 phil 2026-12-15): Startspiele zeigen die Aufgabe, gesucht ist ihr Ergebnis. Nur Zahlen aus dem Pool
+  function termWerte(typen, einfach) {
+    const out = [], ks = new Set();
+    typen.forEach(t => poolItems(t).forEach(it => {
+      const a = it.aufgabe.angabe || {}, l = it.loesung;
+      if (!a.schluessel || typeof l !== 'string' || !/^[−-]?\d+(\/\d+)?$/.test(l.trim()) || /[a-z]/i.test(a.schluessel)) return;
+      if (einfach && Number(it.schwierigkeit) === 3) return;
+      const v = wert(l); if (v === null || !isFinite(v)) return; const k = v.toFixed(5); if (ks.has(k)) return; ks.add(k);
+      out.push({ label: l, term: a.schluessel, v });
+    }));
+    return out;
+  }
   function zahlenAus(typen, einfach) {
     // einfach, für die Startspiele, nur Brüche mit Nenner bis 12 (Auswahl aus dem Pool, keine neuen Zahlen)
     const z = {}; const add = (t, x) => { if (typeof x !== 'string' || /…|\.\.\./.test(x)) return; if (einfach) { const m = x.match(/^[−-]?\d+\/(\d+)$/); if (!m || +m[1] > 12) return; } const v = wert(x); if (v === null || !isFinite(v)) return; (z[t] = z[t] || []).push(x); };
@@ -4454,6 +4468,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     return { runden, max: runden.reduce((a, r) => a + Math.max(0, r.blasen.length - 1), 0) };
   }
   function landWerte(typen, anzahl, einfach) {
+    if (generisch()) {
+      const tw = mischen(termWerte(typen, einfach).filter(x => x.v > -1 && x.v < 2 && Math.abs(x.v) > 0.001 && Math.abs(x.v - 1) > 0.001));
+      return tw.slice(0, anzahl).map(x => Object.assign(x, { lo: x.v < 0 ? -1 : 0, hi: x.v < 0 ? 1 : x.v <= 1 ? 1 : 2 }));
+    }
     const z = zahlenAus(typen, einfach); Object.keys(z).forEach(t => { z[t] = z[t].filter(x => { const v = wert(x); return v > -1 && v < 2 && Math.abs(v) > 0.001 && Math.abs(v - 1) > 0.001; }); });
     const reihe = mischen(Object.keys(z).filter(t => z[t].length)), out = [], werte = new Set(); let i = 0;
     while (out.length < anzahl && i < 200 && reihe.length) { const x = z[reihe[i % reihe.length]].shift(); i++; if (!x) continue; const v = wert(x), k = v.toFixed(4); if (werte.has(k)) continue; werte.add(k); out.push({ label: x, v, lo: v < 0 ? -1 : 0, hi: v < 0 ? 1 : v <= 1 ? 1 : 2 }); }
@@ -4530,7 +4548,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const schritt = (r.hi - r.lo) <= 1 ? 0.5 : 1; let ticks = '';
     for (let v = r.lo; v <= r.hi + 1e-9; v += 0.5) { const ganz = Math.abs(v - Math.round(v)) < 1e-9; ticks += `<span class="ld-t ${ganz ? 'g' : 'h'}" style="left:${X(v)}%"><i>${v < 0 ? '−' + (-v) : v}</i></span>`; } // ganze Zahlen und Hälften als Gerüst (phil 2026-12-13)
     const ziel = bw.phase === 'ok' ? `<span class="ld-ziel" style="left:${X(r.v)}%"><i>${vz(r.label)}</i></span>` : '';
-    let h = `<div class="bw-prompt"><span class="bw-pl">Lande bei</span><b class="bw-gross">${zahl(r.label)}</b></div><div class="bw-feld landfeld" id="bw-feld" role="group" aria-label="Landefeld, tippe, wohin die Kapsel fliegen soll"><div class="ld-linie">${ticks}${ziel}</div>`;
+    let h = `<div class="bw-prompt">${r.term ? `<span class="bw-pl">Rechne und lande beim Ergebnis</span><b class="bw-gross bw-term">${textMitBruechen(r.term)}</b>` : `<span class="bw-pl">Lande bei</span><b class="bw-gross">${zahl(r.label)}</b>`}</div><div class="bw-feld landfeld" id="bw-feld" role="group" aria-label="Landefeld, tippe, wohin die Kapsel fliegen soll"><div class="ld-linie">${ticks}${ziel}</div>`;
     h += `<div class="ld-kapsel" id="bw-mov">${figurSvg(ich().b, 40)}<span class="ld-flamme"></span></div></div>`;
     return h;
   }
@@ -4860,8 +4878,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (g.art === 'boss') { g.runden = mischRunden(gruppe, 40, einst.bossWerte); Object.assign(g.x, { hp: einst.bossTreffer, combo: 0, t: 0 }); g.max = 0; }
     else if (g.art === 'wisch') { g.runden = mischRunden(gruppe, Math.max(einst.spielRunden, gruppe.length), einst.wischWerte); g.max = g.runden.length; }
     else {
-      const z = zahlenAus(gruppe, START_SLOTS.includes(g.typ)), alle = [], werte = new Set();
-      Object.keys(z).forEach(t => z[t].forEach(x => { const v = wert(x), k = v.toFixed(5); if (werte.has(k)) return; werte.add(k); alle.push({ label: x, v }); }));
+      const alle = [], werte = new Set();
+      if (generisch()) termWerte(gruppe, START_SLOTS.includes(g.typ)).forEach(x => alle.push(x));
+      else { const z = zahlenAus(gruppe, START_SLOTS.includes(g.typ)); Object.keys(z).forEach(t => z[t].forEach(x => { const v = wert(x), k = v.toFixed(5); if (werte.has(k)) return; werte.add(k); alle.push({ label: x, v }); })); }
       alle.sort((a, b) => a.v - b.v); g.zahlen = alle; g.runden = alle.length >= 6 ? [1] : [];
       const basis = alle[Math.floor(alle.length * 0.1)];
       Object.assign(g.x, { turm: basis ? [{ z: basis, dx: 0 }] : [], benutzt: new Set(basis ? [basis.label] : []), block: null, t: 0 }); g.max = 0;
@@ -5001,7 +5020,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function turmHtml(g) {
     const x = g.x, oben = x.turm[x.turm.length - 1];
     let h = neuKopf(g, `Höhe ${x.turm.length - 1} von ${einst.turmHoehe}`);
-    h += `<p class="kf-status" id="nx-status">${esc(x.msg || 'Lass den Block fallen, wenn er grösser ist als der oberste.')}</p>`;
+    h += `<p class="kf-status" id="nx-status">${esc(x.msg || (generisch() ? 'Rechne. Lass den Block fallen, wenn sein Ergebnis grösser ist als der oberste.' : 'Lass den Block fallen, wenn er grösser ist als der oberste.'))}</p>`;
     h += `<div class="bw-feld tu-feld" id="tu-feld" role="group" aria-label="Baustelle, tippe, um den Block fallen zu lassen"><div class="tu-kran"></div><div class="tu-seil" id="tu-seil"></div><div class="tu-block tu-haengt" id="tu-haengt"></div><div class="tu-turm" id="tu-turm"></div><div class="tu-boden"></div></div>`;
     h += `<div class="knoepfe mitte"><button class="btn prim gross" data-act="turmFall">⬇ Fallen lassen</button><button class="btn gross tu-weg" data-act="turmWeg">✖ Weg damit</button></div>`;
     return h;
@@ -5011,7 +5030,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const x = g.x, tt = $('#tu-turm'); if (!tt) return;
     const kamera = Math.max(0, x.turm.length - 4) * TU_H;
     tt.innerHTML = x.turm.map((b, i) => `<div class="tu-block ${i === 0 ? 'basis' : ''}" style="bottom:${i * TU_H - kamera + 14}px;margin-left:${Math.round(b.dx)}px">${zahl(b.z.label)}</div>`).join('');
-    const hb = $('#tu-haengt'); if (hb && x.block) hb.innerHTML = zahl(x.block.label);
+    const hb = $('#tu-haengt'); if (hb && x.block) { hb.innerHTML = x.block.term ? `<span class="tu-term">${textMitBruechen(x.block.term)}</span>` : zahl(x.block.label); hb.classList.toggle('tu-mitterm', !!x.block.term); }
   }
   function turmNaechster(g) {
     const x = g.x, oben = x.turm[x.turm.length - 1].z, frei = g.zahlen.filter(z => !x.benutzt.has(z.label));
