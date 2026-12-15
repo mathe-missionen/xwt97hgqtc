@@ -1998,6 +1998,30 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 .bs-arena.bx-beben{animation:bxBeben .45s}
 @keyframes bxBeben{15%{transform:translate(-12px,4px)}30%{transform:translate(10px,-4px)}45%{transform:translate(-8px,2px)}60%{transform:translate(6px,-2px)}80%{transform:translate(-3px,0)}}
 @media (prefers-reduced-motion:reduce){.bs-boss.bx-stopp,.bw-boss.bx-blitz::before,.bw-boss.bx-rand::after,.bs-arena.bx-beben{animation:none}}
+
+/* 2026-12-15 phil «ja», farbiger Rechenweg «So geht's». Blau und Orange für Paare (auch bei Farbschwäche unterscheidbar), violetter Rahmen gemeinsamer Nenner, grüner Rahmen Klammer */
+.fw-f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.2}
+.fw-f>span{padding:0 3px}.fw-f>span:first-child{border-bottom:2px solid currentColor}
+.fw-c1{color:#0067a3;font-weight:800}.fw-c2{color:#c24e00;font-weight:800}.fw-c3{color:#a3346e;font-weight:800}
+.fw-box{display:inline-block;border:2px solid #7b3fa0;border-radius:6px;background:#f1e8f7;padding:0 4px;margin:2px 0;line-height:1.15}
+.fw-k{display:inline-flex;align-items:center;gap:4px;border:2.5px solid #009e73;background:#e3f5ee;border-radius:10px;padding:2px 6px}
+.karte.fw .fw-s{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;align-items:start;margin:4px 0 16px}
+.karte.fw .fw-s:last-child{margin-bottom:4px}
+.fw-nr{width:26px;height:26px;border-radius:50%;background:#1d2433;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:2px}
+.fw-st{font-weight:700;font-size:.98rem;margin-bottom:6px;color:#1d2433}
+.fw-re{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;font-size:1.2rem;color:#1d2433}
+.fw-gl{display:inline-flex;align-items:center;gap:4px;margin-right:14px}
+.fw-kr{padding:16px 0 18px;display:inline-block}
+.fw-x{position:relative;display:inline-block}.fw-x s{text-decoration-thickness:2px}
+.fw-x sup{position:absolute;top:-1.1em;left:50%;transform:translateX(-50%);font-size:.75em;font-weight:800}
+.fw-x.u sup{top:auto;bottom:-1.2em}
+.fw-sv{color:#7a8090;text-decoration-thickness:2px}
+.fw-leg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:#5b6475}
+.fw-dein{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.15rem;margin:6px 0 8px}
+.fw-lab{font-size:.85rem;font-weight:700;color:#5b6475}
+.fw-weg{position:relative;display:inline-block;color:#6b7280}.fw-weg::after{content:'';position:absolute;left:-6px;right:-6px;top:50%;border-top:3px solid #c0392b;transform:rotate(-22deg)}
+.fw-falsch{background:#f6c7c2;border-radius:6px;padding:0 3px}
+.fb .hw{font-weight:700}
 </style>
 </head>
 <body>
@@ -2661,6 +2685,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Rundung und Schreibweisen', k: 'minPeriodenziffern', l: 'Periodische Zahl richtig ab Ziffern der Periode', t: 'zahl', d: 2, min: 1, max: 3 },
     { g: 'Rundung und Schreibweisen', k: 'komma', l: 'Komma als Dezimaltrennzeichen (Taste auf der Tastatur)', t: 'ja', d: true },
     { g: 'Rundung und Schreibweisen', k: 'anteilBruch', l: 'Bruchtaste / auf der Tastatur beim Anteil, damit Fehler wie «4/3 dl» erkannt werden (phil 2026-12-15)', t: 'ja', d: true },
+    { g: 'Rückmeldung und Speicher', k: 'farbWeg', l: 'Farbiger Rechenweg «So geht\'s» (gleiche Farbe = gleiche Zahl), sonst normaler Rechenweg', t: 'ja', d: true },
+    { g: 'Rückmeldung und Speicher', k: 'farbDuHast', l: 'Nach Fehler «Du hast» mit der eigenen Antwort zeigen', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'rechenwegKnopf', l: 'Rechenweg nach richtiger Lösung auf Knopfdruck', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'begruendungAuto', l: 'Begründung nach richtigem zweitem Versuch automatisch', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'speichernNachErstem', l: 'Speichern nach dem ersten Versuch', t: 'ja', d: true },
@@ -6674,7 +6700,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const titel = { richtig: 'Richtig!', zweiter: 'Richtig im zweiten Versuch.', halb: 'Halbrichtig.', falsch: 'Noch nicht richtig.' }[erg];
     h += `<div class="fb ${erg === 'richtig' || erg === 'zweiter' ? 'ok' : erg === 'halb' ? 'halb' : 'no'}"><div class="fbt">${figurSvg(ich().b, 34)}${erg === 'zweiter' ? '<span class="zw" title="im zweiten Versuch gelöst">2</span>' : ''}${titel} ${sterne(STERNE[erg])}</div>
       <div class="bspruch"><b>${esc(begl().name)}</b> ${esc(ui.spruch || '')}</div>${ui.rekordNeu ? `<div class="rekord-neu">${esc(ui.rekordNeu)}</div>` : ''}`;
-    if (erg === 'halb' || erg === 'falsch') h += hinweisHtml(item, res);
+    if (erg === 'halb' || erg === 'falsch') h += duHast(item, res, erg) + hinweisHtml(item, res);
     if (erg === 'zweiter' && einst.begruendungAuto && ui.res1 && ui.res1.begruendung) h += `<div class="bg"><strong>Warum</strong> ${esc(ui.res1.begruendung)}</div>`;
     if ((erg === 'halb' || erg === 'falsch') && res.begruendung) h += `<div class="bg"><strong>Warum</strong> ${esc(res.begruendung)}</div>`;
     if ((erg === 'halb' || erg === 'falsch') && themaBlatt()) h += '<button type="button" class="fb-ueben" data-act="themaUeben">📘 Thema im Training üben ›</button>';
@@ -6694,7 +6720,221 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     return res.hinweis ? `<div class="hw">${esc(res.hinweis)}</div>` : '';
   }
   function liste(arr, hl) { return `<ol class="weg">${arr.map((z, i) => `<li class="${hl && hl.includes(i) ? 'hl' : ''}">${textMitBruechen(z)}</li>`).join('')}</ol>`; }
+  // ---------- Farbiger Rechenweg «So geht's» (phil 2026-12-15). Gleiches bekommt die gleiche Farbe. Alle Zahlen stammen aus dem Rechenweg im Pool,
+  // Faktoren und Teiler werden nur aus diesen Zahlen berechnet. Was die App nicht sicher zerlegen kann, erscheint als normaler Schritt. Einstellung farbWeg ----------
+  const FW_OP = ['+', '−', '·', ':'];
+  const fwGgt = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  function fwHuelle(s) { // äussere Klammer, die alles umschliesst
+    s = s.trim(); if (s[0] !== '(' || s[s.length - 1] !== ')') return null;
+    let d = 0; for (let i = 0; i < s.length; i++) { if (s[i] === '(') d++; else if (s[i] === ')') { d--; if (d === 0 && i < s.length - 1) return null; } }
+    return s.slice(1, -1);
+  }
+  function fwTeile(s) { // trennt an Rechenzeichen mit Leerzeichen auf oberster Ebene
+    const parts = [], ops = []; let d = 0, st = 0;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i]; if (c === '(') d++; else if (c === ')') d--;
+      else if (d === 0 && s[i - 1] === ' ' && s[i + 1] === ' ' && FW_OP.includes(c)) { parts.push(s.slice(st, i - 1).trim()); ops.push(c); st = i + 2; }
+    }
+    parts.push(s.slice(st).trim()); return { parts, ops };
+  }
+  function fwTerm(t) { // Monom aus Faktoren, z. B. −4·15, 8k, (−4), k²
+    t = t.trim(); const h = fwHuelle(t); if (h !== null && !/ [+−] /.test(h)) t = h;
+    if (/ /.test(t)) return null;
+    let c = 1, v = ''; const fs = [];
+    for (let f of t.split('·')) {
+      const fh = fwHuelle(f); if (fh !== null) f = fh; if (/[()]/.test(f)) return null;
+      const m = f.match(/^([−-]?)(\d*)([a-z²³]*)$/); if (!m || (!m[2] && !m[3])) return null;
+      const k = (m[1] ? -1 : 1) * (m[2] ? +m[2] : 1); c *= k; v += m[3]; fs.push({ k, v: m[3], roh: f });
+    }
+    return { c, v: fwVx(v).sort().join(''), fs };
+  }
+  function fwOperand(p) {
+    const roh = p, h = fwHuelle(p);
+    if (h !== null) { const t = fwTeile(h); if (t.parts.length > 1) return { g: true, roh, inn: fwAusdruck(h) }; const o = fwOperand(h); return o && Object.assign(o, { roh }); }
+    let d = 0, sl = -1; for (let i = 0; i < p.length; i++) { const c = p[i]; if (c === '(') d++; else if (c === ')') d--; else if (c === '/' && d === 0) { sl = i; break; } }
+    const zs = sl < 0 ? p : p.slice(0, sl), ns = sl < 0 ? '1' : p.slice(sl + 1);
+    const z = fwTerm(zs), n = fwTerm(ns);
+    return { roh, zs, ns, z, n, ganz: sl < 0 };
+  }
+  function fwAusdruck(s) {
+    const { parts, ops } = fwTeile(s); const segs = []; let cur = { vz: '+', it: [], mo: [] };
+    parts.forEach((p, i) => {
+      const o = fwOperand(p); if (!o) throw new Error('fw'); cur.it.push(o);
+      const op = ops[i]; if (op === undefined) return;
+      if (op === '+' || op === '−') { segs.push(cur); cur = { vz: op, it: [], mo: [] }; } else cur.mo.push(op);
+    });
+    segs.push(cur); segs.forEach(sg => { sg.roh = sg.it.map((o, i) => o.roh + (sg.mo[i] ? ' ' + sg.mo[i] + ' ' : '')).join(''); });
+    return { segs, roh: s };
+  }
+  function fwKette(rw) {
+    if (!Array.isArray(rw) || !rw.length) return null; const k = [];
+    for (const z of rw) {
+      const t = String(z).split(' = ').map(x => x.trim()); if (t.some(x => !x || /[A-Za-zäöü]{3,}/.test(x))) return null;
+      t.forEach((x, i) => { if (!(i === 0 && k.length && k[k.length - 1] === x)) k.push(x); });
+    }
+    return k.length >= 2 ? k : null;
+  }
+  // Darstellung
+  const fwF = (z, n) => `<span class="fw-f"><span>${z}</span><span>${n}</span></span>`;
+  const fwC = (k, s) => `<span class="fw-c${k}">${s}</span>`;
+  const fwBox = s => `<span class="fw-box">${s}</span>`;
+  const fwK = s => `<span class="fw-k">${s}</span>`;
+  const fwT = s => esc(String(s)).replace(/-/g, '−');
+  const fwO = s => { const h = fwHuelle(String(s)); return fwT(h !== null ? h : s); };
+  const fwRoh = s => textMitBruechen(String(s));
+  function fwOpH(o, ctx) { const h = fwRoh(o.roh); return ctx && ctx.kRoh && o.roh === ctx.kRoh ? fwK(h) : h; }
+  function fwSegH(sg, ers, ctx, mitVz) {
+    const h = sg.it.map((o, i) => (ers && ers[i] !== undefined ? ers[i] : fwOpH(o, ctx)) + (sg.mo[i] ? ` ${sg.mo[i]} ` : '')).join('');
+    return (mitVz && sg.vz === '−' ? '− ' : '') + h;
+  }
+  const fwGleich = (a, b) => a.z && a.n && b.z && b.n && a.z.v === b.z.v && a.n.v === b.n.v && a.z.c * b.n.c === b.z.c * a.n.c;
+  const fwEinfach = o => !o.g && o.z && o.n && o.z.fs.length === 1 && o.n.fs.length === 1;
+  const FW_FARBEN = 3;
+  // Erweitern (Gleicher Nenner) aus Paaren alt/neu
+  function fwErw(paare, alleNeu, ctx, inKl) {
+    const N = alleNeu.filter(o => !o.g && o.n).map(o => o.ns); const gleich = N.length > 1 && N.every(x => x === N[0]);
+    ctx.zf = {}; let k = 0;
+    const zeilen = paare.map(([a, b]) => {
+      const f = b.n.c / a.n.c, c = (k++ % FW_FARBEN) + 1; ctx.zf[b.roh] = c;
+      const nb = gleich ? fwBox(fwO(b.ns)) : fwO(b.ns);
+      return `<span class="fw-gl">${fwF(fwO(a.zs) + ' · ' + fwC(c, f), fwO(a.ganz ? '1' : a.ns) + ' · ' + fwC(c, f))} = ${fwF(fwC(c, fwO(b.zs)), nb)}</span>`;
+    });
+    if (gleich) ctx.box = N[0];
+    return { t: (inKl ? 'In der Klammer: ' : '') + (gleich ? `Gleicher Nenner ${fwBox(fwO(N[0]))}` : 'Erweitern'), h: zeilen.join(' ') };
+  }
+  // Gleichnamige Brüche zusammenfassen
+  function fwZus(sgs, erg, ctx, titel, kl) {
+    const N = sgs[0].it[0].ns, nb = ctx.box === N ? fwBox(fwO(N)) : fwO(N);
+    const z = sgs.map((sg, i) => { const o = sg.it[0], c = ctx.zf && ctx.zf[o.roh], zt = fwO(o.zs); return (i ? ` ${sg.vz} ` : sg.vz === '−' ? '−' : '') + (c ? fwC(c, zt) : zt); }).join('');
+    return { t: titel || 'Zähler rechnen, Nenner bleibt', h: `${fwF(z, nb)} = ${kl ? fwK(fwRoh(erg.roh)) : fwOpH(erg, ctx)}` };
+  }
+  // Kürzen über Kreuz und ausrechnen
+  const fwVx = v => [...String(v || '')].reduce((a, c) => c === '²' ? a.concat(a[a.length - 1]) : c === '³' ? a.concat(a[a.length - 1], a[a.length - 1]) : a.concat(c), []);
+  function fwKreuz(items, erg, ctx) {
+    const zf = [], nf = []; let neg = 0;
+    for (const o of items) { if (o.g || !o.z || !o.n) return null; o.z.fs.forEach(f => zf.push(f)); if (!o.ganz) o.n.fs.forEach(f => nf.push(f)); }
+    zf.concat(nf).forEach(f => { if (f.k < 0) neg++; });
+    const mk = f => ({ k: Math.abs(f.k), r: Math.abs(f.k), v: fwVx(f.v), weg: [] });
+    const Z = zf.map(mk), Nn = nf.map(mk);
+    const paare = [];
+    for (let run = 0; run < 3; run++) {
+      let best = null; Z.forEach((a, i) => { if (a.c) return; Nn.forEach((b, j) => { if (b.c) return; const g = fwGgt(a.r, b.r); if (g > 1 && (!best || g > best.g)) best = { i, j, g }; }); });
+      if (!best) break; const c = paare.length + 1; Z[best.i].c = c; Nn[best.j].c = c; Z[best.i].r /= best.g; Nn[best.j].r /= best.g; paare.push(Object.assign(best, { a: Z[best.i].k, b: Nn[best.j].k }));
+    }
+    // Variablen, die oben und unten vorkommen, kürzen sich weg
+    let vw = 0;
+    Z.forEach(a => a.v.forEach((x, xi) => { if (a.weg.includes(xi)) return; for (const b of Nn) { const yi = b.v.findIndex((y, k) => y === x && !b.weg.includes(k)); if (yi >= 0) { a.weg.push(xi); b.weg.push(yi); vw++; return; } } }));
+    const rest = L => L.flatMap(a => a.v.filter((x, i) => !a.weg.includes(i))).sort().join('');
+    const pz = Z.reduce((p, x) => p * x.r, 1), pn = Nn.reduce((p, x) => p * x.r, 1), g2 = fwGgt(pz, pn), ez = pz / g2, en = pn / g2;
+    if (!erg.z || !erg.n || Math.abs(erg.z.c) * en !== ez * Math.abs(erg.n.c) || ((neg % 2 === 1) !== (erg.z.c * erg.n.c < 0))) return null;
+    if (rest(Z) !== fwVx(erg.z.v).sort().join('') || rest(Nn) !== fwVx(erg.n.v).sort().join('')) return null;
+    const vh = a => { const m = {}; return a.v.map((x, i) => a.weg.includes(i) ? `<s class="fw-sv">${x}</s>` : x).join('').replace(/([a-z])\1/g, '$1²'); };
+    const x = (a, oben) => {
+      const kz = a.k === 1 && a.v.length ? '' : a.c ? `<span class="fw-x fw-c${a.c}${oben ? '' : ' u'}"><s>${a.k}</s><sup>${a.r}</sup></span>` : `${a.k}`;
+      return kz + vh(a);
+    };
+    const br = fwF(Z.map(a => x(a, true)).join(' · '), (Nn.length ? Nn : [{ k: 1, r: 1, v: [], weg: [] }]).map(a => x(a, false)).join(' · '));
+    let h = `${neg % 2 ? '− ' : ''}<span class="fw-kr">${br}</span>`;
+    if (g2 > 1) h += ` = ${neg % 2 ? '− ' : ''}${fwF(pz, pn)}`;
+    h += ` = ${fwOpH(erg, ctx)}`;
+    const leg = paare.map((p, i) => fwC(i + 1, `${p.a} und ${p.b} durch ${p.g}`)).concat(vw ? ['Gleiche Variable oben und unten fällt weg'] : []).concat(g2 > 1 ? [`dann durch ${g2}`] : []);
+    return { t: paare.length || vw ? 'Kürzen, gleiche Farbe = gleicher Teiler' : 'Ausrechnen', h: h + (leg.length ? `<div class="fw-leg">${leg.map(l => `<span>${l}</span>`).join('')}</div>` : '') };
+  }
+  // Vergleich zweier Summanden gleicher Länge. Liefert Schritte oder null
+  function fwSeg(a, b, ctx, out, erw, inKl) {
+    if (a.roh === b.roh) return true;
+    if (a.it.length === b.it.length) {
+      for (let i = 0; i < a.it.length; i++) {
+        const x = a.it[i], y = b.it[i], opA = a.mo[i - 1], opB = b.mo[i - 1];
+        if (opA !== opB) {
+          if (!(opA === ':' && opB === '·' && x.z && x.n && y.z && y.n && x.z.c * y.z.c === x.n.c * y.n.c && x.z.v === y.n.v && x.n.v === y.z.v)) return false;
+          const ers1 = {}, ers2 = {}; ers1[i] = x.ganz ? fwC(1, fwO(x.zs)) : fwF(fwC(1, fwO(x.zs)), fwC(2, fwO(x.ns)));
+          ers2[i] = y.ganz ? fwC(2, fwO(y.zs)) : fwF(fwC(2, fwO(y.zs)), fwC(1, fwO(y.ns)));
+          out.kehr.push({ t: 'Geteilt durch einen Bruch = mal den Kehrbruch', h: `${fwSegH(a, ers1, ctx)} = ${fwSegH(b, ers2, ctx)}` });
+          continue;
+        }
+        if (x.roh === y.roh) continue;
+        if (x.g && y.g) { const r = fwTrans(x.inn, y.inn, ctx, true); if (!r) return false; out.kl.push(...r); continue; }
+        if (x.g && !y.g) {
+          const sgs = x.inn.segs; if (!sgs.every(s => s.it.length === 1 && fwEinfach(s.it[0]) && s.it[0].ns === sgs[0].it[0].ns)) return false;
+          const z = fwZus(sgs, y, ctx, 'Klammer ausrechnen', true); z.h = fwK(fwRoh(x.inn.roh)) + ' = ' + z.h; out.kl.push(z); ctx.kRoh = y.roh; continue;
+        }
+        if (!x.g && !y.g && !x.z && fwHuelle(x.zs) !== null && x.n && y.z && y.n && x.ns === y.ns) { out.kl.push({ t: 'Zähler zusammenfassen', h: `${fwF(fwO(x.zs), fwO(x.ns))} = ${fwOpH(y, ctx)}` }); continue; }
+        if (!x.g && !y.g && x.z && x.n && y.z && y.n && !fwEinfach(x)) { const k = fwKreuz([x], y, ctx); if (k) { out.kz.push(k); continue; } }
+        if (!x.g && !y.g && x.z && x.n && y.z && y.n && fwGleich(x, y)) {
+          if (y.n.c % x.n.c === 0 && y.n.c !== x.n.c) { erw.push([x, y]); continue; }
+          if (x.n.c % y.n.c === 0 && fwEinfach(x)) { const g = x.n.c / y.n.c; out.kz.push({ t: `Kürzen durch ${fwC(1, g)}`, h: `${fwF(fwO(x.zs) + ' : ' + fwC(1, g), fwO(x.ns) + ' : ' + fwC(1, g))} = ${fwOpH(y, ctx)}` }); continue; }
+          if (!fwEinfach(x)) { const k = fwKreuz([x], y, ctx); if (k) { out.kz.push(k); continue; } }
+        }
+        return false;
+      }
+      return true;
+    }
+    if (b.it.length === 1 && a.mo.every(o => o === '·')) {
+      const y = b.it[0];
+      if (y.z && y.n && !y.ganz && (y.z.fs.length > 1 || y.n.fs.length > 1)) return true; // auf einen Bruchstrich, kein eigener Schritt
+      const k = fwKreuz(a.it, y, ctx); if (k) { k.h = fwSegH(a, null, ctx) + ' = ' + k.h; out.kz.push(k); return true; }
+    }
+    return false;
+  }
+  function fwTrans(A, B, ctx, inKl) {
+    const out = { kl: [], kehr: [], kz: [], mn: [] }, erw = [];
+    const sa = A.segs, sb = B.segs;
+    if (sa.length === sb.length) {
+      for (let i = 0; i < sa.length; i++) {
+        let a = sa[i], b = sb[i];
+        if (a.vz !== b.vz) {
+          const x = a.it[0], y = b.it[0];
+          if (!(a.vz === '−' && b.vz === '+' && a.it.length === 1 && b.it.length === 1 && /^\(−[^()]*\)$/.test(x.roh))) return null;
+          const pos = x.roh.slice(2, -1), xp = fwOperand(pos);
+          out.mn.push({ t: 'Minus und Minus gibt Plus', h: `${fwC(1, '−')} (${fwC(1, '−')}${fwRoh(pos)}) = ${fwC(1, '+')} ${fwRoh(pos)}` });
+          if (pos === y.roh) continue;
+          if (xp && xp.z && xp.n && y.z && y.n && fwGleich(xp, y) && y.n.c % xp.n.c === 0) { erw.push([xp, y]); continue; }
+          return null;
+        }
+        if (!fwSeg(a, b, ctx, out, erw, inKl)) return null;
+      }
+    } else if (sb.length < sa.length) {
+      let p = 0; while (p < sb.length - 1 && sa[p].roh === sb[p].roh && sa[p].vz === sb[p].vz) p++;
+      let s = 0; while (s < sb.length - 1 - p && sa[sa.length - 1 - s].roh === sb[sb.length - 1 - s].roh) s++;
+      const mid = sa.slice(p, sa.length - s), y = sb[p];
+      if (sb.length - p - s !== 1 || y.it.length !== 1 || !mid.every(sg => sg.it.length === 1 && fwEinfach(sg.it[0]) && sg.it[0].ns === mid[0].it[0].ns)) return null;
+      out.kz.push(fwZus(mid, y.it[0], ctx));
+    } else return null;
+    const st = [];
+    st.push(...out.kl, ...out.mn, ...out.kehr);
+    if (erw.length) st.push(fwErw(erw, B.segs.flatMap(s => s.it), ctx, inKl));
+    st.push(...out.kz);
+    return st;
+  }
+  function fwSchritte(item) {
+    const a = item.aufgabe && item.aufgabe.angabe; if (!a || !a.schluessel || item.typ === 'anteil' || item.v) return null;
+    const k = fwKette(item.rechenweg); if (!k) return null;
+    let E; try { E = k.map(fwAusdruck); } catch (e) { return null; }
+    const ctx = {}, st = []; let erkannt = 0;
+    for (let i = 0; i < E.length - 1; i++) {
+      let r = null; try { r = fwTrans(E[i], E[i + 1], ctx); } catch (e) { r = null; }
+      if (r) { erkannt++; st.push(...r); } else st.push({ t: 'Weiter rechnen', h: `${fwRoh(k[i])} = ${fwRoh(k[i + 1])}` });
+    }
+    return erkannt ? st.filter(s => s && s.h) : null;
+  }
+  function farbWeg(item) {
+    if (!einst.farbWeg) return '';
+    const st = fwSchritte(item); if (!st || !st.length) return '';
+    return `<section class="karte rw fw"><div class="rwt">So geht's</div>${st.map((s, i) => `<div class="fw-s"><span class="fw-nr">${i + 1}</span><div><div class="fw-st">${s.t}</div><div class="fw-re">${s.h}</div></div></div>`).join('')}</section>`;
+  }
+  // «Du hast» mit der eigenen Antwort. Bei Zähler und Nenner einzeln addiert (AS1) auch die eigene Rechnung
+  function duHast(item, res, erg) {
+    if (!einst.farbDuHast || item.v || !res || !(erg === 'halb' || erg === 'falsch')) return '';
+    const f = (ui.eingabe || {}).f || {}; if (!f.z || ['anteil', 'umrechnen', 'umfrage', 'vergleichen', 'ordnen', 'dazwischen'].includes(item.typ)) return '';
+    const ant = f.n ? fwF(fwT(f.z.replace(/\*/g, '·')), fwT(f.n.replace(/\*/g, '·'))) : fwT(f.z);
+    let rech = '';
+    const T = String((item.aufgabe.angabe || {}).schluessel || ''), m = T.match(/^(−?\d+)\/(\d+) ([+−]) (\d+)\/(\d+)$/);
+    if (res.regel === 'AS1' && m) rech = `${fwF(`${m[1]} ${m[3]} ${m[4]}`, `<span class="fw-falsch">${m[2]} ${m[3]} ${m[5]}</span>`)} = `;
+    return `<div class="fw-dein"><span class="fw-lab">Du hast</span>${rech}<span class="${erg === 'falsch' ? 'fw-weg' : ''}">${ant}</span></div>`;
+  }
   function rechenweg(item, res) {
+    const fwh = farbWeg(item); if (fwh) return fwh;
     let h = '<section class="karte rw"><div class="rwt">Rechenweg</div>';
     const rw = item.rechenweg;
     if (item.v) {
@@ -7567,6 +7807,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     return zahl(item.loesung_anzeige || L0);
   }
   function trRechenweg(item, res) {
+    const fwh = farbWeg(item); if (fwh) return fwh;
     if (['vergleichen', 'ordnen', 'dazwischen'].includes(item.typ)) return rechenweg(item, res);
     let h = '';
     if (item.felder && item.typ !== 'gleichnamig') item.felder.forEach(f => {
@@ -7588,7 +7829,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const erg = ui.ergebnis, res = ui.letzte;
     const titel = { richtig: 'Richtig!', zweiter: 'Richtig im zweiten Versuch.', halb: 'Halbrichtig.', falsch: 'Noch nicht richtig.' }[erg];
     h += `<div class="fb ${erg === 'richtig' || erg === 'zweiter' ? 'ok' : erg === 'halb' ? 'halb' : 'no'}"><div class="fbt">${titel} ${sterne(STERNE[erg])}</div>`;
-    if (erg === 'halb' || erg === 'falsch') h += trHinweis(item, res);
+    if (erg === 'halb' || erg === 'falsch') h += duHast(item, res, erg) + trHinweis(item, res);
     const bg = (erg === 'halb' || erg === 'falsch') ? res.begruendung : erg === 'zweiter' && ui.res1 ? ui.res1.begruendung : '';
     if (bg) h += `<div class="bg"><strong>Warum</strong> ${esc(bg)}</div>`;
     if (erg !== 'richtig') h += `<div class="tr-loes"><strong>Lösung</strong> ${trLoesung(item)}</div>`;
