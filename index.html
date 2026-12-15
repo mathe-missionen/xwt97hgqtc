@@ -4250,6 +4250,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   const miniGruppe = () => { const c = spielCfg(), o = {}; Object.keys(c).forEach(k => { o[k] = k === 'detektiv' ? SPIEL_GRUPPE.detektiv : k === 'duell' ? L.TYPEN.slice() : (c[k].gruppe || typenBis(k)); }); START_SLOTS.forEach(k => { o[k] = startGruppe(); }); return o; };
   const hatMini = t => t !== 'detektiv' && t !== 'duell' && (START_SLOTS.includes(t) ? !!startArt(t) && startArt(t) !== 'keins' : !!spielCfg()[t]);
   const MINI_ICON = { boss: 'gegner', wisch: 'erweitern', turm: 'sortier', slalom: 'erweitern', weiche: 'vergleichen', faenger: 'dazwischen', blasen: 'sortier', landung: 'zahlenstrahl', detektiv: 'detektiv', zahlenstrahl: 'zahlenstrahl', sortier: 'sortier' };
+  // Bei Kapiteln mit Rechnungen (M2.1b) zeigen Startklar und Vollgas eine Rechnung, darum eigener Text
+  const MINI_INFO_RECHNUNG = { landung: 'Rechne und lande dort, wo das Ergebnis auf dem Zahlenstrahl liegt. Tippe ins Feld, um zu steuern.', turm: 'Der Kran schwenkt eine Rechnung. Lass sie fallen, wenn ihr Ergebnis grösser ist als der oberste Block, sonst wirf sie weg.' };
+  const miniInfo = art => (generisch() && MINI_INFO_RECHNUNG[art]) || MINI_INFO[art];
   const MINI_INFO = {
     detektiv: 'Rechnungen rollen über das Band. Tippe falsche Rechnungen weg, richtige lässt du durchfahren.',
     zahlenstrahl: 'Wo liegt die Zahl? Tippe die Stelle auf dem Zahlenstrahl an.',
@@ -4543,11 +4546,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (!r) { app.innerHTML = h + `<p>Für dieses Niveau gibt es dafür keine passenden Aufgaben.</p><div class="knoepfe mitte"><button class="btn" data-act="home">Zur Karte</button></div></section></main>`; return; }
     const warten = g.art !== 'blasen';
     if (bw.phase === 'start') {
-      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}${storyZeile(g)}<p class="bw-info">${esc(MINI_INFO[g.art])}</p><p class="bw-info klein">${g.runden.length} Runden.${warten ? ' Mit «Schneller» bist du sofort am Ziel.' : ''} Fehler kosten nichts.</p><button class="btn prim gross" data-act="bwLos">Los</button></div></section></main>`;
+      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}${storyZeile(g)}<p class="bw-info">${esc(miniInfo(g.art))}</p><p class="bw-info klein">${g.runden.length} Runden.${warten ? ' Mit «Schneller» bist du sofort am Ziel.' : ''} Fehler kosten nichts.</p><button class="btn prim gross" data-act="bwLos">Los</button></div></section></main>`;
       return;
     }
     h += `<div class="bw-kopf"><span>Runde ${g.runde + 1} von ${g.runden.length}</span><span class="bw-pkt">${g.punkte} ${g.art === 'landung' ? 'Punkte' : 'Treffer'}</span><button class="bw-hilfe" data-act="bwHilfe" aria-label="Erklärung">?</button></div>`;
-    if (bw.hilfe) h += `<p class="bw-info klein bw-hilfetext">${esc(MINI_INFO[g.art])}</p>`;
+    if (bw.hilfe) h += `<p class="bw-info klein bw-hilfetext">${esc(miniInfo(g.art))}</p>`;
     h += `<p class="kf-status ${bw.phase === 'ok' ? (bw.ton || 'ok') : bw.phase === 'fehl' ? 'no' : ''}">${esc(bw.msg || ' ')}</p>`;
     if (g.art === 'blasen') h += blasenFeld(r);
     else if (g.art === 'landung') h += landFeld(r);
@@ -4924,7 +4927,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     }
   }
   function neuKopf(g, links) {
-    return `<div class="bw-kopf"><span>${links}</span>${herzen(g.x.leben, g.x.lebenMax, einst.spielLeben)}<span class="bw-pkt" id="nx-pkt">${g.punkte} richtig</span><button class="bw-hilfe" data-act="neuHilfe" aria-label="Erklärung und Pause">?</button></div><p class="bw-info klein bw-hilfetext" id="nx-hilfe" ${g.x.hilfe ? '' : 'hidden'}>Pause. ${esc(MINI_INFO[g.art])} Tippe nochmals auf «?», um weiterzuspielen.</p>`;
+    return `<div class="bw-kopf"><span>${links}</span>${herzen(g.x.leben, g.x.lebenMax, einst.spielLeben)}<span class="bw-pkt" id="nx-pkt">${g.punkte} richtig</span><button class="bw-hilfe" data-act="neuHilfe" aria-label="Erklärung und Pause">?</button></div><p class="bw-info klein bw-hilfetext" id="nx-hilfe" ${g.x.hilfe ? '' : 'hidden'}>Pause. ${esc(miniInfo(g.art))} Tippe nochmals auf «?», um weiterzuspielen.</p>`;
   }
   // nur für Tests, zeigt nichts, was nicht ohnehin im Pool steht
   window.__bossOk = () => { const g = ui.mg; const r = g.runden[g.runde % g.runden.length]; return r.opts.findIndex(o => o.ok); };
@@ -4936,7 +4939,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (!g.runden.length) { app.innerHTML = h + `<p>Für dieses Niveau gibt es dafür keine passenden Aufgaben.</p><div class="knoepfe mitte"><button class="btn" data-act="home">Zur Karte</button></div></section></main>`; return; }
     if (x.phase === 'start') {
       const info = g.art === 'boss' ? `Der ${gegner()} hat ${einst.bossTreffer} Energie, du hast ${einst.spielLeben} Leben${x.extra ? ` und ${x.extra} goldene${x.extra === 1 ? 's' : ''} Extraleben aus den Minispielen` : ''}. Drei richtige Antworten in Folge starten eine Combo. Dann zählt jede richtige Antwort doppelt.` : g.art === 'wisch' ? `${g.runden.length} Runden, ${einst.spielLeben} Leben. Wisch mit dem Finger durch die richtige Lösung. Eine falsche kostet ein Leben.` : `Baue einen Turm aus ${einst.turmHoehe} Blöcken. ${einst.spielLeben} Leben. Ein falscher Block oder ein passender, den du wegwirfst, kostet ein Leben.`;
-      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}${storyZeile(g)}<p class="bw-info">${esc(MINI_INFO[g.art])}</p><p class="bw-info klein">${esc(info)}</p><button class="btn prim gross" data-act="neuLos">Los</button></div></section></main>`;
+      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}${storyZeile(g)}<p class="bw-info">${esc(miniInfo(g.art))}</p><p class="bw-info klein">${esc(info)}</p><button class="btn prim gross" data-act="neuLos">Los</button></div></section></main>`;
       return;
     }
     if (g.art === 'boss') h += bossHtml(g); else if (g.art === 'wisch') h += wischHtml(g); else h += turmHtml(g);
@@ -5139,7 +5142,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (BEWEGT.includes(g.art) && !g.fertig) return renderBewegt();
     if (g.art === 'detektiv' && !g.fertig) return renderBand();
     if (NEU.includes(g.art) && !g.fertig) return renderNeu();
-    let h = kopf(esc(spielTitel(g)), true) + `<main><section class="karte ${szene()} mg-kopf"><div class="klein hell">Minispiel · ${esc((g.gruppe || [g.typ]).map(t => L.TYPNAME[t] || t).join(', '))}</div>${sprechblase(g.fertig ? (g.endSpruch || (g.endSpruch = miniSterne(g) >= 2 ? spruch('richtig') : 'Weiter gehts!')) : MINI_INFO[g.art], 52)}</section>`;
+    let h = kopf(esc(spielTitel(g)), true) + `<main><section class="karte ${szene()} mg-kopf"><div class="klein hell">Minispiel · ${esc((g.gruppe || [g.typ]).map(t => L.TYPNAME[t] || t).join(', '))}</div>${sprechblase(g.fertig ? (g.endSpruch || (g.endSpruch = miniSterne(g) >= 2 ? spruch('richtig') : 'Weiter gehts!')) : miniInfo(g.art), 52)}</section>`;
     if (g.fertig) {
       const n = miniSterne(g);
       h += `<section class="karte mitte ende ok mg-ende ${szene()} st${n}"><div class="mge-schein"></div><p class="mge-titel jubel">${['Fertig gespielt', 'Gut gemacht!', 'Stark!', 'Perfekt!'][n]}</p><div class="gsterne mge-sterne">${animSterne(n)}</div>
