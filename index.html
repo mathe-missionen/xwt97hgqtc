@@ -1650,6 +1650,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 .trk.trk-rep{border-style:dashed}
 .trk.trk-rep .trk-st{font-size:.72rem;opacity:.85;letter-spacing:0}
 .ein-fertig h2{margin:.2em 0}
+
+/* Niveau im Profil (V25d) */
+.kw-nivw{display:flex;gap:8px;flex-wrap:wrap}.kw-nivw .btn{flex:1 1 0;min-width:90px}
+.warn-t{color:#b3261e}
 </style>
 </head>
 <body>
@@ -2303,6 +2307,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Training', k: 'trEmpfTop', l: 'Fehleranalyse am Ende der Mission, Anzahl empfohlene Trainings', t: 'zahl', d: 3, min: 1, max: 5 },
     { g: 'Training', k: 'trMixAnzahl', l: 'Alles gemischt, Anzahl Aufgaben je Runde', t: 'zahl', d: 10, min: 5, max: 20 },
     { g: 'Training', k: 'trReihenfolge', l: 'Reihenfolge der Lernziele im Training (Blattnummern, mit Komma getrennt, fehlende kommen hinten)', t: 'text', d: '1, 2, 12, 3, 4, 5, 6, 7, 8, 9, 10, 11' },
+    { g: 'Levelaufbau', k: 'niveauGlobal', l: 'Ein Niveau für alle Kapitel, Spiele und Trainings, im Profil einstellbar. Fortschritt bleibt je Kapitel und Niveau getrennt. LP-Version bleibt frei (phil 2026-12-15)', t: 'ja', d: true },
     { g: 'Verbindung zu M2.1a', k: 'verweisM21a', l: 'Fehler in M2.1b, deren Ursache in M2.1a liegt. «Üben» führt zum M2.1a-Thema (Regel:Blatt, mit Komma getrennt). Fehlt das Thema auf dem Niveau, bleibt «Üben» in M2.1b (phil 2026-12-15)', t: 'text', d: 'AS1:11, AS2:11, G1:3, KS1:5, A1:6, A2:6' },
     { g: 'Verbindung zu M2.1a', k: 'repM21a', l: 'Kachel «Repetition M2.1a» im M2.1b-Training (Kürzen, Erweitern, Hauptnenner, Gleichnamig), freiwillig', t: 'ja', d: true },
     { g: 'Verbindung zu M2.1a', k: 'repAnzahl', l: 'Repetition, Anzahl Aufgaben je Runde', t: 'zahl', d: 8, min: 5, max: 10 },
@@ -5437,8 +5442,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       app.innerHTML = kwKopf('Profil bearbeiten', 'kwProfilZu') + `<main class="kw-main kw-profil">${ui.editBegl ? `<section class="karte"><h2>Begleitung wählen</h2>${beglKarten(84)}</section>` : `<section class="karte"><h2>Mission wechseln</h2><p class="klein">Dein Fortschritt bleibt erhalten. Nur Geschichte, Figuren und Lösungswort wechseln.</p>${themaKarten(ich().t)}</section>`}<div class="knoepfe mitte"><button class="btn prim gross" data-act="beglFertig">Fertig</button></div></main>`;
       return;
     }
-    const spiel = g ? `<section class="karte"><h2>Im Spiel</h2><p class="klein">${esc(thema().name)}, begleitet von ${esc(begl().name)}, Niveau ${ROEM[niv()]}</p><div class="knoepfe"><button class="btn" data-act="beglEdit">Begleitung wechseln</button>${aktiveThemen().length > 1 ? '<button class="btn" data-act="themaEdit">Mission wechseln</button>' : ''}${einst.stufenwechsel ? '<button class="btn" data-act="niveauWahl">Niveau wechseln</button>' : ''}</div></section>` : '';
-    app.innerHTML = kwKopf('Profil bearbeiten', 'kwProfilZu', '<button class="kw-zur kw-fertig" data-act="kwProfilZu">✓ Fertig</button>') + `<main class="kw-main kw-profil"><section class="karte"><h2>Avatar und Rufname</h2>${avatarEditor(true)}</section>${spiel}${KW.fertig[KAP] && KW.fertig[KAP].training ? trSammlung() : ''}
+    const spiel = g ? `<section class="karte"><h2>Im Spiel</h2><p class="klein">${esc(thema().name)}, begleitet von ${esc(begl().name)}, Niveau ${ROEM[niv()]}</p><div class="knoepfe"><button class="btn" data-act="beglEdit">Begleitung wechseln</button>${aktiveThemen().length > 1 ? '<button class="btn" data-act="themaEdit">Mission wechseln</button>' : ''}${einst.stufenwechsel && !nivGlobalAn() ? '<button class="btn" data-act="niveauWahl">Niveau wechseln</button>' : ''}</div></section>` : '';
+    app.innerHTML = kwKopf('Profil bearbeiten', 'kwProfilZu', '<button class="kw-zur kw-fertig" data-act="kwProfilZu">✓ Fertig</button>') + `<main class="kw-main kw-profil"><section class="karte"><h2>Avatar und Rufname</h2>${avatarEditor(true)}</section>${einst.stufenwechsel ? profilNivKarte() : ''}${spiel}${KW.fertig[KAP] && KW.fertig[KAP].training ? trSammlung() : ''}
       <section class="karte"><h2><span aria-hidden="true">💾 </span>Fortsetzungscode</h2>${g ? `<p class="klein">Mit dem Code holst du deinen Stand auf ein anderes Gerät oder nach dem Löschen zurück.</p><div class="knoepfe"><button class="btn" data-act="zeigeCode">Code anzeigen</button><button class="btn" data-act="code">Code einfügen</button></div><div id="codebox">${ui.codeSichtbar ? codeBox() : ''}</div>` : '<p class="klein">Hast du schon auf einem anderen Gerät gespielt? Dann füge hier deinen Code ein.</p><div class="knoepfe"><button class="btn" data-act="code">Ich habe schon einen Fortsetzungscode</button></div>'}</section>
       ${g ? '<section class="karte"><h2>Sammlung</h2><p class="klein">Abzeichen, Sterne, Rekord und deine Entwicklung im Spiel.</p><div class="knoepfe"><button class="btn" data-act="sammlung">Abzeichen und Sterne ansehen</button></div></section>' : ''}
       <div class="knoepfe mitte"><button class="btn prim gross" data-act="kwProfilZu">Fertig</button></div></main>`;
@@ -5474,7 +5479,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <p class="gl-unter">Spiel · Wähle dein Niveau</p>
       <div class="niveaus gl-niveaus">${[1, 2, 3].map(niveauKarte).join('')}</div>
       ${ui.ladeFehler ? `<div class="meldung">${esc(ui.ladeFehler)}</div>` : ''}
-      ${stand.niveau ? '<p class="gl-hinweis">Dein Stand auf jedem Niveau bleibt gespeichert.</p><button class="btn gl-zurueck" data-act="home">Zurück zur Karte</button>' : '<button class="gl-link" data-act="code">Ich habe schon einen Fortsetzungscode</button>'}<p class="copy">${esc(einst.copyright)}</p></main>`;
+      ${stand.niveau ? '<p class="gl-hinweis">' + (nivGlobalAn() ? 'Gilt für alle Kapitel. ' : '') + 'Dein Stand bleibt gespeichert.</p><button class="btn gl-zurueck" data-act="home">Zurück zur Karte</button>' : '<button class="gl-link" data-act="code">Ich habe schon einen Fortsetzungscode</button>'}<p class="copy">${esc(einst.copyright)}</p></main>`;
   }
 
   // Kamerafahrt (phil 2026-12-13). Beim ersten Öffnen fährt die Karte fliessend über alle Teile bis ans Ende und zurück zum aktuellen Teil.
@@ -5989,7 +5994,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (view === 'mini' && miniKlick(ev, d)) return;
     if (d.kwb) { ui = { kwBand: +d.kwb }; view = 'kwBand'; render(); return window.scrollTo(0, 0); }
     if (d.kwg) { const y = window.scrollY; ui.kwG = d.kwg; render(); window.scrollTo(0, y); if (window.innerWidth < 700) { const p = $('.kw-panel'); if (p) p.scrollIntoView({ behavior: reduziert() ? 'auto' : 'smooth', block: 'nearest' }); } return; }
-    if (d.trn) { if (!tr) trLaden(); tr.niveau = +d.trn; trSpeichern(); return trOeffnen(+d.trn); }
+    if (d.trn) { if (!tr) trLaden(); tr.niveau = +d.trn; trSpeichern(); if (nivGlobalAn()) { globNivSetzen(+d.trn); return aktiviereNiveau(+d.trn).then(() => { speichere(); }, () => {}).then(() => trOeffnen(+d.trn)); } return trOeffnen(+d.trn); }
+    if (d.pniv) return profilNiveau(+d.pniv);
     if (d.trd) return trDrillStart(d.trd, view !== 'trStart' && view !== 'trAufgabe' && view !== 'trFertig');
     if (d.trw) { const [b, sf] = d.trw.split('|'); trB = +b; return trStarte(sf); }
     if (d.trz) { trB = +d.trz; ui = {}; view = 'trZiel'; return render(); }
@@ -6347,7 +6353,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       return `<button class="nv-karte nv${k} ${trNiv() === k ? 'an' : ''}" data-trn="${k}"><span class="nv-text"><b>Niveau ${ROEM[k]}</b></span>${trNiv() === k ? '<span class="nv-marke">Aktuell</span>' : ''}</button>`; };
     app.innerHTML = oben + `<main class="nv-seite gl-start"><button class="kw-zur gl-kap" data-act="kwKapitel">‹ Zurück</button>
       <h1 id="titel" class="gl-titel">Training</h1><p class="gl-unter">Wähle dein Niveau</p>
-      <div class="niveaus gl-niveaus">${[1, 2, 3].map(karte).join('')}</div><p class="gl-hinweis">Gilt auch fürs Spiel.</p></main>`;
+      <div class="niveaus gl-niveaus">${[1, 2, 3].map(karte).join('')}</div><p class="gl-hinweis">${nivGlobalAn() ? 'Gilt für alle Kapitel.' : 'Gilt auch fürs Spiel.'}</p></main>`;
   }
   // Eingaben der neuen Antwortformate nach FORMAT.md Teil B, alles andere wie im Spiel
   function trNeueEingabe(item) {
@@ -6891,12 +6897,33 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     stand = lade(KEY_STAND) || L.neuerStand();
     if (ichAlt) stand.ich = Object.assign({}, stand.ich || {}, { a: ichAlt.a, n: ichAlt.n });
     if (!stand.niveau && nivAlt) stand.niveau = nivAlt;
+    if (globNiv()) stand.niveau = globNiv(); // ein Niveau für alle Kapitel
     trLaden();
     if (stand.niveau) {
       app.innerHTML = '<main class="karte mitte"><p>Lädt …</p></main>';
       try { await aktiviereNiveau(stand.niveau); } catch (e) { stand.niveau = null; }
     }
     kapTexte(); L.sitzungBeginnen(stand, einst); themaPruefen(); speichere();
+  }
+  // Ein Niveau für alle Kapitel, Spiele und Trainings (phil 2026-12-15). Gespeichert getrennt vom Spielstand (mm_niveau_v1).
+  // Jedes Kapitel speichert seinen Fortschritt je Niveau weiter getrennt, ein Wechsel holt nur den passenden Stand. LP-Version bleibt frei.
+  const KEY_NIV = 'mm_niveau_v1';
+  const nivGlobalAn = () => !!(einst && einst.niveauGlobal) && !(typeof LP_VERSION !== 'undefined' && LP_VERSION);
+  function globNiv() { if (!nivGlobalAn()) return null; const n = +lade(KEY_NIV); return [1, 2, 3].includes(n) ? n : null; }
+  function globNivSetzen(n) { if (!nivGlobalAn() || ![1, 2, 3].includes(+n)) return; try { localStorage.setItem(KEY_NIV, JSON.stringify(+n)); } catch (e) { speicherOk = false; } }
+  async function profilNiveau(n) {
+    globNivSetzen(n);
+    if (stand.niveau !== n) {
+      const y = window.scrollY; app.innerHTML = '<main class="karte mitte"><p>Lädt …</p></main>';
+      try { await aktiviereNiveau(n); brettPos = null; speichere(); } catch (e) { ui.nivMsg = 'Die Aufgaben liessen sich nicht laden. Prüfe die Verbindung und versuch es nochmals.'; }
+      render(); window.scrollTo(0, y); return;
+    }
+    render();
+  }
+  function profilNivKarte() {
+    const a = globNiv() || stand.niveau || null;
+    return `<section class="karte kw-niv"><h2>Niveau</h2><p class="klein">${nivGlobalAn() ? 'Gilt für alle Kapitel.' : 'Gilt für dieses Kapitel.'}</p>
+      <div class="kw-nivw" role="group" aria-label="Niveau wählen">${[1, 2, 3].map(k => `<button class="btn ${a === k ? 'prim an' : ''}" data-pniv="${k}" aria-pressed="${a === k}">Niveau ${ROEM[k]}</button>`).join('')}</div>${ui.nivMsg ? `<p class="klein warn-t">${esc(ui.nivMsg)}</p>` : ''}</section>`;
   }
   // Niveau aktiv setzen, Pool laden und mit dem gespeicherten Stand abgleichen
   async function aktiviereNiveau(n) {
@@ -6909,7 +6936,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   async function niveauWaehlen(n) {
     app.innerHTML = '<main class="karte mitte"><p>Lädt …</p></main>';
     const alt = stand.niveau;
-    try { await aktiviereNiveau(n); }
+    try { await aktiviereNiveau(n); globNivSetzen(n); }
     catch (e) { if (alt && pools[alt]) { stand.niveau = alt; pool = pools[alt]; E.setzeMeta(pool.meta); L.ns(stand); } else stand.niveau = alt || null; ui = { ladeFehler: 'Die Aufgaben liessen sich nicht laden. Prüfe die Verbindung und versuch es nochmals.' }; view = 'start'; return render(); }
     brettPos = null; speichere(); ui = { schritt: 0 };
     view = !fertigEingerichtet() ? 'intro' : (einst.aufwaermen && L.aufwaermenFaellig(stand, einst) && !(einst.nachUnterbrochen && st().lauf)) ? 'aufwIntro' : 'home';
@@ -7042,6 +7069,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
     if (kwOrt.kap && KAP_CFG[kwOrt.kap] && kwOrt.kap !== KAP) { KAP = kwOrt.kap; KEY_STAND = KAPC().keyStand; KEY_TR = KAPC().keyTr; L.setKapitel(KAPC().logik || null); }
     stand = lade(KEY_STAND) || L.neuerStand();
+    if (globNiv()) stand.niveau = globNiv(); else if (stand.niveau) globNivSetzen(stand.niveau);
     if (stand.niveau) {
       try { await aktiviereNiveau(stand.niveau); }
       catch (e) { app.innerHTML = '<main class="karte mitte"><p>Die Aufgaben liessen sich nicht laden. Lade die Seite neu.</p></main>'; return; }
