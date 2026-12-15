@@ -1658,6 +1658,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 /* LP-Version, Knopf Zum Schluss */
 .lp-skip{position:fixed;left:8px;bottom:8px;z-index:60;font-size:12px;padding:4px 8px;border-radius:8px;border:1px dashed #c48a00;background:#fff8e0;color:#6b3f0f;opacity:.75}
 .lp-skip:hover{opacity:1}
+
+/* Negativer Bruch im Eingabefeld, Minus vor dem Bruchstrich */
+.bf-neg>.vz{font-size:1.5em;font-weight:700;margin-right:4px}
 </style>
 </head>
 <body>
@@ -3274,14 +3277,18 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
 
   // ---------- Felder und Tastatur ----------
-  function feld(k, cls, term) {
+  function feld(k, cls, term, ohneMinus) {
     const e = ui.eingabe; const fok = e.fokus === k && !ui.gesperrt;
     const mark = ui.feldStatus && ui.feldStatus[k] ? ' st-' + ui.feldStatus[k] : '';
-    return `<button type="button" class="fld ${cls || ''}${fok ? ' fok' : ''}${mark}" data-fld="${k}" aria-label="Eingabefeld">${feldText(e.f[k] || '', term)}${fok ? '<span class="caret"></span>' : ''}</button>`;
+    return `<button type="button" class="fld ${cls || ''}${fok ? ' fok' : ''}${mark}" data-fld="${k}" aria-label="Eingabefeld">${feldText((e.f[k] || '').slice(ohneMinus ? 1 : 0), term)}${fok ? '<span class="caret"></span>' : ''}</button>`;
   }
   function bruchfeld(pre, term) {
     const kz = /^\d$/.test(pre) ? 'z' + pre : pre + 'z', kn = /^\d$/.test(pre) ? 'n' + pre : pre + 'n';
-    return `<span class="bf">${feld(kz, '', term)}<span class="bs"></span>${feld(kn, '', term)}</span>`;
+    // Negativer Bruch (phil 2026-12-15). Das Minus steht vor dem Bruchstrich, gespeichert bleibt es vorne im Zähler. Bei Termen bleibt es im Zähler
+    const neg = !term && /^-/.test(ui.eingabe.f[kz] || '');
+    ui.bfInfo = ui.bfInfo || {}; ui.bfInfo[kz] = ui.bfInfo[kn] = { kz, term: !!term };
+    const bf = `<span class="bf">${feld(kz, '', term, neg)}<span class="bs"></span>${feld(kn, '', term)}</span>`;
+    return neg ? `<span class="zb bf-neg"><span class="vz">−</span>${bf}</span>` : bf;
   }
   function tastatur(item) {
     if (ui.gesperrt || item.wahl || (!item.v && (['vergleichen', 'ordnen'].includes(item.typ) || item.antwortformat === 'zuordnung'))) return '';
@@ -3312,6 +3319,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const e = ui.eingabe; if (!e || ui.gesperrt || !e.fokus) return;
     const keys = Object.keys(e.f);
     if (v === 'NEXT') { e.fokus = keys[(keys.indexOf(e.fokus) + 1) % keys.length]; return renderAufgabe(); }
+    // Minus in einem Bruchfeld (ohne Term) setzt oder entfernt das Vorzeichen des ganzen Bruchs, egal ob Zähler oder Nenner gewählt ist
+    const bi = ui.bfInfo && ui.bfInfo[e.fokus];
+    if (v === '-' && bi && !bi.term) { const z = e.f[bi.kz] || ''; e.f[bi.kz] = z[0] === '-' ? z.slice(1) : '-' + z; e.keine = false; if (ui.feldStatus) delete ui.feldStatus[bi.kz]; return renderAufgabe(); }
+    if (v === 'BS' && bi && !bi.term && e.fokus === bi.kz && e.f[bi.kz] === '-') { e.f[bi.kz] = ''; return renderAufgabe(); }
     let t = e.f[e.fokus] || '';
     if (v === 'BS') t = t.slice(0, -1);
     else if (t.length < 24) t += v;
