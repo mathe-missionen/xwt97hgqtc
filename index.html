@@ -1645,6 +1645,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 /* Kapitel-Schild (phil 2026-12-15) */
 .kap-chip{display:inline-block;vertical-align:middle;margin-right:8px;padding:2px 8px;border-radius:8px;background:#ffd34d;color:#1d2433;font-size:.6em;font-weight:800;letter-spacing:.02em;line-height:1.5;white-space:nowrap}
 .tr-mt .kap-chip{font-size:.75rem;margin-right:4px}
+
+/* Verbindung zu M2.1a (V25c). Kachel Repetition gestrichelt, damit sie als freiwillig erkennbar ist */
+.trk.trk-rep{border-style:dashed}
+.trk.trk-rep .trk-st{font-size:.72rem;opacity:.85;letter-spacing:0}
+.ein-fertig h2{margin:.2em 0}
 </style>
 </head>
 <body>
@@ -2298,6 +2303,13 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Training', k: 'trEmpfTop', l: 'Fehleranalyse am Ende der Mission, Anzahl empfohlene Trainings', t: 'zahl', d: 3, min: 1, max: 5 },
     { g: 'Training', k: 'trMixAnzahl', l: 'Alles gemischt, Anzahl Aufgaben je Runde', t: 'zahl', d: 10, min: 5, max: 20 },
     { g: 'Training', k: 'trReihenfolge', l: 'Reihenfolge der Lernziele im Training (Blattnummern, mit Komma getrennt, fehlende kommen hinten)', t: 'text', d: '1, 2, 12, 3, 4, 5, 6, 7, 8, 9, 10, 11' },
+    { g: 'Verbindung zu M2.1a', k: 'verweisM21a', l: 'Fehler in M2.1b, deren Ursache in M2.1a liegt. «Üben» führt zum M2.1a-Thema (Regel:Blatt, mit Komma getrennt). Fehlt das Thema auf dem Niveau, bleibt «Üben» in M2.1b (phil 2026-12-15)', t: 'text', d: 'AS1:11, AS2:11, G1:3, KS1:5, A1:6, A2:6' },
+    { g: 'Verbindung zu M2.1a', k: 'repM21a', l: 'Kachel «Repetition M2.1a» im M2.1b-Training (Kürzen, Erweitern, Hauptnenner, Gleichnamig), freiwillig', t: 'ja', d: true },
+    { g: 'Verbindung zu M2.1a', k: 'repAnzahl', l: 'Repetition, Anzahl Aufgaben je Runde', t: 'zahl', d: 8, min: 5, max: 10 },
+    { g: 'Verbindung zu M2.1a', k: 'einstiegM21a', l: 'Einstieg der Station Addieren und Subtrahieren mit Aufgaben aus M2.1a (Hauptnenner, Gleichnamig). Wer sie sicher löst, überspringt den Rest, danach kommt er nicht mehr', t: 'ja', d: true },
+    { g: 'Verbindung zu M2.1a', k: 'einstiegNiveaus', l: 'Einstieg nur auf diesen Niveaus (Zahlen, mit Komma getrennt)', t: 'text', d: '2, 3' },
+    { g: 'Verbindung zu M2.1a', k: 'einstiegMax', l: 'Einstieg, höchstens so viele Aufgaben', t: 'zahl', d: 4, min: 2, max: 8 },
+    { g: 'Verbindung zu M2.1a', k: 'einstiegSicher', l: 'Einstieg geschafft bei so vielen richtigen auf Anhieb in Folge', t: 'zahl', d: 2, min: 1, max: 4 },
     { g: 'Freigabe', k: 'fernsperre', l: 'Fernsperre der öffentlichen Version (github.io). Die App liest status.json neben index.html, bei «gesperrt»: true nur Seite «Under construction», Zähler meldet nichts. Ohne Antwort gilt der zuletzt gelesene Stand, nie gelesen heisst offen. Testlink und LP nie gesperrt. Freigabe nur auf phils Wort (phil 2026-12-15)', t: 'ja', d: true },
     { g: 'Freigabe', k: 'sperrCode', l: 'Versteckter Zugang trotz Sperre (Tipp auf ©), nur als Prüfwert gespeichert, nicht der Code selbst (phil 2026-12-15). Neuer Code braucht neuen Prüfwert', t: 'text', d: '1ssuj1h' },
     { g: 'Freigabe', k: 'fernsperreMinuten', l: 'Fernsperre, Abfrage alle so viele Minuten (zusätzlich beim Start und beim Zurückkehren in die App)', t: 'zahl', d: 5, min: 1, max: 60 },
@@ -2910,6 +2922,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   const KAP_CFG = {
     'M2.1a': { name: 'Brüche', keyStand: 'm21a_stand_v1', keyTr: 'm21a_training_v1', pool: 'pool_N', training: 'training_N', bilder: 'training_bilder/' },
     'M2.1b': { name: 'Rechnen mit Brüchen', keyStand: 'm21b_stand_v1', keyTr: 'm21b_training_v1', training: 'M2.1b/training_M2.1b_N', bilder: 'M2.1b/bilder/', pool: 'M2.1b/pool_M2.1b_N', generisch: true,
+      // Verbindung zu M2.1a (V25c). Gastkapitel fürs Üben, Repetition und Einstieg der Station b2
+      gast: 'M2.1a', rep: ['kuerzen', 'erweitern', 'hauptnenner', 'gleichnamig'], einstieg: { level: 'g-b2', typen: ['hauptnenner', 'gleichnamig'] },
       // Feiner Aufgabentyp zu Trainingsblatt (= Station), aus den Trainingsdateien
       typBlatt: { addieren: 2, ganz_minus_bruch: 2, minus_negativ: 2, subtrahieren: 2, anteil: 3, klammer_minus: 4, klammer_minus_plus: 4, klammer_vorne: 4, plus_klammer_minus: 4, produkt: 5, produkt_klammer: 5, produkt_minus_minus: 5, produkt_neg: 5, zahl_mal_bruch: 5, bruch_durch_zahl: 7, division_var_nenner: 7, division_var_nenner_neg: 7, klammer_durch: 7, monom_durch_monom: 7, monom_durch_zahl: 7, quotient: 7, quotient_neg: 7, summen_dividieren: 7, zahl_durch_bruch: 7, punkt_vor_strich: 8, punkt_vor_strich_4: 8, binom_minus: 9, binom_plus: 9, var_gleich: 9, var_nenner: 9, var_zaehler: 9, monom_mal_zahl: 10, quadrat: 10, var_kuerzen_beide: 10, var_kuerzt: 10, zwei_var: 10, ausklammern: 11, binom_ausmult: 11, binom_ausmult_neg: 11, summe_zaehler_mal: 11, summe_zaehler_mal_neg: 11, zaehler_zusammen: 11 },
       // Schlusslevel ist aus, darum kommen auch die Aufgaben ab Serie 4 (level schluss) in die Stationen
@@ -5284,6 +5298,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 
   function render() {
     if (pauseAn && !document.getElementById('pause-ov')) pauseZu();
+    if (gast && !['trAufgabe', 'trFertig'].includes(view)) gastVerlassen(); // Gastkapitel nie ausserhalb des Trainings
     ui.scroll = window.scrollY;
     if (view !== 'ende') document.querySelectorAll('.konfetti').forEach(k => k.remove());
     app.classList.toggle('game-look', ['start', 'intro', 'vorspann', 'welt', 'kwBand', 'kwKapitel', 'kwProfil', 'trNiveau', 'trStart', 'trZiel', 'trFertig'].includes(view));
@@ -5295,7 +5310,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     app.classList.toggle('rahmen-look', rahmen);
     [...app.classList].filter(c => c.startsWith('th-')).forEach(c => app.classList.remove(c));
     if (rahmen && stand && stand.niveau && !view.startsWith('tr')) app.classList.add('th-' + (ich().t || 'aurora')); // Minispiele auf dem PC grösser und dunkel (V18, nur CSS mit Maus)
-    ({ trEmpf: renderTrEmpf, trNiveau: renderTrNiveau, trStart: renderTrStart, trZiel: renderTrZiel, trAufgabe: renderTrAufgabe, trFertig: renderTrFertig, welt: renderWelt, kwBand: renderKwBand, kwKapitel: renderKwKapitel, kwProfil: renderKwProfil, durchgang: renderDurchgang, fehler: renderFehler, mini: renderMini, tresor: renderTresor, intro: renderIntro, vorspann: renderVorspann, briefing: renderBriefing, profil: renderProfil, sammlung: renderProfil, start: renderStart, home: renderHome, aufgabe: renderAufgabe, ende: renderEnde, lp: renderLP, code: renderCode, aufwIntro: renderAufwIntro })[view]();
+    ({ trEmpf: renderTrEmpf, trNiveau: renderTrNiveau, trStart: renderTrStart, trZiel: renderTrZiel, trAufgabe: renderTrAufgabe, trFertig: renderTrFertig, einFertig: renderEinFertig, welt: renderWelt, kwBand: renderKwBand, kwKapitel: renderKwKapitel, kwProfil: renderKwProfil, durchgang: renderDurchgang, fehler: renderFehler, mini: renderMini, tresor: renderTresor, intro: renderIntro, vorspann: renderVorspann, briefing: renderBriefing, profil: renderProfil, sammlung: renderProfil, start: renderStart, home: renderHome, aufgabe: renderAufgabe, ende: renderEnde, lp: renderLP, code: renderCode, aufwIntro: renderAufwIntro })[view]();
   }
 
 
@@ -5961,6 +5976,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function startLevel(id, test, ohneBriefing) {
     const gesehen = (ich().gesehen || {});
     if (!ohneBriefing && !gesehen[(ich().t || 'aurora') + ':' + id]) { ui = { briefLevel: id, briefTest: test }; view = 'briefing'; render(); window.scrollTo(0, 0); return; }
+    if (einstiegNoetig(id)) return einstiegStart(id, test);
     L.starteLevel(pool, stand, einst, id, test); speichere(); zStationStart(id); starteAnsicht();
   }
   app.addEventListener('click', ev => {
@@ -6007,6 +6023,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (d.avtab) { ui.avTab = d.avtab; return render(); }
     if (d.av) { stand.ich = Object.assign({}, stand.ich); stand.ich.a = Object.assign({}, AV_START, stand.ich.a, { [d.av]: d.v }); speichere(); return render(); }
     if (d.einstm) { const e = L.EINSTELLUNGEN.find(x => x.k === d.einstm); einst[e.k] = Math.max(e.min, Math.min(e.max, einst[e.k] + (+d.d) * (e.step || 1))); konsistent(); speichere(); return renderLP(); }
+    if (gast && ['trStart', 'trAus', 'trZur', 'trZumSpiel', 'home', 'kwKapitel'].includes(d.act)) return gastZurueck();
+    if (d.act === 'rep') return repStart();
+    if (gast && d.act === 'trMix' && gast.art === 'rep') return repStart();
+    if (d.act === 'einWeiter') { const x = ui.einErg || {}; einFrei = x.id; try { startLevel(x.id, x.test, true); } finally { einFrei = null; } return; }
     switch (d.act) {
       case 'niveau': return niveauWaehlen(+d.n);
       case 'niveauWahl': ui = {}; view = 'start'; render(); return window.scrollTo(0, 0);
@@ -6173,11 +6193,13 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   async function trPoolLaden(n) {
     if (trPools[n]) return trPools[n];
     const kap = KAP, r = await fetch(KAPC().training + n + '.json'); if (!r.ok) throw new Error('Training ' + n);
-    const p = await r.json(); if (kap !== KAP) throw new Error('Kapitel gewechselt'); regelnLernen(p); trPools[n] = p; return p;
+    const p = await r.json(); if (kap !== KAP) throw new Error('Kapitel gewechselt'); regelnLernen(p); trPools[n] = p;
+    if (KAPC().gast && !gast) gastPoolLaden(KAPC().gast, n).catch(() => {}); // M2.1a-Training für Verweise, Repetition und Einstieg
+    return p;
   }
   // Niveau (phil 2026-12-14). Im Spiel gewählt, dann gilt es auch im Training. Sonst wählt man es beim ersten Training. LP darf frei wechseln.
   const trNivOffen = () => !(stand && stand.niveau) || trLP();
-  const trNiv = () => (trLP() ? (tr && tr.niveau) || (stand && stand.niveau) : (stand && stand.niveau) || (tr && tr.niveau)) || null;
+  const trNiv = () => gast ? gast.n : ((trLP() ? (tr && tr.niveau) || (stand && stand.niveau) : (stand && stand.niveau) || (tr && tr.niveau)) || null);
   let TR_KURZ = { 1: 'Teile beschreiben', 2: 'Schraffieren', 3: 'Kürzen', 4: 'Erweitern', 5: 'Bruchterme', 6: 'Anteil', 7: 'Vergleichen', 8: 'Ordnen', 9: 'Umrechnen', 10: 'Kreisdiagramm', 11: 'Gleichnamig', 12: 'Primfaktoren' };
   const trItems = (n, b, s) => ((trPools[n] || {}).items || []).filter(i => i.herkunft && +i.herkunft.blatt === +b && (!s || i.stufe === s));
   const trStufenVon = (n, b) => TR_STUFEN.filter(s => trItems(n, b, s).length);
@@ -6223,6 +6245,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     trMixNaechste();
   }
   function trMixNaechste() {
+    if (trMix.rep) return repNaechste();
     const m = trMix, n = m.n, b = m.liste[m.i];
     const st = trStufenVon(n, b), s = st.find(x => !trStufe(n, b, x).g) || st[Math.floor(Math.random() * st.length)];
     E.setzeMeta(trPools[n].meta);
@@ -6313,7 +6336,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     app.innerHTML = kwKopf(kapChip() + 'Training', trVonSpiel ? 'trZumSpiel' : 'kwKapitel', nb + kwAvKnopf()) + `<main class="kw-main tr-main trn-main">
       <div class="trh-reihe">${fuer}${mix}</div>
       <div class="trt-k"><h2>Themen</h2><span>⭐ ${(trSterne(n) || {}).g || 0} · 🏅 ${fertig} von ${bl.length}</span></div>
-      <div class="trk-gitter">${bl.map((b, i) => trKachel(n, b, i)).join('')}</div>
+      <div class="trk-gitter">${repKachel()}${bl.map((b, i) => trKachel(n, b, i)).join('')}</div>
       ${trLP() ? '<p class="kw-notiz">Lehrpersonen-Version, das Training wird nicht gespeichert.</p>' : ''}<div class="tr-fuss">${kwFuss()}</div></main>${ui.trSheet ? trSchwierigkeit(n, ui.trSheet) : ''}`;
   }
   function trDots(f, k) { const l = f.slice(-k); return Array.from({ length: k }, (_, i) => `<span class="dot ${l[i] === true ? 'ok' : l[i] === false ? 'no' : ''}"></span>`).join(''); }
@@ -6478,11 +6501,12 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function renderTrAufgabe() {
     const a = ui.trA, item = a.item, x = a.drill ? trDrill(a.n, a.drill) : trStufe(a.n, a.b, a.s);
-    let html = `<div class="tr-band"><header class="kopf"><h1 id="titel">${kapChip()}${a.mix ? 'Alles gemischt' : a.drill ? 'Fehler üben' : 'Training'}</h1>${trVonSpiel ? '<button class="pause-k tr-zs" data-act="trZumSpiel">‹ Zum Spiel</button>' : ''}<button class="pause-k" data-act="${a.mix ? 'trStart' : 'trAus'}">✕ Beenden</button></header>`;
+    let html = `<div class="tr-band"><header class="kopf"><h1 id="titel">${kapChip()}${a.ein ? 'Einstieg' : a.mix ? (trMix.rep ? 'Repetition' : 'Alles gemischt') : a.drill ? 'Fehler üben' : 'Training'}</h1>${trVonSpiel ? '<button class="pause-k tr-zs" data-act="trZumSpiel">‹ Zum Spiel</button>' : ''}<button class="pause-k" data-act="${a.mix ? 'trStart' : 'trAus'}">✕ Beenden</button></header>`;
     // Handy, eine schmale Zeile statt Kasten (phil 2026-12-14)
-    const miniDots = a.mix ? trMix.liste.map((_, i) => `<span class="dot ${trMix.erg[i] ? (trMix.erg[i].ok ? 'ok' : 'no') : ''}"></span>`).join('') : trDots(x.f, einst.trKritAus);
-    html += `<div class="tr-mini"><button class="tr-x" data-act="${a.mix ? 'trStart' : 'trAus'}" aria-label="Beenden">✕</button>${trVonSpiel ? '<button class="tr-x tr-xs" data-act="trZumSpiel" aria-label="Zum Spiel">‹ Spiel</button>' : ''}<span class="tr-mt">${kapChip()}<span class="tr-mi">${trIcon(a.b, 18)}</span><b>${esc(a.drill ? 'Fehler üben' : (TR_KURZ[a.b] || TR_ZIELE[a.b] || ''))}</b><small>${a.mix ? `${Math.min(trMix.i + 1, trMix.liste.length)}/${trMix.liste.length}` : TR_STUFE_NAME[a.s]}</small></span><span class="dots" aria-hidden="true">${miniDots}</span></div>`;
-    html += a.mix ? `<div class="fort"><span class="afnr">${esc(TR_ZIELE[a.b] || '')}<small class="dl">${TR_STUFE_NAME[a.s]} · Niveau ${ROEM[a.n]}</small></span><span class="dotsbox"><span class="dots" aria-hidden="true">${trMix.liste.map((_, i) => `<span class="dot ${trMix.erg[i] ? (trMix.erg[i].ok ? 'ok' : 'no') : ''}"></span>`).join('')}</span><span class="dl">Aufgabe ${Math.min(trMix.i + 1, trMix.liste.length)} von ${trMix.liste.length}</span></span></div>${ui.mixGeschafft ? `<div class="tr-mixok">⭐ Stufe «${TR_STUFE_NAME[a.s]}» bei ${esc(TR_ZIELE[a.b] || '')} geschafft!</div>` : ''}`
+    const miniDots = a.ein ? einDots() : a.mix ? trMix.liste.map((_, i) => `<span class="dot ${trMix.erg[i] ? (trMix.erg[i].ok ? 'ok' : 'no') : ''}"></span>`).join('') : trDots(x.f, einst.trKritAus);
+    html += `<div class="tr-mini"><button class="tr-x" data-act="${a.mix ? 'trStart' : 'trAus'}" aria-label="Beenden">✕</button>${trVonSpiel ? '<button class="tr-x tr-xs" data-act="trZumSpiel" aria-label="Zum Spiel">‹ Spiel</button>' : ''}<span class="tr-mt">${kapChip()}<span class="tr-mi">${trIcon(a.b, 18)}</span><b>${esc(a.drill ? 'Fehler üben' : a.ein ? 'Einstieg' : (TR_KURZ[a.b] || TR_ZIELE[a.b] || ''))}</b><small>${a.ein ? `${Math.min(gast.ein.i + 1, einst.einstiegMax)}/${einst.einstiegMax}` : a.mix ? `${Math.min(trMix.i + 1, trMix.liste.length)}/${trMix.liste.length}` : TR_STUFE_NAME[a.s]}</small></span><span class="dots" aria-hidden="true">${miniDots}</span></div>`;
+    html += a.ein ? `<div class="fort"><span class="afnr">Kurz wiederholen aus M2.1a<small class="dl">${einst.einstiegSicher} auf Anhieb richtig, dann geht es direkt zur Station</small></span><span class="dotsbox"><span class="dots" aria-hidden="true">${einDots()}</span><span class="dl">Aufgabe ${Math.min(gast.ein.i + 1, einst.einstiegMax)} von ${einst.einstiegMax}</span></span></div>`
+      : a.mix ? `<div class="fort"><span class="afnr">${esc(TR_ZIELE[a.b] || '')}<small class="dl">${TR_STUFE_NAME[a.s]} · Niveau ${ROEM[a.n]}</small></span><span class="dotsbox"><span class="dots" aria-hidden="true">${trMix.liste.map((_, i) => `<span class="dot ${trMix.erg[i] ? (trMix.erg[i].ok ? 'ok' : 'no') : ''}"></span>`).join('')}</span><span class="dl">Aufgabe ${Math.min(trMix.i + 1, trMix.liste.length)} von ${trMix.liste.length}</span></span></div>${ui.mixGeschafft ? `<div class="tr-mixok">⭐ Stufe «${TR_STUFE_NAME[a.s]}» bei ${esc(TR_ZIELE[a.b] || '')} geschafft!</div>` : ''}`
       : `<div class="fort"><span class="afnr">${esc(a.drill ? regelName(a.drill) : (TR_ZIELE[a.b] || ''))}<small class="dl">${a.drill ? esc(TR_KURZ[a.b] || '') + ' · ' : ''}${TR_STUFE_NAME[a.s]} · Niveau ${ROEM[a.n]}${x.g ? ' · geschafft' : ''}</small></span><span class="dotsbox"><span class="dots" aria-hidden="true">${trDots(x.f, einst.trKritAus)}</span><span class="dl">Ziel ${einst.trKritRichtig} von ${einst.trKritAus}</span></span></div>`;
     html += `</div><main class="aufg">
       <section class="karte">${a.versuch === 2 && !ui.gesperrt ? '<div class="vsb">Zweiter Versuch</div>' : ''}<p class="auftrag">${esc(item.aufgabe.auftrag)}</p>${trBilder(item)}${trAngabe(item)}</section>`;
@@ -6512,6 +6536,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       if (a.drill) { if (trGeschafft(x.f) && !ui.drillGeschafft) { x.g = true; x.gAt = Date.now(); x.f = []; ui.drillGeschafft = true; } }
       else if (!x.g && trGeschafft(x.f)) { x.g = true; zTrGeschafft(a.n, a.b, a.s); if (a.mix) ui.mixGeschafft = true; else ui.neuGeschafft = true; }
       if (a.mix) trMix.erg[trMix.i] = { b: a.b, ok: ui.ergebnis === 'richtig' };
+      if (a.ein && gast && gast.ein) { gast.ein.f.push(ui.ergebnis === 'richtig'); ui.neuGeschafft = false; }
+      if (gast && gast.r) { gast.f.push(ui.ergebnis === 'richtig'); if (!gast.ok && (trGeschafft(gast.f) || ui.neuGeschafft)) { gast.ok = true; gastDrillOk(); } }
       trSpeichern();
     } else { ui.res1 = res; a.versuch = 2; }
     renderTrAufgabe();
@@ -6519,6 +6545,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function trWeiter() {
     const a = ui.trA;
+    if (a.ein) return einWeiter();
     if (a.drill) {
       if (ui.drillGeschafft) { zTrEnde(); ui = { trFertig: a }; view = 'trFertig'; render(); window.scrollTo(0, 0); setTimeout(() => konfetti(true), 150); return; }
       return trDrillNaechste(a.n, a.drill, a.item.id);
@@ -6535,11 +6562,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const m = trMix, r = m.erg.filter(e => e.ok).length, fz = {};
     m.erg.forEach(e => { if (!e.ok) fz[e.b] = (fz[e.b] || 0) + 1; });
     const fl = Object.keys(fz).map(Number).sort((x, y) => fz[y] - fz[x]).slice(0, 3); // höchstens 3, damit alles ohne Scrollen sichtbar ist
-    const zeilen = fl.map(b => `<button class="tr-eb" data-trz="${b}"><span class="tr-ebt"><b>${esc(TR_ZIELE[b] || 'Thema ' + b)}</b><small>${fz[b]} ${fz[b] === 1 ? 'Fehler' : 'Fehler'}</small></span><span class="tr-ebl">Üben ›</span></button>`).join('');
-    app.innerHTML = kwKopf(kapChip() + 'Alles gemischt', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">${r === m.liste.length ? '🏆' : '🔀'}</div>
+    const zeilen = fl.map(b => `<button class="tr-eb" ${gast ? `data-trw="${b}|${trOffeneStufe(m.n, b) || trStufenVon(m.n, b)[0]}"` : `data-trz="${b}"`}><span class="tr-ebt"><b>${esc(TR_ZIELE[b] || 'Thema ' + b)}</b><small>${fz[b]} ${fz[b] === 1 ? 'Fehler' : 'Fehler'}</small></span><span class="tr-ebl">Üben ›</span></button>`).join('');
+    app.innerHTML = kwKopf(kapChip() + (m.rep ? 'Repetition' : 'Alles gemischt'), '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">${r === m.liste.length ? '🏆' : '🔀'}</div>
       <h2>Runde fertig!</h2><p class="kw-intro">${r} von ${m.liste.length} auf Anhieb richtig</p>
       ${fl.length ? `<section class="tr-empf tr-mixliste"><h3>Hier lohnt sich Üben</h3>${zeilen}</section>` : '<p class="kw-intro">Alles im ersten Versuch richtig. Stark!</p>'}
-      <div class="tr-knoepfe tr-mixkn"><button class="btn prim gross" data-act="trMix">Neue gemischte Runde</button><button class="btn" data-act="trStart">Zum Training</button>${trVonSpiel ? '<button class="btn" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}</div></main>`;
+      <div class="tr-knoepfe tr-mixkn"><button class="btn prim gross" data-act="trMix">Neue gemischte Runde</button><button class="btn" data-act="trStart">${gast ? '‹ Zurück zu ' + esc(gast.von) : 'Zum Training'}</button>${trVonSpiel ? '<button class="btn" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}</div></main>`;
   }
   function renderTrFertig() {
     if (ui.trFertig && ui.trFertig.mix) return renderTrMixFertig();
@@ -6548,7 +6575,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const next = st.slice(st.indexOf(a.s) + 1).find(s => !trStufe(a.n, a.b, s).g) || st.find(s => !trStufe(a.n, a.b, s).g);
     app.innerHTML = kwKopf(kapChip() + 'Training', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">${alle ? '🏆' : '⭐'}</div>
       <h2>${alle ? 'Neues Abzeichen!' : `+1 Stern, «${TR_STUFE_NAME[a.s]}» geschafft!`}</h2>${alle ? `<div class="tr-neuab">${trIcon(a.b, 54)}</div>` : ''}<p class="kw-intro">${esc(TR_ZIELE[a.b] || '')}, Niveau ${ROEM[a.n]}</p>
-      <div class="tr-knoepfe">${next ? `<button class="btn prim gross" data-trs="${next}">Weiter mit «${TR_STUFE_NAME[next]}»</button>` : ''}<button class="btn" data-trs="${a.s}">Diese Stufe weiter üben</button><button class="btn" data-act="trZur">Andere Schwierigkeit</button><button class="btn" data-act="trStart">Anderes Thema</button>${trVonSpiel ? '<button class="btn" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}</div></main>`;
+      <div class="tr-knoepfe">${next ? `<button class="btn prim gross" data-trs="${next}">Weiter mit «${TR_STUFE_NAME[next]}»</button>` : ''}<button class="btn" data-trs="${a.s}">Diese Stufe weiter üben</button>${gast ? `<button class="btn" data-act="trAus">‹ Zurück zu ${esc(gast.von)}</button>` : '<button class="btn" data-act="trZur">Andere Schwierigkeit</button><button class="btn" data-act="trStart">Anderes Thema</button>'}${trVonSpiel ? '<button class="btn" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}</div></main>`;
   }
 
   // ---------- Spiel und Training verbunden (V24, phil 2026-12-14) ----------
@@ -6637,8 +6664,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     return `<span class="fa-bsp">${angH ? `<span class="fa-ang">${angH}</span>` : ''}<span class="fa-dein">Deine Antwort ${zeige(e.a)}</span>${rt ? `<span class="fa-ri">Richtig ${zeige(String(rt))}</span>` : ''}</span>`;
   }
   function faZeile(x, n, mitBsp) {
-    const kann = drillItems(n, x.r).length >= 3;
-    return `<div class="fa-z"><div class="fa-t"><b>${esc(regelName(x.r))}</b><span class="fa-n">${x.n}×</span></div>${mitBsp && x.bsp ? faBeispiel(x.bsp) : ''}${kann ? `<button class="btn fa-ueben" data-trd="${esc(x.r)}">Üben ›</button>` : ''}</div>`;
+    const vb = verweisBlatt(x.r, n), kann = vb || drillItems(n, x.r).length >= 3;
+    return `<div class="fa-z"><div class="fa-t"><b>${esc(regelName(x.r))}</b><span class="fa-n">${x.n}×</span></div>${mitBsp && x.bsp ? faBeispiel(x.bsp) : ''}${kann ? `<button class="btn fa-ueben" data-trd="${esc(x.r)}">${vb ? `Üben in ${esc(KAPC().gast)} ›` : 'Üben ›'}</button>` : ''}</div>`;
   }
   // Block am Ende einer Station
   function faStation(r) {
@@ -6671,6 +6698,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (!tr) trLaden();
     const n = ausSpiel ? niv() : (trNiv() || niv());
     try { await trPoolLaden(n); } catch (e) { return; }
+    if (KAPC().gast && !gast) { try { await gastPoolLaden(KAPC().gast, n); } catch (e) { /* bleibt im eigenen Kapitel */ } const vb = verweisBlatt(r, n); if (vb) return gastThema(vb, ausSpiel, r); }
     tr.niveau = tr.niveau || n; trSpeichern(); if (ausSpiel) trVonSpiel = true;
     zTrStart(n, 'fehler', r);
     trDrillNaechste(n, r, null);
@@ -6704,6 +6732,125 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     trStarte(s);
   }
   function trZumSpiel() { trVonSpiel = false; if (pool) E.setzeMeta(pool.meta); ui = {}; view = 'home'; render(); window.scrollTo(0, 0); }
+
+  // ---------- Verbindung zu M2.1a (V25c, phil 2026-12-15) ----------
+  // Das Training eines anderen Kapitels (KAPC().gast) kurz als Gast öffnen. Der Spielstand bleibt im eigenen Kapitel,
+  // der Fortschritt zählt im Training des Gastkapitels (Sterne dort wachsen mit).
+  // 1) «Üben» bei Regeln mit Ursache im Gastkapitel führt zum passenden Thema (Einstellung verweisM21a)
+  // 2) Kachel «Repetition» im Training, gemischt aus den Typen KAPC().rep (repM21a, repAnzahl)
+  // 3) Einstieg der Station KAPC().einstieg.level mit Aufgaben des Gastkapitels, fertig bei einstiegSicher richtig in Folge (einstiegM21a, einstiegNiveaus, einstiegMax)
+  let gast = null, einFrei = null; const gastPools = {};
+  async function gastPoolLaden(kap, n) {
+    const k = kap + ':' + n; if (gastPools[k]) return gastPools[k];
+    const r = await fetch(KAP_CFG[kap].training + n + '.json'); if (!r.ok) throw new Error('Gast ' + k);
+    const p = await r.json(); gastPools[k] = p; return p;
+  }
+  const zahlListe = t => String(t || '').split(/[^0-9]+/).filter(Boolean).map(Number);
+  function verweisBlatt(r, n) {
+    const kap = KAPC().gast; if (!kap || gast || !r) return null;
+    const m = {}; String(einst.verweisM21a || '').split(/[,;]/).forEach(x => { const [a, b] = x.split(':').map(y => y.trim()); if (a && +b) m[a] = +b; });
+    const b = m[r], p = gastPools[kap + ':' + n]; if (!b || !p) return null;
+    return p.items.some(i => +i.herkunft.blatt === b) ? b : null;
+  }
+  function gastBetreten(art, zur, n) {
+    if (!tr) trLaden();
+    const von = KAP, c = KAPC(), kap = c.gast, p = gastPools[kap + ':' + n];
+    gast = { kap, von, art, zur, n, rep: c.rep || [], einCfg: c.einstieg || null, tr, KEY_TR, trPools: Object.assign({}, trPools), trB, trVonSpiel, trMix, f: [] };
+    KAP = kap; KEY_TR = KAPC().keyTr; Object.keys(trPools).forEach(k => delete trPools[k]); trPools[n] = p; regelnLernen(p);
+    tr = null; trLaden(); kapTexte(); trMix = null; trVonSpiel = false;
+  }
+  function gastVerlassen() {
+    const g = gast; if (!g) return null; gast = null;
+    KAP = g.von; KEY_TR = g.KEY_TR; Object.keys(trPools).forEach(k => delete trPools[k]); Object.assign(trPools, g.trPools);
+    tr = g.tr; trB = g.trB; trVonSpiel = g.trVonSpiel; trMix = g.trMix; kapTexte(); if (pool) E.setzeMeta(pool.meta);
+    return g;
+  }
+  function gastZurueck() {
+    zTrEnde(); const g = gastVerlassen(); if (!g) return;
+    ui = g.zur.ui || {}; view = g.zur.view; render(); window.scrollTo(0, 0);
+  }
+  // Fehler im eigenen Kapitel gilt als geübt, sobald im Gastkapitel das Kriterium erreicht ist
+  function gastDrillOk() {
+    const t = gast.tr; if (!t) return; t.drill = t.drill || {}; const z = (t.drill[gast.n] = t.drill[gast.n] || {});
+    const d = (z[gast.r] = z[gast.r] || { f: [], g: false, gAt: 0 }); d.g = true; d.gAt = Date.now();
+    if (!trLP()) try { localStorage.setItem(gast.KEY_TR, JSON.stringify(t)); } catch (e) { speicherOk = false; }
+  }
+  // 1) Üben im Gastkapitel
+  function gastThema(b, ausSpiel, r) {
+    const n = trNiv() || niv();
+    const zur = ausSpiel ? (['ende', 'trEmpf'].includes(view) ? { view, ui } : { view: 'home', ui: {} }) : { view: 'trStart', ui: {} };
+    gastBetreten('thema', zur, n); gast.r = r;
+    trB = b; const s = trOffeneStufe(n, b) || trStufenVon(n, b)[0];
+    trStarte(s);
+  }
+  // 2) Repetition
+  function repKachel() {
+    if (!KAPC().gast || !einst.repM21a || !(KAPC().rep || []).length) return '';
+    return `<button class="trk trk-rep" data-act="rep" aria-label="Repetition ${esc(KAPC().gast)}, freiwillig"><span class="trk-ring" style="--p:0%"><span><svg class="tr-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 3.5v4h4"/></svg></span></span><b>Repetition ${esc(KAPC().gast)}</b><small class="trk-st">freiwillig</small></button>`;
+  }
+  async function repStart() {
+    if (!gast) {
+      if (!tr) trLaden(); const n = trNiv() || niv();
+      app.innerHTML = '<main class="karte mitte"><p>Lädt …</p></main>';
+      try { await gastPoolLaden(KAPC().gast, n); } catch (e) { ui = {}; view = 'trStart'; render(); app.insertAdjacentHTML('beforeend', '<div class="meldung">Die Aufgaben liessen sich nicht laden. Prüfe die Verbindung und versuch es nochmals.</div>'); return; }
+      gastBetreten('rep', { view: 'trStart', ui: {} }, n);
+    }
+    const n = gast.n, p = trPools[n], typen = gast.rep.filter(t => p.items.some(i => i.typ === t && i.stufe !== 'schwer'));
+    if (!typen.length) return gastZurueck();
+    const anz = einst.repAnzahl || 8, liste = [];
+    while (liste.length < anz) { const r = mischen(typen); if (liste.length && r[0] === liste[liste.length - 1] && r.length > 1) r.push(r.shift()); liste.push(...r); }
+    trMix = { n, liste: liste.slice(0, anz), i: 0, erg: [], rep: true }; zTrStart(n, 'repetition', 'gemischt');
+    repNaechste();
+  }
+  function repNaechste() {
+    const m = trMix, n = m.n, typ = m.liste[m.i], STI = { leicht: 0, mittel: 1, pruefung: 2 };
+    const k = trPools[n].items.filter(i => i.typ === typ && i.stufe in STI), b = +k[0].herkunft.blatt;
+    const st = [...new Set(k.map(i => i.stufe))].sort((x, y) => STI[x] - STI[y]);
+    const s = st.find(x => !trStufe(n, b, x).g) || st[Math.floor(Math.random() * st.length)];
+    E.setzeMeta(trPools[n].meta);
+    const item = trWaehle(k.filter(i => i.stufe === s), ui.trA ? ui.trA.item.id : null);
+    ui = { trA: { n, b: +item.herkunft.blatt, s, item, versuch: 1, mix: true }, eingabe: trNeueEingabe(item) };
+    view = 'trAufgabe'; render(); window.scrollTo(0, 0);
+  }
+  // 3) Einstieg einer Station
+  function einstiegNoetig(id) {
+    const c = KAPC().einstieg; if (!c || !KAPC().gast || gast || !einst.einstiegM21a || id !== c.level || einFrei === id) return false;
+    if (!zahlListe(einst.einstiegNiveaus).includes(niv())) return false;
+    return !st().einOk;
+  }
+  async function einstiegStart(id, test) {
+    const n = niv();
+    app.innerHTML = '<main class="karte mitte"><p>Lädt …</p></main>';
+    try { await gastPoolLaden(KAPC().gast, n); } catch (e) { einFrei = id; try { startLevel(id, test, true); } finally { einFrei = null; } return; }
+    gastBetreten('ein', { view: 'home', ui: {} }, n);
+    gast.ein = { id, test, i: 0, f: [] }; zTrStart(n, 'einstieg', 'einstieg');
+    einNaechste();
+  }
+  function einNaechste() {
+    const e = gast.ein, n = gast.n, p = trPools[n], typen = (gast.einCfg.typen || []).filter(t => p.items.some(i => i.typ === t));
+    const STI = { leicht: 0, mittel: 1, pruefung: 2, schwer: 3 };
+    let k = p.items.filter(i => i.typ === typen[e.i % typen.length]);
+    const min = Math.min(...k.map(i => STI[i.stufe])); k = k.filter(i => STI[i.stufe] === min);
+    E.setzeMeta(p.meta);
+    const item = trWaehle(k, ui.trA ? ui.trA.item.id : null);
+    ui = { trA: { n, b: +item.herkunft.blatt, s: item.stufe, item, versuch: 1, ein: true }, eingabe: trNeueEingabe(item) };
+    view = 'trAufgabe'; render(); window.scrollTo(0, 0);
+  }
+  const einDots = () => { const f = gast && gast.ein ? gast.ein.f : []; return Array.from({ length: einst.einstiegMax }, (_, i) => `<span class="dot ${f[i] === true ? 'ok' : f[i] === false ? 'no' : ''}"></span>`).join(''); };
+  function einWeiter() {
+    const e = gast.ein; e.i++;
+    const S = Math.max(1, einst.einstiegSicher), ok = e.f.length >= S && e.f.slice(-S).every(Boolean);
+    if (!ok && e.i < einst.einstiegMax) return einNaechste();
+    zTrEnde(); gastVerlassen();
+    if (ok) { st().einOk = true; speichere(); }
+    ui = { einErg: { ok, id: e.id, test: e.test, r: e.f.filter(Boolean).length, a: e.f.length } }; view = 'einFertig'; render(); window.scrollTo(0, 0);
+  }
+  function renderEinFertig() {
+    const x = ui.einErg || {};
+    app.innerHTML = kopf('Einstieg') + `<main><section class="karte mitte ein-fertig"><div class="tr-pokal" aria-hidden="true">${x.ok ? '✅' : '💪'}</div>
+      <h2>${x.ok ? 'Sitzt!' : 'Gut aufgewärmt'}</h2><p>${x.ok ? 'Hauptnenner und Gleichnamig kannst du. Dieser Einstieg kommt nicht mehr.' : `${x.r} von ${x.a} auf Anhieb richtig. Diese Schritte brauchst du gleich beim Addieren und Subtrahieren.`}</p>
+      <div class="knoepfe mitte"><button class="btn prim gross" data-act="einWeiter">Weiter zur Station ›</button></div></section></main>`;
+  }
 
   // ---------- Start ----------
   function fertigEingerichtet() { return !!(stand.ich && stand.ich.b && stand.ich.t); }
