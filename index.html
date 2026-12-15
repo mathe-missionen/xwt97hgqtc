@@ -1642,6 +1642,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 .bw-gross.bw-term{background:#fff;color:#1d2433}.bw-gross.bw-term .fr span{color:inherit}
 /* Startspiele mit Rechenaufgabe (V25, M2.1b) */
 .tu-block.tu-mitterm{width:auto;min-width:110px;padding:0 10px;height:auto;min-height:42px}.tu-term{font-size:.95rem;white-space:nowrap}.tu-term .fr{font-size:.85em}
+/* Kapitel-Schild (phil 2026-12-15) */
+.kap-chip{display:inline-block;vertical-align:middle;margin-right:8px;padding:2px 8px;border-radius:8px;background:#ffd34d;color:#1d2433;font-size:.6em;font-weight:800;letter-spacing:.02em;line-height:1.5;white-space:nowrap}
+.tr-mt .kap-chip{font-size:.75rem;margin-right:4px}
 </style>
 </head>
 <body>
@@ -5241,10 +5244,12 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 
 
   // ---------- Ansichten ----------
+  // Kapitel immer sichtbar (phil 2026-12-15): kleines Schild mit Kapitelnummer im Kopf von Spiel und Training
+  const kapChip = () => `<span class="kap-chip" title="Kapitel ${esc(KAP)} ${esc(KAPC().name)}">${esc(KAP)}</span>`;
   function kopf(titel, zurueck) {
     const test = stand && stand.testmarke ? '<div class="testband">Testmodus, die Ergebnisse sind als Test markiert</div>' : '';
     const sp = speicherOk ? '' : '<div class="warn">Speichern auf diesem Gerät klappt gerade nicht. Kopiere nach jeder Station den Fortsetzungscode.</div>';
-    return `${test}<header class="kopf"><h1 id="titel">${titel}</h1>${zurueck ? '<button class="pause-k" data-act="pause" aria-label="Menü öffnen"><i aria-hidden="true"><span></span><span></span><span></span></i>Menü</button>' : ''}</header>${sp}`;
+    return `${test}<header class="kopf"><h1 id="titel">${titel && stand && stand.niveau ? kapChip() : ''}${titel}</h1>${zurueck ? '<button class="pause-k" data-act="pause" aria-label="Menü öffnen"><i aria-hidden="true"><span></span><span></span><span></span></i>Menü</button>' : ''}</header>${sp}`;
   }
   // Pausenmenü statt Zurück-Pfeil (V22, phil 2026-12-14). Liegt ausserhalb von #app, damit Neuzeichnen es nicht entfernt. Spiele mit Zeit halten an.
   let pauseAn = false;
@@ -5257,7 +5262,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const karte = view === 'home', mehr = aktiveThemen().length > 1;
     const o = document.createElement('div'); o.id = 'pause-ov'; o.className = 'pause-ov';
     o.innerHTML = `<div class="pause-box ${szene()}" role="dialog" aria-modal="true" aria-labelledby="pause-t">
-      <h2 id="pause-t">Menü</h2><p class="pause-wo">Das Spiel ist pausiert.<br>${esc(thema().titel)} · Niveau ${ROEM[niv()]}</p>
+      <h2 id="pause-t">Menü</h2><p class="pause-wo">Das Spiel ist pausiert.<br>Kapitel ${esc(KAP)} ${esc(KAPC().name)}<br>${esc(thema().titel)} · Niveau ${ROEM[niv()]}</p>
       <button class="btn prim gross" data-p="weiter">▶ Weiterspielen</button>
       ${karte || !stand.niveau ? '' : '<button class="btn pause-b" data-p="karte">🗺️ Zur Karte</button>'}
       ${mehr ? '<button class="btn pause-b" data-p="mission">🚪 Mission verlassen</button>' : ''}
@@ -6305,7 +6310,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       : `<div class="trh trh-fd"><span class="trh-i" aria-hidden="true">🏆</span><small>Alles geschafft</small><b>Stark!</b></div>`;
     const mix = `<button class="trh trh-mx" data-act="trMix"><span class="trh-i trh-ic" aria-hidden="true">🔀</span><small>Alle Themen</small><b>Gemischt</b><span class="trh-zeile"><span class="trh-s">${einst.trMixAnzahl} Aufgaben</span><span class="trh-go">▶ Los</span></span></button>`;
     const nb = `<button class="tr-nb" ${trNivOffen() ? 'data-act="trNiveau"' : 'disabled'} aria-label="Niveau ${ROEM[n]}">Niveau ${ROEM[n]}</button>`;
-    app.innerHTML = kwKopf('Training', trVonSpiel ? 'trZumSpiel' : 'kwKapitel', nb + kwAvKnopf()) + `<main class="kw-main tr-main trn-main">
+    app.innerHTML = kwKopf(kapChip() + 'Training', trVonSpiel ? 'trZumSpiel' : 'kwKapitel', nb + kwAvKnopf()) + `<main class="kw-main tr-main trn-main">
       <div class="trh-reihe">${fuer}${mix}</div>
       <div class="trt-k"><h2>Themen</h2><span>⭐ ${(trSterne(n) || {}).g || 0} · 🏅 ${fertig} von ${bl.length}</span></div>
       <div class="trk-gitter">${bl.map((b, i) => trKachel(n, b, i)).join('')}</div>
@@ -6473,10 +6478,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function renderTrAufgabe() {
     const a = ui.trA, item = a.item, x = a.drill ? trDrill(a.n, a.drill) : trStufe(a.n, a.b, a.s);
-    let html = `<div class="tr-band"><header class="kopf"><h1 id="titel">${a.mix ? 'Alles gemischt' : a.drill ? 'Fehler üben' : 'Training'}</h1>${trVonSpiel ? '<button class="pause-k tr-zs" data-act="trZumSpiel">‹ Zum Spiel</button>' : ''}<button class="pause-k" data-act="${a.mix ? 'trStart' : 'trAus'}">✕ Beenden</button></header>`;
+    let html = `<div class="tr-band"><header class="kopf"><h1 id="titel">${kapChip()}${a.mix ? 'Alles gemischt' : a.drill ? 'Fehler üben' : 'Training'}</h1>${trVonSpiel ? '<button class="pause-k tr-zs" data-act="trZumSpiel">‹ Zum Spiel</button>' : ''}<button class="pause-k" data-act="${a.mix ? 'trStart' : 'trAus'}">✕ Beenden</button></header>`;
     // Handy, eine schmale Zeile statt Kasten (phil 2026-12-14)
     const miniDots = a.mix ? trMix.liste.map((_, i) => `<span class="dot ${trMix.erg[i] ? (trMix.erg[i].ok ? 'ok' : 'no') : ''}"></span>`).join('') : trDots(x.f, einst.trKritAus);
-    html += `<div class="tr-mini"><button class="tr-x" data-act="${a.mix ? 'trStart' : 'trAus'}" aria-label="Beenden">✕</button>${trVonSpiel ? '<button class="tr-x tr-xs" data-act="trZumSpiel" aria-label="Zum Spiel">‹ Spiel</button>' : ''}<span class="tr-mt"><span class="tr-mi">${trIcon(a.b, 18)}</span><b>${esc(a.drill ? 'Fehler üben' : (TR_KURZ[a.b] || TR_ZIELE[a.b] || ''))}</b><small>${a.mix ? `${Math.min(trMix.i + 1, trMix.liste.length)}/${trMix.liste.length}` : TR_STUFE_NAME[a.s]}</small></span><span class="dots" aria-hidden="true">${miniDots}</span></div>`;
+    html += `<div class="tr-mini"><button class="tr-x" data-act="${a.mix ? 'trStart' : 'trAus'}" aria-label="Beenden">✕</button>${trVonSpiel ? '<button class="tr-x tr-xs" data-act="trZumSpiel" aria-label="Zum Spiel">‹ Spiel</button>' : ''}<span class="tr-mt">${kapChip()}<span class="tr-mi">${trIcon(a.b, 18)}</span><b>${esc(a.drill ? 'Fehler üben' : (TR_KURZ[a.b] || TR_ZIELE[a.b] || ''))}</b><small>${a.mix ? `${Math.min(trMix.i + 1, trMix.liste.length)}/${trMix.liste.length}` : TR_STUFE_NAME[a.s]}</small></span><span class="dots" aria-hidden="true">${miniDots}</span></div>`;
     html += a.mix ? `<div class="fort"><span class="afnr">${esc(TR_ZIELE[a.b] || '')}<small class="dl">${TR_STUFE_NAME[a.s]} · Niveau ${ROEM[a.n]}</small></span><span class="dotsbox"><span class="dots" aria-hidden="true">${trMix.liste.map((_, i) => `<span class="dot ${trMix.erg[i] ? (trMix.erg[i].ok ? 'ok' : 'no') : ''}"></span>`).join('')}</span><span class="dl">Aufgabe ${Math.min(trMix.i + 1, trMix.liste.length)} von ${trMix.liste.length}</span></span></div>${ui.mixGeschafft ? `<div class="tr-mixok">⭐ Stufe «${TR_STUFE_NAME[a.s]}» bei ${esc(TR_ZIELE[a.b] || '')} geschafft!</div>` : ''}`
       : `<div class="fort"><span class="afnr">${esc(a.drill ? regelName(a.drill) : (TR_ZIELE[a.b] || ''))}<small class="dl">${a.drill ? esc(TR_KURZ[a.b] || '') + ' · ' : ''}${TR_STUFE_NAME[a.s]} · Niveau ${ROEM[a.n]}${x.g ? ' · geschafft' : ''}</small></span><span class="dotsbox"><span class="dots" aria-hidden="true">${trDots(x.f, einst.trKritAus)}</span><span class="dl">Ziel ${einst.trKritRichtig} von ${einst.trKritAus}</span></span></div>`;
     html += `</div><main class="aufg">
@@ -6531,7 +6536,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     m.erg.forEach(e => { if (!e.ok) fz[e.b] = (fz[e.b] || 0) + 1; });
     const fl = Object.keys(fz).map(Number).sort((x, y) => fz[y] - fz[x]).slice(0, 3); // höchstens 3, damit alles ohne Scrollen sichtbar ist
     const zeilen = fl.map(b => `<button class="tr-eb" data-trz="${b}"><span class="tr-ebt"><b>${esc(TR_ZIELE[b] || 'Thema ' + b)}</b><small>${fz[b]} ${fz[b] === 1 ? 'Fehler' : 'Fehler'}</small></span><span class="tr-ebl">Üben ›</span></button>`).join('');
-    app.innerHTML = kwKopf('Alles gemischt', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">${r === m.liste.length ? '🏆' : '🔀'}</div>
+    app.innerHTML = kwKopf(kapChip() + 'Alles gemischt', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">${r === m.liste.length ? '🏆' : '🔀'}</div>
       <h2>Runde fertig!</h2><p class="kw-intro">${r} von ${m.liste.length} auf Anhieb richtig</p>
       ${fl.length ? `<section class="tr-empf tr-mixliste"><h3>Hier lohnt sich Üben</h3>${zeilen}</section>` : '<p class="kw-intro">Alles im ersten Versuch richtig. Stark!</p>'}
       <div class="tr-knoepfe tr-mixkn"><button class="btn prim gross" data-act="trMix">Neue gemischte Runde</button><button class="btn" data-act="trStart">Zum Training</button>${trVonSpiel ? '<button class="btn" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}</div></main>`;
@@ -6541,7 +6546,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (ui.trFertig && ui.trFertig.drill) return renderTrDrillFertig();
     const a = ui.trFertig, st = trStufenVon(a.n, a.b), alle = st.every(s => trStufe(a.n, a.b, s).g);
     const next = st.slice(st.indexOf(a.s) + 1).find(s => !trStufe(a.n, a.b, s).g) || st.find(s => !trStufe(a.n, a.b, s).g);
-    app.innerHTML = kwKopf('Training', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">${alle ? '🏆' : '⭐'}</div>
+    app.innerHTML = kwKopf(kapChip() + 'Training', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">${alle ? '🏆' : '⭐'}</div>
       <h2>${alle ? 'Neues Abzeichen!' : `+1 Stern, «${TR_STUFE_NAME[a.s]}» geschafft!`}</h2>${alle ? `<div class="tr-neuab">${trIcon(a.b, 54)}</div>` : ''}<p class="kw-intro">${esc(TR_ZIELE[a.b] || '')}, Niveau ${ROEM[a.n]}</p>
       <div class="tr-knoepfe">${next ? `<button class="btn prim gross" data-trs="${next}">Weiter mit «${TR_STUFE_NAME[next]}»</button>` : ''}<button class="btn" data-trs="${a.s}">Diese Stufe weiter üben</button><button class="btn" data-act="trZur">Andere Schwierigkeit</button><button class="btn" data-act="trStart">Anderes Thema</button>${trVonSpiel ? '<button class="btn" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}</div></main>`;
   }
@@ -6682,7 +6687,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function renderTrDrillFertig() {
     const a = ui.trFertig;
-    app.innerHTML = kwKopf('Fehler üben', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">🎯</div>
+    app.innerHTML = kwKopf(kapChip() + 'Fehler üben', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">🎯</div>
       <h2>Geschafft!</h2><p class="kw-intro">«${esc(regelName(a.drill))}» hast du jetzt im Griff.</p><p class="kw-intro klein">${einst.trKritRichtig} von ${einst.trKritAus} richtig, Niveau ${ROEM[a.n]}</p>
       <div class="tr-knoepfe">${trVonSpiel ? '<button class="btn prim gross" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}<button class="btn ${trVonSpiel ? '' : 'prim gross'}" data-act="trStart">Zum Training</button></div>${kwFuss()}</main>`;
   }
