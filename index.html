@@ -1962,6 +1962,42 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 .vsx .vsx-cd{display:none}
 .vsx-latte{left:auto;right:8px;border-left:0;border-right:3px solid #fff6;opacity:.55;text-align:right;z-index:0}
 .vsx-latte span{padding-left:0;padding-right:4px}
+
+/* 2026-12-15 phil «ja», Niveau-Seite farbig. Titel Gelb-Orange mit Leuchten, Niveaus Türkis, Violett, Koralle (gleich hell, keine Rangfolge) */
+.gl-titel .gl-name{background:linear-gradient(180deg,#fff3a6 0%,#ffd34d 45%,#ff9a3d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #5a2a00) drop-shadow(0 0 16px #ffb34766)}
+.nv1{--nvf:#3fd9c8}.nv2{--nvf:#b39cff}.nv3{--nvf:#ff8f7e}
+#app.game-look .gl-niveaus .nv-karte{border:2px solid color-mix(in srgb,var(--nvf) 75%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--nvf) 22%,transparent),#ffffff08)}
+#app.game-look .gl-niveaus .nv-karte::before{content:'';flex:0 0 auto;width:16px;height:16px;border-radius:4px;transform:rotate(45deg);background:var(--nvf);box-shadow:0 0 12px var(--nvf)}
+#app.game-look .gl-niveaus .nv-karte:hover,#app.game-look .gl-niveaus .nv-karte:focus-visible{border-color:var(--nvf);box-shadow:0 0 0 3px color-mix(in srgb,var(--nvf) 30%,transparent),0 0 26px color-mix(in srgb,var(--nvf) 55%,transparent)}
+#app.game-look .gl-niveaus .nv-karte:active{box-shadow:0 0 0 4px color-mix(in srgb,var(--nvf) 45%,transparent),0 0 34px var(--nvf);transform:scale(.98)}
+#app.game-look .gl-niveaus .nv-karte.an{border-color:var(--nvf);border-width:3px;box-shadow:0 0 0 3px color-mix(in srgb,var(--nvf) 30%,transparent),0 0 24px color-mix(in srgb,var(--nvf) 50%,transparent)}
+#app .kw-nivw .btn.nvb{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid color-mix(in srgb,var(--nvf) 70%,transparent);background:color-mix(in srgb,var(--nvf) 14%,transparent);color:#fff;transition:box-shadow .15s,border-color .15s}
+#app .kw-nivw .btn.nvb::before{content:'';width:10px;height:10px;border-radius:2px;transform:rotate(45deg);background:var(--nvf)}
+#app .kw-nivw .btn.nvb:hover,#app .kw-nivw .btn.nvb:active{border-color:var(--nvf);box-shadow:0 0 18px color-mix(in srgb,var(--nvf) 55%,transparent)}
+#app .kw-nivw .btn.nvb.an{border-color:var(--nvf);border-width:3px;background:color-mix(in srgb,var(--nvf) 32%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--nvf) 50%,transparent);color:#fff}
+@media (prefers-reduced-motion:reduce){.kw-nivw .nvb{transition:none}}
+#app .kw-nivw .btn.nvb{white-space:nowrap;padding-left:8px;padding-right:8px;min-width:0;gap:7px}
+@media (max-width:420px){#app .kw-nivw .btn.nvb{font-size:.95rem}}
+
+/* 2026-12-15 phil «Herzen noch grösser, Effekt bei richtig und falsch verstärken» */
+.bw-boss .db-leben{font-size:3rem;letter-spacing:5px}
+@media (max-width:600px){.bw-boss .bw-kopf .db-leben{font-size:2.3rem;letter-spacing:2px}}
+.bs-boss.bx-stopp{animation:bxStopp2 .5s}.bs-boss.bx-stopp.bx-combo{animation:bxStopp2 .7s}
+@keyframes bxStopp2{0%,20%{filter:brightness(3.4) saturate(0);transform:scale(1.18)}45%{filter:none;transform:translateX(28px) rotate(9deg) scale(.95)}68%{transform:translateX(-10px) rotate(-3deg)}85%{transform:translateX(4px)}100%{transform:none}}
+.bx-zahl{font-size:3rem;text-shadow:0 3px 0 #0009,0 0 20px #ffd34d,0 0 40px #ffd34d88}
+.bx-zahl.combo{font-size:3.8rem}
+.bw-boss.bx-blitz::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(circle at 50% 40%,#fff 0%,#fff6 35%,transparent 70%);opacity:0;animation:bxBlitz .4s ease-out}
+@keyframes bxBlitz{15%{opacity:.85}100%{opacity:0}}
+.bw-boss.bx-rand::after{box-shadow:inset 0 0 90px 28px #ff2d55;animation:bxRand2 .7s ease-out}
+@keyframes bxRand2{18%{opacity:.95}100%{opacity:0}}
+.bx-herz{animation:bxSpring2 .18s ease-out}
+@keyframes bxSpring2{50%{transform:scale(2.1)}}
+.bx-herz i{animation:bxHalbL2 1s .16s ease-in forwards}.bx-herz i.r{animation-name:bxHalbR2}
+@keyframes bxHalbL2{20%{transform:translate(-6px,-8px) rotate(-18deg) scale(1.3)}100%{transform:translate(-34px,90px) rotate(-75deg) scale(1.1);opacity:0}}
+@keyframes bxHalbR2{20%{transform:translate(6px,-8px) rotate(18deg) scale(1.3)}100%{transform:translate(34px,90px) rotate(75deg) scale(1.1);opacity:0}}
+.bs-arena.bx-beben{animation:bxBeben .45s}
+@keyframes bxBeben{15%{transform:translate(-12px,4px)}30%{transform:translate(10px,-4px)}45%{transform:translate(-8px,2px)}60%{transform:translate(6px,-2px)}80%{transform:translate(-3px,0)}}
+@media (prefers-reduced-motion:reduce){.bs-boss.bx-stopp,.bw-boss.bx-blitz::before,.bw-boss.bx-rand::after,.bs-arena.bx-beben{animation:none}}
 </style>
 </head>
 <body>
@@ -5914,7 +5950,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     }
     b.classList.remove('bx-combo'); bxNeu(b, 'bx-stopp'); if (s === 2) b.classList.add('bx-combo');
     const z = document.createElement('span'); z.className = 'bx-zahl' + (s === 2 ? ' combo' : ''); z.textContent = '−' + s; b.appendChild(z); setTimeout(() => z.remove(), 1000);
-    setTimeout(() => funken(b, s === 2 ? 26 : 16), 90);
+    const kb = $('.bw-boss'); if (kb) bxNeu(kb, 'bx-blitz'); setTimeout(() => funken(b, s === 2 ? 46 : 30), 90); setTimeout(() => funken(b, s === 2 ? 20 : 12), 260);
     setTimeout(() => b.classList.remove('bx-stopp', 'bx-combo'), 700);
   }
   function bxFehler(lebenNeu) {
@@ -5923,10 +5959,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       const r = document.createRange(); r.setStart(leer.firstChild, 0); r.setEnd(leer.firstChild, 1); const q = r.getBoundingClientRect();
       const h = document.createElement('div'); h.className = 'bx-herz' + (gold ? ' gold' : ''); h.setAttribute('aria-hidden', 'true');
       h.style.cssText = `left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;font-size:${getComputedStyle(leer).fontSize}`;
-      h.innerHTML = '<i>♥</i><i class="r">♥</i>'; document.body.appendChild(h); setTimeout(() => h.remove(), 1000);
+      h.innerHTML = '<i>♥</i><i class="r">♥</i>'; document.body.appendChild(h); h.style.setProperty('--akz', gold ? '#ffc93c' : '#ff4f6d'); setTimeout(() => funken(h, 18), 170); setTimeout(() => h.remove(), 1300);
     }
     const k = $('.bw-boss'); if (k) bxNeu(k, 'bx-rand');
-    wackeln($('.bs-arena'));
+    const ar = $('.bs-arena'); if (ar) bxNeu(ar, 'bx-beben');
     const b = $('#bs-boss'); if (b) setTimeout(() => bxNeu(b, 'bx-freut'), 150);
     document.querySelectorAll('.bw-boss .kf-fb, .bw-boss .kf-fb + .knoepfe').forEach(e => e.classList.add('bx-spaet'));
   }
@@ -8023,7 +8059,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function profilNivKarte() {
     const a = globNiv() || stand.niveau || null;
     return `<section class="karte kw-niv"><h2>Niveau</h2><p class="klein">${nivGlobalAn() ? 'Gilt für alle Kapitel.' : 'Gilt für dieses Kapitel.'}</p>
-      <div class="kw-nivw" role="group" aria-label="Niveau wählen">${[1, 2, 3].map(k => `<button class="btn ${a === k ? 'prim an' : ''}" data-pniv="${k}" aria-pressed="${a === k}">Niveau ${ROEM[k]}</button>`).join('')}</div>${ui.nivMsg ? `<p class="klein warn-t">${esc(ui.nivMsg)}</p>` : ''}</section>`;
+      <div class="kw-nivw" role="group" aria-label="Niveau wählen">${[1, 2, 3].map(k => `<button class="btn nvb nv${k} ${a === k ? 'an' : ''}" data-pniv="${k}" aria-pressed="${a === k}">Niveau ${ROEM[k]}</button>`).join('')}</div>${ui.nivMsg ? `<p class="klein warn-t">${esc(ui.nivMsg)}</p>` : ''}</section>`;
   }
   // Niveau aktiv setzen, Pool laden und mit dem gespeicherten Stand abgleichen
   async function aktiviereNiveau(n) {
