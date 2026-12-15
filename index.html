@@ -1595,6 +1595,20 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
   .kw-kk{padding:4px 3px}.kw-kgrid{gap:5px}.kw-panel{margin-top:8px;padding:10px}.kw-tz{padding-top:6px;padding-bottom:6px}
   .trk{padding-top:5px;padding-bottom:5px}.tr-kgrid,.trk-grid{gap:6px}
 }
+/* Landung (phil 2026-12-15). Zu weit weg rot, knapp orange */
+.kf-status.halb{color:#ffd08a}
+/* Kontrast Knöpfe auf dunklem Grund (phil 2026-12-15). Zweitknöpfe klar sichtbar, «Weg damit» rot */
+#app.mg-look .btn:not(.prim){background:#ffffff26;border-color:#ffffff8c;color:#fff}
+#app.mg-look .btn.tu-weg,#app .btn.tu-weg{background:#c8463a;border-color:#ffb4a8;color:#fff;box-shadow:0 0 12px #c8463a55}
+/* Seite «Noch nicht geschafft» schlank (phil 2026-12-15) */
+.ende-nicht .ende .gross{margin:4px 0 6px}
+.ende-nicht .en-zahl{font-size:1.15rem;margin:4px 0}
+.en-knoepfe{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:420px;margin:14px auto}
+.en-knoepfe .btn{width:100%;margin:0}
+#app.rahmen-look .btn.en-tr{background:#21a67a;border-color:#8ff0c8;color:#fff}
+.en-mehr summary{display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.en-mehr .ende-tr{margin-top:12px}.en-mehr .en-code{margin-top:14px}.en-mehr .vgkarte{box-shadow:none}
+html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 </style>
 </head>
 <body>
@@ -4376,12 +4390,12 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     }
     h += `<div class="bw-kopf"><span>Runde ${g.runde + 1} von ${g.runden.length}</span><span class="bw-pkt">${g.punkte} ${g.art === 'landung' ? 'Punkte' : 'Treffer'}</span><button class="bw-hilfe" data-act="bwHilfe" aria-label="Erklärung">?</button></div>`;
     if (bw.hilfe) h += `<p class="bw-info klein bw-hilfetext">${esc(MINI_INFO[g.art])}</p>`;
-    h += `<p class="kf-status ${bw.phase === 'ok' ? 'ok' : bw.phase === 'fehl' ? 'no' : ''}">${esc(bw.msg || ' ')}</p>`;
+    h += `<p class="kf-status ${bw.phase === 'ok' ? (bw.ton || 'ok') : bw.phase === 'fehl' ? 'no' : ''}">${esc(bw.msg || ' ')}</p>`;
     if (g.art === 'blasen') h += blasenFeld(r);
     else if (g.art === 'landung') h += landFeld(r);
     else h += spurFeld(g, r);
     if (bw.phase === 'fehl' || (bw.phase === 'ok' && g.art === 'landung') || bw.phase === 'rundeFertig') {
-      if (bw.erkl) h += `<div class="fb ${bw.phase === 'fehl' ? 'no' : 'ok'} kf-fb">${bw.erkl}</div>`;
+      if (bw.erkl) h += `<div class="fb ${bw.phase === 'fehl' ? 'no' : (bw.ton || 'ok')} kf-fb">${bw.erkl}</div>`;
       h += `<div class="knoepfe mitte"><button class="btn prim gross" data-act="bwWeiter">${g.runde + 1 >= g.runden.length ? 'Zum Ergebnis' : 'Weiter'}</button></div>`;
     } else if (warten) {
       const schnell = `<button class="btn schneller ${bw.schnell ? 'an' : ''}" data-act="bwSchnell" aria-label="Schneller, sofort ans Ziel">⏩ Schneller</button>`;
@@ -4483,7 +4497,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     if (g.art === 'landung') {
       const v = r.lo + (bw.x - LD0) / (1 - 2 * LD0) * (r.hi - r.lo), fehler = Math.abs(v - r.v) / (r.hi - r.lo);
       const pkt = fehler <= 0.04 ? 3 : fehler <= 0.08 ? 2 : fehler <= 0.15 ? 1 : 0; g.punkte += pkt;
-      bw.phase = 'ok'; bw.msg = ['Daneben.', 'Knapp daneben.', 'Nah dran!', 'Volltreffer!'][pkt] + (pkt ? ` Plus ${pkt}.` : '');
+      bw.phase = 'ok'; bw.ton = pkt === 0 ? 'no' : pkt === 1 ? 'halb' : 'ok'; bw.msg = ['Daneben.', 'Knapp daneben.', 'Nah dran!', 'Volltreffer!'][pkt] + (pkt ? ` Plus ${pkt}.` : '');
       bw.erkl = pkt === 3 ? `Genau dort liegt ${zahl(r.label)}.` : `Die Zahl ${zahl(r.label)} liegt bei der Markierung.`;
       renderBewegt(); const k = $('#bw-mov'); if (pkt >= 2) funken(k, pkt === 3 ? 26 : 14); else wackeln($('#bw-feld'));
       return;
@@ -4502,7 +4516,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
   function bwNaechste() {
     const g = ui.mg; g.runde++;
     if (g.runde >= g.runden.length) return miniEnde();
-    Object.assign(g.bw, { phase: 'lauf', t: 0, msg: '', erkl: '', wahl: null, zielX: undefined, x: 0.5, schnell: false });
+    Object.assign(g.bw, { phase: 'lauf', ton: '', t: 0, msg: '', erkl: '', wahl: null, zielX: undefined, x: 0.5, schnell: false });
     const r = g.runden[g.runde]; if (r.opts) g.bw.spur = Math.min(g.bw.spur, r.opts.length - 1);
     renderBewegt();
   }
@@ -4871,7 +4885,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     let h = neuKopf(g, `Höhe ${x.turm.length - 1} von ${einst.turmHoehe}`);
     h += `<p class="kf-status" id="nx-status">${esc(x.msg || 'Lass den Block fallen, wenn er grösser ist als der oberste.')}</p>`;
     h += `<div class="bw-feld tu-feld" id="tu-feld" role="group" aria-label="Baustelle, tippe, um den Block fallen zu lassen"><div class="tu-kran"></div><div class="tu-seil" id="tu-seil"></div><div class="tu-block tu-haengt" id="tu-haengt"></div><div class="tu-turm" id="tu-turm"></div><div class="tu-boden"></div></div>`;
-    h += `<div class="knoepfe mitte"><button class="btn prim gross" data-act="turmFall">⬇ Fallen lassen</button><button class="btn gross" data-act="turmWeg">✖ Weg damit</button></div>`;
+    h += `<div class="knoepfe mitte"><button class="btn prim gross" data-act="turmFall">⬇ Fallen lassen</button><button class="btn gross tu-weg" data-act="turmWeg">✖ Weg damit</button></div>`;
     return h;
   }
   const TU_H = 44;
@@ -5695,6 +5709,22 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     const nxt = LL.slice(i + 1).find(l => L.levelOffen(s, einst, l.id));
     const mgFaellig = r.art === 'geblockt' && miniOffen(s, r.levelId.slice(2)) && (s.mini || {})['mg-' + r.levelId.slice(2)] === undefined;
     const mod = missionVon(LL[i] || { name: r.name }).m;
+    // Nicht geschafft, schlanke Seite (phil 2026-12-15). Kernaussage, drei Knöpfe, Details zum Aufklappen
+    if (!r.bestanden) {
+      const trHtml = trEmpfStation(r), e1 = (r.trEmpf || [])[0];
+      const ziel = r.art === 'geblockt' ? `Ziel ${einst.kritRichtig} der letzten ${einst.kritAus} richtig` : 'Ziel jeder Aufgabentyp mindestens einmal richtig';
+      const det = fehlerBlock(r.fehlerListe, 'Deine Fehler') + (trHtml ? trHtml.replace('<section class="karte tr-empf">', '<section class="tr-empf ende-tr">') : '') + (r.typenNicht && r.typenNicht.length ? `<p class="klein">Üben lohnt sich bei ${r.typenNicht.map(t => L.TYPNAME[t]).join(', ')}.</p>` : '');
+      app.innerHTML = kopf(esc(mod)) + `<main class="ende-nicht"><section class="karte mitte ende">
+        <p class="gross">Noch nicht geschafft</p>
+        <p class="en-zahl"><b>${r.richtig} von ${r.n}</b> im ersten Versuch richtig</p>
+        <p class="klein">${ziel}${r.punkte ? ` · + ${r.punkte} Punkte` : ''}</p></section>
+        <div class="knoepfe en-knoepfe"><button class="btn prim gross" data-act="level" data-id="${r.levelId}">Nochmals versuchen</button>
+        ${e1 ? `<button class="btn gross en-tr" data-tre="${e1.b}|${e1.s}">🎯 Zuerst trainieren</button>` : ''}
+        <button class="btn" data-act="home">Zur Karte</button></div>
+        <details class="karte aufklapp en-mehr"><summary><strong>Mehr anzeigen</strong><span class="klein">Fehler, Training, Fortsetzungscode</span></summary>
+        ${det}${vergleichKarte(s, r.levelId)}<div class="en-code"><strong>Dein Fortsetzungscode</strong>${codeBox()}</div></details></main>`;
+      return;
+    }
     let h = kopf(esc(mod)) + `<main><section class="karte mitte ende ${r.bestanden ? 'ok' : ''}">
       <p class="gross${r.bestanden ? ' jubel' : ''}">${r.bestanden ? (r.levelId === 's' ? thema().sTitel : thema().okTitel) : 'Diesmal noch nicht geschafft.'}</p>
       ${sprechblase(spruch(r.bestanden ? 'levelOk' : 'levelNicht', { m: mod }), 56)}
