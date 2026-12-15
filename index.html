@@ -1744,6 +1744,224 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 .vsx-schatten{position:absolute;bottom:16%;left:-120px;width:90px;opacity:0;animation:vsxHusch 1.4s ease-in both}
 @keyframes vsxHusch{0%{opacity:0;transform:translateX(0)}12%{opacity:.55}88%{opacity:.55}100%{opacity:0;transform:translateX(calc(100vw + 240px))}}
 @media (prefers-reduced-motion:reduce){.vsx-flocke,.vsx-kegel,.vsx-eq,.vsx-vogel,.vsx-schatten{display:none}.vsx-welle{animation:none}.vsx-tafel p{clip-path:none}}
+
+/* ---------- Missionen 7 und 8 (2026-12-15) ---------- */
+.szene.th-wolken{background:radial-gradient(40% 14% at 22% 18%,#ffffff22,transparent),radial-gradient(50% 14% at 78% 30%,#ffffff1a,transparent),radial-gradient(120% 80% at 50% 0%,#4a5aa8 0%,#2c3474 55%,#161a40 100%);border-color:#4a56a0}
+.szene.th-wolken .wegpfad .erledigt path{stroke:#7ef0ff}
+.szene.th-eule{background:radial-gradient(1.6px 1.6px at 12% 20%,#ffffffcc,transparent),radial-gradient(1.4px 1.4px at 38% 12%,#ffffffaa,transparent),radial-gradient(1.8px 1.8px at 72% 26%,#ffffffbb,transparent),radial-gradient(1.4px 1.4px at 88% 64%,#ffffff99,transparent),radial-gradient(1.4px 1.4px at 26% 70%,#ffffff88,transparent),radial-gradient(120% 80% at 50% 0%,#24306a 0%,#141a3e 55%,#080b1e 100%);border-color:#2e3a78}
+.szene.th-eule .wegpfad .erledigt path{stroke:#ffe27a}
+.th-wolken{--akz:#7ef0ff}.th-eule{--akz:#ffe27a}
+/* Vorspann Hochwind, Wolken ziehen, Inseln schweben, Blitz und Schatten */
+.vs.vsx-wolken{background:linear-gradient(#2a3270 0,#4b55a0 55%,#8a90c8 100%)}
+.vsx-wk{position:absolute;right:-180px;animation:vsxWk var(--dur) linear infinite}
+@keyframes vsxWk{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 260px))}}
+.vsx-insel{position:absolute;width:clamp(60px,11vw,110px);opacity:.55;animation:vsxSchweb var(--dur) ease-in-out infinite alternate}
+@keyframes vsxSchweb{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+.vsx-blitz{position:absolute;inset:0;background:#fff;opacity:0;animation:vsxBlitz 6s linear infinite 1.2s}
+@keyframes vsxBlitz{0%,90%,94%,100%{opacity:0}91%,95%{opacity:.35}}
+.vsx-drachen{position:absolute;top:8%;left:-260px;width:240px;opacity:0;animation:vsxDrachen 3.2s ease-in-out both}
+@keyframes vsxDrachen{0%{opacity:0;transform:translateX(0)}15%{opacity:.75}85%{opacity:.75}100%{opacity:0;transform:translateX(calc(100vw + 300px))}}
+.vsx .vsx-wolkenz p{position:relative;z-index:2;display:block;width:fit-content;max-width:94%;margin:12px auto;padding:10px 20px;border-radius:30px;background:#f4f6fdee;color:#1d2450;box-shadow:-14px 8px 0 -6px #f4f6fdcc,14px -6px 0 -6px #f4f6fdcc,0 6px 18px #0004;font-size:clamp(.98rem,2.6vh,1.15rem);opacity:0;animation:vsxWolkeEin 1.4s cubic-bezier(.2,.8,.3,1) both,vsxSchweb 3.4s ease-in-out infinite alternate}
+.vsx .vsx-wolkenz p b{color:#3a2c9a}
+@keyframes vsxWolkeEin{0%{opacity:0;transform:translateX(120px) scale(.9)}60%{opacity:1}100%{opacity:1;transform:none}}
+/* Vorspann Eulenstein, Sterne, Zeilen wie Sternbilder, Schatten über der Kuppel */
+.vs.vsx-eule{background:radial-gradient(ellipse at 50% 120%,#24306a 0,#0e1230 55%,#05070f 100%)}
+.vsx-pkt{position:absolute;width:var(--g);height:var(--g);border-radius:50%;background:#fff;animation:vsxFunkeln var(--dur) ease-in-out infinite alternate}
+@keyframes vsxFunkeln{from{opacity:.25}to{opacity:1}}
+.vsx-kuppel{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;max-height:30%}
+.vsx-husch{position:absolute;bottom:12%;left:-60px;width:40px;opacity:0;animation:vsxHusch2 1.8s ease-in-out both}
+@keyframes vsxHusch2{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(calc(100vw + 120px))}}
+.vsx .vsx-sternz p{position:relative;font-size:clamp(1rem,2.8vh,1.2rem);margin:16px 0;padding-top:8px;opacity:0;animation:vsxStern 1.6s ease-out both}
+.vsx .vsx-sternz p::before{content:'';position:absolute;left:10%;right:10%;top:0;height:2px;background:linear-gradient(90deg,#fff 0 4px,#9fd8ff88 4px calc(100% - 4px),#fff calc(100% - 4px));border-radius:2px;transform-origin:0 50%;animation:vsxLinie 1.2s ease-out both;animation-delay:inherit}
+@keyframes vsxStern{0%{opacity:0;filter:blur(6px);letter-spacing:.3em}100%{opacity:1;filter:none;letter-spacing:normal}}
+@keyframes vsxLinie{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Boss-Sieg mit Verwandlung (Grollbart schläft, Schatten wird Orbi) */
+.bs-boss.bs-wandel{animation:bsWandel 1.1s ease-out}
+@keyframes bsWandel{0%{opacity:0;transform:scale(.6);filter:brightness(3)}100%{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.vsx-wk,.vsx-insel,.vsx-blitz,.vsx-drachen,.vsx-husch,.vsx-pkt{animation:none}.vsx-blitz,.vsx-drachen,.vsx-husch{display:none}.vsx .vsx-wolkenz p,.vsx .vsx-sternz p{animation-name:vsxEin}}
+
+/* Niveau-Seite (phil 2026-12-15), Titel gross mit Verlauf, Kapitel als Plakette, Knöpfe ruhig und gleichwertig */
+.gl-titel{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,14px);text-shadow:none}
+.gl-titel .gl-kapnr{font-size:clamp(.8rem,2.2vw,1rem);font-weight:800;letter-spacing:.16em;padding:5px 14px;border-radius:99px;background:#ffd34d;color:#2a1f5a;box-shadow:0 4px 14px #ffd34d40}
+.gl-titel .gl-name{display:block;background:linear-gradient(180deg,#ffffff 0%,#ece9ff 50%,#b8aeff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #2a1f6b) drop-shadow(0 12px 26px #6b5cff66);padding:0 .06em .08em;letter-spacing:-.005em}
+.gl-deko{display:block;width:min(220px,50%);height:3px;margin:clamp(12px,2vh,18px) auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#ffd34d,transparent);position:relative}
+.gl-deko::after{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;background:#ffd34d;transform:translate(-50%,-50%) rotate(45deg);border-radius:2px;box-shadow:0 0 10px #ffd34d99}
+.gl-unter{text-transform:uppercase;letter-spacing:.16em;font-size:clamp(.78rem,2vw,.92rem);font-weight:800;color:#b9c0e8}
+#app.game-look .gl-niveaus .nv-karte{background:linear-gradient(135deg,#ffffff1f,#ffffff0b);border:2px solid #ffffff30;box-shadow:0 6px 18px #0005;animation:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,border-color .15s,background .15s}
+#app.game-look .gl-niveaus .nv-karte::after{content:'›';margin-left:auto;font-size:1.8rem;line-height:1;color:#ffffff88}
+#app.game-look .gl-niveaus .nv-karte:hover{border-color:#ffffff70;background:linear-gradient(135deg,#ffffff2a,#ffffff12)}
+#app.game-look .gl-niveaus .nv-karte.an{border-color:#ffd34d;box-shadow:0 0 0 3px #ffd34d2e,0 6px 18px #0005}
+#app.game-look .gl-niveaus .nv-karte.an::after{display:none}
+#app.game-look .gl-niveaus .nv-marke{position:static;order:3;margin-left:auto}
+/* Band-Karte, noch nicht entwickelte Kapitel gedimmt */
+.kw-chips i.bald{opacity:.45;background:transparent;border-style:dashed}
+.kw-chips i.frei{background:#ffd34d;color:#2a1f5a;border-color:#ffd34d;font-weight:700}
+
+/* Vorzeichen als Umschalter (phil 2026-12-15), + und − übereinander, gewähltes Zeichen hervorgehoben, Abstand zum Bruch */
+.vz-um{display:inline-flex;flex-direction:column;gap:4px;margin-right:clamp(12px,2.8vw,18px);padding:3px;border-radius:12px;background:#eef0f7;border:2px solid #d5d9ea;vertical-align:middle}
+.vz-um .vz-k{min-width:44px;height:44px;margin:0;padding:0;border:0;border-radius:9px;background:transparent;color:#a3a8bd;font-size:1.5rem}
+.vz-um .vz-k.an{background:#fff;color:#1d2433;box-shadow:0 0 0 2px var(--fok),0 2px 6px #0002}
+.vz-um .vz-k:disabled{opacity:1}
+/* Knöpfe Menü und Beenden gut auffindbar, gelbe Umrandung wie das Kapitel-Schild (phil 2026-12-15) */
+.pause-k{border-color:#ffd34dcc}
+
+/* Worträtsel, vorgegebene Buchstaben und Effekte (phil 2026-12-15) */
+.kap-wort .wb.vor{background:#ffd34d;color:#2a1f5a;border-color:#ffd34d}
+.kap-wort .wb.jubel{animation:wbJubel .7s ease-out both}
+@keyframes wbJubel{0%{transform:scale(1)}40%{transform:scale(1.3);box-shadow:0 0 22px #ffd34d;background:#fff3b0;color:#2a1f5a}100%{transform:scale(1);box-shadow:0 0 12px #ffd34d88;background:#ffd34d;color:#2a1f5a}}
+.kap-feld.kap-fehl{animation:kapFehl .5s ease-out}
+@keyframes kapFehl{0%{box-shadow:inset 0 0 0 999px #ff505000}30%{box-shadow:inset 0 0 0 999px #ff505040}100%{box-shadow:inset 0 0 0 999px #ff505000}}
+@media (prefers-reduced-motion:reduce){.kap-wort .wb.jubel,.kap-feld.kap-fehl{animation:none}}
+
+.kap-wort .wb.tipp-neu{animation:wbJubel .8s ease-out both}
+.tb-mini{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:6px;background:#ffd34d;color:#2a1f5a;font-weight:900;font-size:.85em;margin-right:4px}
+
+/* Profilseite kompakter (phil 2026-12-15), nichts gestrichen. PC und iPad quer zwei Spalten, Training über die ganze Breite auf einer Zeile */
+.pf-kompakt .karte{padding:10px 14px;margin:6px 0}
+.pf-kompakt h2{font-size:1.05rem;margin:0 0 6px}
+.pf-kompakt .klein{margin:2px 0 6px}
+.pf-kompakt .knoepfe{margin:6px 0 0;gap:8px}
+.pf-kompakt .av-edit2{gap:8px}
+.pf-kompakt .av-edit2 .av-prev svg{width:96px;height:auto}
+.pf-kompakt .av-gr{margin-top:2px}
+.pf-kompakt .tr-samml .tr-abz{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-top:4px}
+.pf-kompakt .tr-ab{padding:6px 2px;gap:2px}
+.pf-kompakt .tr-ab svg{width:22px;height:22px}
+.pf-kompakt .tr-ab b{font-size:.7rem}
+.pf-kompakt .pf-fertig{margin-top:6px}
+@media (min-width:760px){
+  #app.kw-look .kw-main.pf-kompakt,.kw-profil.pf-kompakt{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;align-items:start}
+  .pf-kompakt>*{grid-column:2}
+  .pf-kompakt>.pf-av{grid-column:1;grid-row:1 / span 4}
+  .pf-kompakt>.tr-samml,.pf-kompakt>.pf-fertig,.pf-kompakt>.meldung{grid-column:1 / -1}
+  .pf-kompakt>.tr-samml{order:10}.pf-kompakt>.pf-fertig{order:11}
+  .pf-kompakt .tr-samml .tr-abz{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+  .pf-kompakt .tr-samml .tr-abz .tr-ab{min-width:0}
+  .pf-kompakt .tr-ab b{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+}
+@media (max-width:759px){.pf-kompakt .tr-samml .tr-abz{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}}
+
+/* Neuer Buchstabe mit Lichtblitz und Flug ins Lösungswort (phil 2026-12-15) */
+.nb-buch{position:relative;display:inline-grid;place-items:center}
+.nb-blitz{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffd34dcc 25%,#ffd34d00 65%);opacity:0;pointer-events:none;animation:nbBlitz .55s ease-out both;animation-delay:1.05s}
+.nb-blitz::before,.nb-blitz::after{content:'';position:absolute;left:50%;top:50%;width:150%;height:4px;margin:-2px 0 0 -75%;background:linear-gradient(90deg,transparent,#fff,transparent);transform:rotate(30deg)}
+.nb-blitz::after{transform:rotate(-30deg)}
+@keyframes nbBlitz{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+.nb-flieg{transition:transform .6s cubic-bezier(.5,0,.2,1),opacity .6s;transform-origin:50% 50%;pointer-events:none;box-shadow:0 0 24px #ffd34d}
+.nb-reihe .wb.neu-slot.nb-an{animation:nbAn .4s ease-out both;background:#ffd34d;color:#2a1f5a}
+@keyframes nbAn{0%{transform:scale(1.5);box-shadow:0 0 0 8px #ffd34d,0 0 26px #ffd34d}100%{transform:none;box-shadow:0 0 0 4px #ffd34d99}}
+.ml-wlab{display:block;font-size:.7rem;color:#ffffffa0;margin-top:2px;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){.nb-blitz{display:none}}
+
+/* Boss-Effekte Variante A Splitter (phil 2026-12-15) */
+.bw-boss .db-leben{font-size:2.15rem;letter-spacing:4px}
+@media (max-width:600px){.bw-boss .bw-kopf .db-leben{font-size:1.6rem;letter-spacing:2px}}
+.bw-boss{position:relative}
+.bw-boss.bx-rand::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 60px 16px #ff2d55;opacity:0;animation:bxRand .55s ease-out}
+@keyframes bxRand{20%{opacity:.75}100%{opacity:0}}
+.bs-boss{position:relative}
+.bs-boss.bx-stopp{animation:bxStopp .42s}
+.bs-boss.bx-stopp.bx-combo{animation:bxStopp .6s}
+@keyframes bxStopp{0%,22%{filter:brightness(3) saturate(0);transform:scale(1.08)}45%{filter:none;transform:translateX(14px) rotate(4deg)}70%{transform:translateX(-5px)}100%{transform:none}}
+.bs-boss.bx-freut{animation:bxFreut .5s}
+@keyframes bxFreut{30%{transform:translateY(-14px) scaleY(1.05)}60%{transform:translateY(0) scaleY(.94)}}
+.bx-zahl{position:absolute;left:50%;top:6px;z-index:3;font-weight:800;font-size:2rem;color:#fff;text-shadow:0 2px 0 #0008,0 0 14px #ffd34d;pointer-events:none;animation:bxZahl .9s ease-out forwards}
+.bx-zahl.combo{font-size:2.6rem;color:#ffd34d}
+@keyframes bxZahl{0%{transform:translate(-50%,10px) scale(.6);opacity:0}20%{transform:translate(-50%,-6px) scale(1.15);opacity:1}100%{transform:translate(-50%,-46px);opacity:0}}
+.bs-hp .bx-geist{position:absolute;left:0;top:0;bottom:0;background:#fff;transition:width .45s ease-in}
+.bx-herz{position:fixed;z-index:61;pointer-events:none;line-height:1;color:#ff6b81;animation:bxSpring .14s ease-out}
+.bx-herz.gold{color:#ffc93c}
+.bx-herz i{position:absolute;inset:0;font-style:normal;text-align:center;clip-path:inset(0 50% 0 0);animation:bxHalbL .8s .12s ease-in forwards}
+.bx-herz i.r{clip-path:inset(0 0 0 50%);animation-name:bxHalbR}
+@keyframes bxSpring{50%{transform:scale(1.5)}}
+@keyframes bxHalbL{25%{transform:translate(-3px,-4px) rotate(-12deg)}100%{transform:translate(-14px,40px) rotate(-50deg);opacity:0}}
+@keyframes bxHalbR{25%{transform:translate(3px,-4px) rotate(12deg)}100%{transform:translate(14px,40px) rotate(50deg);opacity:0}}
+.bx-spaet{animation:bxSpaet .3s .45s both}
+@keyframes bxSpaet{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bs-boss.bx-stopp,.bs-boss.bx-freut,.bx-zahl,.bx-herz,.bx-herz i,.bx-spaet,.bw-boss.bx-rand::after{animation:none}.bx-herz,.bx-zahl{display:none}}
+
+/* Lösungswort am Objekt (Muster Hochwind und Eulenstein, phil 2026-12-15) */
+.tobj{position:relative;width:100%;max-width:560px;margin:6px auto 0}
+.tobj svg{display:block;width:100%;height:auto}
+.tobj-slots{position:absolute;inset:0;pointer-events:none}
+.tobj-slots .wb{position:absolute;transform:translate(-50%,-50%);width:clamp(28px,7.6vw,46px);height:clamp(28px,7.6vw,46px);min-width:0;margin:0;font-size:clamp(.95rem,3.6vw,1.4rem);border-radius:50%}
+.tobj-slots .wb.leer{background:#ffffff14;border:2px dashed #ffffff55}
+.tobj-slots .wb.ja{background:#fff3c4;color:#2a1f5a;border:2px solid #ffd34d;box-shadow:0 0 12px #ffd34d88}
+.tobj-slots .wb.neu{animation:wbJubel .6s ease-out both}
+.tobj-harfe .hs{stroke:#ffffff55;stroke-width:2.2}
+.tobj-harfe .hs.an{stroke:#ffd34d;stroke-width:3;filter:drop-shadow(0 0 4px #ffd34d)}
+.tobj-harfe .hs.neu{animation:hsZupf .5s ease-out}
+@keyframes hsZupf{0%,100%{transform:none}20%{transform:translateX(3px)}40%{transform:translateX(-3px)}60%{transform:translateX(2px)}80%{transform:translateX(-1px)}}
+.tobj-harfe .hs-noten{opacity:0;font-size:22px}
+.tobj-harfe.fertig .hs{animation:hsSpiel .9s ease-in-out infinite alternate;animation-delay:calc(var(--k) * .08s)}
+@keyframes hsSpiel{from{stroke:#ffd34d}to{stroke:#7ef0ff;filter:drop-shadow(0 0 7px #7ef0ff)}}
+.tobj-harfe.fertig .hs-noten{animation:hsNote 1.8s ease-out both}
+@keyframes hsNote{0%{opacity:0;transform:translateY(20px)}30%{opacity:1}100%{opacity:0;transform:translateY(-50px)}}
+.tobj-stern .sl{stroke:#9fd8ff;stroke-width:1.6;stroke-dasharray:3 5;opacity:.25}
+.tobj-stern .sl.an{stroke-dasharray:none;opacity:.9;filter:drop-shadow(0 0 3px #9fd8ff)}
+.tobj-stern .wb.ja{border-radius:50%;background:radial-gradient(circle,#fffbe0,#ffd34d);box-shadow:0 0 16px #ffd34d}
+.tobj-stern .kp-schlitz{transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s ease-out}
+.tobj-stern.fertig .kp-schlitz{transform:scaleX(4.4);fill:#ffe27a}
+.tobj-stern.fertig .sl{animation:slBlitz .9s ease-in-out 2 alternate}
+@keyframes slBlitz{to{stroke:#fff;filter:drop-shadow(0 0 8px #fff)}}
+.tobj-tasten{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px auto 4px;max-width:520px;padding:12px;border-radius:var(--r3);background:#0004;border:1px solid #ffffff22}
+.ttaste{width:52px;height:52px;border-radius:14px;border:2px solid #ffffff55;background:linear-gradient(180deg,#3a4280,#232a5a);color:#fff;font:inherit;font-size:1.5rem;font-weight:800;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 #11163a}
+.ttaste:active{transform:translateY(3px);box-shadow:0 1px 0 #11163a}
+.ttaste.abprall{animation:ttFalsch .4s}
+.ttaste.geholt{opacity:0;transform:scale(.4);transition:all .35s}
+@keyframes ttFalsch{25%{transform:translateX(-6px);border-color:#ff5a5a}75%{transform:translateX(6px)}}
+.tobj-tasten.kap-fehl{animation:kapFehl .5s ease-out}
+@media (prefers-reduced-motion:reduce){.tobj-harfe .hs.neu,.tobj-harfe.fertig .hs,.tobj-harfe.fertig .hs-noten,.tobj-stern.fertig .sl,.ttaste.abprall{animation:none}}
+
+/* ---------- Nordwall und Lärchental (2026-12-15) ---------- */
+.szene.th-virus{background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 24px),radial-gradient(120% 80% at 50% 0%,#3a1838 0%,#1d1030 55%,#0c0818 100%);border-color:#6a2a5a}
+.szene.th-virus .wegpfad .erledigt path{stroke:#2fe08a}
+.szene.th-stausee{background:repeating-linear-gradient(105deg,#9fd8ff0c 0 2px,transparent 2px 26px),radial-gradient(120% 80% at 50% 0%,#3a5a7a 0%,#1f3550 55%,#0e1a2a 100%);border-color:#3a6a90}
+.szene.th-stausee .wegpfad .erledigt path{stroke:#7ef0ff}
+.th-virus{--akz:#2fe08a}.th-stausee{--akz:#7ef0ff}
+.vs.vsx-virus{background:radial-gradient(ellipse at 50% 0,#3a1838 0,#160c24 60%,#07040c 100%)}
+.vsx-raster{position:absolute;inset:10% 4% 4%;display:grid;grid-template-columns:repeat(6,1fr);gap:4vh 4vw;opacity:.35}
+.vsx-ordner{display:block;width:100%;max-width:56px;aspect-ratio:4/3;margin:auto;background:#ffd34d;clip-path:polygon(0 12%,40% 12%,48% 0,100% 0,100% 100%,0 100%);animation:vsxWeg .6s ease-in forwards}
+@keyframes vsxWeg{to{opacity:0;transform:scale(.3)}}
+.vsx-cd{position:relative;z-index:3;display:flex;align-items:baseline;gap:8px;justify-content:center;font-family:ui-monospace,Menlo,monospace;color:#ff6b81;margin-bottom:8px}
+.vsx-cd span{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}.vsx-cd b{font-size:1.6rem;text-shadow:0 0 12px #ff4f6d}
+.vsx-cd i{position:absolute;left:10%;right:10%;bottom:-6px;height:4px;background:#ff4f6d;transform-origin:0 50%;animation:vsxBalken var(--dur) linear both}
+@keyframes vsxBalken{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vsx-cd-blau{color:#9fd8ff}.vsx-cd-blau b{text-shadow:0 0 12px #4fb0ff}
+.vsx .vsx-sysz p{position:relative;z-index:2;font-family:ui-monospace,Menlo,monospace;font-size:clamp(.86rem,2.4vh,1.05rem);text-align:left;margin:8px auto;max-width:600px;padding:8px 12px;border-left:3px solid #ff4f6d;background:#0c0818cc;opacity:0;animation:vsxEin .5s ease-out both}
+.vsx .vsx-sysz p::before{content:'› ';color:#ff6b81}
+.vs.vsx-stausee{background:linear-gradient(#3a4d66 0,#22344c 55%,#101c2c 100%)}
+.vsx-regen{position:absolute;top:-10%;width:2px;height:16px;background:#9fd8ffaa;transform:rotate(14deg);animation:vsxRegen var(--dur) linear infinite}
+@keyframes vsxRegen{to{transform:translate(-10vw,115vh) rotate(14deg)}}
+.vsx-see{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#2f7fd8cc,#123a6b);animation:vsxSee var(--dur) ease-in both}
+@keyframes vsxSee{to{height:34%}}
+.vsx-latte{position:absolute;left:10px;top:20%;bottom:6%;width:30px;display:flex;flex-direction:column;justify-content:space-between;border-left:3px solid #fff8;font:600 .7rem ui-monospace,monospace;color:#fffa}
+.vsx-latte span{border-top:2px solid #fff8;padding-left:4px}
+.vsx .vsx-pegelz p{position:relative;z-index:2;font-size:clamp(1rem,2.8vh,1.2rem);margin:10px 0;opacity:0;animation:vsxSteig 1.1s ease-out both;text-shadow:0 1px 6px #0008}
+@keyframes vsxSteig{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:none}}
+/* Lösungsobjekte mit Countdown */
+.tr-cd{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px auto 0;font-family:ui-monospace,Menlo,monospace;color:#ff6b81}
+.tr-cd span{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.tr-cd b{font-size:1.7rem;text-shadow:0 0 12px #ff4f6d}
+.tr-cd.stopp{color:#2fe08a}.tr-cd.stopp b{text-shadow:0 0 12px #2fe08a}
+.tobj-server .tobj-slots .wb{border-radius:8px}
+.tobj-server .tobj-slots .wb.leer{background:#ffffff10;border:2px solid #ffffff40}
+.tobj-server .tobj-slots .wb.ja{background:#0f2a1c;color:#2fe08a;border-color:#2fe08a;box-shadow:0 0 10px #2fe08a66}
+.tobj-server.fertig .sv-ok{opacity:1;transition:opacity .4s}.tobj-server.fertig .sv-balken{fill:#2fe08a}
+.tobj-tor .st-latte{fill:#8a96a8;stroke:#5a6476;stroke-width:2;transition:all .4s}
+.tobj-tor .st-latte.an{fill:#c9d2de}
+.tobj-tor .tobj-slots .wb{border-radius:6px}
+.tobj-tor.fertig .st-wasser{transition:y 1.6s ease-in-out;y:180px}
+.tobj-tor.fertig .st-latte{fill:#e9eef5}
+.tobj-pult .mp-licht{opacity:.08;transition:opacity .6s}.tobj-pult.fertig .mp-licht{opacity:.5}
+.tobj-pult .mp-led{fill:#3a3f5a}.tobj-pult .mp-led.an{fill:#2fe08a;filter:drop-shadow(0 0 4px #2fe08a)}
+.tobj-pult .tobj-slots .wb{border-radius:8px}
+.tobj-pult .tobj-slots .wb.leer{background:#4a5272;border:2px solid #8a93b5}
+@media (prefers-reduced-motion:reduce){.vsx-ordner,.vsx-regen,.vsx-see,.vsx-cd i{animation:none}.vsx-regen{display:none}}
+
+/* 2026-12-15 Vorspann ohne Countdown (Countdown erst am Lösungsobjekt), Pegellatte rechts und dezent */
+.vsx .vsx-cd{display:none}
+.vsx-latte{left:auto;right:8px;border-left:0;border-right:3px solid #fff6;opacity:.55;text-align:right;z-index:0}
+.vsx-latte span{padding-left:0;padding-right:4px}
 </style>
 </head>
 <body>
@@ -2341,16 +2559,31 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Wählbare Missionen', k: 'mAurora', l: 'Raumstation Gateway 2', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mDetektiv', l: 'Escape Room Zahlenwerk', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'neueMissionen', l: 'Kapitel M2.1b nutzt die vier neuen Missionen statt der bisherigen (Test phil 2026-12-15)', t: 'ja', d: true },
-    { g: 'Wählbare Missionen', k: 'mBerg', l: 'Neu, Bergstation Firnweiss', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'mBerg', l: 'Reserve, Bergstation Firnweiss', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mFestival', l: 'Neu, Open Air Nachtklang', t: 'ja', d: true },
-    { g: 'Wählbare Missionen', k: 'mInsel', l: 'Neu, Vogelinsel Klippnest', t: 'ja', d: true },
-    { g: 'Wählbare Missionen', k: 'mSport', l: 'Neu, Jugendspiele Silberbach', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'reiheNeu', l: 'Missionen im Spiel M2.1b (Schlüssel, Reserve berg = Firnweiss, wolken = Hochwind, insel = Klippnest, sport = Silberbach)', t: 'text', d: 'festival, virus, stausee, eule' },
+    { g: 'Wählbare Missionen', k: 'mVirus', l: 'Neu, Mediathek Nordwall', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'mStausee', l: 'Neu, Stausee Lärchental', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'mWolken', l: 'Reserve, Wolkeninseln Hochwind', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'mEule', l: 'Neu, Sternwarte Eulenstein', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'mInsel', l: 'Reserve, Vogelinsel Klippnest', t: 'ja', d: true },
+    { g: 'Wählbare Missionen', k: 'mSport', l: 'Reserve, Jugendspiele Silberbach', t: 'ja', d: true },
     { g: 'Levelaufbau', k: 'anzahlGemischt', l: 'Anzahl gemischter Levels je Stufe', t: 'zahl', d: 2, min: 0, max: 4 },
     { g: 'Levelaufbau', k: 'zwischenlevel', l: 'Gemischtes Zwischenlevel nach etwa der Hälfte der geblockten Levels', t: 'ja', d: false },
     { g: 'Levelaufbau', k: 'zwischenJeTyp', l: 'Zwischenlevel, Aufgaben je bisherigem Typ', t: 'zahl', d: 2, min: 1, max: 3 },
     { g: 'Levelaufbau', k: 'schlusslevel', l: 'Schlusslevel vorhanden (phil 2026-12-13 vorerst aus)', t: 'ja', d: false },
     { g: 'Levelaufbau', k: 'fehlertrainingKarte', l: 'Fehlertraining als Feld auf der Karte (die Fehler werden immer gesammelt)', t: 'ja', d: false },
     { g: 'Levelaufbau', k: 'stufenwechsel', l: 'Stufenwechsel erlaubt', t: 'ja', d: true },
+    { g: 'Tresor', k: 'buchstabeFlug', l: 'Stationsende, neuer Buchstabe mit Lichtblitz fliegt ins Lösungswort', t: 'ja', d: true },
+    { g: 'Tresor', k: 'wortLabel', l: 'Karte, Hinweis «Lösungswort, 1 Buchstabe pro Station» unter dem Lösungswort', t: 'ja', d: true },
+    { g: 'Tresor', k: 'tresorObjekt', l: 'Lösungswort am Objekt der Mission eingeben (Nachtklang Mischpult, Nordwall Server, Lärchental Schleusentor, Eulenstein Sternbild, Hochwind Harfe)', t: 'ja', d: true },
+    { g: 'Tresor', k: 'tresorCountdown', l: 'Countdown am Lösungsobjekt (Nordwall, Lärchental), läuft ab 60:00, der Code stoppt ihn, beim Ablauf zurück auf 10:00 ohne Verlust', t: 'ja', d: true },
+    { g: 'Tresor', k: 'tresorCountdownTempo', l: 'Countdown, angezeigte Sekunden pro echte Sekunde (30 = 60 Minuten dauern 2 echte Minuten)', t: 'zahl', d: 30, min: 1, max: 120 },
+    { g: 'Tresor', k: 'tresorTippMax', l: 'Worträtsel, höchstens so viele Tipp-Buchstaben (je einer für jedes Minispiel mit genug Sternen, schon eingetragen)', t: 'zahl', d: 3, min: 0, max: 5 },
+    { g: 'Tresor', k: 'tresorTippSterne', l: 'Worträtsel, Sterne in einem Minispiel für einen Tipp-Buchstaben', t: 'zahl', d: 3, min: 1, max: 3 },
+    { g: 'Tresor', k: 'tresorTippFehler', l: 'Worträtsel, nach so vielen Fehlversuchen leuchtet der nächste Buchstabe auf', t: 'zahl', d: 3, min: 1, max: 9 },
+    { g: 'Tresor', k: 'tresorEffekt', l: 'Effekt beim Knacken und bei falscher Kapsel', t: 'ja', d: true },
+    { g: 'Levelaufbau', k: 'avSterneAlle', l: 'Avatarteile mit Sternen aus allen Kapiteln freischalten (Training zählt nicht)', t: 'ja', d: true },
     { g: 'Levelaufbau', k: 'sterneAusgleich', l: 'Avatarteile auf jedem Niveau gleich erreichbar (Sterne werden nach Anzahl Stationen und Minispielen des Niveaus auf Niveau I umgerechnet)', t: 'ja', d: true },
     { g: 'Levelaufbau', k: 'neuerDurchgang', l: 'Neuer Durchgang nach dem Schlusslevel, mit Vergleich zum letzten Durchgang', t: 'ja', d: true },
     { g: 'Geblockte Levels', k: 'minLaenge', l: 'Mindestlänge', t: 'zahl', d: 6, min: 2, max: 12 },
@@ -2469,6 +2702,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Minispiele', k: 'extraLebenSterne', l: 'Boss, Sterne in einem Minispiel für ein Extraleben', t: 'zahl', d: 3, min: 1, max: 3 },
     { g: 'Minispiele', k: 'bossTreffer', l: 'Boss, Energie des Endbosses', t: 'zahl', d: 8, min: 4, max: 14 },
     { g: 'Minispiele', k: 'bossSekunden', l: 'Boss, Sekunden Zeit je Antwort (mehr heisst langsamer)', t: 'zahl', d: 15, min: 6, max: 30 },
+    { g: 'Boss-Effekte', k: 'bossEffekt', l: 'Boss, Effekte bei Treffer (kurzes Einfrieren, Zahl, Funken) und bei verlorenem Leben (Herz zerbricht, roter Rand). Bei reduzierter Bewegung immer ruhig', t: 'ja', d: true },
     { g: 'Minispiele', k: 'bossWerte', l: 'Boss, höchstens so viele Werte je Frage', t: 'zahl', d: 4, min: 2, max: 4 },
     { g: 'Minispiele', k: 'wischWerte', l: 'Wisch-Klinge, höchstens so viele Werte je Runde', t: 'zahl', d: 4, min: 2, max: 4 },
     { g: 'Minispiele', k: 'wischSekunden', l: 'Wisch-Klinge, Sekunden, die ein Wert in der Luft ist (mehr heisst langsamer)', t: 'zahl', d: 15, min: 4, max: 25 },
@@ -3066,7 +3300,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       themen: 'neu',
       slot: { b2: 'kuerzen', anteil: 'anteil', b4: 'erweitern', b5: 'bruchterm', b7: 'vergleichen', b8: 'umrechnen', b9: 'dazwischen', b10: 'ordnen', b11: 'umfrage' },
       auftrag: { b2: 'Addiere und subtrahiere die Brüche.', anteil: 'Bestimme jeweils den Anteil vom Ganzen.', b4: 'Rechne die Terme mit Klammern aus.', b5: 'Multipliziere die Brüche.', b7: 'Dividiere durch den Bruch.', b8: 'Rechne Punkt vor Strich.', b9: 'Addiere und subtrahiere die Brüche mit Variablen.', b10: 'Multipliziere die Brüche mit Variablen.', b11: 'Multipliziere die Brüche mit Summen im Zähler.' },
-      worte: { berg: { 1: 'GLETSCHER', 2: 'GLETSCHER', 3: 'GONDEL' }, festival: { 1: 'MUSIKFEST', 2: 'MUSIKFEST', 3: 'LIEDER' }, insel: { 1: 'VOGELNEST', 2: 'VOGELNEST', 3: 'WELLEN' }, sport: { 1: 'ZIELLINIE', 2: 'ZIELLINIE', 3: 'SPRINT' }, aurora: { 1: 'RAUMFAHRT', 2: 'RAUMFAHRT', 3: 'SIGNAL' }, tiefsee: { 1: 'TAUCHBOOT', 2: 'TAUCHBOOT', 3: 'LAGUNE' }, studio: { 1: 'PIXELWELT', 2: 'PIXELWELT', 3: 'ARCADE' }, detektiv: { 1: 'GEHEIMNIS', 2: 'GEHEIMNIS', 3: 'TRESOR' } },
+      worte: { berg: { 1: 'GLETSCHER', 2: 'GLETSCHER', 3: 'GONDEL' }, festival: { 1: 'MUSIKFEST', 2: 'MUSIKFEST', 3: 'LIEDER' }, insel: { 1: 'VOGELNEST', 2: 'VOGELNEST', 3: 'WELLEN' }, sport: { 1: 'ZIELLINIE', 2: 'ZIELLINIE', 3: 'SPRINT' }, wolken: { 1: 'WINDHARFE', 2: 'WINDHARFE', 3: 'DRACHE' }, eule: { 1: 'STERNBILD', 2: 'STERNBILD', 3: 'PLANET' }, virus: { 1: 'DATENBANK', 2: 'DATENBANK', 3: 'ARCHIV' }, stausee: { 1: 'STAUMAUER', 2: 'STAUMAUER', 3: 'WASSER' }, aurora: { 1: 'RAUMFAHRT', 2: 'RAUMFAHRT', 3: 'SIGNAL' }, tiefsee: { 1: 'TAUCHBOOT', 2: 'TAUCHBOOT', 3: 'LAGUNE' }, studio: { 1: 'PIXELWELT', 2: 'PIXELWELT', 3: 'ARCADE' }, detektiv: { 1: 'GEHEIMNIS', 2: 'GEHEIMNIS', 3: 'TRESOR' } },
       spiele: {
         1: { anteil: { spiele: ['wisch', 'slalom', 'faenger'] }, b5: { spiele: ['weiche', 'faenger', 'slalom'] }, b8: { spiele: ['slalom', 'weiche', 'wisch'] }, b11: { spiele: ['faenger', 'wisch', 'weiche'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } },
         2: { anteil: { spiele: ['wisch', 'slalom', 'faenger'] }, b5: { spiele: ['weiche', 'faenger', 'slalom'] }, b8: { spiele: ['slalom', 'weiche', 'wisch'] }, b11: { spiele: ['faenger', 'wisch', 'weiche'] }, detektiv: { spiele: ['detektiv'] }, duell: { spiele: ['boss'] } },
@@ -3404,7 +3638,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     ui.bfInfo = ui.bfInfo || {}; ui.bfInfo[kz] = ui.bfInfo[kn] = { kz, term: !!term };
     const bf = `<span class="bf">${feld(kz, '', term, neg)}<span class="bs"></span>${feld(kn, '', term)}</span>`;
     // Vorzeichen-Knopf vor dem Bruch, + und − im Wechsel, ohne Tastatur (phil 2026-12-15)
-    if (mitVz && !term && einst.vorzeichenKnopf && !ui.gesperrt) return `<span class="zb bf-vz"><button type="button" class="vz-k${neg ? ' neg' : ''}" data-vz="${kz}" aria-label="Vorzeichen, jetzt ${neg ? 'minus' : 'plus'}">${neg ? '−' : '+'}</button>${bf}</span>`;
+    if (mitVz && !term && einst.vorzeichenKnopf && !ui.gesperrt) return `<span class="zb bf-vz"><span class="vz-um${neg ? ' neg' : ''}" role="group" aria-label="Vorzeichen"><button type="button" class="vz-k vz-p${neg ? '' : ' an'}" data-vz="${kz}" data-vzw="+" aria-pressed="${!neg}" aria-label="plus">+</button><button type="button" class="vz-k vz-m${neg ? ' an neg' : ''}" data-vz="${kz}" data-vzw="-" aria-pressed="${neg}" aria-label="minus">−</button></span>${bf}</span>`;
     return neg ? `<span class="zb bf-neg"><span class="vz">−</span>${bf}</span>` : bf;
   }
   function tastatur(item) {
@@ -3496,7 +3730,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function abzeichenListe(s) {
     const L2 = L.TYPEN.map(t => ({ k: t, name: L.TYPNAME[t], ok: !!s.abzeichen[t], wie: `Schaffe die Station ${L.TYPNAME[t]}.` }));
     L2.push({ k: 'stufe', name: 'Alle Stationen geschafft', ok: L.stufeAbgeschlossen(s, einst) || !!s.abzeichen.stufe, wie: 'Schaffe alle Stationen, auch die gemischten.' });
-    L2.push({ k: 'tresor', name: thema().tresor.name + ' geknackt', ok: !!(s.tresor || {})[ich().t] || !!s.abzeichen['tresor:' + ich().t], wie: 'Sammle alle ' + (ZAHLWORT[wortVon().length] || wortVon().length) + ' Buchstaben und knacke ' + thema().tresor.fuer + '.' });
+    L2.push({ k: 'tresor', name: tresorErfolg(), ok: !!(s.tresor || {})[ich().t] || !!s.abzeichen['tresor:' + ich().t], wie: 'Sammle alle ' + (ZAHLWORT[wortVon().length] || wortVon().length) + ' Buchstaben und knacke ' + thema().tresor.fuer + '.' });
     if (einst.schlusslevel) L2.push({ k: 'schluss', name: 'Schlusslevel', ok: (s.levels.s || {}).status === 'bestanden' || !!s.abzeichen.schluss, wie: 'Bestehe das freiwillige Schlusslevel.' });
     return L2;
   }
@@ -3515,10 +3749,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (!nodes.some(n => n.art === 'tresor')) nodes.push({ art: 'mini', typ: 'detektiv' }, { art: 'mini', typ: 'duell' }, { art: 'tresor' }, ...(einst.fehlertrainingKarte ? [{ art: 'fehler' }] : []));
     nodes.forEach(n => {
       if (n.art === 'level') { const x = s.levels[n.l.id] || {}; n.x = x; n.ok = x.status === 'bestanden'; n.name = missionVon(n.l).m; n.unter = n.l.name; n.k = n.l.art === 'geblockt' ? n.l.typ : n.l.art === 'schluss' ? 'schluss' : 'gemischt'; n.cls = n.l.art; }
-      else if (n.art === 'mini') { const v = (s.mini || {})['mg-' + n.typ]; n.x = { sterne: v || 0 }; n.ok = v !== undefined; n.name = miniName(n.typ); n.unter = 'Überraschung'; n.k = 'spiel'; n.cls = 'mg spielfeld'; if (miniTyp()[n.typ] === 'boss') { const ex = extraLeben(s); n.unter = 'Endboss' + (ex ? ` · +${ex} Extraleben` : ''); n.k = 'gegner'; n.cls = 'mg endgegner'; } else if (START_SLOTS.includes(n.typ)) { n.name = n.typ === 'start1' ? 'Startklar' : 'Vollgas'; n.unter = 'Minispiel'; } else n.name = 'Minispiel'; }
+      else if (n.art === 'mini') { const v = (s.mini || {})['mg-' + n.typ]; n.x = { sterne: v || 0 }; n.ok = v !== undefined; n.name = miniName(n.typ); n.unter = 'Überraschung'; n.k = 'spiel'; n.cls = 'mg spielfeld'; if (miniTyp()[n.typ] === 'boss') { const ex = extraLeben(s); n.unter = 'Endboss' + (ex ? ` · +${ex} Extraleben` : '') + (tippBuchstaben(s) ? ` · +${tippBuchstaben(s)} ${tippBuchstaben(s) === 1 ? 'Buchstabe' : 'Buchstaben'}` : ''); n.k = 'gegner'; n.cls = 'mg endgegner'; } else if (START_SLOTS.includes(n.typ)) { n.name = n.typ === 'start1' ? 'Startklar' : 'Vollgas'; n.unter = 'Minispiel'; } else n.name = 'Minispiel'; }
       // Minispiele auf der Karte einheitlich markiert, ohne zu verraten, welches Spiel kommt (phil 2026-12-13)
       else if (n.art === 'fehler') { n.x = {}; n.ok = !!(s.fehlertraining || {}).erledigt; n.name = 'Fehlertraining'; n.unter = 'Deine typischen Fehler'; n.k = 'detektiv'; n.cls = 'mg'; }
-      else { n.x = {}; n.ok = !!(s.tresor || {})[ich().t]; n.name = thema().tresor.ort; n.unter = thema().tresor.name; n.k = 'tresor'; n.cls = 'tresorknoten'; }
+      else { n.x = {}; n.ok = !!(s.tresor || {})[ich().t]; n.name = thema().tresor.ort; n.unter = thema().tresor.name + (!n.ok && tippBuchstaben(s) ? ` · +${tippBuchstaben(s)} ${tippBuchstaben(s) === 1 ? 'Buchstabe' : 'Buchstaben'}` : ''); n.k = 'tresor'; n.cls = 'tresorknoten'; }
     });
     // Wer schon weiter war, als die Minispiele neu verteilt wurden, muss sie nicht nachholen
     nodes.forEach((n, i) => { if (n.art === 'mini' && !n.ok && nodes.slice(i + 1).some(m => (m.art === 'level' || m.art === 'tresor') && m.ok)) n.ok = true; });
@@ -3863,17 +4097,17 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       inseln: ['Eingang', 'Foodcourt', 'Backstage', 'Lichtturm', 'Seebühne', 'Mischpult'],
       gegner: { name: 'Kabelsalat', akk: 'Kabelsalat', auftritt: 'Der Kabelsalat hat sich um das Mischpult gewickelt. Jede richtige Antwort löst einen Knoten.', sieg: 'Der Kabelsalat entknotet sich und rollt sich brav in seine Kiste.', niederlage: 'Der Kabelsalat zieht die Knoten wieder fest. Du kannst es nochmals versuchen.', band: 'Der Kabelsalat schickt falsche Lösungen durch die Leitungen. Tippe sie weg, bevor sie beim Mischpult ankommen.' },
       wort: 'FESTIVAL', wort2: 'KONZERT', wort3: 'LICHT',
-      tresor: { fuer: 'das Startsignal', name: 'Startsignal', ort: 'Mischpult', zu: 'zum Mischpult', text: 'Das Mischpult will ein Startsignal aus acht Buchstaben. Du hast alle. Bring sie in die richtige Reihenfolge, das Publikum wartet.', ok: 'Das Licht geht an, der erste Ton rollt über den See. Noor hebt den Daumen. Mehr Lob gibt es bei ihr nicht.' },
-      okSpruch: ['{m} läuft. Nächster Posten.', '{m} ist bereit für die Show.'], nichtSpruch: ['{m} brummt noch. Wir versuchen es nochmals.', 'Noch nicht sauber. Echo spielt so lange Wartemusik.'],
+      tresor: { fuer: 'das Startsignal', name: 'Startsignal', tipp: 'Tippe die Buchstaben der Reihe nach. Dann startet die Show.', ort: 'Mischpult', zu: 'zum Mischpult', text: 'Das Mischpult will ein Startsignal aus acht Buchstaben. Du hast alle. Bring sie in die richtige Reihenfolge, das Publikum wartet.', ok: 'Das Licht geht an, der erste Ton rollt über den See. Noor hebt den Daumen. Mehr Lob gibt es bei ihr nicht.' },
+      okSpruch: ['{m} läuft. Nächster Posten.', '{m} ist bereit für die Show.'], nichtSpruch: ['{m} brummt noch. Wir versuchen es nochmals.', 'Noch nicht sauber. Wir stimmen nochmals.'],
       alles: 'Die Hauptband spielt, der See leuchtet, und der Kabelsalat schläft in seiner Kiste. Auf deinem Crew-Shirt steht jetzt dein Name. Mit Filzstift, aber gross.',
       fertig: 'Die Hauptband spielt, der See leuchtet, und der Kabelsalat schläft in seiner Kiste. Auf deinem Crew-Shirt steht jetzt dein Name. Mit Filzstift, aber gross.',
       mini: { zahlenstrahl: 'Scheinwerfer ausrichten', detektiv: 'Falsche Töne finden', sortier: 'Setliste ordnen' },
       module: {
-        kuerzen: ['Lichtturm', 'Die Scheinwerfer im Lichtturm leuchten in alle Richtungen.'], erweitern: ['Bühnenboden', 'Die Bühnenteile passen nicht mehr ins Raster.'],
-        bruchterm: ['Tonstudio', 'An der Wand im Tonstudio hängen lange Formeln.'], vergleichen: ['Pegelanzeige', 'Die Pegelanzeige weiss nicht mehr, was laut und was leise ist.'],
-        umrechnen: ['Ticketkasse', 'Die Ticketkasse mischt alle Schreibweisen durcheinander.'], dazwischen: ['Bühnenlift', 'Der Bühnenlift hält nur noch ganz oben oder ganz unten.'],
-        ordnen: ['Setliste', 'Die Setliste ist durcheinander, das Schlusslied käme zuerst.'], umfrage: ['Infostand', 'Am Infostand liegen Umfragen vom Publikum. Der Kabelsalat hat die Zahlen verschluckt.'],
-        anteil: ['Foodcourt', 'Im Foodcourt wird alles eingeteilt, bis zur letzten Portion.'],
+        kuerzen: ['Lichtturm', 'Im Lichtturm flackern alle Scheinwerfer.'], erweitern: ['Bühnenboden', 'Der Bühnenboden wackelt bei jedem Schritt.'],
+        bruchterm: ['Tonstudio', 'Im Tonstudio rauscht jedes Mikrofon.'], vergleichen: ['Pegelanzeige', 'Die Pegelanzeige springt wild hin und her.'],
+        umrechnen: ['Ticketkasse', 'Die Ticketkasse druckt nur noch leere Tickets.'], dazwischen: ['Bühnenlift', 'Der Bühnenlift steckt fest.'],
+        ordnen: ['Setliste', 'Die Setliste ist verknotet, niemand kann sie lesen.'], umfrage: ['Infostand', 'Am Infostand ist der Bildschirm schwarz.'],
+        anteil: ['Foodcourt', 'Im Foodcourt muss alles gerecht eingeteilt werden.'],
         m1: ['Soundcheck 1', 'Alle Posten laufen zum ersten Mal zusammen. Klingt es?'], m2: ['Soundcheck 2', 'Letzter Soundcheck. Danach bleibt nur noch der Kabelsalat.'],
         z: ['Zwischencheck', 'Kurzer Check aller Posten, die schon laufen.'], s: ['Zugabe', 'Bonusmission. Die härtesten Aufgaben, für alle, die eine Zugabe wollen.']
       },
@@ -3940,11 +4174,131 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       }
     }
   });
+  // ---------- Missionen 7 und 8 (phil 2026-12-15), ersetzen Klippnest und Silberbach im Spiel M2.1b. insel und sport bleiben als Reserve (Einstellung reiheNeu) ----------
+  // Texte aus dem Doc «Vier weitere Missionen» (3PqA4MWZPiihX57fQxUkBj). Grollbart wird nicht bekämpft, sondern in den Schlaf gesungen (gegner.ruhig).
+  Object.assign(THEMEN, {
+    wolken: {
+      name: 'Wolkeninseln Hochwind', kurz: 'Der Gewitterdrache ist hundert Jahre zu früh aufgewacht. Und er hat sehr schlechte Laune.', titel: 'Mission Hochwind', kontext: true,
+      intro: { kurz: ['Hoch über den Wolken schweben die Inseln von <b>Hochwind</b>. Windsteine halten die Brücken zwischen ihnen.', 'Der Gewitterdrache <b>Grollbart</b> ist zu früh aufgewacht. Sein Sturm hat die Windsteine aus dem Takt gebracht.', 'Löse die Aufgaben, sammle die Buchstaben und spiel ihm auf der Windharfe sein Schlaflied.'], h: 'Über den Wolken, kurz vor dem nächsten Donner', p: ['Du bist neu bei der Himmelspost von <b>Hochwind</b>. Mit dem Gleiter bringst du Briefe von Insel zu Insel.', 'Heute Morgen hat es gedonnert. Der Gewitterdrache <b>Grollbart</b> ist aufgewacht, hundert Jahre zu früh.', '<b class="gross">Die Windsteine flackern. Ohne sie halten die Brücken nicht, und keine Post kommt mehr an.</b>', 'Postmeister Aurel Diallo hat einen Plan. Jeder Windstein leuchtet wieder, wenn du seine Aufgaben löst. Jeder gibt dir einen Buchstaben für das Schlaflied.', '<span class="klein">Aurel sagt, beim letzten Mal habe es drei Tage gedauert. Er war damals noch nicht geboren.</span>'] },
+      avatar: 'Flugmantel', station: 'Windstein', okTitel: 'Windstein leuchtet.', sTitel: 'Himmel klar.',
+      startklar: 'Zuerst ein kurzer Probeflug um den Posthafen. Hält dein Gleiter?', vollgas: 'Der Gleiter trägt. Jetzt los zum ersten Windstein.',
+      inseln: ['Posthafen', 'Marktinsel', 'Gartenbrücke', 'Nebelwald', 'Glockenturm', 'Drachenhorst'],
+      gegner: { name: 'Grollbart', akk: 'Grollbart', ruhig: true, auftritt: 'Grollbart kreist über dem Drachenhorst und grollt. Jede richtige Antwort macht ihn ein bisschen müder.', sieg: 'Grollbart gähnt, rollt sich in eine Wolke und schläft ein.', niederlage: 'Grollbart ist noch hellwach. Du kannst es nochmals versuchen.', band: 'Grollbart bläst falsche Lösungen in den Postwind. Tippe sie weg, bevor sie beim Drachenhorst ankommen.' },
+      wort: 'SCHLAFEN', wort2: 'DRACHEN', wort3: 'WOLKE',
+      tresor: { fuer: 'das Schlaflied', name: 'Schlaflied', erfolg: 'Schlaflied gespielt', ort: 'Windharfe', zu: 'zur Windharfe', text: 'Die Windharfe spielt nur ein Lied aus acht Buchstaben. Du hast alle. Bring sie in die richtige Reihenfolge, bevor der nächste Donner kommt.', ok: 'Die Harfe summt, der Wind wird weich. Grollbart gähnt so laut, dass drei Wolken wegfliegen. Dann schnarcht er.' },
+      okSpruch: ['{m} leuchtet wieder.', '{m} hält. Weiter zum nächsten Windstein.'], nichtSpruch: ['{m} flackert noch. Wir versuchen es nochmals.', 'Noch nicht ruhig. Nebi schwebt so lange im Kreis.'],
+      alles: 'Grollbart schläft, die Brücken halten, die Post fliegt wieder. Am Posthafen hängt ein neues Schild mit deinem Namen. Grollbart schnarcht dazu im Takt.',
+      fertig: 'Grollbart schläft, die Brücken halten, die Post fliegt wieder. Am Posthafen hängt ein neues Schild mit deinem Namen. Grollbart schnarcht dazu im Takt.',
+      mini: { zahlenstrahl: 'Landeplatz treffen', detektiv: 'Falsche Briefe finden', sortier: 'Post sortieren' },
+      module: {
+        kuerzen: ['Windmühle', 'Die Windmühle dreht sich viel zu umständlich.'], erweitern: ['Hängebrücke', 'Die Planken der Hängebrücke liegen zu weit auseinander.'],
+        bruchterm: ['Sternbibliothek', 'In der Sternbibliothek stehen lange Formeln auf alten Karten.'], vergleichen: ['Wolkenwaage', 'Die Wolkenwaage weiss nicht mehr, was schwerer ist.'],
+        umrechnen: ['Postamt', 'Im Postamt kommt jeder Brief in einer anderen Schreibweise an.'], dazwischen: ['Landebahn', 'Die Landebahn zeigt nur Anfang und Ende. Gesucht ist, was dazwischen liegt.'],
+        ordnen: ['Briefregal', 'Grollbarts Sturm hat das Briefregal durcheinandergeweht.'], umfrage: ['Marktplatz', 'Auf dem Marktplatz wurden Umfragen gemacht. Der Wind hat die Zahlen verweht.'],
+        anteil: ['Vorratsinsel', 'Auf der Vorratsinsel wird alles eingeteilt, bis der Sturm vorbei ist.'],
+        m1: ['Probeflug 1', 'Alle Windsteine leuchten zum ersten Mal gleichzeitig. Tragen sie?'], m2: ['Probeflug 2', 'Letzter Probeflug. Danach wartet nur noch Grollbart.'],
+        z: ['Zwischencheck', 'Kurzer Check aller Windsteine, die schon leuchten.'], s: ['Über den Wolken', 'Bonusmission. Die härtesten Aufgaben, ganz oben am Himmel.']
+      },
+      begl: {
+        nebi: { form: 'oktopus', farbe: '#b89cff', name: 'Nebi', art: 'Luftqualle', wesen: 'schwebt gemütlich, redet langsam', gruss: 'Ich bin Nebi. Ich schwebe hier schon lange. Ich habe keine Eile. Du schon. Also los.', richtig: ['Schön.', 'Ganz ruhig richtig.', 'Genau.'] },
+        zirr: { form: 'drohne', farbe: '#d4a24a', name: 'Zirr', art: 'Messing-Libelle', wesen: 'schnell, liebt enge Kurven', gruss: 'Zirr, Messing-Libelle. Ich fliege jede Kurve. Auch die, die es nicht gibt. Los.', richtig: ['Zack und drin.', 'Sauber geflogen.', 'Volltreffer.'] },
+        funkel: { form: 'kristall', farbe: '#38c9e8', name: 'Funkel', art: 'Geist aus einem Windstein', wesen: 'leuchtet heller, wenn es spannend wird', gruss: 'Hallo, ich bin Funkel. Ich wohne in einem Windstein. Gerade flackere ich ein bisschen. Hilf mir.', richtig: ['Hell!', 'Leuchtet ein.', 'Strahlend.'] }
+      }
+    },
+    eule: {
+      name: 'Sternwarte Eulenstein', kurz: 'Jede Nacht um Mitternacht flackert das Licht. Alle reden vom Schatten.', titel: 'Mission Eulenstein', kontext: true,
+      intro: { kurz: ['Forschungscamp in der alten <b>Sternwarte Eulenstein</b>. Jede Nacht um Mitternacht flackert das Licht.', 'Türen klappern, Sternkarten liegen verschoben. Im Camp reden alle nur noch vom <b>Schatten</b>.', 'Löse die Aufgaben, sammle die Buchstaben und öffne die Kuppel, bevor die Nacht der Sterne beginnt.'], h: 'Sternwarte Eulenstein, drei Nächte vor der Nacht der Sterne', p: ['Du bist eine Woche im Forschungscamp der <b>Sternwarte Eulenstein</b>. Tagsüber Experimente, nachts Sterne.', 'Seit zwei Nächten passiert Seltsames. Um Mitternacht flackert das Licht, und am Morgen liegt alles an einem anderen Ort.', '<b class="gross">In drei Nächten kommen Hunderte Gäste zur Nacht der Sterne. Bis dahin muss das Rätsel gelöst sein.</b>', 'Campleiterin Mira Kovač gibt dir die Schlüssel. Jede Spur verrät dir einen Buchstaben, wenn du ihre Aufgaben löst. Zusammen öffnen sie die verschlossene Kuppel.', '<span class="klein">Mira sagt, es gibt keine Geister. Sie sagt es auffällig oft.</span>'] },
+      avatar: 'Nachtausrüstung', station: 'Spur', okTitel: 'Spur gesichert.', sTitel: 'Fall gelöst.',
+      startklar: 'Zuerst ein kurzer Rundgang mit der Stirnlampe. Funktioniert sie?', vollgas: 'Die Lampe leuchtet. Jetzt los zur ersten Spur.',
+      inseln: ['Eingangstor', 'Schlafsaal', 'Laborflügel', 'Archiv', 'Dachstock', 'Kuppel'],
+      gegner: { name: 'Schatten', akk: 'Schatten', auftritt: 'Der Schatten huscht vor der Kuppel hin und her. Jede richtige Antwort bringt mehr Licht in die Sache.', sieg: 'Licht an. Der Schatten ist Orbi, ein alter Messroboter. Er dreht seit 1979 jede Nacht seine Runde.', niederlage: 'Der Schatten ist wieder verschwunden. Du kannst es nochmals versuchen.', band: 'Der Schatten schiebt falsche Lösungen unter den Türen durch. Tippe sie weg, bevor sie bei der Kuppel ankommen.' },
+      wort: 'TELESKOP', wort2: 'GALAXIE', wort3: 'NACHT',
+      tresor: { fuer: 'den Kuppelcode', name: 'Kuppelcode', tipp: 'Tippe den Code ein. Jeder Buchstabe zeichnet ein Stück vom Sternbild.', ort: 'Kuppel', zu: 'zur Kuppel', text: 'Die Kuppeltür hat ein altes Schloss mit acht Buchstaben. Du hast alle. Tippe den Code ein, dann geht die Kuppel auf.', ok: 'Die Kuppel öffnet sich, der Himmel ist voller Sterne. Orbi rollt herein und richtet das Teleskop aus. Er macht das seit 1979. Perfekt.' },
+      okSpruch: ['{m} gesichert. Nächste Spur.', '{m} geklärt.'], nichtSpruch: ['{m} bleibt rätselhaft. Wir schauen nochmals.', 'Noch unklar. Wir leuchten nochmals in alle Ecken.'],
+      alles: 'Das Rätsel ist gelöst. Orbi darf bleiben und zeigt den Gästen jetzt die Sterne. Im Camp-Buch steht unter «Fall gelöst» dein Name.',
+      fertig: 'Das Rätsel ist gelöst. Orbi darf bleiben und zeigt den Gästen jetzt die Sterne. Im Camp-Buch steht unter «Fall gelöst» dein Name.',
+      mini: { zahlenstrahl: 'Stern anpeilen', detektiv: 'Falsche Spuren finden', sortier: 'Sternkarten ordnen' },
+      module: {
+        kuerzen: ['Labor', 'Im Labor zeigen alle Messgeräte seltsame Werte.'], erweitern: ['Kartenraum', 'Von den Sternkarten fehlen ganze Stücke.'],
+        bruchterm: ['Tafelraum', 'An der alten Tafel stehen lange Formeln. Wer hat sie geschrieben?'], vergleichen: ['Sternregister', 'Im Sternregister sind Seiten herausgerissen.'],
+        umrechnen: ['Funkraum', 'Im Funkraum kommen seltsame Signale an.'], dazwischen: ['Uhrenraum', 'Alle Uhren sind um Mitternacht stehen geblieben.'],
+        ordnen: ['Archiv', 'Im Archiv liegen alle Akten am falschen Ort.'], umfrage: ['Schlafsaal', 'Im Schlafsaal liegt ein Zettel mit Zahlen. Wer hat ihn geschrieben?'],
+        anteil: ['Campküche', 'In der Campküche wird alles eingeteilt, bis zur letzten Nacht.'],
+        m1: ['Nachtwache 1', 'Alle Spuren zusammen. Passt alles zueinander?'], m2: ['Nachtwache 2', 'Letzte Nachtwache. Danach bleibt nur noch der Schatten.'],
+        z: ['Zwischencheck', 'Kurzer Check aller Spuren, die schon gesichert sind.'], s: ['Sternschnuppe', 'Bonusmission. Die härtesten Rätsel der ganzen Sternwarte.']
+      },
+      begl: {
+        ulla: { form: 'eule', farbe: '#d9a764', name: 'Ulla', art: 'Schleiereule', wesen: 'sieht nachts alles, schläft tagsüber im Teleskop', gruss: 'Ulla, Schleiereule. Ich wohne hier oben. Was nachts passiert, sehe ich. Was es ist, weiss ich auch nicht.', richtig: ['Scharf gesehen.', 'Genau.', 'Federleicht.'] },
+        nova: { form: 'kristall', farbe: '#6a8cff', name: 'Nova', art: 'Hologramm der Sternkarte', wesen: 'ruhig, weiss alles über Sterne, wenig über Menschen', gruss: 'Ich bin Nova, die Sternkarte. Ich kenne 9000 Sterne beim Namen. Dich noch nicht. Hallo.', richtig: ['Sternklar.', 'Präzise.', 'Leuchtet ein.'] },
+        fokus: { form: 'drohne', farbe: '#f0b429', name: 'Fokus', art: 'Lampen-Drohne', wesen: 'mutig, solange das Licht an ist', gruss: 'Fokus, Lampen-Drohne. Ich bin mutig. Solange das Licht an ist. Bleib in meiner Nähe.', richtig: ['Licht drauf.', 'Erhellend.', 'Sauber.'] }
+      }
+    }
+  });
+  // ---------- M2.1b Mediathek Nordwall und Stausee Lärchental (phil 2026-12-15), Texte aus dem Doc «Vier neue Missionen mit Geschichte». Countdown am Lösungsobjekt (tresor.countdown) ----------
+  Object.assign(THEMEN, {
+    virus: {
+      name: 'Mediathek Nordwall', kurz: 'Ein Virus frisst das Archiv der Stadt. Bald ist alles weg.', titel: 'Mission Nordwall', kontext: true,
+      intro: { kurz: ['Mediathek <b>Nordwall</b>. Hier liegen alle Fotos, Filme und Zeitungen der Stadt, 150 Jahre lang gesammelt.', 'Heute Nacht ist ein Virus eingedrungen. Der <b>Löscher</b> frisst Ordner für Ordner.', 'Löse die Aufgaben, sammle die Buchstaben und tippe am Hauptserver den Stoppcode ein.'], h: 'Serverraum, mitten in der Nacht', p: ['Du machst eine Schnupperlehre in der Informatik der Mediathek <b>Nordwall</b>. Eigentlich solltest du heute Kabel beschriften.', 'Dann springt jeder Bildschirm auf Rot. Ein Virus, der <b>Löscher</b>, frisst sich durchs Archiv.', '<b class="gross">Erreicht er den Hauptserver, löscht er alles. Fotos, Filme, Zeitungen. 150 Jahre Stadt.</b>', 'Informatiker Elias Berisha trennt die Leitungen. Die Laufwerke übernimmst du. Jedes gibt dir einen Buchstaben für den Stoppcode.', '<span class="klein">Die Kabel beschriftet jetzt niemand.</span>'] },
+      avatar: 'Outfit', station: 'Laufwerk', okTitel: 'Laufwerk gesichert.', sTitel: 'Archiv komplett.',
+      startklar: 'Zuerst ein kurzer Systemcheck. Funktioniert dein Zugang?', vollgas: 'Der Zugang steht. Jetzt los zum ersten Laufwerk.',
+      inseln: ['Eingangshalle', 'Lesesaal', 'Fotoarchiv', 'Filmkeller', 'Kabelschacht', 'Serverraum'],
+      gegner: { name: 'Löscher', akk: 'Löscher', auftritt: 'Der Löscher hat sich im Hauptserver eingenistet. Jede richtige Antwort sperrt ihm einen Ordner.', sieg: 'Der Löscher stockt, schrumpft zu einem Punkt und landet in der Quarantäne.', niederlage: 'Der Löscher frisst weiter. Du kannst es nochmals versuchen.', band: 'Der Löscher schickt falsche Lösungen durchs Netzwerk. Tippe sie weg, bevor sie beim Hauptserver ankommen.' },
+      wort: 'PASSWORT', wort2: 'DATEIEN', wort3: 'BYTES',
+      tresor: { fuer: 'den Stoppcode', name: 'Stoppcode', tipp: 'Der Löscher hat einen Countdown gestartet. Tippe den Stoppcode ein, bevor er abläuft.', ort: 'Hauptserver', zu: 'zum Hauptserver', erfolg: 'Löschung gestoppt', countdown: 'Löschung in', gestoppt: 'Löschung gestoppt.', text: 'Der Löscher hat am Hauptserver einen Countdown gestartet. Tippe den Stoppcode ein, bevor er abläuft.', knapp: 'Knapp. Das System gibt dir noch zehn Minuten.', ok: 'Der Countdown bleibt stehen. Auf dem Bildschirm erscheint das älteste Foto der Stadt, unversehrt. Elias atmet auf.' },
+      okSpruch: ['{m} ist gesichert.', '{m} läuft. Nächstes Laufwerk.'], nichtSpruch: ['{m} ist noch infiziert. Wir versuchen es nochmals.', 'Noch nicht sauber. Wir scannen nochmals.'],
+      alles: 'Das Archiv ist gerettet, der Löscher sitzt in Quarantäne. Im Fotoarchiv gibt es jetzt einen neuen Ordner. Er trägt deinen Namen.',
+      fertig: 'Das Archiv ist gerettet, der Löscher sitzt in Quarantäne. Im Fotoarchiv gibt es jetzt einen neuen Ordner. Er trägt deinen Namen.',
+      mini: { zahlenstrahl: 'Virus orten', detektiv: 'Falsche Dateien finden', sortier: 'Dateien sortieren' },
+      module: {
+        kuerzen: ['Fotoarchiv', 'Im Fotoarchiv verschwinden die ersten Bilder.'], anteil: ['Speicherplan', 'Der Speicher wird knapp. Alles muss eingeteilt werden.'],
+        erweitern: ['Zeitungsarchiv', 'Die alten Zeitungen flackern Seite für Seite weg.'], bruchterm: ['Filmkeller', 'Im Filmkeller laufen alle Filme rückwärts.'],
+        vergleichen: ['Lesesaal', 'Die Bildschirme im Lesesaal zeigen nur noch Zeichensalat.'], umrechnen: ['Musikarchiv', 'Im Musikarchiv spielen alle Lieder gleichzeitig.'],
+        dazwischen: ['Kartenraum', 'Die alten Stadtpläne verlieren ihre Strassen.'], ordnen: ['Katalog', 'Im Katalog sind alle Titel verschwunden.'],
+        umfrage: ['Gästebuch', 'Das digitale Gästebuch füllt sich mit Unsinn.'],
+        m1: ['Sicherung 1', 'Alle Laufwerke laufen zum ersten Mal zusammen. Hält das Netz?'], m2: ['Sicherung 2', 'Letzte Sicherung. Danach bleibt nur noch der Löscher.'],
+        z: ['Zwischencheck', 'Kurzer Check aller Laufwerke, die schon gesichert sind.'], s: ['Tiefenscan', 'Bonusmission. Die härtesten Aufgaben, bis in den letzten Ordner.']
+      },
+      begl: {
+        backup: { form: 'robo', farbe: '#3fa9f5', name: 'Backup', art: 'Sicherungsroboter', wesen: 'speichert alles doppelt', gruss: 'Backup. Ich speichere alles doppelt. Ich speichere alles doppelt. Los.', richtig: ['Gespeichert.', 'Doppelt richtig.', 'Gesichert.'] },
+        lia: { form: 'drohne', farbe: '#9b6bff', name: 'Lia', art: 'Scan-Drohne', wesen: 'liest bei jedem Buch zuerst das Ende', gruss: 'Lia, Scan-Drohne. Ich lese bei jedem Buch zuerst das Ende. Hier will ich kein schlechtes Ende. Los.', richtig: ['Eingescannt.', 'Sauber.', 'Genau so.'] },
+        zettel: { form: 'hund', farbe: '#e6d3a8', name: 'Zettel', art: 'Bibliothekshund', wesen: 'bewacht die Rückgabe', gruss: 'Zettel, Bibliothekshund. Ich bewache die Rückgabe. Papier fresse ich nie. Fast nie.', richtig: ['Zettel wedelt.', 'Gut gemacht.', 'Pfote drauf.'] }
+      }
+    },
+    stausee: {
+      name: 'Stausee Lärchental', kurz: 'Drei Tage Regen. Jetzt kommt die grosse Welle, und der See ist schon fast voll.', titel: 'Mission Lärchental', kontext: true,
+      intro: { kurz: ['Stausee <b>Lärchental</b>. Seit drei Tagen regnet es ohne Pause.', 'Jetzt rollt eine Hochwasserwelle aus den Bergen heran. Alle hier nennen sie den <b>Schwall</b>.', 'Löse die Aufgaben, sammle die Buchstaben und schliess die Schleuse, bevor das Wasser über den Rand steigt.'], h: 'Staumauer, Regen seit drei Tagen', p: ['Du machst einen Schnuppertag beim Stausee <b>Lärchental</b>. Die Mauer ist 80 Meter hoch, oben kann man spazieren.', 'Heute regnet es so stark, dass der See jede Minute steigt. Aus den Bergen kommt der <b>Schwall</b>, eine grosse Welle aus Regenwasser.', '<b class="gross">Steigt das Wasser über den Rand, steht der Campingplatz im Tal unter Wasser.</b>', 'Staumeister Luca Bernasconi hat das Tal gewarnt, alle sind in Sicherheit. Die Kontrollpunkte übernimmst du. Jeder gibt dir einen Buchstaben für den Torcode.', '<span class="klein">Luca sagt, so viel Regen gab es zuletzt, als er so alt war wie du. Er ist 61.</span>'] },
+      avatar: 'Regenanzug', station: 'Kontrollpunkt', okTitel: 'Kontrollpunkt dicht.', sTitel: 'Pegel im grünen Bereich.',
+      startklar: 'Zuerst ein kurzer Gang über die Mauerkrone. Hält dein Regenanzug?', vollgas: 'Der Anzug hält. Jetzt los zum ersten Kontrollpunkt.',
+      inseln: ['Parkplatz', 'Mauerkrone', 'Kontrollgang', 'Turbinenhaus', 'Grundablass', 'Schleusenhaus'],
+      gegner: { name: 'Schwall', akk: 'Schwall', auftritt: 'Der Schwall drückt gegen das Schleusenhaus. Jede richtige Antwort lenkt einen Teil des Wassers ab.', sieg: 'Der Schwall verliert seine Kraft und fliesst ruhig durch den Stollen ab.', niederlage: 'Der Schwall drückt noch. Du kannst es nochmals versuchen.', band: 'Der Schwall spült falsche Lösungen in die Kanäle. Tippe sie weg, bevor sie beim Schleusenhaus ankommen.' },
+      wort: 'SCHLEUSE', wort2: 'STAUSEE', wort3: 'PEGEL',
+      tresor: { fuer: 'den Torcode', name: 'Torcode', tipp: 'Das Wasser steigt. Tippe den Torcode ein, dann schliesst sich die Schleuse.', ort: 'Schleusenhaus', zu: 'zum Schleusenhaus', erfolg: 'Schleuse geschlossen', countdown: 'Überlauf in', gestoppt: 'Pegel sinkt.', text: 'Die Schleuse ist offen, das Wasser drückt herein. Tippe den Torcode ein, dann schliesst sie sich.', knapp: 'Knapp. Die Mauer hält noch zehn Minuten.', ok: 'Die Schleuse schliesst sich. Der Pegel sinkt, Zentimeter um Zentimeter. Luca klopft dir auf die Schulter. Nass, aber zufrieden.' },
+      okSpruch: ['{m} ist dicht.', '{m} läuft. Nächster Kontrollpunkt.'], nichtSpruch: ['{m} tropft noch. Wir versuchen es nochmals.', 'Noch nicht dicht. Wir dichten nochmals ab.'],
+      alles: 'Der See ist ruhig, der Regen hört auf. Im Tal trocknen die Zelte, passiert ist nichts. Im Schichtbuch der Staumauer steht heute dein Name.',
+      fertig: 'Der See ist ruhig, der Regen hört auf. Im Tal trocknen die Zelte, passiert ist nichts. Im Schichtbuch der Staumauer steht heute dein Name.',
+      mini: { zahlenstrahl: 'Pegel ablesen', detektiv: 'Falsche Pegel finden', sortier: 'Schieber ordnen' },
+      module: {
+        kuerzen: ['Einlauf', 'Am Einlauf schiesst das Wasser viel zu schnell herein.'], anteil: ['Ablaufplan', 'Das Wasser muss auf Stollen, Kanal und Turbinen verteilt werden.'],
+        erweitern: ['Kontrollgang', 'Im Kontrollgang tropft es aus jeder Fuge.'], bruchterm: ['Turbinenhaus', 'Die Turbinen drehen in die falsche Richtung.'],
+        vergleichen: ['Pegelturm', 'Der Pegelturm weiss nicht mehr, ob das Wasser steigt oder sinkt.'], umrechnen: ['Wetterstation', 'Die Wetterstation meldet nur noch Rauschen.'],
+        dazwischen: ['Grundablass', 'Der Grundablass klemmt auf halber Höhe.'], ordnen: ['Schieberhalle', 'In der Schieberhalle klemmen alle Hebel.'],
+        umfrage: ['Talmeldung', 'Aus dem Tal kommen keine Meldungen mehr durch.'],
+        m1: ['Pegelprobe 1', 'Alle Kontrollpunkte laufen zum ersten Mal zusammen. Greifen alle Schieber?'], m2: ['Pegelprobe 2', 'Letzte Probe. Danach bleibt nur noch der Schwall.'],
+        z: ['Zwischencheck', 'Kurzer Check aller Kontrollpunkte, die schon dicht sind.'], s: ['Nachtschicht', 'Bonusmission. Die härtesten Aufgaben, für die lange Nacht an der Mauer.']
+      },
+      begl: {
+        lotti: { form: 'hund', farbe: '#8a5a32', name: 'Lotti', art: 'Wasserhund', wesen: 'liebt Regen als Einzige', gruss: 'Lotti, Wasserhund. Alle hassen den Regen. Ich nicht. Ich finde heute super. Los.', richtig: ['Lotti wedelt.', 'Spritzig.', 'Gut gemacht.'] },
+        pegel: { form: 'drohne', farbe: '#2bb5c8', name: 'Pegel', art: 'Messdrohne', wesen: 'misst alles, auch die Laune', gruss: 'Pegel, Messdrohne. Wasserstand hoch, Laune mittel. Mit dir gleich besser. Los.', richtig: ['Messung stimmt.', 'Sauber.', 'Exakt.'] },
+        tropf: { form: 'kristall', farbe: '#4f8dff', name: 'Tropf', art: 'KI der Staumauer', wesen: 'ruhig, findet immer einen Weg', gruss: 'Ich bin Tropf, die KI der Staumauer. Wasser findet immer einen Weg. Wir auch.', richtig: ['Fliesst.', 'Klar wie Wasser.', 'Genau.'] }
+      }
+    }
+  });
   const THEMA_REIHE = ['studio', 'tiefsee', 'aurora', 'detektiv'];
-  const THEMA_REIHE_NEU = ['berg', 'festival', 'insel', 'sport'];
-  const THEMA_KEY = { studio: 'mStudio', tiefsee: 'mTiefsee', aurora: 'mAurora', detektiv: 'mDetektiv', berg: 'mBerg', festival: 'mFestival', insel: 'mInsel', sport: 'mSport' };
+  const THEMA_REIHE_NEU = ['festival', 'virus', 'stausee', 'eule']; // Reserve insel (Klippnest), sport (Silberbach), Einstellung reiheNeu
+  const THEMA_KEY = { studio: 'mStudio', tiefsee: 'mTiefsee', aurora: 'mAurora', detektiv: 'mDetektiv', berg: 'mBerg', festival: 'mFestival', insel: 'mInsel', sport: 'mSport', wolken: 'mWolken', eule: 'mEule', virus: 'mVirus', stausee: 'mStausee' };
   // Kapitel mit themen 'neu' nutzen die vier neuen Missionen, solange die Einstellung neueMissionen an ist
-  const themenReihe = () => KAPC().themen === 'neu' && einst.neueMissionen ? THEMA_REIHE_NEU : THEMA_REIHE;
+  const reiheNeu = () => { const r = String(einst.reiheNeu || '').split(/[^a-z]+/).filter(t => THEMEN[t] && THEMA_KEY[t]); return r.length ? r : THEMA_REIHE_NEU; };
+  const themenReihe = () => KAPC().themen === 'neu' && einst.neueMissionen ? reiheNeu() : THEMA_REIHE;
   function aktiveThemen() { const r = themenReihe(), a = r.filter(t => einst[THEMA_KEY[t]]); return a.length ? a : [r[0]]; }
   function themaPruefen() {
     if (!stand.ich) return; const a = aktiveThemen();
@@ -3957,6 +4311,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   const thema = () => THEMEN[ich().t] || THEMEN.aurora;
   // Lösungswort je Niveau, Niveau II hat sieben Stationen (sieben Buchstaben), Niveau III fünf Stationen (fünf Buchstaben)
   const wortVon = () => ((KAPC().worte || {})[ich().t] || {})[niv()] || (niv() === 2 && thema().wort2) || (niv() === 3 && thema().wort3) || thema().wort;
+  const tresorErfolg = () => thema().tresor.erfolg || thema().tresor.name + ' geknackt';
   const tresorText = () => thema().tresor.text.replace('acht Buchstaben', (ZAHLWORT[wortVon().length] || wortVon().length) + ' Buchstaben');
   // Neue Missionen (kontext) haben je Station einen Kontextsatz, der Auftragssatz kommt aus dem Kapitel
   const missionVon = l => { const th = thema(), k = l.typ || l.id, m = th.module[th.kontext ? ((KAPC().slot || {})[k] || k) : k]; if (!m) return { m: l.name, t: '' }; const auf = th.kontext ? (KAPC().auftrag || {})[k] : ''; return { m: m[0], t: auf ? m[1] + ' ' + auf : m[1] }; };
@@ -4004,6 +4359,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     else if (b.form === 'lund') inner = `<path d="M38 90 l-7 5 h14 Z M58 90 l-7 5 h14 Z" fill="#ff7a2a"/><ellipse cx="50" cy="64" rx="24" ry="28" fill="#20283a"/><ellipse cx="53" cy="70" rx="14" ry="19" fill="#f3f1ea"/><path d="M28 56 Q20 72 33 84" stroke="#0f1420" stroke-width="6" fill="none" stroke-linecap="round"/>
       <circle cx="47" cy="36" r="19" fill="#20283a"/><ellipse cx="45" cy="38" rx="13" ry="12" fill="#f3f1ea"/><circle cx="43" cy="36" r="3.8" fill="#20283a"/><circle cx="44.2" cy="34.8" r="1.3" fill="#fff"/><path d="M38 32 l-5 -3" stroke="#e24b4b" stroke-width="1.6" stroke-linecap="round"/>
       <path d="M55 30 Q76 34 72 46 Q63 49 55 44 Z" fill="${f}"/><path d="M55 30 Q62 28 64 35 L55 38 Z" fill="#3b6fd8"/><path d="M58 41 Q64 43 69 43" stroke="#ffd34d" stroke-width="2" fill="none"/>`;
+    else if (b.form === 'eule') inner = `<path d="M40 91 l-4 5 M45 92 v5 M55 92 v5 M60 91 l4 5" stroke="#e0a040" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="50" cy="64" rx="26" ry="29" fill="${f}"/>
+      <path d="M27 54 Q17 72 29 89" stroke="#a87a44" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M73 54 Q83 72 71 89" stroke="#a87a44" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="50" cy="76" rx="14" ry="13" fill="#fbf1de"/><g fill="#a87a44"><circle cx="45" cy="73" r="1.5"/><circle cx="54" cy="77" r="1.5"/><circle cx="48" cy="82" r="1.5"/></g>
+      <path d="M50 28 Q38 14 26 28 Q20 50 50 62 Q80 50 74 28 Q62 14 50 28 Z" fill="#fdf8ee" stroke="${f}" stroke-width="3"/>
+      <ellipse cx="40" cy="41" rx="6" ry="7" fill="#20283a"/><ellipse cx="60" cy="41" rx="6" ry="7" fill="#20283a"/><circle cx="42" cy="39" r="2" fill="#fff"/><circle cx="62" cy="39" r="2" fill="#fff"/><path d="M50 45 l-3.5 7 h7 Z" fill="#e0a040"/>`;
     else inner = `<line x1="24" y1="30" x2="38" y2="38" stroke="#5b6475" stroke-width="3"/><line x1="76" y1="30" x2="62" y2="38" stroke="#5b6475" stroke-width="3"/>
       <ellipse cx="22" cy="28" rx="12" ry="3" fill="#9aa3b5"/><ellipse cx="78" cy="28" rx="12" ry="3" fill="#9aa3b5"/>
       <circle cx="50" cy="56" r="27" fill="${f}"/><path d="M27 60 A23 23 0 0 0 73 60 Z" fill="#000" opacity=".12"/>
@@ -4026,6 +4386,28 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <rect x="60" y="30" width="200" height="8" fill="#3a3f6b"/><rect x="60" y="30" width="8" height="92" fill="#3a3f6b"/><rect x="252" y="30" width="8" height="92" fill="#3a3f6b"/><g fill="#ffd34d"><circle cx="100" cy="40" r="5"/><circle cx="160" cy="40" r="5"/><circle cx="220" cy="40" r="5"/></g>
       <rect x="50" y="104" width="220" height="18" fill="#2a1d4a"/><g fill="#ff4fa3"><rect x="120" y="76" width="7" height="28"/><rect x="132" y="66" width="7" height="38"/><rect x="144" y="84" width="7" height="20"/><rect x="156" y="60" width="7" height="44"/><rect x="168" y="72" width="7" height="32"/><rect x="180" y="80" width="7" height="24"/><rect x="192" y="68" width="7" height="36"/></g>
       <g fill="#120a20"><circle cx="30" cy="140" r="12"/><circle cx="62" cy="138" r="11"/><circle cx="96" cy="142" r="12"/><circle cx="132" cy="138" r="11"/><circle cx="168" cy="141" r="12"/><circle cx="204" cy="138" r="11"/><circle cx="240" cy="142" r="12"/><circle cx="276" cy="139" r="11"/><circle cx="308" cy="141" r="12"/></g><path d="M226 128 l6 -18 M232 110 l8 4" stroke="#120a20" stroke-width="5" stroke-linecap="round"/></svg>`;
+    if (t === 'virus') return `<svg class="station" viewBox="0 0 320 150" aria-hidden="true"><g fill="#1c2340" stroke="#3a4670" stroke-width="2"><rect x="20" y="30" width="56" height="110" rx="4"/><rect x="244" y="30" width="56" height="110" rx="4"/></g>
+      <g fill="#2fe08a"><circle cx="32" cy="44" r="2.5"/><circle cx="32" cy="64" r="2.5"/><circle cx="256" cy="54" r="2.5"/><circle cx="256" cy="84" r="2.5"/></g><g fill="#ff4f6d"><circle cx="42" cy="44" r="2.5"/><circle cx="42" cy="84" r="2.5"/><circle cx="266" cy="64" r="2.5"/><circle cx="266" cy="104" r="2.5"/></g>
+      <g stroke="#3a4670" stroke-width="1.5"><path d="M28 54 h40 M28 74 h40 M28 94 h40 M28 114 h40 M252 54 h40 M252 74 h40 M252 94 h40 M252 114 h40"/></g>
+      <rect x="96" y="22" width="128" height="84" rx="8" fill="#0a0e1c" stroke="#5a6aa0" stroke-width="4"/><rect x="152" y="106" width="16" height="16" fill="#3a4670"/><rect x="128" y="120" width="64" height="8" rx="3" fill="#3a4670"/>
+      <text x="160" y="52" font-size="12" fill="#ff4f6d" font-family="monospace" font-weight="700" text-anchor="middle">LÖSCHUNG</text><rect x="112" y="64" width="96" height="12" rx="3" fill="#2a1020"/><rect x="112" y="64" width="62" height="12" rx="3" fill="#ff4f6d"/>
+      <g fill="#ffd34d"><path d="M118 86 h14 l3 3 h12 v10 h-29 Z"/><path d="M156 86 h14 l3 3 h12 v10 h-29 Z" opacity=".5"/><path d="M194 86 h6 l2 3 v10 h-8 Z" opacity=".25"/></g></svg>`;
+    if (t === 'stausee') return `<svg class="station" viewBox="0 0 320 150" aria-hidden="true"><path d="M0 40 L70 20 L120 50 L180 14 L250 44 L320 22 V80 H0 Z" fill="#3c4f66"/><g stroke="#9fd8ff" stroke-width="1.5" opacity=".6"><path d="M30 6 l-8 18 M90 2 l-8 18 M150 8 l-8 18 M210 4 l-8 18 M270 8 l-8 18"/></g>
+      <path d="M0 84 Q80 70 170 80 V150 H0 Z" fill="#2f6fb8"/><path d="M0 84 Q80 70 170 80" stroke="#9fd8ff" stroke-width="2" fill="none"/>
+      <path d="M160 62 Q200 70 204 150 H150 Q156 90 160 62 Z" fill="#b9c2cf" stroke="#7a8696" stroke-width="2"/><g stroke="#7a8696" stroke-width="1.2"><path d="M158 80 h40 M156 100 h44 M154 120 h48"/></g>
+      <rect x="188" y="44" width="30" height="22" fill="#e9dcc6"/><path d="M184 44 l19 -12 l19 12 Z" fill="#c0563a"/><rect x="198" y="52" width="10" height="14" fill="#3a4466"/>
+      <path d="M204 150 Q250 130 320 140 V150 Z" fill="#4fae6a"/><g fill="#ffd34d"><path d="M270 132 l8 -10 l8 10 Z"/><path d="M292 136 l6 -8 l6 8 Z"/></g></svg>`;
+    if (t === 'wolken') return `<svg class="station\" viewBox="0 0 320 150" aria-hidden="true"><g fill="#fff" opacity=".2"><ellipse cx="70" cy="34" rx="44" ry="9"/><ellipse cx="250" cy="22" rx="52" ry="9"/></g><path d="M178 8 l-7 15 h7 l-9 17" stroke="#ffd34d" stroke-width="2.4" fill="none" stroke-linejoin="round" opacity=".7"/>
+      <path d="M22 88 h88 Q100 120 66 132 Q40 120 22 88 Z" fill="#7a5a44"/><path d="M18 88 h96 q-4 -9 -13 -9 h-70 q-9 0 -13 9 Z" fill="#4fae6a"/><path d="M60 80 l6 -18 l6 18 Z" fill="#7ef0ff"/><circle cx="66" cy="70" r="13" fill="#7ef0ff" opacity=".22"/>
+      <path d="M204 72 h96 Q290 108 254 118 Q220 106 204 72 Z" fill="#7a5a44"/><path d="M200 72 h104 q-4 -9 -13 -9 h-78 q-9 0 -13 9 Z" fill="#4fae6a"/><rect x="246" y="36" width="14" height="27" fill="#e9dcc6"/><path d="M242 36 l11 -13 l11 13 Z" fill="#c0563a"/><circle cx="253" cy="46" r="3" fill="#ffd34d"/>
+      <path d="M112 86 Q156 104 202 72" stroke="#c9a46a" stroke-width="3" fill="none"/><g stroke="#8a6a3e" stroke-width="2.2"><path d="M126 90 v6"/><path d="M142 94 v6"/><path d="M158 94 v6"/><path d="M174 90 v6"/><path d="M188 83 v6"/></g>
+      <g transform="translate(140 42) rotate(-8)"><path d="M0 0 l34 -4 l-10 7 Z" fill="#ffd34d"/><path d="M10 -1 l6 6 l4 -6 Z" fill="#c0563a"/></g>
+      <path d="M0 140 q20 -14 40 0 q20 -16 42 0 q22 -14 44 0 q20 -16 42 0 q22 -14 44 0 q20 -16 42 0 q22 -14 66 0 V150 H0 Z" fill="#e3e9f7" opacity=".85"/></svg>`;
+    if (t === 'eule') return `<svg class="station" viewBox="0 0 320 150" aria-hidden="true"><g fill="#fff"><circle cx="30" cy="22" r="1.8"/><circle cx="62" cy="14" r="1.4"/><circle cx="92" cy="34" r="2"/><circle cx="118" cy="16" r="1.4"/><circle cx="214" cy="20" r="1.6"/><circle cx="300" cy="60" r="1.4"/><circle cx="20" cy="70" r="1.3"/></g><path d="M30 22 L62 14 L92 34 L118 16" stroke="#9fd8ff" stroke-width="1" fill="none" opacity=".55"/><circle cx="272" cy="32" r="13" fill="#fff3c4" opacity=".9"/>
+      <path d="M0 150 Q80 98 170 104 Q250 110 320 126 V150 Z" fill="#1d2440"/><rect x="122" y="78" width="76" height="32" fill="#cfd5e6"/><path d="M116 80 A44 40 0 0 1 204 80 Z" fill="#e8ecf6"/><path d="M156 42 h9 v38 h-9 Z" fill="#26305a"/><path d="M160 54 l24 -22" stroke="#9aa3b5" stroke-width="6" stroke-linecap="round"/>
+      <rect x="152" y="92" width="16" height="18" rx="2" fill="#3a4466"/><rect x="132" y="88" width="10" height="9" fill="#ffd34d" opacity=".8"/><rect x="178" y="88" width="10" height="9" fill="#ffd34d" opacity=".25"/>
+      <g transform="translate(196 58)"><ellipse cx="0" cy="6" rx="6" ry="8" fill="#d9a764"/><path d="M0 -2 Q-5 -7 -7 -1 Q-6 5 0 6 Q6 5 7 -1 Q5 -7 0 -2 Z" fill="#fdf8ee"/></g>
+      <g transform="translate(246 112)"><ellipse rx="13" ry="15" fill="#090b16"/><circle cx="-4.5" cy="-4" r="2.2" fill="#ffe27a"/><circle cx="4.5" cy="-4" r="2.2" fill="#ffe27a"/><path d="M0 -15 v-7" stroke="#090b16" stroke-width="2"/></g></svg>`;
     if (t === 'insel') return `<svg class="station" viewBox="0 0 320 150" aria-hidden="true"><circle cx="260" cy="40" r="18" fill="#ffb37a" opacity=".85"/><path d="M0 120 Q40 60 90 70 Q120 40 150 72 L170 120 Z" fill="#4a5a4f"/><path d="M60 74 l4 -4 M80 68 l4 -4 M110 56 l4 -4" stroke="#f3f1ea" stroke-width="3" stroke-linecap="round"/>
       <rect x="196" y="58" width="16" height="62" fill="#f3f1ea"/><rect x="196" y="72" width="16" height="9" fill="#e24b4b"/><rect x="196" y="94" width="16" height="9" fill="#e24b4b"/><rect x="192" y="50" width="24" height="10" rx="2" fill="#20283a"/><path d="M216 54 L300 34 L300 70 Z" fill="#ffd166" opacity=".3"/>
       <path d="M0 118 Q20 112 40 118 T80 118 T120 118 T160 118 T200 118 T240 118 T280 118 T320 118 V150 H0 Z" fill="#2a6fb0"/><path d="M220 128 q12 -6 24 0 q12 -6 24 0 q8 4 0 8 q-24 4 -48 0 q-8 -4 0 -8 Z" fill="#6b7a6e"/><rect x="230" y="126" width="9" height="4" rx="2" fill="#6fd0ff"/><circle cx="256" cy="129" r="2.5" fill="#e24b4b"/>
@@ -4063,6 +4445,21 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     s: { name: 'Sticker', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'stern', n: 'Stern', ab: 0 }, { id: 'blitz', n: 'Blitz', ab: 4 }, { id: 'fisch', n: 'Fisch', ab: 7 }, { id: 'controller', n: 'Controller', ab: 10 }, { id: 'lupe', n: 'Lupe', ab: 13 }, { id: 'bruch', n: 'Bruch', ab: 16 }, { id: 'berg', n: 'Berg', ab: 20 }, { id: 'krone', n: 'Krone', ab: 28 }] }
   };
   const AV_START = { f: 'rund', c: '#2f7de1', v: '#3b7dd8', x: 'antenne', s: 'stern' };
+  // Avatar-Sterne über alle Kapitel (phil 2026-12-15, Einstellung avSterneAlle). Training zählt nicht. Je Kapitel die höchste je erreichte Zahl.
+  function avSterne() {
+    const jetzt = stand ? L.sterneMax(stand, einst) : 0;
+    if (!einst.avSterneAlle) return jetzt;
+    let sum = 0;
+    Object.entries(KAP_CFG).forEach(([k, c]) => {
+      if (k === KAP) { sum += jetzt; return; }
+      let s = null; try { s = JSON.parse(localStorage.getItem(c.keyStand) || 'null'); } catch (e) { s = null; }
+      if (!s) return;
+      let m = (s.ich && s.ich.fs) || 0;
+      Object.values(s.niveaus || {}).forEach(n => { if (!n) return; m = Math.max(m, Object.values(n.levels || {}).reduce((a, x) => a + ((x && x.sterne) || 0), 0) + Object.values(n.mini || {}).reduce((a, x) => a + (x || 0), 0)); });
+      sum += m;
+    });
+    return sum;
+  }
   function sterneTotal() {
     const s = st(); const lv = Object.values(s.levels).reduce((a, x) => a + (x.sterne || 0), 0);
     const mi = Object.values(s.mini || {}).reduce((a, x) => a + (x || 0), 0);
@@ -4106,7 +4503,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   // Avatar-Editor mit Reitern (V15), gesperrte Teile nur als Anzahl, Rufname nur im Profil
   function avatarEditor(mitName) {
-    const a = Object.assign({}, AV_START, ich().a || {}); const tot = L.sterneMax(stand, einst); const tab = AV[ui.avTab] ? ui.avTab : 'c';
+    const a = Object.assign({}, AV_START, ich().a || {}); const tot = avSterne(); const tab = AV[ui.avTab] ? ui.avTab : 'c';
     let h = `<div class="av-edit2"><div class="av-prev ${szene()}">${avatarSvg(a, 140)}</div>`;
     h += '<div class="av-tabs" role="tablist">' + Object.entries(AV).map(([k, gr]) => `<button class="av-tab${k === tab ? ' an' : ''}" data-avtab="${k}" role="tab" aria-selected="${k === tab}">${gr.name}</button>`).join('') + '</div>';
     const gr = AV[tab], offen = gr.opt.filter(o => tot >= o.ab), zu = gr.opt.length - offen.length;
@@ -4118,11 +4515,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     h += `<div class="knoepfe mitte"><button class="btn" data-act="avZufall">🎲 Zufall</button></div>`;
     if (mitName) h += `<div class="av-gr"><div class="eg">Rufname</div><input id="rufname" class="inp" maxlength="14" autocomplete="off" placeholder="z. B. Comet" value="${esc(ich().n || '')}">
       <div class="klein">Erfinde einen Namen. Nimm nicht deinen echten Namen. Er bleibt nur auf diesem Gerät.</div></div>`;
-    if (tot > 0) h += `<p class="klein">Du hast ${sterneTotal()} Sterne aus Stationen und Minispielen. Mit mehr Sternen schaltest du weitere Teile frei. Was du einmal freigeschaltet hast, bleibt.</p>`;
+    if (tot > 0) h += `<p class="klein">Du hast ${einst.avSterneAlle ? tot + ' Sterne aus allen Kapiteln' : sterneTotal() + ' Sterne aus Stationen und Minispielen'}. Mit mehr Sternen schaltest du weitere Teile frei. Was du einmal freigeschaltet hast, bleibt.</p>`;
     return h + '</div>';
   }
   function avatarZufall() {
-    const tot = L.sterneMax(stand, einst), neu = {};
+    const tot = avSterne(), neu = {};
     Object.entries(AV).forEach(([k, gr]) => { const o = gr.opt.filter(x => tot >= x.ab); neu[k] = o[Math.floor(Math.random() * o.length)].id; });
     stand.ich = Object.assign({}, stand.ich, { a: neu }); speichere();
   }
@@ -4182,6 +4579,31 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       const eq = '<div class="vsx-eq">' + Array.from({ length: 24 }, () => `<span style="--dur:${zw(0.35, 0.9).toFixed(2)}s;animation-delay:-${zw(0, 1).toFixed(2)}s"></span>`).join('') + '</div>';
       return { fx: kegel + eq, inhalt: `<div class="vs-zeilen vsx-licht">${z.map((p, i) => `<p style="animation-delay:${(t0 + i * dz).toFixed(2)}s">${p}</p>`).join('')}</div>`, ende };
     }
+    if (t === 'virus') {
+      const dz = 2.3, t0 = 0.9, ende = t0 + z.length * dz + 1.2;
+      const ordner = Array.from({ length: 24 }, (x, i) => `<span class="vsx-ordner" style="animation-delay:${(0.6 + ((i * 7) % 24) * (ende - 1) / 24).toFixed(2)}s"></span>`).join('');
+      return { fx: `<div class="vsx-raster">${ordner}</div>`, inhalt: `<div class="vsx-cd" aria-hidden="true"><span>Löschung in</span><b class="vsx-cdz">60:00</b><i style="--dur:${ende.toFixed(1)}s"></i></div><div class="vs-zeilen vsx-sysz">${z.map((p, i) => `<p style="animation-delay:${(t0 + i * dz).toFixed(2)}s">${p}</p>`).join('')}</div>`, ende };
+    }
+    if (t === 'stausee') {
+      const dz = 2.3, t0 = 0.9, ende = t0 + z.length * dz + 1.2;
+      const regen = Array.from({ length: 50 }, () => `<span class="vsx-regen" style="left:${zw(-10, 105).toFixed(1)}%;--dur:${zw(0.5, 0.9).toFixed(2)}s;animation-delay:-${zw(0, 1).toFixed(2)}s"></span>`).join('');
+      return { fx: regen + `<div class="vsx-see" style="--dur:${ende.toFixed(1)}s"></div><div class="vsx-latte">${[60, 50, 40, 30, 20, 10].map(m => `<span>${m}</span>`).join('')}</div>`, inhalt: `<div class="vsx-cd vsx-cd-blau" aria-hidden="true"><span>Überlauf in</span><b class="vsx-cdz">60:00</b></div><div class="vs-zeilen vsx-pegelz">${z.map((p, i) => `<p style="animation-delay:${(t0 + i * dz).toFixed(2)}s">${p}</p>`).join('')}</div>`, ende };
+    }
+    if (t === 'wolken') {
+      const dz = 2.3, t0 = 0.9, ende = t0 + z.length * dz + 1.2;
+      const wolke = (o, gr) => `<svg class="vsx-wk" style="top:${zw(2, 86).toFixed(0)}%;width:${gr}px;--dur:${zw(9, 16).toFixed(1)}s;animation-delay:-${zw(0, 16).toFixed(1)}s;opacity:${o}" viewBox="0 0 120 50" aria-hidden="true"><path d="M14 44 Q0 44 4 32 Q8 22 22 26 Q24 8 46 10 Q58 0 74 8 Q96 4 100 24 Q118 24 116 36 Q116 46 102 44 Z" fill="#eef2fb"/></svg>`;
+      const wolken = Array.from({ length: 9 }, (x, i) => wolke(i % 3 ? .35 : .6, Math.round(zw(70, 160)))).join('');
+      const insel = [[10, 60, 4.2], [74, 48, 5.4], [40, 74, 3.6]].map(([x, y, d2]) => `<svg class="vsx-insel" style="left:${x}%;top:${y}%;--dur:${d2}s" viewBox="0 0 80 50" aria-hidden="true"><path d="M6 14 h68 Q64 40 40 48 Q18 40 6 14 Z" fill="#6b5240"/><path d="M4 14 h72 q-3 -7 -10 -7 h-52 q-7 0 -10 7 Z" fill="#4fae6a"/></svg>`).join('');
+      const schatten = `<svg class="vsx-drachen" style="animation-delay:${(t0 + dz + 0.4).toFixed(2)}s" viewBox="0 0 200 80" aria-hidden="true"><path d="M10 50 Q40 20 80 34 Q100 6 120 30 Q150 14 196 30 Q160 40 150 56 Q110 70 70 60 Q40 72 10 50 Z" fill="#141a3a"/></svg>`;
+      return { fx: `<div class="vsx-blitz"></div>` + insel + wolken + schatten, inhalt: `<div class="vs-zeilen vsx-wolkenz">${z.map((p, i) => `<p style="animation-delay:${(t0 + i * dz).toFixed(2)}s,${(t0 + i * dz + 1.4).toFixed(2)}s">${p}</p>`).join('')}</div>`, ende };
+    }
+    if (t === 'eule') {
+      const dz = 2.3, t0 = 0.9, ende = t0 + z.length * dz + 1.2;
+      const sterne = Array.from({ length: 40 }, () => `<span class="vsx-pkt" style="left:${zw(1, 99).toFixed(1)}%;top:${zw(1, 70).toFixed(1)}%;--g:${zw(1.5, 3.5).toFixed(1)}px;--dur:${zw(1.6, 4).toFixed(1)}s;animation-delay:-${zw(0, 4).toFixed(1)}s"></span>`).join('');
+      const kuppel = `<svg class="vsx-kuppel" viewBox="0 0 200 90" aria-hidden="true"><path d="M0 90 Q60 60 100 64 Q150 66 200 80 V90 Z" fill="#0b0f22"/><rect x="66" y="48" width="68" height="24" fill="#1d2440"/><path d="M60 50 A40 34 0 0 1 140 50 Z" fill="#263058"/><path d="M96 18 h8 v32 h-8 Z" fill="#0b0f22"/></svg>`;
+      const huschen = [t0 + 1.2, t0 + dz * 2 + 0.8].map(d2 => `<svg class="vsx-husch" style="animation-delay:${d2.toFixed(2)}s" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 4 v8" stroke="#05060d" stroke-width="2.5"/><ellipse cx="20" cy="32" rx="16" ry="18" fill="#05060d"/><circle cx="14" cy="27" r="3" fill="#ffe27a"/><circle cx="26" cy="27" r="3" fill="#ffe27a"/></svg>`).join('');
+      return { fx: sterne + kuppel + huschen, inhalt: `<div class="vs-zeilen vsx-sternz">${z.map((p, i) => `<p style="animation-delay:${(t0 + i * dz).toFixed(2)}s">${p}</p>`).join('')}</div>`, ende };
+    }
     if (t === 'insel') {
       const dz = 2.3, t0 = 0.9, ende = t0 + z.length * dz + 1.2;
       const welle = (c, h, d, o) => `<svg class="vsx-welle" style="height:${h};animation-duration:${d}s;opacity:${o}" viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 20 Q50 4 100 20 T200 20 T300 20 T400 20 T500 20 T600 20 T700 20 T800 20 V40 H0 Z" fill="${c}"/></svg>`;
@@ -4232,6 +4654,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <div class="knoepfe mitte vs-los" style="--d:${(dg + 0.9).toFixed(2)}s"><button class="btn prim gross" data-act="vsWeiter">Weiter</button></div></div>`;
     if (t === 'detektiv') vsTaschenlampe();
     if (t === 'sport') vsStoppuhr();
+    if (app.querySelector('.vsx-cdz') && !reduziert()) { const el = app.querySelector('.vsx-cdz'), t0 = Date.now(); const iv = setInterval(() => { if (!document.body.contains(el)) return clearInterval(iv); const s = Math.max(0, 3600 - Math.floor((Date.now() - t0) / 1000 * 25)); el.textContent = cdText(s); }, 100); }
     // ab dem zweiten Mal (phil 2026-12-14): läuft normal ab, Tippen irgendwo oder Knopf überspringt
     const vsK = app.querySelector('.vs-skip'); if (vsK) app.querySelector('.vsx').addEventListener('click', ev => { if (!ev.target.closest('button')) vsK.click(); });
   }
@@ -4352,7 +4775,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function wortKarte(s) {
     const w = wortVon(), hat = buchstaben(s).map(b => b.i), perm = wortPerm(w), th = thema(), offen = hat.length === w.length, geknackt = !!(s.tresor || {})[ich().t];
     return `<div class="wortreihe">${perm.map(i => `<span class="wb ${hat.includes(i) ? 'ja' : ''}">${hat.includes(i) ? w[i] : '?'}</span>`).join('')}</div>
-      <div class="klein">${geknackt ? `${esc(th.tresor.name)} geknackt!` : offen ? `Alle Buchstaben gesammelt. Tippe auf der Karte auf «${esc(th.tresor.ort)}».` : `Für jede Station, die du schaffst, gibt es einen Buchstaben. ${hat.length} von ${w.length} gesammelt.`}</div>`;
+      <div class="klein">${geknackt ? `${esc(tresorErfolg())}!` : offen ? `Alle Buchstaben gesammelt. Tippe auf der Karte auf «${esc(th.tresor.ort)}».` : `Für jede Station, die du schaffst, gibt es einen Buchstaben. ${hat.length} von ${w.length} gesammelt.`}</div>`;
   }
 
   // Feste Lage der Kapseln im Feld, zwei Reihen, leicht versetzt
@@ -4365,9 +4788,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function renderAbspann() {
     const th = thema(), w = wortVon(), z = [th.tresor.ok, th.alles].filter(Boolean), t0 = 0.4 + w.length * 0.18 + 0.6;
     app.innerHTML = `<div class="vs abspann ${szene()}"><button class="vs-skip" data-act="abspannWeiter">Überspringen ›</button>
-      <div class="as-gegner" aria-hidden="true">${bossSvg()}</div>
+      <div class="as-gegner" aria-hidden="true">${bossSiegSvg()}</div>
       <div class="wortreihe as-wort">${[...w].map((c, i) => `<span class="wb ja" style="--d:${(0.4 + i * 0.18).toFixed(2)}s">${c}</span>`).join('')}</div>
-      <h2 class="vs-titel as-titel" style="--d:${t0.toFixed(2)}s">${esc(th.tresor.name)} geknackt!</h2>
+      <h2 class="vs-titel as-titel" style="--d:${t0.toFixed(2)}s">${esc(tresorErfolg())}!</h2>
       <div class="vs-zeilen">${z.map((p, i) => `<p style="--d:${(t0 + 0.9 + i * 1.6).toFixed(2)}s">${esc(p)}</p>`).join('')}</div>
       <div class="knoepfe mitte vs-los" style="--d:${(t0 + 0.9 + z.length * 1.6 + 0.4).toFixed(2)}s"><button class="btn prim gross" data-act="abspannWeiter">Weiter</button></div></div>`;
     window.scrollTo(0, 0);
@@ -4389,6 +4812,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function renderTresor() {
     const s = st(), th = thema(), w = wortVon(); const perm = wortPerm(w);
     if (!ui.tr) ui.tr = { gewaehlt: [], fehl: 0, fehlFolge: 0, msg: '' };
+    // Tipp-Buchstaben (phil 2026-12-15), gesammelt mit Minispielen wie die Extraleben, schon eingetragen, zufällige Stellen
+    if (!ui.tr.fill) { const anz = Math.min(w.length - 1, ui.trTest ? 0 : tippBuchstaben(s)), pos = mischen([...w].map((c, k) => k)).slice(0, anz); ui.tr.fill = [...w].map((c, k) => pos.includes(k) ? k : undefined); ui.tr.vor = pos; }
     const tr = ui.tr, offen = ui.abzTest || (!ui.trTest && !!(s.tresor || {})[ich().t]);
     const kfDurch = (s.kfDurch || {})[ich().t] === (s.dg || 1); // Kursflug in diesem Durchgang geschafft, jetzt Worträtsel (V18)
     if (ui.kfTest || (!offen && kursflugAktiv() && !kfDurch)) return renderKursflug();
@@ -4397,33 +4822,116 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (offen) h += abzeichenHtml();
     else {
       // Worträtsel mit Leuchtkapseln (phil 2026-12-14). Kapseln in der richtigen Reihenfolge antippen, die Figur holt sie ins Wort.
-      const lage = kapselLage(perm.length), naechst = w[tr.gewaehlt.length];
-      const tippI = tr.fehlFolge >= 2 ? perm.find(i => !tr.gewaehlt.includes(i) && w[i] === naechst) : -1;
-      h += `<h2>${esc(th.tresor.name)}</h2>${sprechblase(tr.msg || `Du hast alle Buchstaben. Tippe die Kapseln in der richtigen Reihenfolge an, dann ist ${th.tresor.fuer.replace(/^den /, 'der ')} geknackt.`, 52)}
-        <div class="wortreihe eingabe kap-wort">${[...w].map((c, k) => `<span class="wb ${tr.gewaehlt[k] !== undefined ? 'ja' : 'leer'}">${tr.gewaehlt[k] !== undefined ? w[tr.gewaehlt[k]] : ''}</span>`).join('')}</div>
+      const benutzt = tr.fill.filter(x => x !== undefined), rest = perm.filter(i => !benutzt.includes(i)), lage = kapselLage(rest.length), naechst = w[tr.fill.findIndex(x => x === undefined)];
+      const tippI = -1;
+      h += `<h2>${esc(th.tresor.name)}</h2>${sprechblase(tr.msg || (einst.tresorObjekt && TRESOR_OBJ[ich().t] ? (th.tresor.tipp || 'Tippe die Buchstaben der Reihe nach.') : `Du hast alle Buchstaben. Tippe die Kapseln in der richtigen Reihenfolge an, dann ist ${th.tresor.fuer.replace(/^den /, 'der ')} geknackt.`), 52)}
+        ${einst.tresorObjekt && TRESOR_OBJ[ich().t] ? cdHtml(th, tr) + TRESOR_OBJ[ich().t](w, tr) + `<div class="tobj-tasten" id="kap-feld" role="group" aria-label="Buchstaben, tippe sie in der richtigen Reihenfolge an">${rest.map(i => `<button class="ttaste" data-kap="${i}">${w[i]}</button>`).join('')}</div>` : `<div class="wortreihe eingabe kap-wort" id="kap-wort">${[...w].map((c, k) => `<span class="wb ${tr.fill[k] !== undefined ? 'ja' : 'leer'}${tr.vor.includes(k) ? ' vor' : ''}${tr.neuTipp === k ? ' tipp-neu' : ''}">${tr.fill[k] !== undefined ? w[tr.fill[k]] : ''}</span>`).join('')}</div>
         <div class="bw-feld kap-feld" id="kap-feld" role="group" aria-label="Buchstaben-Kapseln, tippe sie in der richtigen Reihenfolge an">
-        ${perm.map((i, k) => tr.gewaehlt.includes(i) ? '' : `<button class="kapsel${i === tippI ? ' tipp' : ''}" data-kap="${i}" style="left:${lage[k][0]}%;top:${lage[k][1]}%;--d:${(k * 0.37 % 2).toFixed(2)}s">${w[i]}</button>`).join('')}
-        <div class="kap-figur" id="kap-figur">${figurSvg(ich().b, 54)}</div></div>`;
+        ${rest.map((i, k) => `<button class="kapsel${i === tippI ? ' tipp' : ''}" data-kap="${i}" style="left:${lage[k][0]}%;top:${lage[k][1]}%;--d:${(k * 0.37 % 2).toFixed(2)}s">${w[i]}</button>`).join('')}
+        <div class="kap-figur" id="kap-figur">${figurSvg(ich().b, 54)}</div></div>`}`;
     }
     app.innerHTML = h + '</section></main>';
   }
+  // Effekt beim Knacken (Platzhalter, passt zum Boss-Effekt). Buchstaben leuchten nacheinander, Funken, Konfetti
+  // Lösungswort am Objekt (Muster phil 2026-12-15, Einstellung tresorObjekt). Hochwind Windharfe, jede Saite ein Buchstabe. Eulenstein Sternbild über der Kuppel.
+  const slotHtml = (w, tr, k, x, y, W, H) => `<span class="wb ${tr.fill[k] !== undefined ? 'ja' : 'leer'}${tr.vor.includes(k) ? ' vor' : ''}${tr.neuTipp === k ? ' tipp-neu' : ''}${tr.letzt === k ? ' neu' : ''}" style="left:${(x / W * 100).toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%">${tr.fill[k] !== undefined ? w[tr.fill[k]] : ''}</span>`;
+  const cdText = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  const TRESOR_OBJ = {
+    festival: (w, tr) => {
+      const n = w.length, W = 360, H = 230, xs = [...w].map((c, k) => 44 + 272 * (n === 1 ? 0.5 : k / (n - 1)));
+      const kanal = xs.map((x, k) => `<rect x="${x - 3}" y="56" width="6" height="104" rx="3" fill="#0b0d18"/><circle class="mp-led${tr.fill[k] !== undefined ? ' an' : ''}" cx="${x}" cy="42" r="5"/>`).join('');
+      return `<div class="tobj tobj-pult"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="mp-licht"><path d="M60 0 L100 0 L150 60 L10 60 Z" fill="#ffd34d"/><path d="M260 0 L300 0 L350 60 L210 60 Z" fill="#ff4fa3"/><path d="M160 0 L200 0 L240 60 L120 60 Z" fill="#7ef0ff"/></g>
+        <path d="M14 30 L346 30 L356 190 L4 190 Z" fill="#2a2f45" stroke="#4a5272" stroke-width="3"/><rect x="4" y="190" width="352" height="16" rx="4" fill="#1b1f30"/>${kanal}</svg>
+        <div class="kap-wort tobj-slots tobj-fader" id="kap-wort">${xs.map((x, k) => slotHtml(w, tr, k, x, tr.fill[k] !== undefined ? 72 : 146, W, H)).join('')}</div></div>`;
+    },
+    virus: (w, tr) => {
+      const n = w.length, W = 360, H = 230, xs = [...w].map((c, k) => 48 + 264 * (n === 1 ? 0.5 : k / (n - 1)));
+      return `<div class="tobj tobj-server"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect x="10" y="10" width="340" height="176" rx="14" fill="#0a0e1c" stroke="#5a6aa0" stroke-width="6"/><rect x="164" y="186" width="32" height="20" fill="#3a4670"/><rect x="120" y="204" width="120" height="12" rx="5" fill="#3a4670"/>
+        <g class="sv-ordner" fill="#ffd34d">${[0, 1, 2, 3, 4, 5].map(k => `<path d="M${40 + k * 50} 34 h16 l4 4 h14 v14 h-34 Z" opacity="${(1 - k * 0.12).toFixed(2)}"/>`).join('')}</g>
+        <rect x="30" y="150" width="300" height="14" rx="5" fill="#2a1020"/><rect class="sv-balken" id="tr-lb" x="30" y="150" width="${Math.round(300 * (tr.cdAnteil || 0))}" height="14" rx="5" fill="#ff4f6d"/>
+        <g class="sv-ok" opacity="0"><circle cx="180" cy="44" r="16" fill="#2fe08a"/><path d="M172 44 l6 6 l11 -12" stroke="#0a0e1c" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>
+        <div class="kap-wort tobj-slots tobj-feld" id="kap-wort">${xs.map((x, k) => slotHtml(w, tr, k, x, 104, W, H)).join('')}</div></div>`;
+    },
+    stausee: (w, tr) => {
+      const n = w.length, W = 360, H = 230, xs = [...w].map((c, k) => 58 + 244 * (n === 1 ? 0.5 : k / (n - 1))), bw = 244 / Math.max(1, n - 1);
+      const latten = xs.map((x, k) => `<rect class="st-latte${tr.fill[k] !== undefined ? ' an' : ''}" x="${(x - bw / 2 + 2).toFixed(1)}" y="${tr.fill[k] !== undefined ? 70 : 40}" width="${(bw - 4).toFixed(1)}" height="${tr.fill[k] !== undefined ? 110 : 30}" rx="3"/>`).join('');
+      return `<div class="tobj tobj-tor"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect id="tr-pegel" class="st-wasser" x="0" y="${Math.round(190 - 150 * (tr.cdAnteil || 0))}" width="360" height="230" fill="#2f6fb8" opacity=".85"/>
+        <rect x="14" y="30" width="26" height="170" fill="#b9c2cf" stroke="#7a8696" stroke-width="2"/><rect x="320" y="30" width="26" height="170" fill="#b9c2cf" stroke="#7a8696" stroke-width="2"/><rect x="14" y="20" width="332" height="16" rx="3" fill="#cfd6e0" stroke="#7a8696" stroke-width="2"/>
+        ${latten}<rect x="14" y="196" width="332" height="10" fill="#7a8696"/><g stroke="#ffffff" stroke-width="1.5" opacity=".6"><path d="M6 60 h6 M6 90 h6 M6 120 h6 M6 150 h6 M6 180 h6"/></g></svg>
+        <div class="kap-wort tobj-slots tobj-tafeln" id="kap-wort">${xs.map((x, k) => slotHtml(w, tr, k, x, tr.fill[k] !== undefined ? 124 : 55, W, H)).join('')}</div></div>`;
+    },
+    wolken: (w, tr) => {
+      const n = w.length, W = 360, H = 230, xs = [...w].map((c, k) => 50 + 260 * (n === 1 ? 0.5 : k / (n - 1))), hals = x => { const t = (x - 24) / 312; return 64 - 152 * t * (1 - t); };
+      const saiten = xs.map((x, k) => `<line class="hs${tr.fill[k] !== undefined ? ' an' : ''}${tr.letzt === k ? ' neu' : ''}" style="--k:${k}" x1="${x}" y1="${(hals(x) + 6).toFixed(1)}" x2="${x}" y2="168"/>`).join('');
+      return `<div class="tobj tobj-harfe"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g fill="#eef2fb" opacity=".3"><ellipse cx="60" cy="186" rx="60" ry="12"/><ellipse cx="300" cy="190" rx="70" ry="12"/></g>
+        <path d="M24 64 Q180 -12 336 64" fill="none" stroke="#c99a3e" stroke-width="12" stroke-linecap="round"/><path d="M24 64 Q180 -12 336 64" fill="none" stroke="#f3d27a" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        <path d="M24 60 Q8 120 28 176" fill="none" stroke="#c99a3e" stroke-width="16" stroke-linecap="round"/><circle cx="336" cy="64" r="9" fill="#7ef0ff"/><circle cx="336" cy="64" r="16" fill="#7ef0ff" opacity=".25"/>
+        <rect x="16" y="166" width="330" height="14" rx="7" fill="#a87a2e"/><g class="hs-saiten">${saiten}</g><g class="hs-noten" fill="#fff3b0"><text x="110" y="120">♪</text><text x="190" y="100">♫</text><text x="260" y="124">♪</text></g></svg>
+        <div class="kap-wort tobj-slots" id="kap-wort">${xs.map((x, k) => slotHtml(w, tr, k, x, 204, W, H)).join('')}</div></div>`;
+    },
+    eule: (w, tr) => {
+      const n = w.length, W = 360, H = 230, Y = [78, 40, 98, 54, 112, 46, 88, 34, 104, 62, 82], xs = [...w].map((c, k) => 34 + 292 * (n === 1 ? 0.5 : k / (n - 1))), ys = xs.map((x, k) => Y[k % Y.length]);
+      const deko = [[20, 20], [70, 150], [140, 12], [200, 140], [250, 18], [300, 150], [345, 30], [110, 170], [330, 110]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff" opacity=".6"/>`).join('');
+      const linien = xs.slice(1).map((x, k) => `<line class="sl${tr.fill[k] !== undefined && tr.fill[k + 1] !== undefined ? ' an' : ''}" x1="${xs[k]}" y1="${ys[k]}" x2="${x}" y2="${ys[k + 1]}"/>`).join('');
+      return `<div class="tobj tobj-stern"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${deko}<g class="sl-linien">${linien}</g>
+        <path d="M0 230 Q90 196 180 200 Q270 204 360 222 V230 Z" fill="#0b0f22"/><rect x="134" y="200" width="92" height="30" fill="#1d2440"/><path class="kp-dach" d="M126 202 A54 46 0 0 1 234 202 Z" fill="#cfd5e6"/><rect class="kp-schlitz" x="175" y="158" width="10" height="44" fill="#26305a"/>
+        <g transform="translate(232 196)"><ellipse rx="6" ry="8" fill="#d9a764"/><path d="M0 -6 Q-5 -11 -7 -5 Q-6 1 0 2 Q6 1 7 -5 Q5 -11 0 -6 Z" fill="#fdf8ee"/></g></svg>
+        <div class="kap-wort tobj-slots tobj-sterne" id="kap-wort">${xs.map((x, k) => slotHtml(w, tr, k, x, ys[k], W, H)).join('')}</div></div>`;
+    }
+  };
+  // Countdown am Lösungsobjekt (phil 2026-12-15, Einstellungen tresorCountdown, tresorCountdownTempo). Läuft ab 60:00, der Code stoppt ihn, beim Ablauf springt er auf 10:00 zurück, ohne Verlust
+  function cdHtml(th, tr) {
+    if (!einst.tresorCountdown || !th.tresor.countdown) return '';
+    if (tr.cdStart === undefined) { tr.cdStart = Date.now(); tr.cdBasis = 3600; }
+    if (!ui.cdIv) ui.cdIv = setInterval(cdTick, 200);
+    const s = cdRest(tr);
+    return `<div class="tr-cd${tr.cdStopp ? ' stopp' : ''}" aria-live="off"><span>${esc(tr.cdStopp ? th.tresor.gestoppt || '' : th.tresor.countdown)}</span><b id="tr-cdz">${cdText(s)}</b></div>`;
+  }
+  function cdRest(tr) { if (tr.cdStopp) return tr.cdStoppWert; return Math.max(0, Math.round(tr.cdBasis - (Date.now() - tr.cdStart) / 1000 * einst.tresorCountdownTempo)); }
+  function cdTick() {
+    const tr = ui.tr; if (view !== 'tresor' || !tr || tr.cdStart === undefined) { clearInterval(ui.cdIv); ui.cdIv = null; return; }
+    if (tr.cdStopp) return;
+    let s = cdRest(tr);
+    if (s <= 0) { tr.cdStart = Date.now(); tr.cdBasis = 600; s = 600; tr.msg = thema().tresor.knapp || 'Knapp. Du hast noch zehn Minuten.'; const sb = document.querySelector('.tresor .sb-text'); if (sb) sb.lastChild.textContent = tr.msg; }
+    tr.cdAnteil = Math.min(1, 1 - s / 3600);
+    const z = $('#tr-cdz'); if (z) z.textContent = cdText(s);
+    const lb = $('#tr-lb'); if (lb) lb.setAttribute('width', Math.round(300 * tr.cdAnteil));
+    const pg = $('#tr-pegel'); if (pg) pg.setAttribute('y', Math.round(190 - 150 * tr.cdAnteil));
+  }
+  function tresorJubel() {
+    const wb = [...document.querySelectorAll('#kap-wort .wb')]; wb.forEach((b, k) => setTimeout(() => { b.classList.add('jubel'); funken(b, 8); }, k * 80));
+    setTimeout(() => konfetti(true), wb.length * 80 + 100);
+    const o = $('.tobj'); if (o) o.classList.add('fertig');
+  }
+  function tippBuchstaben(s) { return Math.min(einst.tresorTippMax, Object.entries((s || st()).mini || {}).filter(([k, v]) => k !== 'mg-duell' && (v || 0) >= einst.tresorTippSterne).length); }
   function kapselTipp(i, el) {
-    const tr = ui.tr, w = wortVon(); if (!tr || tr.sperre) return;
-    if (w[i] === w[tr.gewaehlt.length]) {
+    const j2 = () => { const tr2 = ui.tr, w2 = wortVon(), b2 = tr2.fill.filter(x => x !== undefined), p2 = tr2.fill.findIndex(x => x === undefined); return wortPerm(w2).find(x => !b2.includes(x) && w2[x] === w2[p2]); };
+    const tr = ui.tr, w = wortVon(); if (!tr || tr.sperre || !tr.fill) return;
+    const pos = tr.fill.findIndex(x => x === undefined); if (pos < 0) return;
+    if (w[i] === w[pos]) {
       tr.sperre = true; tr.fehlFolge = 0;
       const fig = $('#kap-figur'), feld = $('#kap-feld');
       if (fig && feld && el) { const f = feld.getBoundingClientRect(), k = el.getBoundingClientRect(), g = fig.getBoundingClientRect(); fig.style.transform = `translate(${Math.round(k.left + k.width / 2 - (g.left + g.width / 2))}px, ${Math.round(k.top + k.height / 2 - (g.top + g.height / 2))}px)`; el.classList.add('geholt'); funken(el, 12); }
       setTimeout(() => {
-        tr.sperre = false; tr.gewaehlt.push(i);
-        if (tr.gewaehlt.length === w.length && ui.trTest) { ui = { abspann: true, abzTest: true }; renderTresor(); return; }
-        if (tr.gewaehlt.length === w.length) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); zMelde('zMission', 'mission_fertig'); ui = { abspann: true }; renderTresor(); return; }
+        tr.sperre = false; tr.fill[pos] = i; tr.gewaehlt.push(i); tr.letzt = pos;
+        const voll = tr.fill.every(x => x !== undefined);
+        const abschluss = () => { if (ui.trTest) { ui = { abspann: true, abzTest: true }; renderTresor(); return; } const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); zMelde('zMission', 'mission_fertig'); ui = { abspann: true }; renderTresor(); };
+        if (voll && tr.cdStart !== undefined && !tr.cdStopp) { tr.cdStoppWert = cdRest(tr); tr.cdStopp = true; }
+        if (voll && einst.tresorEffekt) { tr.sperre = true; tr.msg = ''; renderTresor(); tresorJubel(); setTimeout(() => { if (view === 'tresor' && ui.tr === tr) abschluss(); }, $('.tobj') ? 2300 : 1500); return; }
+        if (voll) return abschluss();
+        if (false) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); zMelde('zMission', 'mission_fertig'); ui = { abspann: true }; renderTresor(); return; }
         tr.msg = ['Passt!', 'Genau, weiter so.', 'Stark, der nächste.', 'Richtig!'][tr.gewaehlt.length % 4]; renderTresor();
-      }, 420);
+      }, el ? 420 : 0);
     } else {
       tr.fehl++; tr.fehlFolge = (tr.fehlFolge || 0) + 1;
-      tr.msg = tr.fehlFolge >= 2 ? 'Tipp, die leuchtende Kapsel ist die nächste.' : 'Die passt hier noch nicht. Probier eine andere.';
+      // nach tresorTippFehler Fehlversuchen leuchtet der nächste Buchstabe auf (phil 2026-12-15)
+      const hilf = tr.fehlFolge >= einst.tresorTippFehler;
+      if (hilf) { const benutzt = tr.fill.filter(x => x !== undefined), j = wortPerm(w).find(x => !benutzt.includes(x) && w[x] === w[pos]); tr.fill[pos] = j; tr.vor.push(pos); tr.neuTipp = pos; tr.fehlFolge = 0; }
+      tr.msg = hilf ? 'Hier ein Buchstabe als Hilfe.' : 'Die passt hier noch nicht. Probier eine andere.';
       if (el) { el.classList.remove('abprall'); void el.offsetWidth; el.classList.add('abprall'); }
-      if (tr.fehlFolge >= 2) setTimeout(() => { if (view === 'tresor' && ui.tr === tr) renderTresor(); }, 450);
+      if (einst.tresorEffekt) { const fd = $('#kap-feld'); if (fd) { fd.classList.remove('kap-fehl'); void fd.offsetWidth; fd.classList.add('kap-fehl'); } wackeln($('#kap-wort')); }
+      if (hilf) { tr.sperre = true; setTimeout(() => { tr.sperre = false; if (view !== 'tresor' || ui.tr !== tr) return; renderTresor(); const b = document.querySelector('#kap-wort .tipp-neu'); if (b) funken(b, 14); tr.neuTipp = null;
+        if (tr.fill.every(x => x !== undefined)) { tr.fill[pos] = undefined; tr.vor.pop(); kapselTipp(j2(), null); } }, 450); }
       else { const sb = document.querySelector('.tresor .sb-text'); if (sb) sb.lastChild.textContent = tr.msg; }
     }
   }
@@ -4569,7 +5077,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     berg: { boss: 'Boss', wisch: 'Schnee-Klinge', turm: 'Steinmann', slalom: 'Ski-Slalom', weiche: 'Seilbahn-Weiche', faenger: 'Flockenfang', blasen: 'Schneebälle', landung: 'Ballonlandung' },
     festival: { boss: 'Boss', wisch: 'Takt-Klinge', turm: 'Boxenturm', slalom: 'Bühnen-Slalom', weiche: 'Kabel-Weiche', faenger: 'Konfetti-Fang', blasen: 'Seifenblasen', landung: 'Spot-Landung' },
     insel: { boss: 'Boss', wisch: 'Wellen-Klinge', turm: 'Steinturm', slalom: 'Bojen-Slalom', weiche: 'Hafen-Weiche', faenger: 'Muschelfang', blasen: 'Gischtblasen', landung: 'Möwenlandung' },
-    sport: { boss: 'Boss', wisch: 'Sprint-Klinge', turm: 'Podestturm', slalom: 'Hürden-Slalom', weiche: 'Bahn-Weiche', faenger: 'Ballfang', blasen: 'Jubelblasen', landung: 'Weitsprung' }
+    sport: { boss: 'Boss', wisch: 'Sprint-Klinge', turm: 'Podestturm', slalom: 'Hürden-Slalom', weiche: 'Bahn-Weiche', faenger: 'Ballfang', blasen: 'Jubelblasen', landung: 'Weitsprung' },
+    wolken: { boss: 'Gute Nacht', wisch: 'Wind-Klinge', turm: 'Wolkenturm', slalom: 'Wolken-Slalom', weiche: 'Brücken-Weiche', faenger: 'Briefregen', blasen: 'Wolkenblasen', landung: 'Gleiterlandung' },
+    eule: { boss: 'Boss', wisch: 'Sternen-Klinge', turm: 'Teleskopturm', slalom: 'Kometen-Slalom', weiche: 'Kuppel-Weiche', faenger: 'Sternschnuppenfang', blasen: 'Mondblasen', landung: 'Kuppellandung' },
+    virus: { boss: 'Boss', wisch: 'Daten-Klinge', turm: 'Festplattenturm', slalom: 'Kabel-Slalom', weiche: 'Ordner-Weiche', faenger: 'Dateifang', blasen: 'Datenblasen', landung: 'Cursor-Landung' },
+    stausee: { boss: 'Boss', wisch: 'Regen-Klinge', turm: 'Sandsackturm', slalom: 'Treibholz-Slalom', weiche: 'Kanal-Weiche', faenger: 'Tropfenfang', blasen: 'Regenblasen', landung: 'Bootslandung' }
   });
   const artName = art => art === 'detektiv' ? 'Förderband' : (MINI_NAMEN[ich().t || 'aurora'] || MINI_NAMEN.aurora)[art] || thema().mini[art] || art;
   const miniName = typ => artName(miniTyp()[typ]);
@@ -4860,7 +5372,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (!r) { app.innerHTML = h + `<p>Für dieses Niveau gibt es dafür keine passenden Aufgaben.</p><div class="knoepfe mitte"><button class="btn" data-act="home">Zur Karte</button></div></section></main>`; return; }
     const warten = g.art !== 'blasen';
     if (bw.phase === 'start') {
-      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}${storyZeile(g)}<p class="bw-info">${esc(miniInfo(g.art))}</p><p class="bw-info klein">${g.runden.length} Runden.${warten ? ' Mit «Schneller» bist du sofort am Ziel.' : ''} Fehler kosten nichts.</p><button class="btn prim gross" data-act="bwLos">Los</button></div></section></main>`;
+      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}${storyZeile(g)}<p class="bw-info">${esc(g.art === 'boss' && gegnerInfo().ruhig ? `Antworte, bevor deine Zeit abläuft. Jede richtige Antwort macht ${gegner()} müder.` : miniInfo(g.art))}</p><p class="bw-info klein">${g.runden.length} Runden.${warten ? ' Mit «Schneller» bist du sofort am Ziel.' : ''} Fehler kosten nichts.</p><button class="btn prim gross" data-act="bwLos">Los</button></div></section></main>`;
       return;
     }
     h += demo ? `<div class="bw-kopf"><span class="bw-demo">Demo</span><button class="btn klein" data-act="bwDemoWeg">Überspringen ›</button></div>` : `<div class="bw-kopf"><span>Runde ${g.runde + 1} von ${g.runden.length}</span><span class="bw-pkt">${g.punkte} ${g.art === 'landung' ? 'Punkte' : 'Treffer'}</span><button class="bw-hilfe" data-act="bwHilfe" aria-label="Erklärung">?</button></div>`;
@@ -5287,8 +5799,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     let h = kopf(esc(spielTitel(g)), true) + `<main><section class="karte ${szene()} bewegt bw-${g.art}">`;
     if (!g.runden.length) { app.innerHTML = h + `<p>Für dieses Niveau gibt es dafür keine passenden Aufgaben.</p><div class="knoepfe mitte"><button class="btn" data-act="home">Zur Karte</button></div></section></main>`; return; }
     if (x.phase === 'start') {
-      const info = g.art === 'boss' ? `Der ${gegner()} hat ${einst.bossTreffer} Energie, du hast ${einst.spielLeben} Leben${x.extra ? ` und ${x.extra} goldene${x.extra === 1 ? 's' : ''} Extraleben aus den Minispielen` : ''}. Drei richtige Antworten in Folge starten eine Combo. Dann zählt jede richtige Antwort doppelt.` : g.art === 'wisch' ? `${g.runden.length} Runden, ${einst.spielLeben} Leben. Wisch mit dem Finger durch die richtige Lösung. Eine falsche kostet ein Leben.` : `Baue einen Turm aus ${einst.turmHoehe} Blöcken. ${einst.spielLeben} Leben. Ein falscher Block oder ein passender, den du wegwirfst, kostet ein Leben.`;
-      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}${storyZeile(g)}<p class="bw-info">${esc(miniInfo(g.art))}</p><p class="bw-info klein">${esc(info)}</p><button class="btn prim gross" data-act="neuLos">Los</button></div></section></main>`;
+      const info = g.art === 'boss' ? `${gegnerInfo().ruhig ? `${gegner()} ist ${einst.bossTreffer} Stufen wach. Du hast` : `Der ${gegner()} hat ${einst.bossTreffer} Energie, du hast`} ${einst.spielLeben} Leben${x.extra ? ` und ${x.extra} goldene${x.extra === 1 ? 's' : ''} Extraleben aus den Minispielen` : ''}. Drei richtige Antworten in Folge starten eine Combo. Dann zählt jede richtige Antwort doppelt.` : g.art === 'wisch' ? `${g.runden.length} Runden, ${einst.spielLeben} Leben. Wisch mit dem Finger durch die richtige Lösung. Eine falsche kostet ein Leben.` : `Baue einen Turm aus ${einst.turmHoehe} Blöcken. ${einst.spielLeben} Leben. Ein falscher Block oder ein passender, den du wegwirfst, kostet ein Leben.`;
+      app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}${storyZeile(g)}<p class="bw-info">${esc(g.art === 'boss' && gegnerInfo().ruhig ? `Antworte, bevor deine Zeit abläuft. Jede richtige Antwort macht ${gegner()} müder.` : miniInfo(g.art))}</p><p class="bw-info klein">${esc(info)}</p><button class="btn prim gross" data-act="neuLos">Los</button></div></section></main>`;
       return;
     }
     if (g.art === 'boss') h += bossHtml(g); else if (g.art === 'wisch') h += wischHtml(g); else h += turmHtml(g);
@@ -5332,11 +5844,47 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <rect x="34" y="44" width="38" height="20" rx="8" fill="#1d2433"/><g stroke="#7ef0ff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M44 54 m-5 0 a5 5 0 1 1 5 5 a3 3 0 1 1 -3 -3"/><path d="M62 54 m-5 0 a5 5 0 1 1 5 5 a3 3 0 1 1 -3 -3"/></g>
       <path d="M25 60 L10 42" stroke="#5a3214" stroke-width="5" stroke-linecap="round"/><circle cx="9" cy="40" r="5.5" fill="#e0913f" stroke="#5a3214" stroke-width="2.5"/><path d="M80 66 L94 52" stroke="#5a3214" stroke-width="5" stroke-linecap="round"/><path d="M53 32 v-10" stroke="#5a3214" stroke-width="3"/><circle cx="53" cy="19" r="4" fill="#ff4f6d"/></svg>`
   });
+  // Gegnerfiguren Missionen 7 und 8. Grollbart Gewitterwolke mit Regenbart, Schatten runde Silhouette mit Leuchtaugen. Beim Sieg GEGNER_SIEG_SVG (Grollbart schläft, Schatten wird zu Orbi)
+  const drache = schlaf => `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="38" ry="5" fill="#0005"/><path d="M92 80 Q116 76 112 56 Q108 44 100 50 Q106 60 96 66 Z" fill="#6f7fa6" stroke="#2c3550" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M42 33 L35 16 L51 28 Z M78 28 L87 12 L88 31 Z" fill="#c9d2ea" stroke="#2c3550" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M20 86 Q4 84 8 68 Q10 53 24 55 Q22 35 42 31 Q52 17 70 23 Q90 19 96 37 Q112 41 108 60 Q110 82 90 86 Z" fill="#8a9ac2" stroke="#2c3550" stroke-width="3" stroke-linejoin="round"/>
+      ${schlaf ? `<g stroke="#2c3550" stroke-width="3" fill="none" stroke-linecap="round"><path d="M40 54 Q48 60 56 54"/><path d="M66 54 Q74 60 82 54"/></g><g fill="#fff" font-family="sans-serif" font-weight="700"><text x="96" y="30" font-size="13">z</text><text x="104" y="18" font-size="17">Z</text></g>`
+        : `<path d="M24 42 L16 32 L23 31 L15 19" stroke="#ffd34d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 38 L109 29 L103 27 L112 15" stroke="#ffd34d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="48" cy="54" rx="9" ry="8" fill="#fff"/><ellipse cx="74" cy="54" rx="9" ry="8" fill="#fff"/><circle cx="49" cy="57" r="3.6" fill="#1d2433"/><circle cx="73" cy="57" r="3.6" fill="#1d2433"/><path d="M38 54 Q48 43 58 54 Z M64 54 Q74 43 84 54 Z" fill="#6f7fa6" stroke="#2c3550" stroke-width="2"/>`}
+      <ellipse cx="61" cy="68" rx="14" ry="8" fill="#a8b5d8" stroke="#2c3550" stroke-width="2.5"/><circle cx="56" cy="67" r="1.8" fill="#2c3550"/><circle cx="66" cy="67" r="1.8" fill="#2c3550"/><path d="M52 77 Q61 ${schlaf ? 80 : 73} 70 77" stroke="#2c3550" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <g stroke="#7ec8ff" stroke-width="2.4" stroke-linecap="round"><path d="M48 82 v${schlaf ? 5 : 10}"/><path d="M54 84 v${schlaf ? 6 : 13}"/><path d="M60 84 v${schlaf ? 7 : 15}"/><path d="M66 84 v${schlaf ? 6 : 13}"/><path d="M72 82 v${schlaf ? 5 : 10}"/></g></svg>`;
+  Object.assign(GEGNER_SVG, {
+    wolken: drache(false),
+    eule: `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="34" ry="5" fill="#0007"/><ellipse cx="60" cy="64" rx="46" ry="42" fill="#1a1e33" opacity=".35"/><path d="M60 30 V14" stroke="#141726" stroke-width="3"/><circle cx="60" cy="12" r="4.5" fill="#141726"/><circle cx="60" cy="12" r="2" fill="#ffe27a" opacity=".7"/>
+      <path d="M22 98 Q16 40 60 30 Q104 40 98 98 Q60 104 22 98 Z" fill="#141726" stroke="#2a3052" stroke-width="2"/><circle cx="46" cy="60" r="12" fill="#ffe27a" opacity=".22"/><circle cx="74" cy="60" r="12" fill="#ffe27a" opacity=".22"/><circle cx="46" cy="60" r="6.5" fill="#ffe27a"/><circle cx="74" cy="60" r="6.5" fill="#ffe27a"/><circle cx="47.5" cy="58.5" r="2" fill="#fff"/><circle cx="75.5" cy="58.5" r="2" fill="#fff"/></svg>`
+  });
+  Object.assign(GEGNER_SVG, {
+    virus: `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="36" ry="5" fill="#0005"/>
+      <g stroke="#3a1030" stroke-width="3" stroke-linejoin="round"><rect x="30" y="58" width="62" height="40" rx="4" fill="#d9475f"/><rect x="22" y="36" width="62" height="40" rx="4" fill="#e8607a"/><rect x="36" y="14" width="62" height="40" rx="4" fill="#f27f95"/></g>
+      <g fill="#3a1030"><rect x="36" y="14" width="62" height="9" rx="3"/><rect x="22" y="36" width="62" height="8" rx="3"/></g><g fill="#fff"><circle cx="91" cy="18.5" r="2.4"/><circle cx="77" cy="40" r="2.2"/></g>
+      <circle class="vg-auge" cx="67" cy="38" r="0"/><ellipse cx="60" cy="58" rx="13" ry="11" fill="#fff" stroke="#3a1030" stroke-width="3"/><circle cx="62" cy="59" r="5.5" fill="#1d1030"/><circle cx="64" cy="57" r="1.8" fill="#fff"/>
+      <path d="M44 80 h34" stroke="#3a1030" stroke-width="3" stroke-linecap="round"/><g fill="#ffd1dc" stroke="#3a1030" stroke-width="2.5"><rect x="4" y="62" width="18" height="14" rx="4" transform="rotate(-18 13 69)"/><rect x="98" y="58" width="18" height="14" rx="4" transform="rotate(16 107 65)"/></g>
+      <path d="M22 68 L30 70 M98 66 L92 70" stroke="#3a1030" stroke-width="3" stroke-linecap="round"/></svg>`,
+    stausee: `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="42" ry="5" fill="#0005"/>
+      <path d="M10 100 Q8 60 30 40 Q52 18 80 22 Q104 26 110 48 Q96 40 86 48 Q100 60 106 100 Z" fill="#2f7fd8" stroke="#123a6b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M30 40 Q40 26 52 30 Q58 18 70 24 Q80 14 92 24 Q104 22 110 34" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/><g fill="#fff"><circle cx="40" cy="32" r="5"/><circle cx="62" cy="24" r="6"/><circle cx="84" cy="20" r="5"/><circle cx="102" cy="28" r="4"/></g>
+      <ellipse cx="44" cy="60" rx="9" ry="10" fill="#fff"/><ellipse cx="70" cy="58" rx="9" ry="10" fill="#fff"/><circle cx="46" cy="62" r="4.5" fill="#0d2545"/><circle cx="68" cy="60" r="4.5" fill="#0d2545"/><path d="M34 48 L52 52 M80 46 L62 50" stroke="#123a6b" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M46 80 Q57 74 68 80" stroke="#123a6b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M16 96 q10 -6 20 0 t20 0 t20 0 t20 0 t18 0" stroke="#9fd8ff" stroke-width="3" fill="none"/></svg>`
+  });
+  const GEGNER_SIEG_SVG = {
+    wolken: drache(true),
+    eule: `<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true"><ellipse cx="60" cy="104" rx="34" ry="5" fill="#0005"/><circle cx="60" cy="58" r="50" fill="#fff3c4" opacity=".18"/><path d="M60 22 V10" stroke="#5b6475" stroke-width="3"/><circle cx="60" cy="9" r="4.5" fill="#ff6b4a"/>
+      <rect x="38" y="22" width="44" height="30" rx="14" fill="#9fc2b6" stroke="#3b4a46" stroke-width="3"/><circle cx="50" cy="37" r="7" fill="#fff" stroke="#3b4a46" stroke-width="2"/><circle cx="70" cy="37" r="7" fill="#fff" stroke="#3b4a46" stroke-width="2"/><circle cx="51" cy="38" r="3" fill="#1d2433"/><circle cx="71" cy="38" r="3" fill="#1d2433"/>
+      <path d="M30 66 Q16 66 16 52" stroke="#3b4a46" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M90 66 Q104 66 104 52" stroke="#3b4a46" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="30" y="54" width="60" height="36" rx="6" fill="#c9a76a" stroke="#5a4320" stroke-width="3"/><circle cx="47" cy="72" r="9" fill="#f3efe2" stroke="#5a4320" stroke-width="2"/><path d="M47 72 L52 66" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/><g fill="#5a4320"><rect x="62" y="64" width="18" height="4" rx="2"/><rect x="62" y="72" width="14" height="4" rx="2"/><rect x="62" y="80" width="16" height="4" rx="2"/></g>
+      <circle cx="42" cy="94" r="7" fill="#3b4a46"/><circle cx="78" cy="94" r="7" fill="#3b4a46"/><circle cx="42" cy="94" r="2.5" fill="#9aa3b5"/><circle cx="78" cy="94" r="2.5" fill="#9aa3b5"/></svg>`
+  };
   const bossSvg = (t = ich().t) => (einst.gegnerJeMission && GEGNER_SVG[t]) || BOSS_SVG;
+  const bossSiegSvg = (t = ich().t) => (einst.gegnerJeMission && GEGNER_SIEG_SVG[t]) || bossSvg(t);
   function bossHtml(g) {
     const x = g.x, r = g.runden[g.runde % g.runden.length], aus = x.phase === 'treffer' || x.phase === 'fehl';
     let h = neuKopf(g, `Combo ${x.combo >= 3 ? '🔥 ' : ''}${x.combo}`);
-    h += `<div class="bs-arena"><div class="bs-hp"><span style="width:${Math.max(0, x.hp) / einst.bossTreffer * 100}%"></span><b>${esc(gegner())}, Energie ${Math.max(0, x.hp)} / ${einst.bossTreffer}</b></div><div class="bs-boss" id="bs-boss">${bossSvg()}</div><div class="bs-zeitlabel">Zeit für deine Antwort</div><div class="bs-angriff"><span id="bs-ladung"></span></div></div>`;
+    h += `<div class="bs-arena"><div class="bs-hp"><span style="width:${Math.max(0, x.hp) / einst.bossTreffer * 100}%"></span><b>${esc(gegner())}, ${gegnerInfo().ruhig ? 'wach' : 'Energie'} ${Math.max(0, x.hp)} / ${einst.bossTreffer}</b></div><div class="bs-boss" id="bs-boss">${bossSvg()}</div><div class="bs-zeitlabel">Zeit für deine Antwort</div><div class="bs-angriff"><span id="bs-ladung"></span></div></div>`;
     h += `<p class="kf-status ${x.phase === 'treffer' ? 'ok' : x.phase === 'fehl' ? 'no' : ''}" id="nx-status">${esc(x.msg || 'Antworte, bevor deine Zeit abläuft.')}</p>`;
     h += `<div class="bw-prompt">${r.prompt}</div><div class="bs-opts n${r.opts.length}">${r.opts.map((o, i) => `<button class="btn bs-opt${aus && o.ok ? ' ok' : ''}${aus && x.wahl === i && !o.ok ? ' no' : ''}" data-boss="${i}" ${aus ? 'disabled' : ''}>${o.html}</button>`).join('')}</div>`;
     if (x.phase === 'fehl') h += `<div class="fb no kf-fb">${x.erkl}</div><div class="knoepfe mitte"><button class="btn prim gross" data-act="neuWeiter">Weiter</button></div>`;
@@ -5353,18 +5901,47 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     };
     x.raf = rafP(schritt);
   }
+  // Boss-Effekte Variante A Splitter (phil 2026-12-15), Einstellung bossEffekt
+  const bxAn = () => einst.bossEffekt !== false && !reduziert();
+  function bxNeu(el, ...k) { el.classList.remove(...k); void el.offsetWidth; el.classList.add(...k); }
+  function bxTreffer(b, s, hpNeu) {
+    const hp = $('.bs-hp'), w = $('.bs-hp span');
+    if (hp && w) {
+      const pz = v => Math.max(0, Math.min(100, v / einst.bossTreffer * 100)) + '%', alt = pz(Math.max(0, hpNeu) + s), neu = pz(Math.max(0, hpNeu));
+      const gst = document.createElement('i'); gst.className = 'bx-geist'; gst.style.width = alt; hp.insertBefore(gst, w);
+      w.style.transition = 'none'; w.style.width = alt; void w.offsetWidth; w.style.transition = 'width .25s'; w.style.width = neu;
+      setTimeout(() => { gst.style.width = neu; }, 280);
+    }
+    b.classList.remove('bx-combo'); bxNeu(b, 'bx-stopp'); if (s === 2) b.classList.add('bx-combo');
+    const z = document.createElement('span'); z.className = 'bx-zahl' + (s === 2 ? ' combo' : ''); z.textContent = '−' + s; b.appendChild(z); setTimeout(() => z.remove(), 1000);
+    setTimeout(() => funken(b, s === 2 ? 26 : 16), 90);
+    setTimeout(() => b.classList.remove('bx-stopp', 'bx-combo'), 700);
+  }
+  function bxFehler(lebenNeu) {
+    const leer = $('.bw-boss .db-leben .leer'), gold = lebenNeu >= einst.spielLeben;
+    if (leer && leer.firstChild) {
+      const r = document.createRange(); r.setStart(leer.firstChild, 0); r.setEnd(leer.firstChild, 1); const q = r.getBoundingClientRect();
+      const h = document.createElement('div'); h.className = 'bx-herz' + (gold ? ' gold' : ''); h.setAttribute('aria-hidden', 'true');
+      h.style.cssText = `left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;font-size:${getComputedStyle(leer).fontSize}`;
+      h.innerHTML = '<i>♥</i><i class="r">♥</i>'; document.body.appendChild(h); setTimeout(() => h.remove(), 1000);
+    }
+    const k = $('.bw-boss'); if (k) bxNeu(k, 'bx-rand');
+    wackeln($('.bs-arena'));
+    const b = $('#bs-boss'); if (b) setTimeout(() => bxNeu(b, 'bx-freut'), 150);
+    document.querySelectorAll('.bw-boss .kf-fb, .bw-boss .kf-fb + .knoepfe').forEach(e => e.classList.add('bx-spaet'));
+  }
   function bossAntwort(i) {
     const g = ui.mg, x = g.x; if (x.phase !== 'lauf' || x.hilfe) return; const r = g.runden[g.runde % g.runden.length];
     x.wahl = i; g.max++;
     if (i >= 0 && r.opts[i].ok) {
       g.punkte++; x.combo++; const schaden = x.combo >= 3 ? 2 : 1; x.hp -= schaden; x.phase = 'treffer';
-      x.msg = schaden === 2 ? 'Combo! Das zählt doppelt.' : ['Punkt für dich!', 'Richtig!', 'Stark!', 'Genau!'][g.punkte % 4];
-      renderNeu(); const b = $('#bs-boss'); if (b) { b.classList.add('bs-au'); funken(b, schaden === 2 ? 26 : 16); }
-      if (x.hp <= 0) { x.msg = gegnerInfo().sieg; neuStatus(x.msg, true); if (b) { b.classList.remove('bs-au'); b.classList.add('bs-weg'); setTimeout(() => funken(b, 30), 1500); } return neuEnde(g, true, 2600); }
+      x.msg = schaden === 2 ? 'Combo! Das zählt doppelt.' : (gegnerInfo().ruhig ? [`${gegner()} gähnt.`, 'Die Augen werden schwer.', `${gegner()} brummt leiser.`, 'Richtig!'] : ['Punkt für dich!', 'Richtig!', 'Stark!', 'Genau!'])[g.punkte % 4];
+      renderNeu(); const b = $('#bs-boss'); if (b) { if (bxAn()) bxTreffer(b, schaden, x.hp); else { b.classList.add('bs-au'); funken(b, schaden === 2 ? 26 : 16); } }
+      if (x.hp <= 0) { x.msg = gegnerInfo().sieg; neuStatus(x.msg, true); const sv = einst.gegnerJeMission && GEGNER_SIEG_SVG[ich().t]; if (b && sv) { b.classList.remove('bs-au'); setTimeout(() => { b.innerHTML = sv; b.classList.remove('bx-stopp', 'bx-combo'); b.classList.add('bs-wandel'); funken(b, 30); }, 600); } else if (b) { b.classList.remove('bs-au'); b.classList.remove('bx-stopp', 'bx-combo'); b.classList.add('bs-weg'); setTimeout(() => funken(b, 30), 1500); } return neuEnde(g, true, sv ? 3400 : 2600); }
       setTimeout(() => { if (ui.mg === g && x.phase === 'treffer') { g.runde++; Object.assign(x, { phase: 'lauf', t: 0, msg: '', wahl: null }); renderNeu(); } }, 1000);
     } else {
-      x.combo = 0; x.leben--; x.phase = 'fehl'; x.msg = i < 0 ? `Die Zeit ist um, der ${gegner()} ist schneller.` : `Daneben, diesmal ist der ${gegner()} schneller.`; x.erkl = neuFalschErkl(r);
-      renderNeu(); wackeln($('.bs-arena'));
+      x.combo = 0; x.leben--; x.phase = 'fehl'; x.msg = gegnerInfo().ruhig ? (i < 0 ? `Die Zeit ist um, ${gegner()} grollt wieder.` : `Daneben, ${gegner()} blinzelt wieder.`) : i < 0 ? `Die Zeit ist um, der ${gegner()} ist schneller.` : `Daneben, diesmal ist der ${gegner()} schneller.`; x.erkl = neuFalschErkl(r);
+      renderNeu(); if (bxAn()) bxFehler(x.leben); else wackeln($('.bs-arena'));
       if (x.leben <= 0) { const k = $('[data-act="neuWeiter"]'); if (k) k.textContent = 'Zum Ergebnis'; }
     }
   }
@@ -5513,10 +6090,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (g.fertig) {
       const n = miniSterne(g);
       h += `<section class="karte mitte ende ok mg-ende ${szene()} st${n}"><div class="mge-schein"></div><p class="mge-titel jubel">${['Fertig gespielt', 'Gut gemacht!', 'Stark!', 'Perfekt!'][n]}</p><div class="gsterne mge-sterne">${animSterne(n)}</div>
-        <p>${g.art === 'zahlenstrahl' || g.art === 'landung' ? `${g.punkte} von ${g.max} Punkten.` : g.art === 'sortier' || g.art === 'blasen' ? `${g.punkte} von ${g.max} Schritten auf Anhieb richtig.` : g.art === 'boss' ? `${g.sieg ? 'Du hast den Endboss besiegt!' : esc(gegnerInfo().niederlage)} ${g.punkte} von ${g.max} Antworten richtig.` : g.art === 'wisch' ? `${g.punkte} von ${g.max} Runden getroffen.` : g.art === 'turm' ? `${g.sieg ? 'Turm fertig gebaut!' : 'Der Turm ist ' + (g.x.turm.length - 1) + ' Blöcke hoch.'} ${g.punkte} von ${g.max} Entscheidungen richtig.` : g.art === 'detektiv' ? `${g.punkte} von ${g.max} Rechnungen richtig beurteilt.${g.band && g.band.leben <= 0 ? ' Keine Leben mehr.' : ''}` : `${g.punkte} von ${g.max} richtig.`}</p>
+        <p>${g.art === 'zahlenstrahl' || g.art === 'landung' ? `${g.punkte} von ${g.max} Punkten.` : g.art === 'sortier' || g.art === 'blasen' ? `${g.punkte} von ${g.max} Schritten auf Anhieb richtig.` : g.art === 'boss' ? `${g.sieg ? (gegnerInfo().ruhig ? `${esc(gegner())} schläft!` : 'Du hast den Endboss besiegt!') : esc(gegnerInfo().niederlage)} ${g.punkte} von ${g.max} Antworten richtig.` : g.art === 'wisch' ? `${g.punkte} von ${g.max} Runden getroffen.` : g.art === 'turm' ? `${g.sieg ? 'Turm fertig gebaut!' : 'Der Turm ist ' + (g.x.turm.length - 1) + ' Blöcke hoch.'} ${g.punkte} von ${g.max} Entscheidungen richtig.` : g.art === 'detektiv' ? `${g.punkte} von ${g.max} Rechnungen richtig beurteilt.${g.band && g.band.leben <= 0 ? ' Keine Leben mehr.' : ''}` : `${g.punkte} von ${g.max} richtig.`}</p>
         ${ui.mgTest ? `<p class="klein">Im Test wird nichts gespeichert.</p><div class="knoepfe mitte"><button class="btn" data-act="miniNochmal">Nochmals spielen</button>${g.art === 'boss' ? '<button class="btn prim" data-act="trTest">Weiter zum Tresor</button>' : '<button class="btn prim" data-act="lpZurueck">Weiter</button>'}</div>` : `<div class="knoepfe mitte"><button class="btn gross" data-act="miniNochmal">Nochmals spielen</button>${(einst.fixeAbfolge ? weiterKnopf(true, true) : (() => { const LL = L.levelListe(einst); const i = LL.findIndex(l => l.id === 'g-' + g.typ); const nx = LL.slice(i + 1).find(l => L.levelOffen(st(), einst, l.id)); return nx ? `<button class="btn prim gross" data-act="level" data-id="${nx.id}">Weiter</button>` : ''; })()) || '<button class="btn prim gross" data-act="home">Weiter</button>'}
         <button class="btn" data-act="home">Zur Karte</button></div>`}</section>`;
       if (g.art === 'detektiv') h += bandBericht(g);
+      if (g.tippNeu) h = h.replace('<div class="gsterne">', `<p class="extra-neu"><span class="tb-mini">A</span> Tipp-Buchstabe für ${esc(thema().tresor.fuer)} verdient! Jetzt ${tippBuchstaben()} von ${einst.tresorTippMax}.</p><div class="gsterne">`);
       if (g.extraNeu) h = h.replace('<div class="gsterne">', `<p class="extra-neu"><span class="db-leben"><span class="gold">♥</span></span> Extraleben für den Boss verdient! Jetzt ${extraLeben()} von ${einst.extraLebenMax}.</p><div class="gsterne">`);
       app.innerHTML = h + '</main>'; return;
     }
@@ -5603,11 +6181,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function miniEnde() {
     const g = ui.mg; g.fertig = true; const s = st(); s.mini = s.mini || {};
-    const n = miniSterne(g); const key = 'mg-' + g.typ; const exVor = extraLeben(s);
+    const n = miniSterne(g); const key = 'mg-' + g.typ; const exVor = extraLeben(s), tbVor = tippBuchstaben(s);
     if (!ui.mgTest) { s.mini[key] = Math.max(s.mini[key] || 0, n); speichere(); zMelde('zMinispiele', 'minispiel_ende', { station: miniTyp()[g.typ] || g.typ, feld: g.typ, sterne: n, bestanden: g.sieg === undefined ? (n > 0 ? 1 : 0) : (g.sieg ? 1 : 0) }); }
-    g.extraNeu = !ui.mgTest && g.typ !== 'duell' && extraLeben(s) > exVor;
+    g.extraNeu = !ui.mgTest && g.typ !== 'duell' && extraLeben(s) > exVor; g.tippNeu = !ui.mgTest && g.typ !== 'duell' && tippBuchstaben(s) > tbVor;
     renderMini(); window.scrollTo(0, 0);
-    if (miniTyp()[g.typ] === 'boss' && g.typ === 'duell' && g.sieg && !ui.mgTest) return grossesFest(`${gegner()} besiegt!`, `Der Weg ${thema().tresor.zu} ist frei.`, '🏆');
+    if (miniTyp()[g.typ] === 'boss' && g.typ === 'duell' && g.sieg && !ui.mgTest) return grossesFest(gegnerInfo().ruhig ? `${gegner()} schläft!` : `${gegner()} besiegt!`, `Der Weg ${thema().tresor.zu} ist frei.`, '🏆');
     pokalEffekt(n, g.extraNeu ? { jetzt: extraLeben(s), max: einst.extraLebenMax } : null);
   }
   function miniKlick(ev, d) {
@@ -5784,7 +6362,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       return `<button class="kw-bd ${hier ? 'hier' : ''} ${zu ? 'zu' : ''}" data-kwb="${b.n}" ${zu ? 'disabled aria-disabled="true"' : ''} style="--c1:${KW_BFARBE[b.n][0]};--c2:${KW_BFARBE[b.n][1]}">${hier ? '<span class="kw-hier">Hier bist du</span>' : ''}
         <span class="kw-bbild">${KW_SVG.band[b.n]}<span class="kw-bnr">${b.n}</span></span>
         <span class="kw-bbody"><span class="kw-btitel"><b>${b.name}</b><em>${b.sek}</em></span>
-          <span class="kw-chips">${b.gruppen.map(g => `<i>${g.nr} ${esc(g.name)}</i>`).join('')}</span>
+          <span class="kw-chips">${b.gruppen.map(g => g.kap.some(k => k.fertig) ? `<i class="frei">${g.nr} ${esc(g.name)}</i>` : `<i class="bald" title="kommt bald">${g.nr} ${esc(g.name)}</i>`).join('')}</span>
           <span class="kw-bstand"><span class="kw-balken"><i style="width:${bereit / teile.length * 100}%"></i></span><small>${bereit ? bereit + ' von ' + teile.length + ' Teilen bereit' : 'Noch keine Aufgaben, kommt bald'}</small></span>
           ${zu ? '<span class="kw-blos kw-gesperrt">🔒 Gesperrt, kommt bald</span>' : '<span class="kw-blos">Band öffnen ›</span>'}</span></button>`;
     }).join('')}</div>`;
@@ -5828,10 +6406,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       return;
     }
     const spiel = g ? `<section class="karte"><h2>Im Spiel</h2><p class="klein">${esc(thema().name)}, begleitet von ${esc(begl().name)}, Niveau ${ROEM[niv()]}</p><div class="knoepfe"><button class="btn" data-act="beglEdit">Begleitung wechseln</button>${aktiveThemen().length > 1 ? '<button class="btn" data-act="themaEdit">Mission wechseln</button>' : ''}${einst.stufenwechsel && !nivGlobalAn() ? '<button class="btn" data-act="niveauWahl">Niveau wechseln</button>' : ''}</div></section>` : '';
-    app.innerHTML = kwKopf('Profil bearbeiten', 'kwProfilZu', '<button class="kw-zur kw-fertig" data-act="kwProfilZu">✓ Fertig</button>') + `<main class="kw-main kw-profil"><section class="karte"><h2>Avatar und Rufname</h2>${avatarEditor(true)}</section>${einst.stufenwechsel ? profilNivKarte() : ''}${spiel}${KW.fertig[KAP] && KW.fertig[KAP].training ? trSammlung() : ''}
+    app.innerHTML = kwKopf('Profil bearbeiten', 'kwProfilZu', '<button class="kw-zur kw-fertig" data-act="kwProfilZu">✓ Fertig</button>') + `<main class="kw-main kw-profil pf-kompakt"><section class="karte pf-av"><h2>Avatar und Rufname</h2>${avatarEditor(true)}</section>${einst.stufenwechsel ? profilNivKarte() : ''}${spiel}${KW.fertig[KAP] && KW.fertig[KAP].training ? trSammlung() : ''}
       <section class="karte"><h2><span aria-hidden="true">💾 </span>Fortsetzungscode</h2>${g ? `<p class="klein">Mit dem Code holst du deinen Stand auf ein anderes Gerät oder nach dem Löschen zurück.</p><div class="knoepfe"><button class="btn" data-act="zeigeCode">Code anzeigen</button><button class="btn" data-act="code">Code einfügen</button></div><div id="codebox">${ui.codeSichtbar ? codeBox() : ''}</div>` : '<p class="klein">Hast du schon auf einem anderen Gerät gespielt? Dann füge hier deinen Code ein.</p><div class="knoepfe"><button class="btn" data-act="code">Ich habe schon einen Fortsetzungscode</button></div>'}</section>
       ${g ? '<section class="karte"><h2>Sammlung</h2><p class="klein">Abzeichen, Sterne, Rekord und deine Entwicklung im Spiel.</p><div class="knoepfe"><button class="btn" data-act="sammlung">Abzeichen und Sterne ansehen</button></div></section>' : ''}
-      <div class="knoepfe mitte"><button class="btn prim gross" data-act="kwProfilZu">Fertig</button></div></main>`;
+      <div class="knoepfe mitte pf-fertig"><button class="btn prim gross" data-act="kwProfilZu">Fertig</button></div></main>`;
   }
 
   // Niveaus neutral und sachlich, nur «Niveau I/II/III», keine Zusatzwörter, keine Sterne, keine Rangfolge (phil 2026-12-14)
@@ -5860,7 +6438,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   function renderStart() {
     const oben = kopf('').replace(/<header class="kopf">[\s\S]*?<\/header>/, '');
     app.innerHTML = oben + `<main class="nv-seite gl-start"><button class="kw-zur gl-kap" data-act="kwKapitel">‹ Zurück</button>
-      <h1 id="titel" class="gl-titel">${KAP} ${esc(KAPC().name)}</h1>
+      <h1 id="titel" class="gl-titel"><span class="gl-kapnr">${KAP}</span> <span class="gl-name">${esc(KAPC().name)}</span></h1><span class="gl-deko" aria-hidden="true"></span>
       <p class="gl-unter">Spiel · Wähle dein Niveau</p>
       <div class="niveaus gl-niveaus">${[1, 2, 3].map(niveauKarte).join('')}</div>
       ${ui.ladeFehler ? `<div class="meldung">${esc(ui.ladeFehler)}</div>` : ''}
@@ -5924,7 +6502,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <section class="mleiste ${szene()}">
         ${ich().avOffen && brett(st()).akt > 0 ? `<button class="ml-av av-neu" data-act="kwProfil" aria-label="Profil bearbeiten">${avatarSvg(ich().a, 58)}<span class="av-neu-marke">Neu</span></button>` : `<button class="ml-av" data-act="kwProfil" aria-label="Profil bearbeiten">${avatarSvg(ich().a, 58)}</button>`}
         <div class="ml-mitte"><div class="ml-name"><b>${esc(ich().n || 'Ohne Rufname')}</b><span>Niveau ${ROEM[niv()]}${s.dg > 1 ? ' · Durchgang ' + s.dg : ''}</span></div>
-          <div class="ml-wort" title="Lösungswort für ${esc(thema().tresor.fuer)}"><span class="ml-schl" aria-hidden="true">🔐</span>${wortKachel(s)}</div></div>
+          <div class="ml-wort" title="Lösungswort für ${esc(thema().tresor.fuer)}"><span class="ml-schl" aria-hidden="true">🔐</span>${wortKachel(s)}</div>${einst.wortLabel ? '<span class="ml-wlab">Lösungswort, 1 Buchstabe pro Station</span>' : ''}</div>
         <div class="ml-rechts"><span class="ml-chip" title="Sterne">⭐ ${sumSt}</span><span class="ml-chip" title="Punkte">${s.punkte} P</span><span class="ml-chip" title="Gemeisterte Typen">🏅 ${meist}/${L.TYPEN.length}</span></div>
       </section>`;
     if (s.lauf) html += `<section class="karte hl"><div>${s.lauf.art === 'aufwaermen' ? 'Dein Aufwärmen ist noch nicht fertig.' : `Du warst mitten in «${esc(missionVon(L.levelListe(einst).find(l => l.id === s.lauf.levelId) || { name: s.lauf.name }).m)}».`}<div class="klein">Startest du eine andere Station, wird diese abgebrochen.</div></div>
@@ -6316,6 +6894,17 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       </section><div class="knoepfe mitte"><button class="btn prim gross" data-act="dgStart">Durchgang ${s.dg + 1} starten</button><button class="btn" data-act="home">Zurück zur Karte</button></div></main>`;
   }
 
+  function nbFlug() {
+    if (!einst.buchstabeFlug || reduziert()) return;
+    setTimeout(() => {
+      const q = $('.riesen-b'), z = $('.nb-reihe .neu-slot'); if (!q || !z || view !== 'ende') return;
+      const a = q.getBoundingClientRect(), b = z.getBoundingClientRect(), k = q.cloneNode(true);
+      k.classList.add('nb-flieg'); Object.assign(k.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', margin: 0, zIndex: 80, animation: 'none' });
+      document.body.appendChild(k);
+      requestAnimationFrame(() => { k.style.transform = `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(${(b.width / a.width).toFixed(3)})`; k.style.opacity = '.9'; });
+      setTimeout(() => { k.remove(); z.classList.add('nb-an'); funken(z, 10); }, 640);
+    }, 1750);
+  }
   function renderEnde() {
     const r = ui.ende;
     if (r.art === 'fehler') {
@@ -6355,7 +6944,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     let h = kopf(esc(mod)) + `<main><section class="karte mitte ende ${r.bestanden ? 'ok' : ''}">
       <p class="gross${r.bestanden ? ' jubel' : ''}">${r.bestanden ? (r.levelId === 's' ? thema().sTitel : thema().okTitel) : 'Diesmal noch nicht geschafft.'}</p>
       ${sprechblase(spruch(r.bestanden ? 'levelOk' : 'levelNicht', { m: mod }), 56)}
-      ${r.buchstabe ? buchstabeMoment(r) : ''}
+      ${r.buchstabe ? buchstabeMoment(r) : ''}${r.buchstabe ? '<i hidden data-nbflug></i>' : ''}
       <div class="gsterne">${r.bestanden ? animSterne(r.sterne) : sterne(r.sterne)}</div>
       <p>${r.richtig} von ${r.n} Aufgaben im ersten Versuch richtig.</p>
       ${r.punkte ? `<p class="pkt">+ ${r.punkte} Punkte</p>` : ''}
@@ -6371,13 +6960,13 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       ${r.levelId === 's' && L.durchgangMoeglich(s, einst) ? '<button class="btn prim" data-act="dgFrage">Neuer Durchgang</button>' : ''}
       <button class="btn" data-act="home">Zur Karte</button></div>
       <section class="karte"><strong>Dein Fortsetzungscode</strong><p class="klein">Kopiere ihn und bewahre ihn auf.</p>${codeBox()}</section></main>`;
-    app.innerHTML = h;
+    app.innerHTML = h; if (app.querySelector('[data-nbflug]')) nbFlug();
   }
 
   function buchstabeMoment(r) {
     const s = st(), w = wortVon(), perm = wortPerm(w), hat = buchstaben(s).map(b => b.i), neu = L.TYPEN.indexOf(r.levelId.slice(2));
     const reihe = perm.map(i => `<span class="wb ${hat.includes(i) ? 'ja' : ''} ${i === neu ? 'neu-slot' : ''}">${hat.includes(i) ? w[i] : '?'}</span>`).join('');
-    return `<div class="neuer-buchstabe"><span class="nb-titel">Neuer Buchstabe für ${esc(thema().tresor.fuer)}!</span><span class="wb ja riesen-b">${r.buchstabe}</span>
+    return `<div class="neuer-buchstabe"><span class="nb-titel">Neuer Buchstabe für ${esc(thema().tresor.fuer)}!</span><span class="nb-buch"><span class="nb-blitz" aria-hidden="true"></span><span class="wb ja riesen-b">${r.buchstabe}</span></span>
       <div class="wortreihe nb-reihe">${reihe}</div><span class="klein">${hat.length} von ${w.length} gesammelt</span></div>`;
   }
   function animSterne(n) {
@@ -6474,7 +7063,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       speichere(); return render();
     }
     if (d.key !== undefined) return taste(d.key);
-    if (d.vz && !ui.gesperrt) { const f = ui.eingabe.f, k = d.vz; f[k] = /^-/.test(f[k] || '') ? f[k].slice(1) : '-' + (f[k] || ''); ui.feldStatus = null; return renderAufgabe(); }
+    if (d.vz && !ui.gesperrt) { const f = ui.eingabe.f, k = d.vz; if (d.vzw && (d.vzw === '-') === /^-/.test(f[k] || '')) return; f[k] = /^-/.test(f[k] || '') ? f[k].slice(1) : '-' + (f[k] || ''); ui.feldStatus = null; return renderAufgabe(); }
     if (d.fld) { if (!ui.gesperrt) { ui.eingabe.fokus = d.fld; ui.tastAuf = true; renderAufgabe(); if (view === 'trAufgabe' && window.innerWidth <= 600) { const f = $('.fld.fok'); if (f) f.scrollIntoView({ block: 'center', behavior: reduziert() ? 'auto' : 'smooth' }); } } return; }
     if (d.tastzu && (view === 'trAufgabe' || view === 'aufgabe')) { ui.tastAuf = false; return renderAufgabe(); }
     if (d.zoom && view === 'trAufgabe') { ui.zoom = d.zoom; return renderTrAufgabe(); }
@@ -6821,7 +7410,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const karte = k => {
       return `<button class="nv-karte nv${k} ${trNiv() === k ? 'an' : ''}" data-trn="${k}"><span class="nv-text"><b>Niveau ${ROEM[k]}</b></span>${trNiv() === k ? '<span class="nv-marke">Aktuell</span>' : ''}</button>`; };
     app.innerHTML = oben + `<main class="nv-seite gl-start"><button class="kw-zur gl-kap" data-act="kwKapitel">‹ Zurück</button>
-      <h1 id="titel" class="gl-titel">Training</h1><p class="gl-unter">Wähle dein Niveau</p>
+      <h1 id="titel" class="gl-titel"><span class="gl-kapnr">${KAP}</span> <span class="gl-name">Training</span></h1><span class="gl-deko" aria-hidden="true"></span><p class="gl-unter">Wähle dein Niveau</p>
       <div class="niveaus gl-niveaus">${[1, 2, 3].map(karte).join('')}</div><p class="gl-hinweis">${nivGlobalAn() ? 'Gilt für alle Kapitel.' : 'Gilt auch fürs Spiel.'}</p></main>`;
   }
   // Eingaben der neuen Antwortformate nach FORMAT.md Teil B, alles andere wie im Spiel
