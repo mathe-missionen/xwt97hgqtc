@@ -1609,6 +1609,16 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
 .en-mehr summary{display:flex;flex-direction:column;gap:2px;cursor:pointer}
 .en-mehr .ende-tr{margin-top:12px}.en-mehr .en-code{margin-top:14px}.en-mehr .vgkarte{box-shadow:none}
 html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
+/* Zahl im Minispiel-Kopf (phil 2026-12-15). Immer weisses Feld mit schwarzer Schrift, unabhängig vom Dunkelmodus */
+#app :is(.bw-gross,.bw-paar,.kf-ziel b,.kf-zelle>span,.bw-karte,.bw-slot.voll){--karte:#fff;--text:#1d2433;--leise:#5b6475;--ok:#1f8a4c;--okbg:#e5f4ea;--no:#c0392b;--nobg:#fbe6e3;--halb:#8f5200;--halbbg:#fdf1dc;--prim:#2f5fd0;color:#1d2433}
+#app :is(.bw-gross,.bw-paar,.kf-ziel b){background:#fff}
+/* Profil bearbeiten direkt beim Avatar, gut sichtbar (phil 2026-12-15) */
+.kw-gt .kw-prof-neu{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:8px;min-height:40px;padding:6px 14px;border-radius:var(--r3);border:2px solid #ffd34d;background:#ffd34d;color:#1d2433;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:0 0 14px #ffd34d55;white-space:nowrap}
+.kw-gt .kw-prof-neu:active{transform:scale(.97)}
+/* Neuer Buchstabe auch im Dunkelmodus hell (phil 2026-12-15) */
+#app .neuer-buchstabe{background:linear-gradient(180deg,#fff6c9,transparent)}
+/* Breite Tabellen auf dem Handy, lange Kopfwörter umbrechen (phil 2026-12-15) */
+@media (max-width:600px){.tab th{hyphens:auto;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
