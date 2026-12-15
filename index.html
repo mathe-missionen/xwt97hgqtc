@@ -2233,6 +2233,17 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     { g: 'Training', k: 'trEmpfTop', l: 'Fehleranalyse am Ende der Mission, Anzahl empfohlene Trainings', t: 'zahl', d: 3, min: 1, max: 5 },
     { g: 'Training', k: 'trMixAnzahl', l: 'Alles gemischt, Anzahl Aufgaben je Runde', t: 'zahl', d: 10, min: 5, max: 20 },
     { g: 'Training', k: 'trReihenfolge', l: 'Reihenfolge der Lernziele im Training (Blattnummern, mit Komma getrennt, fehlende kommen hinten)', t: 'text', d: '1, 2, 12, 3, 4, 5, 6, 7, 8, 9, 10, 11' },
+    { g: 'Nutzungszähler', k: 'zaehler', l: 'Anonymer Nutzungszähler, meldet an die Google-Tabelle (nur wenn eine Adresse eingetragen ist, Lehrpersonen-Version nie, phil 2026-12-14)', t: 'ja', d: true },
+    { g: 'Nutzungszähler', k: 'zaehlerUrl', l: 'Nutzungszähler, Adresse der Google-Web-App (endet auf /exec, leer heisst aus), phil 2026-12-15', t: 'text', d: 'https://script.google.com/macros/s/AKfycbzc92OO1bFkcWaZ7fkQBjqt2m0M3MYhZ4eNy23_SHx7FFGglBqoG-E_SOnsPKDNgr1SUQ/exec' },
+    { g: 'Nutzungszähler', k: 'zOeffnen', l: 'Nutzungszähler, App geöffnet', t: 'ja', d: true },
+    { g: 'Nutzungszähler', k: 'zZeit', l: 'Nutzungszähler, Zeit in der App (beim Wegwechseln oder Schliessen)', t: 'ja', d: true },
+    { g: 'Nutzungszähler', k: 'zMission', l: 'Nutzungszähler, Mission gestartet und Tresor geknackt', t: 'ja', d: true },
+    { g: 'Nutzungszähler', k: 'zStationen', l: 'Nutzungszähler, Station gestartet, beendet, abgebrochen', t: 'ja', d: true },
+    { g: 'Nutzungszähler', k: 'zMinispiele', l: 'Nutzungszähler, Minispiel und Boss beendet', t: 'ja', d: true },
+    { g: 'Nutzungszähler', k: 'zTraining', l: 'Nutzungszähler, Training gestartet, Schwierigkeit geschafft, beendet', t: 'ja', d: true },
+    { g: 'Nutzungszähler', k: 'zErgebnis', l: 'Nutzungszähler, Anzahl Aufgaben, richtig im ersten Versuch, Sterne, bestanden mitschicken', t: 'ja', d: true },
+    { g: 'Nutzungszähler', k: 'zDauer', l: 'Nutzungszähler, Dauer von Stationen und Trainings mitschicken', t: 'ja', d: true },
+    { g: 'Nutzungszähler', k: 'zGeraetetyp', l: 'Nutzungszähler, Gerätetyp mitschicken (iPad, Handy, Tablet, PC)', t: 'ja', d: true },
     { g: 'Allgemein', k: 'kapitelSperre', l: 'Bände, Kapitel und Unterkapitel ohne Aufgaben dunkel und gesperrt, ein Tipp tut nichts (phil 2026-12-14)', t: 'ja', d: true },
     { g: 'Allgemein', k: 'copyright', l: 'Urheberrechtshinweis klein unten auf der Startseite (phil 2026-12-14)', t: 'text', d: '© 2026 Mathe-Missionen' },
     { g: 'Karte', k: 'gegnerJeMission', l: 'Eigene Gegnerfigur je Mission statt gemeinsamer Figur (phil 2026-12-14)', t: 'ja', d: true },
@@ -3969,7 +3980,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
       setTimeout(() => {
         tr.sperre = false; tr.gewaehlt.push(i);
         if (tr.gewaehlt.length === w.length && ui.trTest) { ui = { abspann: true, abzTest: true }; renderTresor(); return; }
-        if (tr.gewaehlt.length === w.length) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); ui = { abspann: true }; renderTresor(); return; }
+        if (tr.gewaehlt.length === w.length) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); zMelde('zMission', 'mission_fertig'); ui = { abspann: true }; renderTresor(); return; }
         tr.msg = ['Passt!', 'Genau, weiter so.', 'Stark, der nächste.', 'Richtig!'][tr.gewaehlt.length % 4]; renderTresor();
       }, 420);
     } else {
@@ -5033,7 +5044,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
   function miniEnde() {
     const g = ui.mg; g.fertig = true; const s = st(); s.mini = s.mini || {};
     const n = miniSterne(g); const key = 'mg-' + g.typ; const exVor = extraLeben(s);
-    if (!ui.mgTest) { s.mini[key] = Math.max(s.mini[key] || 0, n); speichere(); }
+    if (!ui.mgTest) { s.mini[key] = Math.max(s.mini[key] || 0, n); speichere(); zMelde('zMinispiele', 'minispiel_ende', { station: miniTyp()[g.typ] || g.typ, feld: g.typ, sterne: n, bestanden: g.sieg === undefined ? (n > 0 ? 1 : 0) : (g.sieg ? 1 : 0) }); }
     g.extraNeu = !ui.mgTest && g.typ !== 'duell' && extraLeben(s) > exVor;
     renderMini(); window.scrollTo(0, 0);
     if (miniTyp()[g.typ] === 'boss' && g.typ === 'duell' && g.sieg && !ui.mgTest) return grossesFest(`${gegner()} besiegt!`, `Der Weg ${thema().tresor.zu} ist frei.`, '🏆');
@@ -5581,6 +5592,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     const lidV = vorher.lauf && vorher.lauf.levelId; const warBest = !!lidV && (vorher.levels[lidV] || {}).status === 'bestanden';
     const typFehler = {}; if (vorher.lauf && vorher.lauf.art !== 'aufwaermen') vorher.lauf.verlauf.forEach(v => { if (!v.erstRichtig) typFehler[v.typ] = (typFehler[v.typ] || 0) + 1; });
     const r = L.laufAbschliessen(stand, einst);
+    zStationEnde(r);
     r.typFehler = typFehler;
     if (r.art === 'geblockt' && r.bestanden && !warBest) { const i = L.TYPEN.indexOf(r.levelId.slice(2)); r.buchstabe = wortVon()[i]; }
     speichere();
@@ -5771,7 +5783,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
   function startLevel(id, test, ohneBriefing) {
     const gesehen = (ich().gesehen || {});
     if (!ohneBriefing && !gesehen[(ich().t || 'aurora') + ':' + id]) { ui = { briefLevel: id, briefTest: test }; view = 'briefing'; render(); window.scrollTo(0, 0); return; }
-    L.starteLevel(pool, stand, einst, id, test); speichere(); starteAnsicht();
+    L.starteLevel(pool, stand, einst, id, test); speichere(); zStationStart(id); starteAnsicht();
   }
   app.addEventListener('click', ev => {
     if (view === 'mini' && ev.target.closest('[data-strahl]')) { miniKlick(ev, {}); return; }
@@ -5829,7 +5841,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
       case 'ftStart': { L.abbrechen(stand); const l = L.starteFehlertraining(pool, stand, einst); if (!l) { st().fehlertraining = { erledigt: true }; speichere(); ui = {}; view = 'home'; return render(); } speichere(); return starteAnsicht(); }
       case 'ftFertig': st().fehlertraining = { erledigt: true }; speichere(); ui = {}; view = 'home'; return render();
       case 'level': L.abbrechen(stand); return startLevel(d.id, false);
-      case 'abbrechen': L.abbrechen(stand); speichere(); ui = {}; view = 'home'; return render();
+      case 'abbrechen': zStationAbbruch(); L.abbrechen(stand); speichere(); ui = {}; view = 'home'; return render();
       case 'weiterLauf': { const a = st().lauf.aktuell; if (!a || a.fertig) return weiter(); return starteAnsicht(); }
       case 'aufw': view = 'aufwIntro'; return render();
       case 'aufwStart': if (L.starteAufwaermen(pool, stand, einst)) { speichere(); return starteAnsicht(); } view = 'home'; return render();
@@ -5845,7 +5857,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
       case 'avZufall': avatarZufall(); return render();
       case 'avNeu': ui = { avNeu: true }; view = 'home'; render(); return window.scrollTo(0, 0);
       case 'avNeuFertig': stand.ich = Object.assign({}, stand.ich); delete stand.ich.avOffen; speichere(); ui = {}; render(); return window.scrollTo(0, 0);
-      case 'introFertig': stand.ich = Object.assign({ t: 'aurora', a: Object.assign({}, AV_START), avOffen: !(stand.ich && stand.ich.a) }, stand.ich || {}); if (!stand.ich.b) stand.ich.b = Object.keys(thema().begl)[0]; speichere(); ui = {}; view = 'home'; render(); return window.scrollTo(0, 0);
+      case 'introFertig': stand.ich = Object.assign({ t: 'aurora', a: Object.assign({}, AV_START), avOffen: !(stand.ich && stand.ich.a) }, stand.ich || {}); if (!stand.ich.b) stand.ich.b = Object.keys(thema().begl)[0]; speichere(); zMelde('zMission', 'mission_start'); ui = {}; view = 'home'; render(); return window.scrollTo(0, 0);
       case 'avEdit': ui = { editAv: true }; return renderProfil();
       case 'avFertig': case 'beglFertig': ui = {}; return view === 'kwProfil' ? render() : renderProfil();
       case 'beglEdit': ui = { editBegl: true }; return view === 'kwProfil' ? render() : renderProfil();
@@ -5883,7 +5895,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
       case 'trZurueck': ui.tr.gewaehlt.pop(); return renderTresor();
       case 'trPruefen': {
         const w = wortVon(); const versuch = ui.tr.gewaehlt.map(i => w[i]).join('');
-        if (versuch === w) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); ui = { abspann: true }; renderTresor(); return; }
+        if (versuch === w) { const s = st(); s.tresor = Object.assign({}, s.tresor, { [ich().t]: true }); s.abzeichen['tresor:' + ich().t] = true; speichere(); zMelde('zMission', 'mission_fertig'); ui = { abspann: true }; renderTresor(); return; }
         ui.tr.fehl++; ui.tr.gewaehlt = [];
         ui.tr.msg = ui.tr.fehl >= 3 ? `Tipp, das Wort beginnt mit ${w[0]} und endet mit ${w[w.length - 1]}.` : ui.tr.fehl >= 2 ? `Tipp, das Wort beginnt mit ${w[0]}.` : 'Das war es noch nicht. Probier eine andere Reihenfolge.';
         return renderTresor();
@@ -5910,9 +5922,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
       case 'kwTraining': trVonSpiel = false; return trOeffnen();
       case 'trEmpf': ui = {}; view = 'trEmpf'; render(); return window.scrollTo(0, 0);
       case 'trZumSpiel': return trZumSpiel();
-      case 'trStart': if ((view === 'trZiel' || view === 'trStart') && trPools[trNiv()]) { ui = {}; view = 'trStart'; return render(); } return trOeffnen(trNiv());
+      case 'trStart': zTrEnde(); if ((view === 'trZiel' || view === 'trStart') && trPools[trNiv()]) { ui = {}; view = 'trStart'; return render(); } return trOeffnen(trNiv());
       case 'trMix': return trMixStart();
-      case 'trAus': { const b = ui.trA && ui.trA.b; ui = { trLetzt: b }; view = 'trStart'; render(); return window.scrollTo(0, 0); } // ✕ führt zur Themenübersicht (phil 2026-12-14)
+      case 'trAus': { zTrEnde(); const b = ui.trA && ui.trA.b; ui = { trLetzt: b }; view = 'trStart'; render(); return window.scrollTo(0, 0); } // ✕ führt zur Themenübersicht (phil 2026-12-14)
       case 'trNiveau': ui = {}; view = 'trNiveau'; render(); return window.scrollTo(0, 0);
       case 'trZur': if (!trB) return trOeffnen(trNiv()); ui = {}; view = 'trZiel'; render(); return window.scrollTo(0, 0);
       case 'kwProfil': if (stand.ich && stand.ich.avOffen) { stand.ich = Object.assign({}, stand.ich); delete stand.ich.avOffen; speichere(); } // V24 überall dasselbe Profil, kein eigener Avatar-Bildschirm mehr
@@ -6016,6 +6028,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     E.setzeMeta(trPools[n].meta);
     const alt = ui.trA && ui.trA.s === s ? ui.trA.item.id : null;
     const item = trWaehle(liste, alt);
+    if (!(ui.trA && !ui.trA.mix && ui.trA.s === s && ui.trA.b === trB && zTr)) zTrStart(n, trB, s);
     ui = { trA: { n, b: trB, s, item, versuch: 1 }, eingabe: trNeueEingabe(item) };
     view = 'trAufgabe'; render(); window.scrollTo(0, 0);
   }
@@ -6027,7 +6040,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     const bl = [...new Set(p.items.map(i => +i.herkunft.blatt))];
     const anz = einst.trMixAnzahl || 10, liste = [];
     while (liste.length < anz) { const r = bl.slice().sort(() => Math.random() - 0.5); if (liste.length && r[0] === liste[liste.length - 1] && r.length > 1) r.push(r.shift()); liste.push(...r); }
-    trMix = { n, liste: liste.slice(0, anz), i: 0, erg: [] };
+    trMix = { n, liste: liste.slice(0, anz), i: 0, erg: [] }; zTrStart(n, 'gemischt', 'gemischt');
     trMixNaechste();
   }
   function trMixNaechste() {
@@ -6302,7 +6315,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
       ui.ergebnis = res.status === 'richtig' ? (a.versuch === 1 ? 'richtig' : 'zweiter') : res.status === 'halbrichtig' ? 'halb' : 'falsch';
       const x = trStufe(a.n, a.b, a.s); x.f.push(ui.ergebnis === 'richtig'); x.f = x.f.slice(-20);
       tr.gesehen[item.id] = (tr.gesehen[item.id] || 0) + 1;
-      if (!x.g && trGeschafft(x.f)) { x.g = true; if (a.mix) ui.mixGeschafft = true; else ui.neuGeschafft = true; }
+      zTrAufgabe(ui.ergebnis === 'richtig');
+      if (!x.g && trGeschafft(x.f)) { x.g = true; zTrGeschafft(a.n, a.b, a.s); if (a.mix) ui.mixGeschafft = true; else ui.neuGeschafft = true; }
       if (a.mix) trMix.erg[trMix.i] = { b: a.b, ok: ui.ergebnis === 'richtig' };
       trSpeichern();
     } else { ui.res1 = res; a.versuch = 2; }
@@ -6313,7 +6327,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     const a = ui.trA;
     if (a.mix) {
       trMix.i++;
-      if (trMix.i >= trMix.liste.length) { ui = { trFertig: a }; view = 'trFertig'; render(); window.scrollTo(0, 0); if (trMix.erg.filter(e => e.ok).length >= trMix.liste.length / 2) setTimeout(() => konfetti(true), 150); return; }
+      if (trMix.i >= trMix.liste.length) { zTrEnde(); ui = { trFertig: a }; view = 'trFertig'; render(); window.scrollTo(0, 0); if (trMix.erg.filter(e => e.ok).length >= trMix.liste.length / 2) setTimeout(() => konfetti(true), 150); return; }
       return trMixNaechste();
     }
     if (ui.neuGeschafft) { ui = { trFertig: a }; view = 'trFertig'; render(); window.scrollTo(0, 0); setTimeout(() => konfetti(true), 150); return; }
@@ -6429,6 +6443,72 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     view = !fertigEingerichtet() ? 'intro' : (einst.aufwaermen && L.aufwaermenFaellig(stand, einst) && !(einst.nachUnterbrochen && st().lauf)) ? 'aufwIntro' : 'home';
     render(); window.scrollTo(0, 0);
   }
+  // ---------- Nutzungszähler (phil 2026-12-14) ----------
+  // Schickt anonyme Meldungen an eine Google-Apps-Script-Web-App (Tabelle in phils Drive). Keine Namen, kein Rufname, kein Fortsetzungscode.
+  // Gerät = zufällige Nummer im Browser (localStorage mm_geraet_v1). Aus, solange zaehlerUrl leer ist. Lehrpersonen-Version meldet nie.
+  // Fehler werden still geschluckt, die App läuft ohne Verbindung normal. Auswahl der Meldungen in den Einstellungen, Gruppe Nutzungszähler.
+  const Z_KEY = 'mm_geraet_v1', Z_VERSION = 'V24' + (/github\.io$/.test(location.hostname) ? '' : '-test'); // Testlink als V24-test markiert
+  const zSitzung = Math.random().toString(36).slice(2, 10);
+  let zSichtbarAb = Date.now(), zStation = null, zTr = null;
+  function zGeraet() {
+    try {
+      let g = localStorage.getItem(Z_KEY);
+      if (!g) { g = (window.crypto && crypto.randomUUID) ? crypto.randomUUID().slice(0, 13) : (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); localStorage.setItem(Z_KEY, g); }
+      return g;
+    } catch (e) { return 'ohne-speicher'; }
+  }
+  function zTyp() {
+    const u = navigator.userAgent || '';
+    if (/iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'iPad';
+    if (/iPhone|iPod/.test(u) || (/Android/.test(u) && /Mobile/.test(u))) return 'Handy';
+    if (/Android/.test(u)) return 'Tablet';
+    return 'PC';
+  }
+  function zAn(gruppe) {
+    if (typeof LP_VERSION !== 'undefined' && LP_VERSION) return false;
+    if (!einst || !einst.zaehler || !/^https:\/\//.test(String(einst.zaehlerUrl || '').trim())) return false;
+    return !gruppe || !!einst[gruppe];
+  }
+  function zMelde(gruppe, ereignis, d) {
+    try {
+      if (!zAn(gruppe)) return;
+      const s = stand || {};
+      const z = Object.assign({ zeit: new Date().toISOString(), geraet: zGeraet(), sitzung: zSitzung, ereignis, version: Z_VERSION, kapitel: 'M2.1a', niveau: s.niveau || '', mission: (s.ich && s.ich.t) || '' }, d || {});
+      if (einst.zGeraetetyp) z.geraetetyp = zTyp();
+      if (!einst.zErgebnis) ['anzahl', 'richtig', 'sterne', 'bestanden'].forEach(k => delete z[k]);
+      if (!einst.zDauer && ereignis !== 'zeit') delete z.dauer_s;
+      const url = String(einst.zaehlerUrl).trim(), body = JSON.stringify(z);
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return;
+      fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {});
+    } catch (e) {}
+  }
+  const zSek = t => Math.round((Date.now() - t) / 1000);
+  // Station im Spiel
+  function zStationStart(id) { zStation = { id, t: Date.now() }; zMelde('zStationen', 'station_start', { station: id }); }
+  function zStationEnde(r) {
+    if (!r) return;
+    const dauer = zStation && zStation.id === r.levelId ? zSek(zStation.t) : '';
+    zMelde('zStationen', 'station_ende', { station: r.levelId, art: r.art, bestanden: r.bestanden ? 1 : 0, anzahl: r.n, richtig: r.richtig, sterne: r.sterne, dauer_s: dauer });
+    zStation = null;
+  }
+  function zStationAbbruch() {
+    if (!zStation) return;
+    zMelde('zStationen', 'station_abbruch', { station: zStation.id, dauer_s: zSek(zStation.t) }); zStation = null;
+  }
+  // Training, eine Folge gleicher Schwierigkeit oder eine gemischte Runde
+  function zTrStart(n, b, s) { zTrEnde(); zTr = { n, b, s, t: Date.now(), anzahl: 0, richtig: 0 }; zMelde('zTraining', 'training_start', { niveau: n, thema: b, schwierigkeit: s }); }
+  function zTrAufgabe(ok) { if (zTr) { zTr.anzahl++; if (ok) zTr.richtig++; } }
+  function zTrGeschafft(n, b, s) { zMelde('zTraining', 'training_geschafft', { niveau: n, thema: b, schwierigkeit: s, dauer_s: zTr ? zSek(zTr.t) : '' }); }
+  function zTrEnde() {
+    if (!zTr) return; const x = zTr; zTr = null; if (x.fort && !x.anzahl) return;
+    zMelde('zTraining', 'training_ende', { niveau: x.n, thema: x.b, schwierigkeit: x.s, anzahl: x.anzahl, richtig: x.richtig, dauer_s: zSek(x.t) });
+  }
+  // Zeit, in der die App sichtbar war (je Stück bis zum Wegwechseln)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { zTrEnde(); zMelde('zZeit', 'zeit', { dauer_s: zSek(zSichtbarAb), ansicht: String(view || ''), niveau: (/^tr/.test(String(view)) && tr && tr.niveau) || (stand && stand.niveau) || '' }); }
+    else { zSichtbarAb = Date.now(); const a = ui && ui.trA; if (view === 'trAufgabe' && a && !zTr) zTr = { n: a.n, b: a.mix ? 'gemischt' : a.b, s: a.mix ? 'gemischt' : a.s, t: Date.now(), anzahl: 0, richtig: 0, fort: true }; }
+  });
+
   async function init() {
     app.innerHTML = '<main class="karte mitte"><p>Lädt …</p></main>';
     einst = Object.assign({}, L.DEFAULTS, lade(KEY_EINST) || {});
@@ -6439,6 +6519,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     // Schlusslevel und Fehlertraining sind seit 2026-12-13 vorerst von der Karte genommen (phil), einmalig auch bei gespeicherten Einstellungen
     if (!einst.v13Karte) { einst.schlusslevel = false; einst.fehlertrainingKarte = false; einst.v13Karte = true; }
     if (einst.startSpiel1 === 'blasen' && einst.startSpiel2 === 'landung') { einst.startSpiel1 = L.DEFAULTS.startSpiel1; einst.startSpiel2 = L.DEFAULTS.startSpiel2; }
+    L.EINSTELLUNGEN.filter(e => e.g === 'Nutzungszähler').forEach(e => { einst[e.k] = L.DEFAULTS[e.k]; }); // Zähler nur zentral im Code einstellbar
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
     stand = lade(KEY_STAND) || L.neuerStand();
     if (stand.niveau) {
@@ -6451,6 +6532,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){min-height:100%;background
     // V24 (phil 2026-12-14) App startet immer auf der Startseite mit Bänden, das Spiel öffnet über Weiter oder das Kapitel
     view = 'welt';
     render();
+    zMelde('zOeffnen', 'app_offen');
   }
   init();
 })();
