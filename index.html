@@ -171,18 +171,18 @@ const szenen = [
   [29300, () => show(bild('weg.jpg', 'Der Lösungsweg. <span class="gelb">Schritt für Schritt.</span>'))],
   // ab hier immer schneller
   [31300, () => { herz(1.0); show(bild('boss1.jpg', 'Duelliere dich mit dem <span class="gelb">Endboss.</span>')) }],
-  [32500, () => { tausch('boss2.jpg'); hit() }],
-  [33400, () => { herz(0.75); show(bild('tor1.jpg', 'Die Zeit läuft.')) }],
-  [34300, () => { tausch('tor2.jpg'); const h = st.querySelector('h2'); if (h) h.innerHTML = 'Knack den <span class="gelb">Code.</span>' }],
-  [35200, () => { herz(0.5); show('<div class="big in">Code <span class="gelb">geknackt?</span></div>'); hit() }],
+  [32800, () => { tausch('boss2.jpg'); hit() }],
+  [33950, () => { herz(0.85); show(bild('tor1.jpg', 'Die Zeit läuft.')) }],
+  [35100, () => { tausch('tor2.jpg'); const h = st.querySelector('h2'); if (h) h.innerHTML = 'Knack den <span class="gelb">Code.</span>' }],
+  [36250, () => { herz(0.65); show('<div class="big in">Code <span class="gelb">geknackt?</span></div>'); hit() }],
   // Stille, dann Finale am Tor
-  [36400, () => { herz(0); show('') }],
-  [37400, () => show(bild('gewinn1.jpg', 'Dann öffnet sich <span class="gelb">ein Tor.</span>'))],
-  [38500, () => { tausch('gewinn2.jpg'); hit(); feuerwerk(22) }],
-  [39700, () => tausch('gewinn3.jpg')],
-  [40700, () => { tausch('gewinn5.jpg'); const h = st.querySelector('h2'); if (h) h.innerHTML = 'Und vielleicht <span class="gelb">gewinnst du.</span>' }],
-  [42900, () => { show('<div class="cs gross in"><i></i>Coming soon</div>'); hit() }],
-  [44200, () => { home(true) }]
+  [37650, () => { herz(0); show('') }],
+  [38650, () => show(bild('gewinn1.jpg', 'Dann öffnet sich <span class="gelb">ein Tor.</span>'))],
+  [39750, () => { tausch('gewinn2.jpg'); hit(); feuerwerk(22) }],
+  [40950, () => tausch('gewinn3.jpg')],
+  [41950, () => { tausch('gewinn5.jpg'); const h = st.querySelector('h2'); if (h) h.innerHTML = 'Und vielleicht <span class="gelb">gewinnst du.</span>' }],
+  [44150, () => { show('<div class="cs gross in"><i></i>Coming soon</div>'); hit() }],
+  [45450, () => { home(true) }]
 ];
 
 const logo = `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#111827" stroke="#ffd23f" stroke-width="5"/><circle cx="50" cy="28" r="9" fill="#2ee6d6"/><rect x="22" y="46" width="56" height="8" rx="4" fill="#ffd23f"/><circle cx="50" cy="72" r="9" fill="#2ee6d6"/></svg>`;
