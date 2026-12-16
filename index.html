@@ -2353,6 +2353,15 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
 .fld.vz-fld{min-width:52px;height:46px;min-height:46px;line-height:1;margin:0 clamp(10px,2.4vw,16px) 0 0;cursor:pointer;font-weight:800;font-size:1.6rem;color:#1d2433;touch-action:manipulation;align-self:center}
 .fld.vz-fld.neg{border-color:var(--fok);background:#eef2ff}
 @media (max-width:600px){.fld.vz-fld{min-width:46px}}
+
+/* Zugänge Erklärkarte und M2.1a So geht's (phil 2026-12-16) */
+.fw-x{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#a3346e}
+.erkl-l{display:block;margin:10px 0 0 auto;background:none;border:0;padding:6px 2px;font:inherit;font-weight:700;color:#5b3fd0;cursor:pointer;touch-action:manipulation}
+.erkl-q{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:8px;vertical-align:middle;border-radius:50%;border:2px solid #b9bfdc;background:#fff;color:#5b3fd0;font:inherit;font-weight:800;font-size:.95rem;line-height:1;cursor:pointer;touch-action:manipulation}
+.erkl-b{display:block;width:100%;margin:10px 0 0}
+.fw-f{align-items:stretch;flex-shrink:0}.fw-f>span{text-align:center}
+.fw .fw-f .fw-c1,.fw .fw-f .fw-c2,.fw .fw-f .fw-c3{padding:0 4px;line-height:1.15}.fw-f>span:first-child{padding-bottom:2px}.fw-f>span:last-child{padding-top:2px}
+.tf-toast{z-index:100000 !important}
 </style>
 </head>
 <body>
@@ -2952,6 +2961,9 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     { g: 'Wählbare Missionen', k: 'neueMissionen', l: 'Kapitel M2.1b nutzt die vier neuen Missionen statt der bisherigen (Test phil 2026-12-15)', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mBerg', l: 'Reserve, Bergstation Firnweiss', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mFestival', l: 'Neu, Open Air Nachtklang', t: 'ja', d: true },
+    { g: 'Erklärung', k: 'farbWegM21a', l: 'Farbiges «So geht\'s» auch in M2.1a (aus Rechenweg im Pool, sonst alter Rechenweg)', t: 'ja', d: true },
+    { g: 'Erklärung', k: 'erklaerZugang', l: 'Zugänge zur Erklärkarte zeigen (Link unter So geht\'s, Knopf beim Trainingsthema, ? in der Aufgabe, Eintrag im Menü)', t: 'ja', d: true },
+    { g: 'Erklärung', k: 'erklaerText', l: 'Text beim Antippen, solange es noch keine Erklärkarten gibt', t: 'text', d: 'Coming soon' },
     { g: 'Teilfreigabe', k: 'teilFrei', l: 'Nur einzelne Missionen, Trainingsthemen und Kapitel frei, der Rest zeigt den Text unten (Testversion Teaser, phil 2026-12-16)', t: 'ja', d: false },
     { g: 'Teilfreigabe', k: 'teilFreiMissionen', l: 'Freie Missionen (Schlüssel, stausee = Lärchental, virus = Nordwall, festival = Nachtklang)', t: 'text', d: 'stausee' },
     { g: 'Teilfreigabe', k: 'teilFreiTraining', l: 'Freie Trainingsthemen (Kapitel:Blatt, z. B. M2.1b:2 = Addieren, M2.1a:* = alle Themen M2.1a)', t: 'text', d: 'M2.1b:2, M2.1a:*' },
@@ -6976,6 +6988,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
       <h2 id="pause-t">Pause</h2><p class="pause-wo">${esc(KAP)} · ${esc(thema().titel)} · Niveau ${ROEM[niv()]}</p>
       <button class="btn prim gross" data-p="weiter">▶ Weiterspielen</button>
       ${themaBlatt() ? '<button class="btn pause-b" data-p="ueben">📘 Dieses Thema üben</button>' : ''}
+      ${!karte && erklZugang() ? '<button class="btn pause-b" data-erkl="menu">💡 Erklärung</button>' : ''}
       ${karte || !stand.niveau ? (karte && mehr ? '<button class="btn pause-b" data-p="mission">🚪 Mission wechseln</button>' : '') : '<button class="btn pause-b" data-p="karte">🗺️ Zur Karte</button>'}
       ${einst.stufenwechsel && !nivGlobalAn() ? '<button class="btn pause-b" data-p="niveau">Niveau wechseln</button>' : ''}
       <button class="btn pause-b" data-p="welt">🏠 Startseite</button></div>`;
@@ -7338,7 +7351,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     const titel = lauf.art === 'aufwaermen' ? 'Aufwärmen' : lauf.art === 'fehler' ? 'Fehlertraining' : missionVon(L.levelListe(einst).find(l => l.id === lauf.levelId) || { name: lauf.name }).m;
     let html = kopf(esc(titel), true) + `<main class="aufg">${fort}${serie}<section class="karte">
       ${item.v ? '<div class="vsb neuf">Anders gefragt</div> ' : ''}${a.versuch === 2 && !ui.gesperrt ? '<div class="vsb">Zweiter Versuch</div>' : ''}
-      <p class="auftrag">${esc(item.aufgabe.auftrag)}</p>${angabe(item)}</section>`;
+      <p class="auftrag">${esc(item.aufgabe.auftrag)}${erklQ()}</p>${angabe(item)}</section>`;
     if (ui.meldung) html += `<div class="meldung">${esc(ui.meldung)}</div>`;
     html += rueckmeldung(item);
     // Prüfen als breite Taste in der Tastatur, wie im Training (phil 2026-12-15, Aufgabe sichtbar lassen)
@@ -7749,8 +7762,140 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     st.push({ t: `${fwF(fwC(2, z), fwC(1, n))} von ${zahl(G)} heisst durch ${fwC(1, n)} teilen, dann mal ${fwC(2, z)}`, h: fwZeilen([`${zahl(G)} : ${fwC(1, n)} = ${zahl(q)}`].concat(z !== 1 ? [`${zahl(q)} · ${fwC(2, z)} = ${fwK(zahl(erg))}`] : [])) });
     return st;
   }
+  // ---------- Farbiges «So geht's» für M2.1a (phil 2026-12-16). Nur Zahlen aus Aufgabe, Rechenweg und Lösung im Pool. Was nicht sicher passt, bleibt beim alten Rechenweg ----------
+  const fwBrP = s => { const m = String(s == null ? '' : s).trim().replace(/−/g, '-').match(/^(-?\d+)\/(\d+)$/); return m ? [+m[1], +m[2]] : null; };
+  const fwNum = x => String(+(+x).toFixed(6));
+  const fwX = s => `<span class="fw-x">${s}</span>`;
+  function fwM21a(item) {
+    const a = (item.aufgabe && item.aufgabe.angabe) || {}, rw = item.rechenweg, L = item.loesung, typ = item.typ, st = [];
+    const ok = () => st.length ? st : null;
+    if (typ === 'kuerzen') {
+      const b = fwBrP(a.bruch), l = fwBrP(L); if (!b || !l || !Array.isArray(rw)) return null;
+      const g = b[0] / l[0]; if (!Number.isInteger(g) || b[1] / l[1] !== g || g < 2) return null;
+      const pf = rw.filter(z => /^\d+ = [\d·]+$/.test(z));
+      if (pf.length === 2) {
+        const gem = (rw.find(z => /gemeinsame/.test(z)) || '').match(/Faktoren? ([\d·]+)/); const gm = gem ? gem[1].split('·') : [];
+        const mark = z => { const [lhs, rhs] = z.split(' = '); const rest = gm.slice(); return `${lhs} = ` + rhs.split('·').map(f => { const i = rest.indexOf(f); if (i >= 0) { rest.splice(i, 1); return fwC(3, f); } return f; }).join('·'); };
+        st.push({ t: 'Zähler und Nenner in Primfaktoren zerlegen', h: fwZeilen(pf.map(mark)) });
+        st.push({ t: `Gemeinsame Faktoren ergeben den ggT ${fwC(3, g)}`, h: gm.length > 1 ? `${gm.map(f => fwC(3, f)).join('·')} = ${fwC(3, g)}` : fwC(3, g) });
+      } else st.push({ t: `Grösste Zahl, die in ${b[0]} und ${b[1]} aufgeht`, h: `ggT = ${fwC(3, g)}` });
+      st.push({ t: `Zähler und Nenner durch ${fwC(3, g)} teilen`, h: `${fwF(`${b[0]} : ${fwC(3, g)}`, `${b[1]} : ${fwC(3, g)}`)} = ${fwK(fwF(l[0], l[1]))}` });
+      return ok();
+    }
+    if (typ === 'erweitern') {
+      const b = fwBrP(a.bruch), l = fwBrP(L), f = +a.faktor; if (!b || !l || !f || b[0] * f !== l[0] || b[1] * f !== l[1]) return null;
+      st.push({ t: `Zähler und Nenner mit ${fwC(3, f)} multiplizieren`, h: `${fwF(`${b[0]} · ${fwC(3, f)}`, `${b[1]} · ${fwC(3, f)}`)} = ${fwK(fwF(l[0], l[1]))}` });
+      return ok();
+    }
+    if (typ === 'bruchterm') {
+      let zs = String(a.zaehler || ''), ns = String(a.nenner || ''); if (!zs || !ns) return null;
+      const kl = (Array.isArray(rw) ? rw : []).find(z => /^Klammer zuerst/.test(z));
+      if (kl) { const m = kl.match(/:\s*(.+?) = (-?\d+)$/); if (!m) return null; const roh = '(' + m[1].replace(/\s+/g, '') + ')', oz = zs.replace(/\s+/g, ''), on = ns.replace(/\s+/g, '');
+        if (oz.includes(roh)) { zs = oz.replace(roh, m[2]); ns = on; } else if (on.includes(roh)) { ns = on.replace(roh, m[2]); zs = oz; } else return null;
+        st.push({ t: 'Klammer zuerst', h: `${fwT(m[1].trim())} = ${fwC(2, m[2])}` }); }
+      const zf = zs.split('·'), nf = ns.split('·'); if (![...zf, ...nf].every(x => /^\d+$/.test(x))) return null;
+      const rest = nf.slice(), gem = []; zf.forEach(x => { const i = rest.indexOf(x); if (i >= 0) { rest.splice(i, 1); gem.push(x); } }); if (!gem.length) return null;
+      const show = (fs, g) => { const r = g.slice(); return fs.map(x => { const i = r.indexOf(x); if (i >= 0) { r.splice(i, 1); return fwX(fwC(3, x)); } return x; }).join(' · '); };
+      const zr = zf.slice(); gem.forEach(x => zr.splice(zr.indexOf(x), 1)); const pz = zr.reduce((p, x) => p * +x, 1), pn = rest.reduce((p, x) => p * +x, 1);
+      const lb = fwBrP(L), lg = /^\d+$/.test(String(L)) ? [+L, 1] : null, l = lb || lg; if (!l || pz * l[1] !== pn * l[0]) return null;
+      const lH = l[1] === 1 ? String(l[0]) : fwF(l[0], l[1]);
+      const zwi = (pz === l[0] && pn === l[1]) ? '' : `${fwF(pz, pn)} = `;
+      st.push({ t: `Gleiche Faktoren oben und unten kürzen`, h: `${fwF(show(zf, gem), show(nf, gem))} = ${zwi}${fwK(lH)}` });
+      return ok();
+    }
+    if (typ === 'hauptnenner' || typ === 'gleichnamig') {
+      const br = (a.brueche || []).map(fwBrP); if (!br.length || br.some(x => !x) || !Array.isArray(rw)) return null;
+      const HN = typ === 'hauptnenner' ? +L : +(L && L.hauptnenner); if (!HN || br.some(x => HN % x[1])) return null;
+      const hnM = typ === 'hauptnenner' ? fwK : fwBox;
+      st.push({ t: 'Nenner anschauen', h: br.map(x => fwF(x[0], fwC(1, x[1]))).join(' &nbsp; ') });
+      const v = rw.find(z => /^Vielfache von/.test(z)), pf = rw.filter(z => /^\d+ = [\d·]+$/.test(z));
+      if (v) { const m = v.match(/^Vielfache von (\d+):\s*(.+)$/); if (!m) return null; const vs = m[2].split(',').map(s => s.trim()); if (+vs[vs.length - 1] !== HN) return null;
+        st.push({ t: `Vielfache von ${fwC(1, m[1])}, bis alle Nenner aufgehen`, h: vs.map((x, i) => i === vs.length - 1 ? hnM(x) : x).join(', ') });
+      } else if (pf.length) { const end = rw.find(z => new RegExp(' = ' + HN + '$').test(z)); if (!end) return null;
+        st.push({ t: 'Nenner in Primfaktoren zerlegen', h: fwZeilen(pf.map(fwT)) });
+        st.push({ t: 'Jeden Faktor so oft nehmen, wie er höchstens vorkommt', h: `${fwT(end.split(' = ')[0])} = ${hnM(HN)}` });
+      } else return null;
+      if (typ === 'hauptnenner') return ok();
+      const zl = []; let i = 0;
+      for (const x of br) { const f = HN / x[1], c = (i++ % 3) + 1; zl.push(`${fwF(x[0], x[1])} = ${fwF(`${x[0]} · ${fwC(c, f)}`, `${x[1]} · ${fwC(c, f)}`)} = ${fwF(x[0] * f, fwBox(HN))}`);
+        const soll = fwBrP((L.brueche || [])[i - 1]); if (!soll || soll[0] !== x[0] * f) return null; }
+      st.push({ t: `Jeden Bruch auf den Hauptnenner ${fwBox(HN)} erweitern`, h: fwZeilen(zl) });
+      return ok();
+    }
+    if (typ === 'primfaktoren') {
+      let k = Array.isArray(rw) && rw.length === 1 ? rw[0].split(' = ') : null;
+      if ((!Array.isArray(rw) || !rw.length) && a.zahl && /^\d+(·\d+)+$/.test(String(L))) { const f = String(L).split('·'); if (f.reduce((p, x) => p * +x, 1) !== +a.zahl) return null; k = [String(a.zahl)]; for (let i = 1; i < f.length; i++) { const r = f.slice(i).reduce((p, x) => p * +x, 1); k.push(f.slice(0, i).concat(i === f.length - 1 ? [f[i]] : [String(r)]).join('·')); } }
+      if (!k || k.length < 2) return null;
+      const zl = []; let vor = [k[0]];
+      for (let i = 1; i < k.length; i++) { const fs = k[i].split('·'); if (!fs.every(x => /^\d+$/.test(x))) return null;
+        const p = fs.map((x, j) => vor[j] === x ? x : fwC(j === fs.length - 2 ? 3 : 1, x)); zl.push((i === 1 ? k[0] : '') + ' = ' + (i === k.length - 1 ? fwK(fs.join('·')) : p.join('·'))); vor = fs; }
+      st.push({ t: 'Immer durch die kleinste Primzahl teilen, bis nur Primzahlen bleiben', h: fwZeilen(zl) });
+      return ok();
+    }
+    if (typ === 'beschreiben') {
+      if (!Array.isArray(rw) || rw.length < 2) return null; const last = rw[rw.length - 1].split(' = '); const b = fwBrP(last[0]), l = fwBrP(L); if (!b || !l) return null;
+      const txt = rw.slice(0, -1).map(z => esc(z).replace(new RegExp('\\b' + b[1] + '\\b'), fwC(1, b[1])).replace(new RegExp('\\b' + b[0] + '\\b(?=[^\\d]*$)'), fwC(2, b[0])));
+      st.push({ t: 'Alle Teile zählen, dann die grauen', h: fwZeilen(txt) });
+      st.push({ t: 'Grau oben, alle Teile unten', h: fwF(fwC(2, b[0]), fwC(1, b[1])) });
+      if (b[0] !== l[0]) { const g = b[0] / l[0]; if (!Number.isInteger(g) || b[1] / l[1] !== g) return null; st.push({ t: `Kürzen durch ${fwC(3, g)}`, h: `${fwF(`${b[0]} : ${fwC(3, g)}`, `${b[1]} : ${fwC(3, g)}`)} = ${fwK(fwF(l[0], l[1]))}` }); }
+      else st[1].h = fwK(st[1].h);
+      return ok();
+    }
+    if (typ === 'schraffieren' || typ === 'anteil') {
+      if (!Array.isArray(rw) || !rw.length) return null; const b = fwBrP(a.bruch); if (!b) return null;
+      let z = b[0], n = b[1];
+      const kz = rw.length > 1 && /^\d+\/\d+ = \d+\/\d+$/.test(rw[0]) ? rw[0].split(' = ').map(fwBrP) : null;
+      if (kz && kz.length === 2 && kz[0] && kz[1]) { const g = kz[0][0] / kz[1][0]; if (!Number.isInteger(g)) return null; st.push({ t: `Bruch zuerst kürzen durch ${fwC(3, g)}`, h: `${fwF(`${kz[0][0]} : ${fwC(3, g)}`, `${kz[0][1]} : ${fwC(3, g)}`)} = ${fwF(kz[1][0], kz[1][1])}` }); z = kz[1][0]; n = kz[1][1]; }
+      const m = rw.map(z => String(z).match(/^([\d.]+)\s*([^:\d]*?)\s*:\s*(\d+)(?:\s*·\s*(\d+))?\s*=\s*([\d.]+)\s*(.*)$/)).filter(Boolean).pop(); if (!m) return null;
+      const G = +m[1], u = m[2] ? ' ' + esc(m[2]) : '', N = +m[3], Z = m[4] ? +m[4] : 1, R = +m[5]; if (N !== n || Z !== z) return null;
+      const q = G / N; if (Math.abs(q * Z - R) > 1e-9) return null;
+      st.push({ t: `${fwF(fwC(2, z), fwC(1, n))} heisst durch ${fwC(1, n)} teilen${z !== 1 ? `, dann mal ${fwC(2, z)}` : ''}`, h: fwZeilen([`${fwNum(G)}${u} : ${fwC(1, n)} = ${z === 1 ? fwK(fwNum(q) + u) : fwNum(q) + u}`].concat(z !== 1 ? [`${fwNum(q)}${u} · ${fwC(2, z)} = ${fwK(fwNum(R) + u)}`] : [])) });
+      if (typ === 'anteil' && a.einheit_loesung && L && L.zahl) st.push({ t: `In ${esc(a.einheit_loesung)} umrechnen`, h: `${fwNum(R)}${u} = ${fwK(esc(L.zahl) + ' ' + esc(a.einheit_loesung))}` });
+      return ok();
+    }
+    if (typ === 'ordnen') {
+      const s = rw && rw.schritte; if (!Array.isArray(s) || s.length < 3) return null;
+      const conv = s[1].split(/;\s*/).map(x => { const p = x.split(' = '); return p.length === 2 ? `${fwRoh(p[0])} = ${fwC(1, fwT(p[1]))}` : fwC(1, fwT(x)); });
+      st.push({ t: esc(s[0]).replace(/\.$/, ''), h: conv.join(' &nbsp; ') });
+      st.push({ t: 'Der Grösse nach ordnen', h: fwK(fwRoh(s[2])) });
+      return ok();
+    }
+    if (typ === 'dazwischen') {
+      if (!Array.isArray(rw) || rw.length < 3) return null;
+      st.push({ t: 'Beide Grenzen gleichnamig machen', h: fwZeilen(rw.slice(0, 2).map(fwRoh)) });
+      st.push({ t: 'Zähler dazwischen wählen', h: fwZeilen(rw.slice(2).map(z => fwK(fwRoh(z)))) });
+      return ok();
+    }
+    if (typ === 'kreisdiagramm') {
+      if (!Array.isArray(rw) || !rw.length) return null;
+      for (const satz of rw.join(' ').split(/\.\s+/)) { const m = satz.trim().replace(/\.$/, '').match(/^([^:]+):\s*(.+?)(\d+\s*%)$/); if (!m) return null; st.push({ t: esc(m[1]), h: `${fwRoh(m[2])}${fwK(esc(m[3]))}` }); }
+      return ok();
+    }
+    if (typ === 'vergleichen') {
+      const P = a.paare || [], Ls = Array.isArray(L) ? L : []; if (!P.length || P.length !== Ls.length) return null;
+      for (let i = 0; i < P.length; i++) {
+        const x = fwBrP(P[i][0]), y = fwBrP(P[i][1]), r = Ls[i]; if (!x || !y || !/^[<>=]$/.test(r)) return null;
+        const zeichen = r === '<' ? '&lt;' : r === '>' ? '&gt;' : '=', erg = fwK(`${fwF(x[0], x[1])} ${zeichen} ${fwF(y[0], y[1])}`);
+        if (x[1] === y[1]) { if ((x[0] < y[0] ? '<' : x[0] > y[0] ? '>' : '=') !== r) return null; st.push({ t: `Gleicher Nenner ${fwC(1, x[1])}, also Zähler vergleichen`, h: `${fwC(2, x[0])} ${zeichen} ${fwC(2, y[0])} &nbsp;→ ${erg}` }); }
+        else if (x[0] === y[0]) { if ((x[1] > y[1] ? '<' : x[1] < y[1] ? '>' : '=') !== r) return null; st.push({ t: `Gleicher Zähler ${fwC(2, x[0])}, grösserer Nenner heisst kleinere Teile`, h: `Nenner ${fwC(1, x[1])} und ${fwC(1, y[1])} &nbsp;→ ${erg}` }); }
+        else { const l = x[0] * y[1], q = y[0] * x[1]; if ((l < q ? '<' : l > q ? '>' : '=') !== r) return null; st.push({ t: 'Über Kreuz multiplizieren', h: fwZeilen([`${fwC(2, x[0])} · ${fwC(1, y[1])} = ${l}`, `${fwC(2, y[0])} · ${fwC(1, x[1])} = ${q}`, erg]) }); }
+      }
+      return ok();
+    }
+    return null;
+  }
+  // ---------- Zugänge zur Erklärkarte (phil 2026-12-16). Noch ohne Inhalt, Antippen zeigt kurz den Text aus Einstellung erklaerText ----------
+  const erklZugang = () => !!einst.erklaerZugang;
+  const erklQ = () => erklZugang() ? '<button type="button" class="erkl-q" data-erkl="aufgabe" aria-label="Erklärung">?</button>' : '';
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('[data-erkl]'); if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    document.querySelectorAll('.tf-toast').forEach(t => t.remove());
+    const t = document.createElement('div'); t.className = 'tf-toast'; t.textContent = einst.erklaerText || 'Coming soon'; document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
+  }, true);
   function fwSchritte(item) {
-    const a = item.aufgabe && item.aufgabe.angabe; if (!a || !a.schluessel || item.v) return null;
+    const a = item.aufgabe && item.aufgabe.angabe; if (!a || item.v) return null;
+    if (!a.schluessel) { if (!einst.farbWegM21a) return null; try { return fwM21a(item); } catch (e) { return null; } }
     const ft = item.ftyp || item.typ;
     if (ft === 'anteil') { try { return fwAnteil(item); } catch (e) { return null; } }
     const k = fwKette(item.rechenweg); if (!k) return null;
@@ -7764,10 +7909,11 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     }
     return erkannt ? st.filter(s => s && s.h) : null;
   }
+  window.__farbWeg = item => farbWeg(item); // nur für Tests
   function farbWeg(item) {
     if (!einst.farbWeg) return '';
     const st = fwSchritte(item); if (!st || !st.length) return '';
-    return `<section class="karte rw fw"><div class="rwt">So geht's</div>${st.map((s, i) => `<div class="fw-s"><span class="fw-nr">${i + 1}</span><div><div class="fw-st">${s.t}</div><div class="fw-re">${s.h}</div></div></div>`).join('')}</section>`;
+    return `<section class="karte rw fw"><div class="rwt">So geht's</div>${st.map((s, i) => `<div class="fw-s"><span class="fw-nr">${i + 1}</span><div><div class="fw-st">${s.t}</div><div class="fw-re">${s.h}</div></div></div>`).join('')}${erklZugang() ? '<button type="button" class="erkl-l" data-erkl="sogehts">Ganze Erklärung ›</button>' : ''}</section>`;
   }
   // «Du hast» mit der eigenen Antwort. Bei Zähler und Nenner einzeln addiert (AS1) auch die eigene Rechnung
   function duHast(item, res, erg) {
@@ -8517,7 +8663,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     const k = st.map((s, i) => { const x = trStufe(n, b, s);
       return `<button class="trs ${x.g ? 'fertig' : ''} ${s === off ? 'empf' : ''}" data-trs="${s}"><span class="trs-bar" aria-hidden="true">${[0, 1, 2, 3].map(j => `<i class="${j <= i ? 'an' : ''}"></i>`).join('')}</span><span class="trs-t"><b>${TR_STUFE_NAME[s]}</b>${x.f.length || x.g ? `<span class="dots">${trDots(x.f, einst.trKritAus)}</span>` : ''}</span><span class="trs-m">${x.g ? '✓' : s === off ? 'Los ›' : '›'}</span></button>`; }).join('');
     return `<div class="trsh-bg" data-act="trStart"></div><section class="trsh" role="dialog" aria-label="Schwierigkeit wählen"><div class="trsh-k"><div><small>Schwierigkeit wählen</small><h2>${esc(TR_ZIELE[b] || '')}</h2></div><button class="trsh-x" data-act="trStart" aria-label="Schliessen">✕</button></div>
-      <div class="trsh-l">${k}</div><p class="trsh-h">Geschafft bei ${einst.trKritRichtig} von ${einst.trKritAus} richtig.</p></section>`;
+      <div class="trsh-l">${k}</div>${erklZugang() ? '<button type="button" class="btn erkl-b" data-erkl="thema">💡 Erklärung</button>' : ''}<p class="trsh-h">Geschafft bei ${einst.trKritRichtig} von ${einst.trKritAus} richtig.</p></section>`;
   }
   function renderTrStart() {
     const n = trNiv(), p = trPools[n];
@@ -8706,7 +8852,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
       : a.mix ? `<div class="fort"><span class="afnr">${esc(TR_ZIELE[a.b] || '')}<small class="dl">${TR_STUFE_NAME[a.s]} · Niveau ${ROEM[a.n]}</small></span><span class="dotsbox"><span class="dots" aria-hidden="true">${trMix.liste.map((_, i) => `<span class="dot ${trMix.erg[i] ? (trMix.erg[i].ok ? 'ok' : 'no') : ''}"></span>`).join('')}</span><span class="dl">Aufgabe ${Math.min(trMix.i + 1, trMix.liste.length)} von ${trMix.liste.length}</span></span></div>${ui.mixGeschafft ? `<div class="tr-mixok">⭐ Stufe «${TR_STUFE_NAME[a.s]}» bei ${esc(TR_ZIELE[a.b] || '')} geschafft!</div>` : ''}`
       : `<div class="fort"><span class="afnr">${esc(a.drill ? regelName(a.drill) : (TR_ZIELE[a.b] || ''))}<small class="dl">${a.drill ? esc(TR_KURZ[a.b] || '') + ' · ' : ''}${TR_STUFE_NAME[a.s]} · Niveau ${ROEM[a.n]}${x.g ? ' · geschafft' : ''}</small></span><span class="dotsbox"><span class="dots" aria-hidden="true">${trDots(x.f, einst.trKritAus)}</span><span class="dl">Ziel ${einst.trKritRichtig} von ${einst.trKritAus}</span></span></div>`;
     html += `</div><main class="aufg">
-      <section class="karte">${a.versuch === 2 && !ui.gesperrt ? '<div class="vsb">Zweiter Versuch</div>' : ''}<p class="auftrag">${esc(item.aufgabe.auftrag)}</p>${trBilder(item)}${trAngabe(item)}</section>`;
+      <section class="karte">${a.versuch === 2 && !ui.gesperrt ? '<div class="vsb">Zweiter Versuch</div>' : ''}<p class="auftrag">${esc(item.aufgabe.auftrag)}${erklQ()}</p>${trBilder(item)}${trAngabe(item)}</section>`;
     if (ui.meldung) html += `<div class="meldung">${esc(ui.meldung)}</div>`;
     html += trRueckmeldung(item);
     const tastZu_ = tastZu(); // Tastatur erst nach Tipp ins Feld (phil 2026-12-14 Handy mit Bild, 2026-12-15 überall)
