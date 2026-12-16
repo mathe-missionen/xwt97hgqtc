@@ -2348,6 +2348,11 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
 /* © auf jeder Seite (phil 2026-12-16) */
 .cr-fuss{margin:14px auto 8px;padding:0 12px 6px;font-size:.68rem;color:#ffffff66;text-align:center;letter-spacing:.2px;clear:both}
 .cr-fest{position:fixed;left:8px;bottom:calc(4px + env(safe-area-inset-bottom));z-index:5;font-size:10px;color:#ffffff59;pointer-events:none;letter-spacing:.2px;font-family:system-ui,sans-serif}
+
+/* Vorzeichen als ein Feld, gleich hoch wie Zähler/Nenner, mittig auf dem Bruchstrich (phil 2026-12-16) */
+.fld.vz-fld{min-width:52px;height:46px;min-height:46px;line-height:1;margin:0 clamp(10px,2.4vw,16px) 0 0;cursor:pointer;font-weight:800;font-size:1.6rem;color:#1d2433;touch-action:manipulation;align-self:center}
+.fld.vz-fld.neg{border-color:var(--fok);background:#eef2ff}
+@media (max-width:600px){.fld.vz-fld{min-width:46px}}
 </style>
 </head>
 <body>
@@ -4053,7 +4058,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     ui.bfInfo = ui.bfInfo || {}; ui.bfInfo[kz] = ui.bfInfo[kn] = { kz, term: !!term };
     const bf = `<span class="bf">${feld(kz, '', term, neg)}<span class="bs"></span>${feld(kn, '', term)}</span>`;
     // Vorzeichen-Knopf vor dem Bruch, + und − im Wechsel, ohne Tastatur (phil 2026-12-15)
-    if (mitVz && !term && einst.vorzeichenKnopf && !ui.gesperrt) return `<span class="zb bf-vz"><span class="vz-um${neg ? ' neg' : ''}" role="group" aria-label="Vorzeichen"><button type="button" class="vz-k vz-p${neg ? '' : ' an'}" data-vz="${kz}" data-vzw="+" aria-pressed="${!neg}" aria-label="plus">+</button><button type="button" class="vz-k vz-m${neg ? ' an neg' : ''}" data-vz="${kz}" data-vzw="-" aria-pressed="${neg}" aria-label="minus">−</button></span>${bf}</span>`;
+    if (mitVz && !term && einst.vorzeichenKnopf && !ui.gesperrt) return `<span class="zb bf-vz"><button type="button" class="fld vz-fld${neg ? ' neg' : ''}" data-vz="${kz}" aria-label="Vorzeichen ${neg ? 'minus' : 'plus'}, tippen zum Wechseln">${neg ? '−' : '+'}</button>${bf}</span>`;
     return neg ? `<span class="zb bf-neg"><span class="vz">−</span>${bf}</span>` : bf;
   }
   function tastatur(item) {
