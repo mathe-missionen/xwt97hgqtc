@@ -2238,6 +2238,46 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   .pf-kompakt>.tr-samml{grid-column:2;order:5}
   .pf-kompakt .tr-samml .tr-abz{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}
 }
+
+/* Lärchental Vorspann realistischer (2026-12-16) */
+.vsx-damm2{height:46%}
+.vsx-funk-eil .vsx-pg-zeit{color:#ff8a9b;text-shadow:0 0 10px #ff4f6d}
+.vd-wellen{animation:vdWelle 2.2s linear infinite}
+@keyframes vdWelle{to{transform:translateX(24px)}}
+.vd-bach path{animation:vdBach .7s linear infinite}
+@keyframes vdBach{to{stroke-dashoffset:-18}}
+.vd-tropfen{transform-box:fill-box;transform-origin:50% 50%;animation:vdTropfen 1.6s ease-out infinite;opacity:0}
+@keyframes vdTropfen{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.vd-spiegel{animation:vdSpiegel 1.8s ease-in-out infinite alternate}
+@keyframes vdSpiegel{to{opacity:.4;transform:scaleX(1.8)}}
+.vd-blink{animation:vsxLed 1s steps(1) infinite}
+.vd-wolken{animation:vdWolken 14s ease-in-out infinite alternate}
+@keyframes vdWolken{to{transform:translateX(-18px)}}
+.vd-gischt{animation:vsxLed .6s steps(1) infinite}
+@media (min-height:900px){.vsx-damm2{height:52%}}
+@media (prefers-reduced-motion:reduce){.vd-wellen,.vd-bach path,.vd-tropfen,.vd-spiegel,.vd-blink,.vd-wolken,.vd-gischt{animation:none}.vd-tropfen{opacity:.4}}
+/* Profil kompakt 2 (phil 2026-12-16) */
+.kw-gt .kw-prof-neu{min-height:24px;padding:2px 8px;font-size:.62rem;gap:3px;margin-top:5px;border-width:1px}
+#app:has(.kw-profil) .kw-kopf h1{font-size:clamp(.95rem,1.7vw,1.1rem)}
+.av-koerper,.av-koerper.av-koerper{display:flex;flex-direction:column;gap:6px}
+.av-koerper .av-tabs,.av-koerper .av-tabs.av-tabs{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:5px}
+.av-koerper .av-tab,.av-koerper .av-tab.av-tab{min-height:34px;padding:3px 10px;font-size:.8rem;text-align:center}
+@media (min-width:760px){
+  .av-koerper{display:flex;flex-direction:column}
+  .av-koerper .av-tabs{flex-direction:row}
+  #app.kw-look .kw-main.pf-kompakt,.kw-profil.pf-kompakt{grid-template-rows:repeat(5,auto) 1fr}
+}
+
+/* Unterkapitel-Kacheln füllen (phil 2026-12-16). Inhalt wächst mit der Kachelhöhe, nur ab 700px Breite */
+@media (min-width:700px){
+  .kw-lay .kw-tz{container-type:size;gap:clamp(12px,5cqh,30px);padding-left:clamp(12px,6cqh,32px);padding-right:clamp(12px,5cqh,28px)}
+  .kw-lay .kw-ring{width:clamp(44px,52cqh,150px);height:clamp(44px,52cqh,150px);font-size:clamp(1.1rem,22cqh,3.8rem);border-width:clamp(3px,2.2cqh,5px)}
+  .kw-lay .kw-tz.zu .kw-ring{font-size:clamp(1rem,18cqh,3rem)}
+  .kw-lay .kw-tzt{gap:clamp(2px,2.5cqh,10px)}
+  .kw-lay .kw-tzt b{font-size:clamp(17px,min(24cqh,5.6cqw),52px);line-height:1.15}
+  .kw-lay .kw-tzt small{font-size:clamp(14px,min(14cqh,3.4cqw),28px)}
+  .kw-lay .kw-pf{font-size:clamp(1.7rem,28cqh,4rem)}
+}
 </style>
 </head>
 <body>
@@ -4559,8 +4599,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     },
     stausee: {
       name: 'Stausee Lärchental', kurz: 'Drei Tage Regen. Jetzt kommt die grosse Welle, und der See ist schon fast voll.', titel: 'Mission Lärchental', kontext: true,
-      intro: { zeit: '21:47', kurz: ['Seit drei Tagen Dauerregen. Der Stausee ist fast voll.', 'Durch das Seitental rollt eine <b>Flutwelle</b> heran.', 'Das Tor am Zulauf klemmt offen. Bis zum Überlauf fehlen noch 1,20 Meter.', '<b>Dein Auftrag.</b> Sichere die Kontrollpunkte, hol den Torcode und schliess das Tor.'], h: 'Leitstelle Lärchental',
-      lage: [['rot', 'Pegel', 'steigt, noch 1,20 m bis zum Überlauf'], ['rot', 'Tor am Zulauf', 'klemmt offen'], ['gruen', 'Tal', 'geräumt, alle in Sicherheit']], auftrag: 'Jeder Kontrollpunkt gibt dir einen Buchstaben. Am Schluss tippst du damit den Torcode.', p: ['Du machst einen Schnuppertag beim Stausee <b>Lärchental</b>. Die Mauer ist 80 Meter hoch, oben kann man spazieren.', 'Heute regnet es so stark, dass der See jede Minute steigt. Aus den Bergen rollt eine <b>Flutwelle</b> aus Regenwasser heran.', '<b class="gross">Steigt das Wasser über den Rand, steht der Campingplatz im Tal unter Wasser.</b>', 'Staumeister Luca Bernasconi hat das Tal gewarnt, alle sind in Sicherheit. Die Kontrollpunkte übernimmst du. Jeder gibt dir einen Buchstaben für den Torcode.', '<span class="klein">Luca sagt, so viel Regen gab es zuletzt, als er so alt war wie du. Er ist 61.</span>'] },
+      intro: { zeit: '21:47', kurz: ['Seit drei Tagen Dauerregen. Der Stausee ist fast voll.', 'Durch das Seitental rollt eine <b>Flutwelle</b> heran.', 'Das Tor am Zulauf klemmt offen. Bleibt es offen, läuft der See in wenigen Minuten über.', '<b>Dein Auftrag.</b> Sichere die Kontrollpunkte, hol den Torcode und schliess das Tor.'], h: 'Leitstelle Lärchental',
+      lage: [['rot', 'See', 'steigt, Überlauf in wenigen Minuten'], ['rot', 'Tor am Zulauf', 'klemmt offen'], ['gruen', 'Tal', 'geräumt, alle in Sicherheit']], auftrag: 'Jeder Kontrollpunkt gibt dir einen Buchstaben. Am Schluss tippst du damit den Torcode.', p: ['Du machst einen Schnuppertag beim Stausee <b>Lärchental</b>. Die Mauer ist 80 Meter hoch, oben kann man spazieren.', 'Heute regnet es so stark, dass der See jede Minute steigt. Aus den Bergen rollt eine <b>Flutwelle</b> aus Regenwasser heran.', '<b class="gross">Steigt das Wasser über den Rand, steht der Campingplatz im Tal unter Wasser.</b>', 'Staumeister Luca Bernasconi hat das Tal gewarnt, alle sind in Sicherheit. Die Kontrollpunkte übernimmst du. Jeder gibt dir einen Buchstaben für den Torcode.', '<span class="klein">Luca sagt, so viel Regen gab es zuletzt, als er so alt war wie du. Er ist 61.</span>'] },
       avatar: 'Regenanzug', station: 'Kontrollpunkt', okTitel: 'Kontrollpunkt dicht.', sTitel: 'Pegel im grünen Bereich.',
       startklar: 'Zuerst ein kurzer Gang über die Mauerkrone. Hält dein Regenanzug?', vollgas: 'Der Anzug hält. Jetzt los zum ersten Kontrollpunkt.',
       inseln: ['Parkplatz', 'Mauerkrone', 'Kontrollgang', 'Turbinenhaus', 'Grundablass', 'Schleusenhaus'],
@@ -4745,15 +4785,15 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   // Neue Teile, Muster, Effekte, Titel. Die Reihenfolge im Pfad steht in AV_PFAD und kann dort geändert oder ergänzt werden.
   Object.assign(AV, {
     h: { name: 'Helmfarbe', opt: [{ id: '#eef1f6', ab: 0 }, { id: '#c9ced8' }, { id: '#ffd34d' }, { id: '#2a2f45' }, { id: '#9ff0d8' }, { id: '#ffb3a7' }] },
-    m: { name: 'Muster', opt: [{ id: 'keins', n: 'Keins', ab: 0 }, { id: 'streifen', n: 'Streifen' }, { id: 'punkte', n: 'Punkte' }, { id: 'karo', n: 'Karo' }, { id: 'zickzack', n: 'Zickzack' }, { id: 'sterne', n: 'Sterne' }, { id: 'waben', n: 'Waben' }, { id: 'blasen', n: 'Blasen' }, { id: 'blitze', n: 'Blitze' }, { id: 'schach', n: 'Schach' }, { id: 'bruch', n: 'Bruchstriche' }, { id: 'galaxie', n: 'Galaxie' }] },
-    e: { name: 'Effekt', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'gold', n: 'Goldglanz' }, { id: 'cyan', n: 'Eisglanz' }, { id: 'pink', n: 'Neonglanz' }, { id: 'gruen', n: 'Polarlicht' }, { id: 'funkeln', n: 'Funkeln' }, { id: 'ring', n: 'Ring' }, { id: 'orbit', n: 'Sternkreis' }, { id: 'regenbogen', n: 'Regenbogen' }, { id: 'konfetti', n: 'Konfetti' }] },
+    m: { name: 'Muster', opt: [{ id: 'keins', n: 'Keins', ab: 0 }, { id: 'streifen', n: 'Streifen' }, { id: 'punkte', n: 'Punkte' }, { id: 'karo', n: 'Karo' }, { id: 'zickzack', n: 'Zickzack' }, { id: 'sterne', n: 'Sterne' }, { id: 'waben', n: 'Waben' }, { id: 'blasen', n: 'Ringe' }, { id: 'blitze', n: 'Blitze' }, { id: 'schach', n: 'Schach' }, { id: 'bruch', n: 'Bruchstriche' }, { id: 'galaxie', n: 'Galaxie' }] },
+    e: { name: 'Effekt', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'gold', n: 'Goldglanz' }, { id: 'cyan', n: 'Eisglanz' }, { id: 'pink', n: 'Neonglanz' }, { id: 'gruen', n: 'Polarlicht' }, { id: 'funkeln', n: 'Funkeln' }, { id: 'ring', n: 'Ring' }, { id: 'orbit', n: 'Sternkreis' }, { id: 'regenbogen', n: 'Regenbogen' }, { id: 'konfetti', n: 'Funkenregen' }] },
     em: { name: 'Emblem', opt: [{ id: 'keins', n: 'Keins', ab: 0 }] },
-    ti: { name: 'Titel', opt: [{ id: 'keiner', n: 'Kein Titel', ab: 0 }, { id: 'stil', n: 'Mit Stil' }, { id: 'startklar', n: 'Immer startklar' }, { id: 'staub', n: 'Sternenstaub' }, { id: 'ladung', n: 'Volle Ladung' }, { id: 'wolken', n: 'Kopf in den Wolken' }, { id: 'zauber', n: 'Zahlenzauber' }, { id: 'bruchl', n: 'Bruchlandung geglückt' },
+    ti: { name: 'Titel', opt: [{ id: 'keiner', n: 'Kein Titel', ab: 0 }, { id: 'stil', n: 'Mit Stil' }, { id: 'startklar', n: 'Immer startklar' }, { id: 'staub', n: 'Sternenstaub' }, { id: 'ladung', n: 'Volle Ladung' }, { id: 'wolken', n: 'Kopf in den Wolken' }, { id: 'zauber', n: 'Zahlenarchitekt' }, { id: 'bruchl', n: 'Bruchlandung geglückt' },
       { id: 'code', n: 'Code geknackt', wie: 'Knacke ein Lösungswort.' }, { id: 'insel', n: 'Inselhopping', wie: 'Schaffe alle Stationen einer Mission.' }, { id: 'ueberall', n: 'Überall dabei', wie: 'Spiele in drei Kapiteln.' }, { id: 'training', n: 'Trainingsfieber', wie: 'Schaffe zehn Trainingsstufen.' }] }
   });
   AV.c.opt.push({ id: '#3ec7a8' }, { id: '#ff8c42' }, { id: '#b9a3ff' }, { id: '#f4f6fa' });
   AV.v.opt.push({ id: 'chrom', n: 'Chrom' }, { id: 'goldv', n: 'Gold' }, { id: '#0b8a5f' });
-  AV.x.opt.push({ id: 'ohren', n: 'Ohren' }, { id: 'propeller', n: 'Propeller' }, { id: 'blume', n: 'Blume' }, { id: 'kroenchen', n: 'Krönchen' });
+  AV.x.opt.push({ id: 'ohren', n: 'Sensoren' }, { id: 'propeller', n: 'Mini-Drohne' }, { id: 'blume', n: 'Funkmast' }, { id: 'kroenchen', n: 'Lichtring' });
   AV.s.opt.push({ id: 'herz', n: 'Herz' }, { id: 'prozent', n: 'Prozent' }, { id: 'unendlich', n: 'Unendlich' }, { id: 'note', n: 'Note' }, { id: 'halb', n: 'Halb' });
   Object.assign(AV_START, { h: '#eef1f6', m: 'keins', e: 'keiner', em: 'keins', ti: 'keiner' });
   // Belohnungspfad, ein Eintrag pro Füllung des Balkens. band: nur im Pfad, wenn in einem Kapitel dieses Bandes gespielt wurde (eigenes Set je Band)
@@ -4902,7 +4942,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     zickzack: '<pattern id="am-zickzack" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 6 L3 2 L6 6 L9 2 L12 6" stroke="#fff" stroke-opacity=".4" stroke-width="1.6" fill="none"/></pattern>',
     sterne: '<pattern id="am-sterne" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M7 3 L8 6 L11 6.3 L8.7 8.2 L9.4 11 L7 9.5 L4.6 11 L5.3 8.2 L3 6.3 L6 6 Z" fill="#fff" opacity=".4"/></pattern>',
     waben: '<pattern id="am-waben" width="12" height="10.4" patternUnits="userSpaceOnUse"><path d="M3 0 L9 0 L12 5.2 L9 10.4 L3 10.4 L0 5.2 Z" stroke="#fff" stroke-opacity=".35" stroke-width="1.1" fill="none"/></pattern>',
-    blasen: '<pattern id="am-blasen" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3" stroke="#fff" stroke-opacity=".45" fill="none"/><circle cx="12" cy="12" r="2" stroke="#fff" stroke-opacity=".45" fill="none"/></pattern>',
+    blasen: '<pattern id="am-blasen" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="5" stroke="#fff" stroke-opacity=".45" fill="none" stroke-width="1.2"/><circle cx="7" cy="7" r="2.2" stroke="#fff" stroke-opacity=".45" fill="none" stroke-width="1.2"/></pattern>',
     blitze: '<pattern id="am-blitze" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M8 1 L4 7 L7 7 L5 13 L10 6 L7 6 Z" fill="#ffe27a" opacity=".7"/></pattern>',
     schach: '<pattern id="am-schach" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#000" opacity=".22"/><rect x="5" y="5" width="5" height="5" fill="#000" opacity=".22"/></pattern>',
     bruch: '<pattern id="am-bruch" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="3.5" r="1.3" fill="#fff" opacity=".5"/><rect x="3.5" y="6.4" width="7" height="1.4" fill="#fff" opacity=".5"/><circle cx="7" cy="10.5" r="1.3" fill="#fff" opacity=".5"/></pattern>',
@@ -4924,12 +4964,12 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const stern = (x, y, r, f) => `<path d="M${x} ${y - r} L${x + r * .3} ${y - r * .3} L${x + r} ${y} L${x + r * .3} ${y + r * .3} L${x} ${y + r} L${x - r * .3} ${y + r * .3} L${x - r} ${y} L${x - r * .3} ${y - r * .3} Z" fill="${f}"/>`;
     if (a.e === 'funkeln') vorne += [[12, 20, 5], [88, 28, 4], [84, 70, 5], [16, 64, 3.5], [70, 6, 3]].map(([x, y, r], i) => `<g class="avfx-funk" style="animation-delay:${i * .35}s">${stern(x, y, r, '#fff6c2')}</g>`).join('');
     if (a.e === 'orbit') vorne += `<g class="avfx-orbit">${stern(50, 2, 4.5, '#ffd34d')}${stern(98, 58, 4, '#5fe3ff')}${stern(4, 66, 4, '#ff7ad9')}</g>`;
-    if (a.e === 'konfetti') vorne += [[10, 10, '#ff5f6d'], [30, 0, '#ffd34d'], [72, 4, '#47d7ac'], [90, 16, '#5b7cfa'], [6, 40, '#ffd34d'], [94, 44, '#ff7ad9']].map(([x, y, f], i) => `<rect class="avfx-konf" style="animation-delay:${i * .4}s" x="${x}" y="${y}" width="4" height="7" rx="1" fill="${f}" transform="rotate(${i * 37} ${x + 2} ${y + 3})"/>`).join('');
+    if (a.e === 'konfetti') vorne += [[10, 10, '#ffd34d'], [30, 0, '#ffb347'], [72, 4, '#fff3b0'], [90, 16, '#ffd34d'], [6, 40, '#ff8c42'], [94, 44, '#fff3b0']].map(([x, y, f], i) => `<path class="avfx-konf" style="animation-delay:${i * .4}s" d="M${x} ${y - 4} L${x + 1.2} ${y - 1.2} L${x + 4} ${y} L${x + 1.2} ${y + 1.2} L${x} ${y + 4} L${x - 1.2} ${y + 1.2} L${x - 4} ${y} L${x - 1.2} ${y - 1.2} Z" fill="${f}"/>`).join(''); // Funkenregen
     // Aufsätze
-    if (a.x === 'ohren') hinten += `<path d="M28 ${top + 14} L24 ${top - 10} L44 ${top + 2} Z" fill="${c}"/><path d="M72 ${top + 14} L76 ${top - 10} L56 ${top + 2} Z" fill="${c}"/><path d="M30 ${top + 8} L28 ${top - 3} L38 ${top + 3} Z" fill="#ffb3c7"/><path d="M70 ${top + 8} L72 ${top - 3} L62 ${top + 3} Z" fill="#ffb3c7"/>`;
-    if (a.x === 'propeller') hinten += `<line x1="50" y1="${top}" x2="50" y2="${top - 9}" stroke="#9aa3b5" stroke-width="2.5"/><g class="avfx-prop" style="transform-origin:50px ${top - 10}px"><ellipse cx="41" cy="${top - 10}" rx="9" ry="2.6" fill="${c}"/><ellipse cx="59" cy="${top - 10}" rx="9" ry="2.6" fill="#ffd34d"/></g><circle cx="50" cy="${top - 10}" r="2.4" fill="#2a2f45"/>`;
-    if (a.x === 'blume') vorne += `<g transform="translate(70 ${top + 4})">${[0, 72, 144, 216, 288].map(w => `<ellipse cx="0" cy="-6" rx="3.6" ry="6" fill="#ff8fb8" transform="rotate(${w})"/>`).join('')}<circle r="3.6" fill="#ffd34d"/></g>`;
-    if (a.x === 'kroenchen') hinten += `<path d="M38 ${top + 4} L38 ${top - 8} L44 ${top - 2} L50 ${top - 12} L56 ${top - 2} L62 ${top - 8} L62 ${top + 4} Z" fill="#ffd34d" stroke="#c48a00" stroke-width="1.2"/><circle cx="50" cy="${top - 2}" r="2" fill="#e24b8b"/>`;
+    if (a.x === 'ohren') hinten += `<rect x="13" y="${top + 14}" width="9" height="16" rx="4" fill="${c}"/><rect x="78" y="${top + 14}" width="9" height="16" rx="4" fill="${c}"/><circle cx="17.5" cy="${top + 20}" r="2" fill="#7ef0ff"/><circle cx="82.5" cy="${top + 20}" r="2" fill="#7ef0ff"/>`; // Sensoren
+    if (a.x === 'propeller') hinten += `<g><line x1="36" y1="${top - 12}" x2="64" y2="${top - 12}" stroke="#9aa3b5" stroke-width="2"/><rect x="44" y="${top - 14}" width="12" height="6" rx="2" fill="${c}"/><circle cx="50" cy="${top - 8}" r="1.6" fill="#7ef0ff"/><ellipse cx="36" cy="${top - 14}" rx="7" ry="1.8" fill="#cfd6e2" opacity=".9"/><ellipse cx="64" cy="${top - 14}" rx="7" ry="1.8" fill="#cfd6e2" opacity=".9"/></g>`; // Mini-Drohne
+    if (a.x === 'blume') hinten += `<line x1="68" y1="${top + 6}" x2="74" y2="${top - 16}" stroke="#9aa3b5" stroke-width="2.5"/><line x1="67" y1="${top - 4}" x2="77" y2="${top - 6}" stroke="#9aa3b5" stroke-width="2"/><line x1="69" y1="${top - 10}" x2="78" y2="${top - 12}" stroke="#9aa3b5" stroke-width="2"/><circle cx="74" cy="${top - 17}" r="2.6" fill="#ff4f6d"/>`; // Funkmast
+    if (a.x === 'kroenchen') hinten += `<ellipse cx="50" cy="${top - 9}" rx="17" ry="4.5" fill="none" stroke="#7ef0ff" stroke-opacity=".35" stroke-width="5"/><ellipse cx="50" cy="${top - 9}" rx="17" ry="4.5" fill="none" stroke="#bff8ff" stroke-width="2"/>`; // Lichtring
     // Sticker
     const sx = 50, sy = 96;
     if (a.s === 'herz') vorne += `<path d="M${sx} ${sy + 6} C${sx - 10} ${sy - 1} ${sx - 6} ${sy - 9} ${sx} ${sy - 4} C${sx + 6} ${sy - 9} ${sx + 10} ${sy - 1} ${sx} ${sy + 6} Z" fill="#ff5f8f"/>`;
@@ -4974,9 +5014,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     let vorne = '', hinten = '';
     if (a.x === 'antenne') hinten = `<line x1="50" y1="${top}" x2="50" y2="${top - 9}" stroke="#9aa3b5" stroke-width="2.5"/><circle cx="50" cy="${top - 11}" r="4" fill="${c}"/>`;
     if (a.x === 'hoerner') hinten = `<path d="M38 ${top + 4} L40 ${top - 10} L45 ${top + 2} Z" fill="${c}"/><path d="M46 ${top + 1} L50 ${top - 14} L54 ${top + 1} Z" fill="${c}"/><path d="M55 ${top + 2} L60 ${top - 10} L62 ${top + 4} Z" fill="${c}"/>`; // Spikes
-    if (a.x === 'kamm') hinten = `<rect x="40" y="${top - 6}" width="3" height="9" fill="${dunkel}"/><rect x="57" y="${top - 6}" width="3" height="9" fill="${dunkel}"/><path d="M30 ${top - 6} L70 ${top - 6} L66 ${top - 12} L34 ${top - 12} Z" fill="${c}"/>`; // Spoiler
+    if (a.x === 'kamm') hinten = `<rect x="39" y="${top - 7}" width="5" height="11" rx="1" fill="#9aa3b5"/><rect x="56" y="${top - 7}" width="5" height="11" rx="1" fill="#9aa3b5"/><path d="M30 ${top - 6} L70 ${top - 6} L66 ${top - 12} L34 ${top - 12} Z" fill="${c}"/>`; // Spoiler
     if (a.x === 'satellit') hinten = `<line x1="70" y1="${top + 8}" x2="78" y2="${top - 2}" stroke="#9aa3b5" stroke-width="2.5"/><path d="M70 ${top - 8} A10 10 0 0 0 86 ${top + 2} Z" fill="${c}"/><circle cx="78" cy="${top - 2}" r="2" fill="#fff"/>`;
-    if (a.x === 'hut') vorne = `<path d="M24 ${top + 8} Q26 ${top - 12} 50 ${top - 12} Q74 ${top - 12} 76 ${top + 8} Z" fill="${c}"/><path d="M24 ${top + 8} Q50 ${top + 2} 76 ${top + 8} Q50 ${top + 6} 24 ${top + 8} Z" fill="${dunkel}"/><path d="M66 ${top + 6} Q84 ${top + 4} 92 ${top + 10} Q80 ${top + 12} 66 ${top + 9} Z" fill="${dunkel}"/><circle cx="50" cy="${top - 12}" r="2.2" fill="${dunkel}"/>`; // Cap
+    if (a.x === 'hut') vorne = `<path d="M24 ${top + 8} Q26 ${top - 12} 50 ${top - 12} Q74 ${top - 12} 76 ${top + 8} Z" fill="${c}"/><path d="M24 ${top + 8} Q50 ${top + 2} 76 ${top + 8} Q50 ${top + 6} 24 ${top + 8} Z" fill="${dunkel}"/><path d="M64 ${top + 5} Q84 ${top + 2} 94 ${top + 10} Q80 ${top + 13} 64 ${top + 9} Z" fill="${c}" stroke="${dunkel}" stroke-width="1.5"/><circle cx="50" cy="${top - 12}" r="2.2" fill="${dunkel}"/>`; // Cap
     if (a.x === 'kopfhoerer') vorne = `<path d="M20 46 Q20 ${top - 4} 50 ${top - 4} Q80 ${top - 4} 80 46" stroke="#2a2f45" stroke-width="5" fill="none"/><rect x="13" y="38" width="12" height="20" rx="5" fill="${c}"/><rect x="75" y="38" width="12" height="20" rx="5" fill="${c}"/>`;
     if (a.x === 'lampe') vorne = `<rect x="30" y="${top + 6}" width="40" height="6" rx="3" fill="#2a2f45"/><circle cx="50" cy="${top + 9}" r="6" fill="#ffe27a" stroke="#c48a00" stroke-width="1.5"/><path d="M46 ${top + 3} L40 ${top - 10} L60 ${top - 10} L54 ${top + 3} Z" fill="#ffe27a" opacity=".45"/>`;
     const sx = 50, sy = 96; let sticker = '';
@@ -5090,12 +5130,24 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       for (const p of z) { const [h, e] = tippHtml(p, zeit, 0.022); zeilen += `<p>${h}</p>`; zeit = e + 0.5; }
       const ende = zeit + 0.3;
       const regen = Array.from({ length: 60 }, () => `<span class="vsx-regen" style="left:${zw(-10, 110).toFixed(1)}%;--dur:${zw(0.45, 0.8).toFixed(2)}s;animation-delay:-${zw(0, 1).toFixed(2)}s"></span>`).join('');
-      const mauer = `<svg class="vsx-damm" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 70 L50 40 L110 74 L170 30 L230 66 L300 26 L360 58 L400 44 V170 H0 Z" fill="#1a2433"/>
-        <g class="vsx-damm-see" style="--dur:${ende.toFixed(1)}s"><rect x="0" y="96" width="250" height="90" fill="#1d5a9a"/><path d="M0 96 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#7fc3ff" stroke-width="2" fill="none" opacity=".7"/></g>
-        <path d="M238 70 L262 70 L292 170 L238 170 Z" fill="#9aa5b4"/><path d="M238 70 h24 v6 h-24 Z" fill="#c9d1dc"/><line x1="238" y1="80" x2="250" y2="80" stroke="#ff4f6d" stroke-width="2" stroke-dasharray="4 3"/>
-        <rect x="244" y="56" width="16" height="14" fill="#2b3546"/><rect class="vsx-fenster" x="248" y="60" width="8" height="6" fill="#ffd166"/>
-        <path d="M292 170 Q330 150 400 156 V170 Z" fill="#203024"/><g fill="#3a4a3e"><path d="M330 158 l7 -9 l7 9 Z"/><path d="M350 160 l6 -8 l6 8 Z"/><path d="M370 159 l7 -9 l7 9 Z"/></g></svg>`;
-      return { fx: `<div class="vsx-wetter"></div>` + mauer + regen, inhalt: `<div class="vsx-funk vsx-funk-eil"><div class="vsx-fbar"><span class="vsx-led"></span><b>Eilmeldung</b><em>${esc(th.intro.zeit || '')}</em></div><div class="vsx-finhalt">${zeilen}</div><div class="vsx-pegel"><span>Pegel bis Überlauf</span><b class="vsx-pg" data-von="1.32" data-bis="1.20" data-dur="${ende.toFixed(1)}">1,32 m</b></div></div>`, ende };
+      const mauer = `<svg class="vsx-damm vsx-damm2" viewBox="0 0 400 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="vd-beton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab4c2"/><stop offset="1" stop-color="#5f6a79"/></linearGradient>
+          <linearGradient id="vd-see" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6489"/><stop offset=".45" stop-color="#17405f"/><stop offset="1" stop-color="#08192a"/></linearGradient>
+          <linearGradient id="vd-sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 62 L40 36 L90 54 L150 20 L210 48 L270 16 L330 42 L400 24 V130 H0 Z" fill="#18212f"/>
+        <g class="vd-wolken" fill="#253042"><ellipse cx="80" cy="18" rx="80" ry="15"/><ellipse cx="250" cy="10" rx="100" ry="15"/><ellipse cx="380" cy="24" rx="70" ry="13"/></g>
+        <path d="M0 74 L40 58 L82 66 L106 94 L106 180 H0 Z" fill="#222d3d"/><path d="M400 66 L362 56 L320 72 L294 94 L294 180 H400 Z" fill="#222d3d"/>
+        <path d="M100 88 Q200 72 300 88 L300 180 L100 180 Z" fill="url(#vd-beton)"/>
+        <g stroke="#4f5967" stroke-width=".8" opacity=".6"><path d="M120 83.1 V180"/><path d="M140 80.9 V180"/><path d="M160 79.3 V180"/><path d="M180 78.3 V180"/><path d="M200 78.0 V180"/><path d="M220 78.3 V180"/><path d="M240 79.3 V180"/><path d="M260 80.9 V180"/><path d="M280 83.1 V180"/></g>
+        <path d="M98 87 Q200 71 302 87" stroke="#d8dee8" stroke-width="3" fill="none"/><path d="M98 83 Q200 67 302 83" stroke="#8b96a6" stroke-width="1" fill="none"/><line x1="118" y1="85" x2="118" y2="78" stroke="#8b96a6" stroke-width="1"/><circle cx="118" cy="77" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="118" cy="77" r="1.6" fill="#ffe7bf"/><line x1="154" y1="82" x2="154" y2="75" stroke="#8b96a6" stroke-width="1"/><circle cx="154" cy="74" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="154" cy="74" r="1.6" fill="#ffe7bf"/><line x1="246" y1="82" x2="246" y2="75" stroke="#8b96a6" stroke-width="1"/><circle cx="246" cy="74" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="246" cy="74" r="1.6" fill="#ffe7bf"/><line x1="282" y1="85" x2="282" y2="78" stroke="#8b96a6" stroke-width="1"/><circle cx="282" cy="77" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="282" cy="77" r="1.6" fill="#ffe7bf"/>
+        <rect x="186" y="62" width="28" height="15" fill="#2b3546"/><path d="M183 62 h34 l-5 -5 h-24 Z" fill="#3a4658"/><rect class="vsx-fenster" x="191" y="66" width="7" height="5" fill="#ffd166"/><rect x="202" y="66" width="7" height="5" fill="#ffd166" opacity=".75"/><circle class="vd-blink" cx="200" cy="54" r="2.4" fill="#ff4f6d"/>
+        <line x1="106" y1="100" x2="294" y2="100" stroke="#ff4f6d" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <g class="vd-bach" fill="none" stroke-linecap="round"><path d="M14 58 Q34 78 46 98 Q58 116 70 132" stroke="#cfe8ff" stroke-width="5" stroke-dasharray="10 8"/><path d="M22 60 Q40 80 52 100 Q62 118 76 132" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 10" opacity=".7"/></g>
+        <g class="vsx-damm-see" style="--dur:${ende.toFixed(1)}s"><rect x="0" y="120" width="400" height="80" fill="url(#vd-see)"/><rect class="vd-spiegel" x="116.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-0.0s"/><rect class="vd-spiegel" x="152.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-0.4s"/><rect class="vd-spiegel" x="198.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-0.8s"/><rect class="vd-spiegel" x="244.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-1.2s"/><rect class="vd-spiegel" x="280.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-1.6s"/>
+          <g class="vd-wellen" fill="none" stroke="#8fc7ef" stroke-width="1.6"><path d="M-48 121 q12 -3 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" opacity=".8"/><path d="M-36 132 q12 -2 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" opacity=".35"/></g>
+          <g fill="none" stroke="#bfe3ff" stroke-width=".8"><ellipse class="vd-tropfen" cx="30" cy="140" rx="5" ry="1.4" style="animation-delay:-0.00s"/><ellipse class="vd-tropfen" cx="80" cy="152" rx="5" ry="1.4" style="animation-delay:-0.37s"/><ellipse class="vd-tropfen" cx="140" cy="134" rx="5" ry="1.4" style="animation-delay:-0.74s"/><ellipse class="vd-tropfen" cx="190" cy="160" rx="5" ry="1.4" style="animation-delay:-1.11s"/><ellipse class="vd-tropfen" cx="236" cy="142" rx="5" ry="1.4" style="animation-delay:-1.48s"/><ellipse class="vd-tropfen" cx="300" cy="156" rx="5" ry="1.4" style="animation-delay:-0.25s"/><ellipse class="vd-tropfen" cx="350" cy="138" rx="5" ry="1.4" style="animation-delay:-0.62s"/><ellipse class="vd-tropfen" cx="380" cy="166" rx="5" ry="1.4" style="animation-delay:-0.99s"/><ellipse class="vd-tropfen" cx="60" cy="170" rx="5" ry="1.4" style="animation-delay:-1.36s"/><ellipse class="vd-tropfen" cx="260" cy="172" rx="5" ry="1.4" style="animation-delay:-0.13s"/></g>
+          <path d="M60 128 Q70 124 80 130 Q72 136 60 128 Z" fill="#e8f4ff" opacity=".5" class="vd-gischt"/></g></svg>`;
+      return { fx: `<div class="vsx-wetter"></div>` + mauer + regen, inhalt: `<div class="vsx-funk vsx-funk-eil"><div class="vsx-fbar"><span class="vsx-led"></span><b>Eilmeldung</b><em>${esc(th.intro.zeit || '')}</em></div><div class="vsx-finhalt">${zeilen}</div><div class="vsx-pegel"><span>Zeit bis Überlauf</span><b class="vsx-pg vsx-pg-zeit" data-von="${einst.tresorCdStart + Math.round(ende)}" data-bis="${einst.tresorCdStart}" data-fmt="mmss" data-dur="${ende.toFixed(1)}">${vsZahl(einst.tresorCdStart + Math.round(ende), 'mmss')}</b></div></div>`, ende };
     }
     if (t === 'wolken') {
       const dz = 2.3, t0 = 0.9, ende = t0 + z.length * dz + 1.2;
@@ -5167,7 +5219,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     // ab dem zweiten Mal (phil 2026-12-14): läuft normal ab, Tippen irgendwo oder Knopf überspringt
     const vsK = app.querySelector('.vs-skip'); if (vsK) app.querySelector('.vsx').addEventListener('click', ev => { if (!ev.target.closest('button')) vsK.click(); });
   }
-  const vsZahl = (v, f) => f === 'uhr' ? `${String(Math.floor(v / 60) % 24).padStart(2, '0')}:${String(Math.floor(v % 60)).padStart(2, '0')}` : f === 'int' ? Math.round(v).toLocaleString('de-CH') : v.toFixed(2).replace('.', ',') + ' m';
+  const vsZahl = (v, f) => f === 'mmss' ? cdText(Math.max(0, Math.round(v))) : f === 'uhr' ? `${String(Math.floor(v / 60) % 24).padStart(2, '0')}:${String(Math.floor(v % 60)).padStart(2, '0')}` : f === 'int' ? Math.round(v).toLocaleString('de-CH') : v.toFixed(2).replace('.', ',') + ' m';
   function vsFunk(th, z, art, zl) { // Eilmeldung, Alarm, Funk oder Logbuch. Zeilen tippen sich, unten zählt ein Zähler
     let zeit = 1.1, zeilen = '';
     for (const p of z) { const [h, e] = tippHtml(p, zeit, 0.022); zeilen += `<p>${h}</p>`; zeit = e + 0.5; }
@@ -5329,7 +5381,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <div class="abz-werte"><span><b>⭐ ${sumSt}</b>Sterne</span><span><b>${s.punkte}</b>Punkte</span><span><b>🏅 ${meist}/${L.TYPEN.length}</b>geschafft</span></div>
       <div class="wortreihe abz-wort">${[...w].map(c => `<span class="wb ja">${c}</span>`).join('')}</div>
       ${einst.trEmpfehlung ? trAnalyse(true) : ''}
-      <div class="knoepfe mitte abz-knoepfe">${weiterKnopf(true)}<button class="btn abz-karte" data-act="home">Zur Karte</button></div></div>`;
+      <div class="knoepfe mitte abz-knoepfe">${weiterKnopf(true)}<button class="btn abz-karte" data-act="home">Zur Karte</button>${typeof LP_VERSION !== 'undefined' && LP_VERSION && einst.tresorObjekt && TRESOR_OBJ[ich().t] ? '<button class="btn" data-act="lpTresorNeu">Nochmals knacken</button>' : ''}</div></div>`;
   }
   // Tresor
   function renderTresor() {
@@ -8084,6 +8136,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       case 'kfRunter': return kfSteuern(ui.kf.spur + 1);
       case 'abspannWeiter': ui = { abzNeu: true, abzTest: ui.abzTest }; renderTresor(); if (!reduziert()) konfetti(true); return window.scrollTo(0, 0);
       case 'trTest': ui = { trTest: true }; view = 'tresor'; render(); return window.scrollTo(0, 0);
+      case 'lpTresorNeu': { const s = st(); if (s.tresor) delete s.tresor[ich().t]; if (s.abzeichen) delete s.abzeichen['tresor:' + ich().t]; ui = { trTest: true }; view = 'tresor'; render(); return window.scrollTo(0, 0); }
       case 'trZurueck': ui.tr.gewaehlt.pop(); return renderTresor();
       case 'trPruefen': {
         const w = wortVon(); const versuch = ui.tr.gewaehlt.map(i => w[i]).join('');
@@ -8273,15 +8326,15 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 
   // Symbole der Themen M2.1b (eigene einfache Zeichen)
   KAP_CFG['M2.1b'].icons = {
-    2: '<path d="M7 5v8M3 9h8"/><path d="M13 17h8"/><path d="M15 4l-4 16" opacity=".5"/>',
+    2: '<path d="M6.5 8.5v7M3 12h7M14 12h7"/>', // Icons M2.1b v2 (phil 2026-12-16), + und − gleich hoch mit Abstand
     3: '<rect x="3" y="8" width="18" height="8" rx="1.5"/><rect x="3" y="8" width="7" height="8" rx="1.5" fill="currentColor" stroke="none" opacity=".85"/><path d="M14.5 8v8M17.5 8v8M10 8v8"/>',
     4: '<path d="M8 4c-3 4-3 12 0 16M16 4c3 4 3 12 0 16"/><path d="M10 12h4"/>',
     5: '<path d="M6 6l12 12M18 6L6 18"/>',
     7: '<circle cx="12" cy="5.5" r="1.8" fill="currentColor"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor"/><path d="M4 12h16"/>',
     8: '<circle cx="6" cy="12" r="2" fill="currentColor"/><path d="M13 12h8M17 8v8"/>',
-    9: '<text x="12" y="13" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none" font-weight="700" font-style="italic" font-family="Georgia,serif">x+x</text>',
-    10: '<text x="12" y="13" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none" font-weight="700" font-style="italic" font-family="Georgia,serif">x·x</text>',
-    11: '<path d="M6 4c-2.5 4-2.5 12 0 16M14 4c2.5 4 2.5 12 0 16"/><path d="M8 12h4M10 10v4"/><path d="M17.5 10l3 4M20.5 10l-3 4"/>'
+    9: '<text x="5" y="12.5" font-size="11" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none" font-weight="700" font-style="italic" font-family="Georgia,serif">x</text><text x="19" y="12.5" font-size="11" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none" font-weight="700" font-style="italic" font-family="Georgia,serif">x</text><path d="M12 9.6v4.8M9.6 12h4.8"/>',
+    10: '<text x="5" y="12.5" font-size="11" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none" font-weight="700" font-style="italic" font-family="Georgia,serif">x</text><text x="19" y="12.5" font-size="11" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none" font-weight="700" font-style="italic" font-family="Georgia,serif">x</text><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
+    11: '<path d="M5 6c-2.2 3.5-2.2 8.5 0 12M12 6c2.2 3.5 2.2 8.5 0 12"/><path d="M6.9 12h3.2M8.5 10.4v3.2"/><path d="M16.6 10l3.6 4M20.2 10l-3.6 4"/>'
   };
   const trIcon = (b, gr) => `<svg class="tr-ic" viewBox="0 0 24 24" width="${gr || 24}" height="${gr || 24}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${((KAPC().icons) || TR_ICON)[b] || '<circle cx="12" cy="12" r="7"/>'}</svg>`;
   // Sterne und Badges aus dem Training (phil 2026-12-14). Je geschaffte Schwierigkeit ein Stern, alle Schwierigkeiten eines Themas ergeben ein Badges.
