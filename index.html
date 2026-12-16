@@ -2278,6 +2278,55 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   .kw-lay .kw-tzt small{font-size:clamp(14px,min(14cqh,3.4cqw),28px)}
   .kw-lay .kw-pf{font-size:clamp(1.7rem,28cqh,4rem)}
 }
+
+/* Lärchental 2026-12-16, Spiegelungen bleiben unter den Lampen */
+.vd-spiegel{transform-box:fill-box;transform-origin:50% 0}
+/* Titel als Schriftzug (phil 2026-12-16) */
+.av-titel,.kw-gt .av-titel,.ml-name .av-titel,.pk-info .av-titel,.av-prev .av-titel{display:block;background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none;color:#ffd34d;font-size:.7rem;font-weight:600;font-style:italic;letter-spacing:.02em;line-height:1.25;text-align:center;max-width:110px;white-space:normal;overflow-wrap:anywhere}
+.av-titel::before{content:"✦ ";font-style:normal;opacity:.85}
+.kw-avsp{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.kw-avsp .av-titel{max-width:96px}
+.ml-name .av-titel{display:inline;text-align:left;max-width:none;align-self:baseline}
+.av-edit3 .av-prev .av-titel{max-width:120px}
+
+/* Lärchental Schleusenhaus einfacher und grösser (2026-12-16) */
+.tobj.tobj-schuetz2{max-width:640px}
+.tobj-schuetz2 .sz-tor{transition:transform .8s cubic-bezier(.5,0,.2,1)}
+.tobj-schuetz2 .sz-strahl{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.5,0,.2,1)}
+.tobj-schuetz2 .sz-fall{animation:szFall .45s linear infinite}
+@keyframes szFall{from{transform:translateY(0)}to{transform:translateY(36px)}}
+.tobj-schuetz2 .sz-gischt ellipse{transform-box:fill-box;transform-origin:50% 100%;animation:szGischt .5s ease-in-out infinite alternate}
+@keyframes szGischt{from{transform:scale(.8,.7);opacity:.6}to{transform:scale(1.15,1.2);opacity:.95}}
+.tobj-schuetz2.zu .sz-gischt,.tobj-schuetz2.zu .sz-strahl{opacity:0;transition:opacity .6s}
+.tobj-schuetz2.fertig .sz-tor{animation:stZu .5s ease-in both}
+@media (prefers-reduced-motion:reduce){.tobj-schuetz2 .sz-fall,.tobj-schuetz2 .sz-gischt ellipse,.tobj-schuetz2.fertig .sz-tor{animation:none}.tobj-schuetz2 .sz-tor,.tobj-schuetz2 .sz-strahl{transition:none}}
+/* Stift als SVG (phil 2026-12-16) */
+svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
+.kw-stift svg.stift{width:62%;height:62%;vertical-align:0}
+
+/* Felder Training und Spiel grösser (phil 2026-12-16), PC und iPad quer */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .kw-main .kw-wahl{max-width:min(1240px,94vw);gap:clamp(16px,2vw,32px)}
+  .kw-main .kw-portal{min-height:clamp(260px,64vh,600px);padding:clamp(24px,4vh,48px) 28px;gap:clamp(10px,2.2vh,22px)}
+  .kw-main .kw-portal svg{width:clamp(96px,17vh,190px);height:clamp(96px,17vh,190px)}
+  .kw-main .kw-pt b{font-size:clamp(2rem,6.5vh,4.2rem)}
+  .kw-main .kw-pt span{font-size:clamp(.95rem,2.3vh,1.45rem);max-width:26em}
+  .kw-main .kw-pt .kw-st,.kw-main .kw-pt strong,.kw-main .kw-pt small{font-size:clamp(.95rem,2.2vh,1.35rem)}
+}
+/* Felder Training und Spiel iPad hoch */
+@media (min-width:700px) and (max-aspect-ratio:1/1){
+  .kw-main .kw-wahl{max-width:none}
+  .kw-main .kw-portal{min-height:clamp(260px,40vh,560px);gap:clamp(10px,1.6vh,20px)}
+  .kw-main .kw-portal svg{width:clamp(96px,11vh,160px);height:clamp(96px,11vh,160px)}
+  .kw-main .kw-pt b{font-size:clamp(2rem,4.2vh,3.6rem)}
+  .kw-main .kw-pt span{font-size:clamp(.95rem,1.6vh,1.3rem)}
+}
+/* So geht's, klar erkennbare Farben mit hellem Hintergrund (phil 2026-12-16) */
+.fw .fw-c1,.fw-leg .fw-c1{color:#0050c8;background:#e2ecff;border-radius:5px;padding:0 3px}
+.fw .fw-c2,.fw-leg .fw-c2{color:#c43d00;background:#ffe6d6;border-radius:5px;padding:0 3px}
+.fw .fw-c3,.fw-leg .fw-c3{color:#a8006f;background:#fbe0f1;border-radius:5px;padding:0 3px}
+.fw .fw-zl .fw-c1,.fw .fw-zl .fw-c2,.fw .fw-zl .fw-c3{padding:1px 6px}
+.fw-loes{display:inline-flex;font-size:1.15rem;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -2953,6 +3002,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Rundung und Schreibweisen', k: 'minPeriodenziffern', l: 'Periodische Zahl richtig ab Ziffern der Periode', t: 'zahl', d: 2, min: 1, max: 3 },
     { g: 'Rundung und Schreibweisen', k: 'komma', l: 'Komma als Dezimaltrennzeichen (Taste auf der Tastatur)', t: 'ja', d: true },
     { g: 'Rundung und Schreibweisen', k: 'anteilBruch', l: 'Bruchtaste / auf der Tastatur beim Anteil, damit Fehler wie «4/3 dl» erkannt werden (phil 2026-12-15)', t: 'ja', d: true },
+    { g: 'Rückmeldung und Speicher', k: 'warumThema', l: '«Warum» nennt nur die Rechenart des Themas, wenn kein bestimmter Fehler erkannt ist (phil 2026-12-16)', t: 'ja', d: true },
+    { g: 'Rückmeldung und Speicher', k: 'loesungBruch', l: 'Lösung im Training als Bruch mit Bruchstrich statt mit / (phil 2026-12-16)', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'farbWeg', l: 'Farbiger Rechenweg «So geht\'s» (gleiche Farbe = gleiche Zahl), sonst normaler Rechenweg', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'farbDuHast', l: 'Nach Fehler «Du hast» mit der eigenen Antwort zeigen', t: 'ja', d: true },
     { g: 'Rückmeldung und Speicher', k: 'rechenwegKnopf', l: 'Rechenweg nach richtiger Lösung auf Knopfdruck', t: 'ja', d: true },
@@ -3004,6 +3055,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Allgemein', k: 'copyright', l: 'Urheberrechtshinweis klein unten auf der Startseite (phil 2026-12-14)', t: 'text', d: '© 2026 Mathe-Missionen' },
     { g: 'Karte', k: 'gegnerJeMission', l: 'Eigene Gegnerfigur je Mission statt gemeinsamer Figur (phil 2026-12-14)', t: 'ja', d: true },
     { g: 'Karte', k: 'vorspannSperre', l: 'Vorspann je Mission lässt sich nicht überspringen, Weiter erscheint am Schluss (phil 2026-12-14)', t: 'ja', d: true },
+    { g: 'Karte', k: 'lpOhneFahrt', l: 'Lehrpersonen-Version ohne Kamerafahrt über die Karte am Anfang (phil 2026-12-16)', t: 'ja', d: true },
     { g: 'Karte', k: 'fahrtSperre', l: 'Kamerafahrt über die Karte lässt sich nicht durch Tippen überspringen (phil 2026-12-14)', t: 'ja', d: true },
     { g: 'Karte', k: 'sperreNurErstesMal', l: 'Vorspann und Kamerafahrt sind nur beim ersten Mal gesperrt, ab dem zweiten Mal lassen sie sich überspringen (phil 2026-12-14)', t: 'ja', d: true },
     { g: 'Lösungswort', k: 'kursflug', l: 'Kursflug beim Tresor, im ersten Durchgang und danach in jedem zweiten (aus heisst nur Worträtsel mit Leuchtkapseln, phil 2026-12-14)', t: 'ja', d: false },
@@ -3624,6 +3676,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       ziele: { 2: 'Brüche addieren und subtrahieren', 3: 'Anteile berechnen', 4: 'Klammerterme addieren und subtrahieren', 5: 'Brüche multiplizieren', 7: 'Durch einen Bruch dividieren', 8: 'Punkt vor Strich mit Brüchen', 9: 'Brüche mit Variablen addieren und subtrahieren', 10: 'Brüche mit Variablen multiplizieren', 11: 'Summen im Zähler multiplizieren' },
       kurz: { 2: 'Addieren', 3: 'Anteile', 4: 'Klammern', 5: 'Multiplizieren', 7: 'Dividieren', 8: 'Punkt vor Strich', 9: 'Terme addieren', 10: 'Variablen mal', 11: 'Summen mal' },
       reihenfolge: '2, 3, 4, 5, 7, 8, 9, 10, 11',
+      // «Warum» je Thema, wenn die App keinen bestimmten Fehler erkennt (phil 2026-12-16, nur die passende Rechenart, Einstellung warumThema)
+      warum: { 2: 'Addieren und Subtrahieren geht nur mit gleichem Nenner. Erweitere auf den Hauptnenner und rechne dann nur mit den Zählern. Der Nenner bleibt.', 4: 'Löse zuerst die Klammer auf. Ein Minus vor der Klammer dreht jedes Vorzeichen darin. Dann auf den Hauptnenner erweitern und nur mit den Zählern rechnen.', 5: 'Beim Multiplizieren rechnest du Zähler mal Zähler und Nenner mal Nenner. Kürze vorher über Kreuz.', 7: 'Beim Dividieren multiplizierst du mit dem Kehrwert des zweiten Bruchs. Zähler und Nenner tauschen den Platz.', 8: 'Punkt vor Strich. Rechne zuerst Mal und Durch, dann Plus und Minus mit gleichem Nenner.', 9: 'Addieren und Subtrahieren geht nur mit gleichem Nenner. Erweitere auf den Hauptnenner, rechne nur mit den Zählern und fasse nur gleichartige Glieder zusammen, also Glieder mit derselben Variable.', 10: 'Beim Multiplizieren rechnest du Zähler mal Zähler und Nenner mal Nenner. Kürze vorher über Kreuz, auch die Variablen.', 11: 'Fasse zuerst die Summe im Zähler zusammen. Steht eine Klammer, multiplizierst du jedes Glied mit dem Faktor davor. Dann Zähler mal Zähler und Nenner mal Nenner.' },
       typZiel: { b2: 2, anteil: 3, b4: 4, b5: 5, b7: 7, b8: 8, b9: 9, b10: 10, b11: 11 },
       // Lösungswort je Mission und Niveau, ein Buchstabe je Station (9, 9, 6)
       // Vier neue Missionen (Test phil 2026-12-15, Einstellung neueMissionen). slot = Platz der Station in den Missionstexten, auftrag = Auftragssatz des Kapitels
@@ -4778,6 +4832,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     x: { name: 'Aufsatz', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'antenne', n: 'Antenne', ab: 0 }, { id: 'hut', n: 'Cap', ab: 0 }, { id: 'kopfhoerer', n: 'Kopfhörer', ab: 3 }, { id: 'lampe', n: 'Stirnlampe', ab: 6 }, { id: 'hoerner', n: 'Spikes', ab: 9 }, { id: 'kamm', n: 'Spoiler', ab: 12 }, { id: 'satellit', n: 'Schüssel', ab: 16 }] },
     s: { name: 'Sticker', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'stern', n: 'Stern', ab: 0 }, { id: 'blitz', n: 'Blitz', ab: 4 }, { id: 'fisch', n: 'Welle', ab: 7 }, { id: 'controller', n: 'Controller', ab: 10 }, { id: 'lupe', n: 'Lupe', ab: 13 }, { id: 'bruch', n: 'Bruch', ab: 16 }, { id: 'berg', n: 'Berg', ab: 20 }, { id: 'krone', n: 'Komet', ab: 28 }] }
   };
+  // Bearbeitungsstift schräg, Spitze unten links (phil 2026-12-16)
+  const STIFT = '<svg class="stift" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M16.2 3.8a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L8.4 19.6 3.6 20.4l.8-4.8z" fill="currentColor"/><path d="M14 6l4 4" stroke="#ffd34d" stroke-width="1.6"/><path d="M4.4 15.6l4 4" stroke="#ffd34d" stroke-width="1.2" opacity=".8"/></svg>';
   const AV_START = { f: 'rund', c: '#2f7de1', v: '#3b7dd8', x: 'antenne', s: 'stern' };
   // ---------- Avatar-Level (phil 2026-12-15) ----------
   // Sterne aus Spiel und Training aller Kapitel füllen einen Balken. Jede volle Füllung schaltet das nächste Teil im Belohnungspfad frei.
@@ -5134,19 +5190,16 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
         <defs><linearGradient id="vd-beton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab4c2"/><stop offset="1" stop-color="#5f6a79"/></linearGradient>
           <linearGradient id="vd-see" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6489"/><stop offset=".45" stop-color="#17405f"/><stop offset="1" stop-color="#08192a"/></linearGradient>
           <linearGradient id="vd-sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient></defs>
-        <path d="M0 62 L40 36 L90 54 L150 20 L210 48 L270 16 L330 42 L400 24 V130 H0 Z" fill="#18212f"/>
-        <g class="vd-wolken" fill="#253042"><ellipse cx="80" cy="18" rx="80" ry="15"/><ellipse cx="250" cy="10" rx="100" ry="15"/><ellipse cx="380" cy="24" rx="70" ry="13"/></g>
-        <path d="M0 74 L40 58 L82 66 L106 94 L106 180 H0 Z" fill="#222d3d"/><path d="M400 66 L362 56 L320 72 L294 94 L294 180 H400 Z" fill="#222d3d"/>
-        <path d="M100 88 Q200 72 300 88 L300 180 L100 180 Z" fill="url(#vd-beton)"/>
-        <g stroke="#4f5967" stroke-width=".8" opacity=".6"><path d="M120 83.1 V180"/><path d="M140 80.9 V180"/><path d="M160 79.3 V180"/><path d="M180 78.3 V180"/><path d="M200 78.0 V180"/><path d="M220 78.3 V180"/><path d="M240 79.3 V180"/><path d="M260 80.9 V180"/><path d="M280 83.1 V180"/></g>
-        <path d="M98 87 Q200 71 302 87" stroke="#d8dee8" stroke-width="3" fill="none"/><path d="M98 83 Q200 67 302 83" stroke="#8b96a6" stroke-width="1" fill="none"/><line x1="118" y1="85" x2="118" y2="78" stroke="#8b96a6" stroke-width="1"/><circle cx="118" cy="77" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="118" cy="77" r="1.6" fill="#ffe7bf"/><line x1="154" y1="82" x2="154" y2="75" stroke="#8b96a6" stroke-width="1"/><circle cx="154" cy="74" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="154" cy="74" r="1.6" fill="#ffe7bf"/><line x1="246" y1="82" x2="246" y2="75" stroke="#8b96a6" stroke-width="1"/><circle cx="246" cy="74" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="246" cy="74" r="1.6" fill="#ffe7bf"/><line x1="282" y1="85" x2="282" y2="78" stroke="#8b96a6" stroke-width="1"/><circle cx="282" cy="77" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="282" cy="77" r="1.6" fill="#ffe7bf"/>
-        <rect x="186" y="62" width="28" height="15" fill="#2b3546"/><path d="M183 62 h34 l-5 -5 h-24 Z" fill="#3a4658"/><rect class="vsx-fenster" x="191" y="66" width="7" height="5" fill="#ffd166"/><rect x="202" y="66" width="7" height="5" fill="#ffd166" opacity=".75"/><circle class="vd-blink" cx="200" cy="54" r="2.4" fill="#ff4f6d"/>
-        <line x1="106" y1="100" x2="294" y2="100" stroke="#ff4f6d" stroke-width="1.4" stroke-dasharray="5 4"/>
-        <g class="vd-bach" fill="none" stroke-linecap="round"><path d="M14 58 Q34 78 46 98 Q58 116 70 132" stroke="#cfe8ff" stroke-width="5" stroke-dasharray="10 8"/><path d="M22 60 Q40 80 52 100 Q62 118 76 132" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 10" opacity=".7"/></g>
-        <g class="vsx-damm-see" style="--dur:${ende.toFixed(1)}s"><rect x="0" y="120" width="400" height="80" fill="url(#vd-see)"/><rect class="vd-spiegel" x="116.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-0.0s"/><rect class="vd-spiegel" x="152.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-0.4s"/><rect class="vd-spiegel" x="198.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-0.8s"/><rect class="vd-spiegel" x="244.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-1.2s"/><rect class="vd-spiegel" x="280.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-1.6s"/>
+        <path d="M-20 58 L40 34 L90 52 L150 18 L210 46 L270 14 L330 40 L420 22 V130 H-20 Z" fill="#18212f"/>
+        <g class="vd-wolken" fill="#253042"><ellipse cx="80" cy="16" rx="90" ry="15"/><ellipse cx="250" cy="8" rx="110" ry="15"/><ellipse cx="390" cy="22" rx="80" ry="13"/></g>
+        <path d="M-10 90 Q200 72 410 90 L410 180 L-10 180 Z" fill="url(#vd-beton)"/>
+        <g stroke="#4f5967" stroke-width=".8" opacity=".6"><path d="M10 89.4 V180"/><path d="M36 87.5 V180"/><path d="M62 85.9 V180"/><path d="M88 84.6 V180"/><path d="M114 83.5 V180"/><path d="M140 82.7 V180"/><path d="M166 82.2 V180"/><path d="M192 82.0 V180"/><path d="M218 82.1 V180"/><path d="M244 82.4 V180"/><path d="M270 83.0 V180"/><path d="M296 83.9 V180"/><path d="M322 85.0 V180"/><path d="M348 86.5 V180"/><path d="M374 88.2 V180"/></g>
+        <path d="M-10 89 Q200 71 410 89" stroke="#d8dee8" stroke-width="3" fill="none"/><path d="M-10 84 Q200 66 410 84" stroke="#8b96a6" stroke-width="1" fill="none"/><line x1="34" y1="84.6" x2="34" y2="76.6" stroke="#8b96a6" stroke-width="1"/><circle cx="34" cy="75.6" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="34" cy="75.6" r="1.6" fill="#ffe7bf"/><line x1="104" y1="80.9" x2="104" y2="72.9" stroke="#8b96a6" stroke-width="1"/><circle cx="104" cy="71.9" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="104" cy="71.9" r="1.6" fill="#ffe7bf"/><line x1="296" y1="80.9" x2="296" y2="72.9" stroke="#8b96a6" stroke-width="1"/><circle cx="296" cy="71.9" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="296" cy="71.9" r="1.6" fill="#ffe7bf"/><line x1="366" y1="84.6" x2="366" y2="76.6" stroke="#8b96a6" stroke-width="1"/><circle cx="366" cy="75.6" r="6" fill="#ffd9a0" opacity=".18"/><circle cx="366" cy="75.6" r="1.6" fill="#ffe7bf"/>
+        <rect x="186" y="58" width="28" height="15" fill="#2b3546"/><path d="M183 58 h34 l-5 -5 h-24 Z" fill="#3a4658"/><rect class="vsx-fenster" x="191" y="62" width="7" height="5" fill="#ffd166"/><rect x="202" y="62" width="7" height="5" fill="#ffd166" opacity=".75"/><circle class="vd-blink" cx="200" cy="50" r="2.4" fill="#ff4f6d"/>
+        <line x1="-10" y1="102" x2="410" y2="102" stroke="#ff4f6d" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <g class="vsx-damm-see" style="--dur:${ende.toFixed(1)}s"><rect x="-10" y="120" width="420" height="80" fill="url(#vd-see)"/><rect class="vd-spiegel" x="32.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-0.0s"/><rect class="vd-spiegel" x="102.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-0.4s"/><rect class="vd-spiegel" x="294.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-0.8s"/><rect class="vd-spiegel" x="364.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-1.2s"/><rect class="vd-spiegel" x="194.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-1.6s"/><rect class="vd-spiegel" x="202.5" y="122" width="3" height="40" fill="url(#vd-sp)" style="animation-delay:-2.0s"/>
           <g class="vd-wellen" fill="none" stroke="#8fc7ef" stroke-width="1.6"><path d="M-48 121 q12 -3 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" opacity=".8"/><path d="M-36 132 q12 -2 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" opacity=".35"/></g>
-          <g fill="none" stroke="#bfe3ff" stroke-width=".8"><ellipse class="vd-tropfen" cx="30" cy="140" rx="5" ry="1.4" style="animation-delay:-0.00s"/><ellipse class="vd-tropfen" cx="80" cy="152" rx="5" ry="1.4" style="animation-delay:-0.37s"/><ellipse class="vd-tropfen" cx="140" cy="134" rx="5" ry="1.4" style="animation-delay:-0.74s"/><ellipse class="vd-tropfen" cx="190" cy="160" rx="5" ry="1.4" style="animation-delay:-1.11s"/><ellipse class="vd-tropfen" cx="236" cy="142" rx="5" ry="1.4" style="animation-delay:-1.48s"/><ellipse class="vd-tropfen" cx="300" cy="156" rx="5" ry="1.4" style="animation-delay:-0.25s"/><ellipse class="vd-tropfen" cx="350" cy="138" rx="5" ry="1.4" style="animation-delay:-0.62s"/><ellipse class="vd-tropfen" cx="380" cy="166" rx="5" ry="1.4" style="animation-delay:-0.99s"/><ellipse class="vd-tropfen" cx="60" cy="170" rx="5" ry="1.4" style="animation-delay:-1.36s"/><ellipse class="vd-tropfen" cx="260" cy="172" rx="5" ry="1.4" style="animation-delay:-0.13s"/></g>
-          <path d="M60 128 Q70 124 80 130 Q72 136 60 128 Z" fill="#e8f4ff" opacity=".5" class="vd-gischt"/></g></svg>`;
+          <g fill="none" stroke="#bfe3ff" stroke-width=".8"><ellipse class="vd-tropfen" cx="30" cy="140" rx="5" ry="1.4" style="animation-delay:-0.00s"/><ellipse class="vd-tropfen" cx="80" cy="152" rx="5" ry="1.4" style="animation-delay:-0.37s"/><ellipse class="vd-tropfen" cx="140" cy="134" rx="5" ry="1.4" style="animation-delay:-0.74s"/><ellipse class="vd-tropfen" cx="190" cy="160" rx="5" ry="1.4" style="animation-delay:-1.11s"/><ellipse class="vd-tropfen" cx="236" cy="142" rx="5" ry="1.4" style="animation-delay:-1.48s"/><ellipse class="vd-tropfen" cx="300" cy="156" rx="5" ry="1.4" style="animation-delay:-0.25s"/><ellipse class="vd-tropfen" cx="350" cy="138" rx="5" ry="1.4" style="animation-delay:-0.62s"/><ellipse class="vd-tropfen" cx="380" cy="166" rx="5" ry="1.4" style="animation-delay:-0.99s"/><ellipse class="vd-tropfen" cx="60" cy="170" rx="5" ry="1.4" style="animation-delay:-1.36s"/><ellipse class="vd-tropfen" cx="260" cy="172" rx="5" ry="1.4" style="animation-delay:-0.13s"/></g></g></svg>`;
       return { fx: `<div class="vsx-wetter"></div>` + mauer + regen, inhalt: `<div class="vsx-funk vsx-funk-eil"><div class="vsx-fbar"><span class="vsx-led"></span><b>Eilmeldung</b><em>${esc(th.intro.zeit || '')}</em></div><div class="vsx-finhalt">${zeilen}</div><div class="vsx-pegel"><span>Zeit bis Überlauf</span><b class="vsx-pg vsx-pg-zeit" data-von="${einst.tresorCdStart + Math.round(ende)}" data-bis="${einst.tresorCdStart}" data-fmt="mmss" data-dur="${ende.toFixed(1)}">${vsZahl(einst.tresorCdStart + Math.round(ende), 'mmss')}</b></div></div>`, ende };
     }
     if (t === 'wolken') {
@@ -5291,7 +5344,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     else if (ui.editBegl) h += `<section class="karte"><h2>Begleitung wählen</h2>${beglKarten(84)}<div class="knoepfe"><button class="btn prim" data-act="beglFertig">Fertig</button></div></section>`;
     else if (ui.editThema) h += `<section class="karte"><h2>Mission wechseln</h2><p class="klein">Dein Fortschritt bleibt erhalten. Nur Geschichte, Figuren und Lösungswort wechseln.</p>${themaKarten(ich().t)}<div class="knoepfe"><button class="btn prim" data-act="themaFertig">Fertig</button></div></section>`;
     else h += `<section class="karte profilkopf"><div>${avatarSvg(ich().a, 110)}</div><div class="pk-info"><h2>${esc(ich().n || 'Ohne Spielernamen')}</h2><div class="klein">${esc(th.name)}, begleitet von ${esc(begl().name)}</div>
-        <div class="knoepfe"><button class="btn" data-act="kwProfil">✏ Profil bearbeiten</button></div></div></section>`;
+        <div class="knoepfe"><button class="btn" data-act="kwProfil">${STIFT} Profil bearbeiten</button></div></div></section>`;
     const miniSt = Object.values(s.mini || {}).reduce((a, x) => a + (x || 0), 0);
     const nLv = LL.filter(l => (s.levels[l.id] || {}).status === 'bestanden').length;
     h += `<section class="karte sammel-kopf">
@@ -5406,8 +5459,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
         <div class="kap-figur" id="kap-figur">${figurSvg(ich().b, 54)}</div></div>`}`;
     }
     app.innerHTML = h + '</section></main>';
-    const tor = app.querySelector('.st-tor[data-ziel]');
-    if (tor) requestAnimationFrame(() => requestAnimationFrame(() => { tor.style.transform = `translateY(-${tor.dataset.ziel}px)`; }));
+    const tfs = app.querySelectorAll('.tobj [data-tf]'); // Tor und Wasserstrahl gleiten vom alten zum neuen Stand
+    if (tfs.length) requestAnimationFrame(() => requestAnimationFrame(() => tfs.forEach(e => { e.style.transform = e.dataset.tf; })));
   }
   // Effekt beim Knacken (Platzhalter, passt zum Boss-Effekt). Buchstaben leuchten nacheinander, Funken, Konfetti
   // Lösungswort am Objekt (Muster phil 2026-12-15, Einstellung tresorObjekt). Hochwind Windharfe, jede Saite ein Buchstabe. Eulenstein Sternbild über der Kuppel.
@@ -5453,35 +5506,32 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
         ${tobjPult('STOPP-', 'CODE', zu >= 1 ? 'ALLE GESICHERT' : `LAUFWERKE ${anz} VON ${n}`)}</svg>${tobjSlots(w, tr)}</div>`;
     },
     stausee: (w, tr) => {
-      const n = w.length, W = 360, H = 250, xs = [...w].map((c, k) => 78 + 250 * (n === 1 ? 0.5 : k / (n - 1)));
-      const zu = tr.fill.filter(x => x !== undefined).length / n, hub = Math.round(72 * (1 - zu)), vorher = tr.torHub === undefined ? hub : tr.torHub;
+      const n = w.length, anz = tr.fill.filter(x => x !== undefined).length, zu = anz / n, HUB = 104, hub = Math.round(HUB * (1 - zu)), vorher = tr.torHub === undefined ? hub : tr.torHub;
       tr.torHub = hub;
-      const an = tr.cdAnteil || 0, y0 = 150, dy = 80;
-      const regen = Array.from({ length: 34 }, (x, k) => `<line x1="${(k * 37) % 380}" y1="${((k * 53) % 240) - 30}" x2="${(k * 37) % 380 - 5}" y2="${((k * 53) % 240) - 16}"/>`).join('');
-      const latte = [0, 1, 2, 3, 4, 5].map(k => `<path d="M214 ${80 + k * 20} h8"/>`).join('');
-      return `<div class="tobj tobj-lang tobj-schuetz${zu >= 1 ? ' zu' : ''}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
-        <defs><linearGradient id="st-wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fe0"/><stop offset="1" stop-color="#123a68"/></linearGradient><clipPath id="st-seeclip"><rect x="200" y="0" width="130" height="196"/></clipPath><clipPath id="st-zclip"><rect x="0" y="0" width="150" height="196"/></clipPath></defs>
-        <path d="M0 46 L44 22 L92 58 L128 34 L150 48 V196 H0 Z" fill="#283548"/><path d="M200 196 V60 L240 40 L290 62 L330 44 V196 Z" fill="#283548"/>
-        <rect x="0" y="112" width="150" height="84" fill="url(#st-wg)"/>
-        <g class="st-flut" clip-path="url(#st-zclip)" stroke="#bfe3ff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M-40 124 h240"/><path d="M-40 146 h240"/><path d="M-40 170 h240"/></g>
-        <g class="st-stollen"><path d="M98 196 v-24 a16 16 0 0 1 32 0 v24 Z" fill="#070b13" stroke="#8b97a8" stroke-width="3"/><text x="114" y="153" font-size="9" fill="#dfe8f5" text-anchor="middle" font-family="system-ui,sans-serif">Stollen</text>
-          <g class="st-pfeil" fill="#2fe08a"><path d="M108 114 h12 l-6 7 Z"/><path d="M108 124 h12 l-6 7 Z"/><path d="M108 134 h12 l-6 7 Z"/></g></g>
-        <g clip-path="url(#st-seeclip)"><rect id="tr-pegel" class="st-see" data-y0="${y0}" data-dy="${dy}" x="200" y="${Math.round(y0 - dy * an)}" width="130" height="220" fill="url(#st-wg)"/></g>
-        <line x1="200" y1="70" x2="330" y2="70" stroke="#ff4f6d" stroke-width="2" stroke-dasharray="6 4"/><text x="232" y="64" font-size="9" fill="#ff9aa8" font-family="system-ui,sans-serif" font-weight="700" letter-spacing=".08em">ÜBERLAUF</text>
-        <rect x="210" y="76" width="4" height="114" fill="#e9edf3"/><g stroke="#e9edf3" stroke-width="2">${latte}</g>
-        <path d="M328 62 L346 62 L360 196 L328 196 Z" fill="#b9c2cf" stroke="#7a8696" stroke-width="2"/>
-        <rect class="st-strahl" x="160" y="${196 - hub}" width="40" height="${hub}" fill="#7fc3ff" opacity=".85"/>
-        <rect x="148" y="40" width="12" height="156" fill="#b9c2cf" stroke="#7a8696" stroke-width="2"/><rect x="188" y="40" width="12" height="156" fill="#b9c2cf" stroke="#7a8696" stroke-width="2"/>
-        <g class="st-tor" data-ziel="${hub}" style="transform:translateY(-${vorher}px)"><rect x="162" y="18" width="3" height="92" fill="#8b97a8"/><rect x="183" y="18" width="3" height="92" fill="#8b97a8"/>
-          <rect x="160" y="108" width="28" height="88" rx="2" fill="#5f6d80" stroke="#2c3442" stroke-width="2"/><g stroke="#2c3442" stroke-width="2"><path d="M160 126 h28 M160 144 h28 M160 162 h28 M160 180 h28"/></g><path d="M160 108 l28 18 M188 108 l-28 18" stroke="#ffd34d" stroke-width="2"/></g>
-        <rect x="140" y="28" width="68" height="14" rx="2" fill="#cfd6e0" stroke="#7a8696" stroke-width="2"/><rect x="158" y="8" width="32" height="20" rx="3" fill="#4a5568" stroke="#2c3442" stroke-width="2"/>
-        <circle class="st-lampe" cx="174" cy="6" r="5"/>
-        <g class="st-regen" stroke="#9fd8ff" stroke-width="1.4" opacity=".55">${regen}</g>
-        <rect x="0" y="196" width="360" height="54" fill="#0a0f19"/>
-        <rect x="56" y="206" width="298" height="40" rx="8" fill="#0d1524" stroke="#34445e" stroke-width="2"/>
-        <text x="8" y="222" font-size="9" fill="#8fa0bb" font-family="system-ui,sans-serif" font-weight="700" letter-spacing=".06em">TOR-</text><text x="8" y="234" font-size="9" fill="#8fa0bb" font-family="system-ui,sans-serif" font-weight="700" letter-spacing=".06em">CODE</text>
-        <text class="st-status" x="354" y="202" text-anchor="end" font-size="9" font-family="system-ui,sans-serif" font-weight="700" letter-spacing=".08em">${zu >= 1 ? 'TOR ZU' : `TOR OFFEN ${Math.round(100 * (1 - zu))} %`}</text></svg>
-        <div class="kap-wort tobj-slots tobj-code" id="kap-wort">${xs.map((x, k) => slotHtml(w, tr, k, x, 226, W, H)).join('')}</div></div>`;
+      const sk = v => Math.max(0.001, v / HUB).toFixed(3);
+      const regen = Array.from({ length: 30 }, (x, k) => `<line x1="${(k * 37) % 380}" y1="${((k * 53) % 220) - 30}" x2="${(k * 37) % 380 - 5}" y2="${((k * 53) % 220) - 16}"/>`).join('');
+      const rippen = [0, 1, 2, 3, 4, 5].map(k => `<rect x="100" y="${60 + k * 22}" width="160" height="5" fill="#3d4757"/>`).join('');
+      const nieten = [0, 1, 2, 3, 4, 5, 6].map(k => `<circle cx="${108 + k * 24}" cy="52" r="1.8"/><circle cx="${108 + k * 24}" cy="186" r="1.8"/>`).join('');
+      const warn = Array.from({ length: 11 }, (x, k) => `<path d="M${98 + k * 16} 196 l8 -10 h8 l-8 10 Z"/>`).join('');
+      const streifen = Array.from({ length: 12 }, (x, k) => `<rect x="${102 + k * 13.5}" y="${-20 - (k % 3) * 12}" width="5" height="34" rx="2.5"/>`).join('');
+      return `<div class="tobj tobj-lang tobj-schuetz tobj-schuetz2${zu >= 1 ? ' zu' : ''}"><svg viewBox="0 0 360 250" aria-hidden="true">
+        <defs><linearGradient id="sz-stahl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b6879"/><stop offset=".5" stop-color="#7d8b9e"/><stop offset="1" stop-color="#55616f"/></linearGradient>
+          <linearGradient id="sz-beton" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#98a3b2"/><stop offset="1" stop-color="#bcc5d1"/></linearGradient>
+          <linearGradient id="sz-wasser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#3f8fe0"/></linearGradient>
+          <clipPath id="sz-oeff"><rect x="98" y="40" width="164" height="156"/></clipPath></defs>
+        <rect x="0" y="0" width="360" height="196" fill="#141c2a"/><rect x="0" y="30" width="360" height="166" fill="#2c3646"/>
+        <g stroke="#38424f" stroke-width="1"><path d="M0 70 H360 M0 110 H360 M0 150 H360 M30 30 V196 M330 30 V196"/></g>
+        <rect x="98" y="40" width="164" height="156" fill="#0a0f18"/>
+        <g clip-path="url(#sz-oeff)"><g class="sz-strahl" data-tf="scaleY(${sk(hub)})" style="transform:scaleY(${sk(vorher)})"><rect x="98" y="${196 - HUB}" width="164" height="${HUB}" fill="url(#sz-wasser)"/><g class="sz-fall" fill="#ffffff" opacity=".55">${streifen}</g></g></g>
+        <g class="sz-tor" data-tf="translateY(-${hub}px)" style="transform:translateY(-${vorher}px)">
+          <rect x="140" y="-80" width="4" height="128" fill="#8b97a8"/><rect x="216" y="-80" width="4" height="128" fill="#8b97a8"/>
+          <rect x="98" y="44" width="164" height="152" rx="2" fill="url(#sz-stahl)" stroke="#2c3442" stroke-width="2.5"/>${rippen}<g fill="#2c3442">${nieten}</g><g fill="#ffd34d">${warn}</g></g>
+        <g class="sz-gischt" fill="#e8f6ff">${[110, 140, 170, 200, 230, 255].map((x, k) => `<ellipse cx="${x}" cy="194" rx="16" ry="6" style="animation-delay:-${(k * 0.13).toFixed(2)}s"/>`).join('')}</g>
+        <rect x="58" y="30" width="40" height="166" fill="url(#sz-beton)" stroke="#7a8696" stroke-width="2"/><rect x="262" y="30" width="40" height="166" fill="url(#sz-beton)" stroke="#7a8696" stroke-width="2"/>
+        <rect x="48" y="16" width="264" height="24" rx="3" fill="#cfd6e0" stroke="#7a8696" stroke-width="2"/><rect x="146" y="2" width="68" height="16" rx="3" fill="#4a5568" stroke="#2c3442" stroke-width="2"/>
+        <circle class="st-lampe" cx="290" cy="9" r="7"/><rect x="286" y="14" width="8" height="4" fill="#4a5568"/>
+        <g class="st-regen" stroke="#9fd8ff" stroke-width="1.3" opacity=".45">${regen}</g>
+        ${tobjPult('TOR-', 'CODE', zu >= 1 ? 'TOR ZU' : `TOR OFFEN ${Math.round(100 * (1 - zu))} %`)}</svg>${tobjSlots(w, tr)}</div>`;
     },
     wolken: (w, tr) => {
       const n = w.length, W = 360, H = 230, xs = [...w].map((c, k) => 50 + 260 * (n === 1 ? 0.5 : k / (n - 1))), hals = x => { const t = (x - 24) / 312; return 64 - 152 * t * (1 - t); };
@@ -6963,7 +7013,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     return oben + `<header class="kw-kopf">${zur ? `<button class="kw-zur" data-act="${zur}">‹ Zurück</button>` : ''}<h1 id="titel">${titel}</h1>${rechts || ''}</header>`;
   }
   // Kleiner Avatar mit Stift oben rechts, öffnet das Profil (phil 2026-12-14)
-  const kwAvKnopf = () => `<button class="kw-avk" data-act="kwProfil" aria-label="Profil bearbeiten">${avatarSvg(Object.assign({}, AV_START, ich().a || {}), 40)}<span class="kw-stift" aria-hidden="true">✏</span></button>`;
+  const kwAvKnopf = () => `<button class="kw-avk" data-act="kwProfil" aria-label="Profil bearbeiten">${avatarSvg(Object.assign({}, AV_START, ich().a || {}), 40)}<span class="kw-stift" aria-hidden="true">${STIFT}</span></button>`;
   let kwVorher = null;
   const kwFuss = () => `<p class="kw-recht">${esc(KW.hinweis)}<br><span class="kw-copy">${esc(einst.copyright)}</span></p>`;
   // Spiel öffnen wie bisher beim Start der App, Niveau zuerst, sonst Mission, Aufwärmen oder Karte
@@ -6984,9 +7034,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       weiter = `<button class="kw-weiter" data-act="kwWeiter"><span class="kw-wt"><small>Weiter, wo du warst</small><b>${m.id} ${esc(m.name)}</b><span class="kw-wsub">Band ${m.band} · Spiel · ${esc(thema().name)} · Niveau ${ROEM[niv()]}</span><span class="kw-balken"><i style="width:${Math.round(anteil * 100)}%"></i></span></span><span class="kw-los" aria-hidden="true">▶</span></button>`;
     }
     app.innerHTML = kwKopf('', '').replace(/<header class="kw-kopf">[\s\S]*?<\/header>/, '') + `<main class="kw-main"><section class="kw-hero">${KW_SVG.hero}
-      <div class="kw-hero-in ${g ? '' : 'solo'}"><div class="kw-gruss"><button class="kw-av" data-act="kwProfil" aria-label="Profil bearbeiten">${avatarSvg(Object.assign({}, AV_START, ich().a || {}), 64)}<span class="kw-stift" aria-hidden="true">✏</span>${avHatNeu() ? '<span class="av-neu-marke">Neu</span>' : ''}</button>
-        <div class="kw-gt"><h1 id="titel">Mathe-Missionen</h1><b>${name ? 'Hallo, ' + esc(name) : 'Willkommen'}</b>${avTitelHtml(ich().a)}<span>${g ? 'Schön, dass du wieder da bist.' : 'Wähle einen Band.'}</span>
-        <button class="kw-prof-k kw-prof-neu" data-act="kwProfil">✏ Profil bearbeiten</button></div></div>${weiter}</div></section>
+      <div class="kw-hero-in ${g ? '' : 'solo'}"><div class="kw-gruss"><div class="kw-avsp"><button class="kw-av" data-act="kwProfil" aria-label="Profil bearbeiten">${avatarSvg(Object.assign({}, AV_START, ich().a || {}), 64)}<span class="kw-stift" aria-hidden="true">${STIFT}</span>${avHatNeu() ? '<span class="av-neu-marke">Neu</span>' : ''}</button>${avTitelHtml(ich().a)}</div>
+        <div class="kw-gt"><h1 id="titel">Mathe-Missionen</h1><b>${name ? 'Hallo, ' + esc(name) : 'Willkommen'}</b><span>${g ? 'Schön, dass du wieder da bist.' : 'Wähle einen Band.'}</span>
+        <button class="kw-prof-k kw-prof-neu" data-act="kwProfil">${STIFT} Profil bearbeiten</button></div></div>${weiter}</div></section>
       <h2 class="kw-h">Wähle deinen Band</h2>${kwBaende()}${kwFuss()}</main>`;
   }
   function kwBaende() {
@@ -7120,7 +7170,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       if (!reduziert() && secs.length > 1) {
         // phil 2026-12-15: grosse Fahrt nur beim allerersten Öffnen der Karte (je Mission und Niveau), nie mehr nach einem Neuladen und nie, wenn schon gespielt wurde
         const tourK = 'tour|' + (ich().t || 'aurora') + '|' + niv(), gespielt = b.akt > 0 || Object.keys(st().levels || {}).length > 0;
-        if (!tourGemacht && !(stand && stand.gesehen && stand.gesehen[tourK]) && !gespielt) { const z = [0, secs.length - 1, aktSec].filter((x, i, l) => i === 0 || x !== l[i - 1]); fahrt = { stopps: z, dauer: z.slice(1).map((x, i) => Math.max(800, Math.abs(x - z[i]) * einst.fahrtMsJeTeil)), warte: 450, k: tourK }; merkeGesehen(tourK); }
+        if (!tourGemacht && !(typeof LP_VERSION !== 'undefined' && LP_VERSION && einst.lpOhneFahrt) && !(stand && stand.gesehen && stand.gesehen[tourK]) && !gespielt) { const z = [0, secs.length - 1, aktSec].filter((x, i, l) => i === 0 || x !== l[i - 1]); fahrt = { stopps: z, dauer: z.slice(1).map((x, i) => Math.max(800, Math.abs(x - z[i]) * einst.fahrtMsJeTeil)), warte: 450, k: tourK }; merkeGesehen(tourK); }
         else if (letzterTeil && letzterTeil.schl === KAP + '|' + schl && letzterTeil.sec < aktSec) fahrt = { stopps: [letzterTeil.sec, aktSec], dauer: [einst.teilFahrtMs], warte: 300, k: 'teil|' + (ich().t || 'aurora') + '|' + niv() + '|' + aktSec };
         if (fahrt && fahrt.stopps.length < 2) fahrt = null;
       }
@@ -7274,7 +7324,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <div class="bspruch"><b>${esc(begl().name)}</b> ${esc(ui.spruch || '')}</div>${ui.rekordNeu ? `<div class="rekord-neu">${esc(ui.rekordNeu)}</div>` : ''}`;
     if (erg === 'halb' || erg === 'falsch') h += duHast(item, res, erg) + hinweisHtml(item, res);
     if (erg === 'zweiter' && einst.begruendungAuto && ui.res1 && ui.res1.begruendung) h += `<div class="bg"><strong>Warum</strong> ${esc(ui.res1.begruendung)}</div>`;
-    if ((erg === 'halb' || erg === 'falsch') && res.begruendung) h += `<div class="bg"><strong>Warum</strong> ${esc(res.begruendung)}</div>`;
+    if ((erg === 'halb' || erg === 'falsch') && res.begruendung) h += `<div class="bg"><strong>Warum</strong> ${esc(warumText(item, res))}</div>`;
     if ((erg === 'halb' || erg === 'falsch') && themaBlatt()) h += '<button type="button" class="fb-ueben" data-act="themaUeben">📘 Thema im Training üben ›</button>';
     h += '</div>';
     const auto = erg === 'halb' || erg === 'falsch';
@@ -7640,6 +7690,15 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const T = String((item.aufgabe.angabe || {}).schluessel || ''), m = T.match(/^(−?\d+)\/(\d+) ([+−]) (\d+)\/(\d+)$/);
     if (res.regel === 'AS1' && m) rech = `${fwF(`${m[1]} ${m[3]} ${m[4]}`, `<span class="fw-falsch">${m[2]} ${m[3]} ${m[5]}</span>`)} = `;
     return `<div class="fw-dein"><span class="fw-lab">Du hast</span>${rech}<span class="${erg === 'falsch' ? 'fw-weg' : ''}">${ant}</span></div>`;
+  }
+  // «Warum» nur zur Rechenart der Aufgabe, wenn der Pool nur einen allgemeinen Text hat (Auffangregel)
+  function warumText(item, res) {
+    const bg = res && res.begruendung; if (!bg || !einst.warumThema) return bg;
+    const w = KAPC().warum; if (!w) return bg;
+    const allg = REGEL_SONST.has(res.regel) || (/Multiplizieren/.test(bg) && /Dividieren/.test(bg) && /Addieren/.test(bg));
+    if (!allg) return bg;
+    const b = item.herkunft && item.herkunft.blatt ? +item.herkunft.blatt : (item.ftyp && KAPC().typBlatt ? +KAPC().typBlatt[item.ftyp] : 0);
+    return w[b] || bg;
   }
   function rechenweg(item, res) {
     const fwh = farbWeg(item); if (fwh) return fwh;
@@ -8326,7 +8385,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 
   // Symbole der Themen M2.1b (eigene einfache Zeichen)
   KAP_CFG['M2.1b'].icons = {
-    2: '<path d="M6.5 8.5v7M3 12h7M14 12h7"/>', // Icons M2.1b v2 (phil 2026-12-16), + und − gleich hoch mit Abstand
+    2: '<path d="M5 9v6M2 12h6M16 12h6"/><path d="M13.6 6.5l-3.2 11" opacity=".75"/>', // Icons M2.1b v3 (phil 2026-12-16), +/− mit Schrägstrich, gleich hoch mit Abstand
     3: '<rect x="3" y="8" width="18" height="8" rx="1.5"/><rect x="3" y="8" width="7" height="8" rx="1.5" fill="currentColor" stroke="none" opacity=".85"/><path d="M14.5 8v8M17.5 8v8M10 8v8"/>',
     4: '<path d="M8 4c-3 4-3 12 0 16M16 4c3 4 3 12 0 16"/><path d="M10 12h4"/>',
     5: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -8513,6 +8572,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       case 'kreisdiagramm': return Object.entries(L0).map(([k, v]) => `${esc(k)} ${esc(v)}%`).join(', ');
       case 'anteil': return esc(item.loesung_anzeige || L0.zahl);
     }
+    if (g && g.schluessel && einst.loesungBruch) return `<span class="fw-re fw-loes">${textMitBruechen(String(item.loesung_anzeige || L0))}</span>`;
     return zahl(item.loesung_anzeige || L0);
   }
   function trRechenweg(item, res) {
@@ -8539,7 +8599,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const titel = { richtig: 'Richtig!', zweiter: 'Richtig im zweiten Versuch.', halb: 'Halbrichtig.', falsch: 'Noch nicht richtig.' }[erg];
     h += `<div class="fb ${erg === 'richtig' || erg === 'zweiter' ? 'ok' : erg === 'halb' ? 'halb' : 'no'}"><div class="fbt">${titel} ${sterne(STERNE[erg])}</div>`;
     if (erg === 'halb' || erg === 'falsch') h += duHast(item, res, erg) + trHinweis(item, res);
-    const bg = (erg === 'halb' || erg === 'falsch') ? res.begruendung : erg === 'zweiter' && ui.res1 ? ui.res1.begruendung : '';
+    const bg = (erg === 'halb' || erg === 'falsch') ? warumText(item, res) : erg === 'zweiter' && ui.res1 ? warumText(item, ui.res1) : '';
     if (bg) h += `<div class="bg"><strong>Warum</strong> ${esc(bg)}</div>`;
     if (erg !== 'richtig') h += `<div class="tr-loes"><strong>Lösung</strong> ${trLoesung(item)}</div>`;
     h += '</div>';
