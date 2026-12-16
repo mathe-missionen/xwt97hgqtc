@@ -2357,7 +2357,8 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
 /* Zugänge Erklärkarte und M2.1a So geht's (phil 2026-12-16) */
 .fw-x{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#a3346e}
 .erkl-l{display:block;margin:10px 0 0 auto;background:none;border:0;padding:6px 2px;font:inherit;font-weight:700;color:#5b3fd0;cursor:pointer;touch-action:manipulation}
-.erkl-q{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:8px;vertical-align:middle;border-radius:50%;border:2px solid #b9bfdc;background:#fff;color:#5b3fd0;font:inherit;font-weight:800;font-size:.95rem;line-height:1;cursor:pointer;touch-action:manipulation}
+.auftrag-z{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.auftrag-z .auftrag{flex:1;min-width:0}
+.erkl-q{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:2px solid #c9b8ff;background:#f3efff;color:#4a2fc0;font:inherit;font-weight:800;font-size:.9rem;line-height:1;white-space:nowrap;cursor:pointer;touch-action:manipulation}
 .erkl-b{display:block;width:100%;margin:10px 0 0}
 .fw-f{align-items:stretch;flex-shrink:0}.fw-f>span{text-align:center}
 .fw .fw-f .fw-c1,.fw .fw-f .fw-c2,.fw .fw-f .fw-c3{padding:0 4px;line-height:1.15}.fw-f>span:first-child{padding-bottom:2px}.fw-f>span:last-child{padding-top:2px}
@@ -2962,7 +2963,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     { g: 'Wählbare Missionen', k: 'mBerg', l: 'Reserve, Bergstation Firnweiss', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mFestival', l: 'Neu, Open Air Nachtklang', t: 'ja', d: true },
     { g: 'Erklärung', k: 'farbWegM21a', l: 'Farbiges «So geht\'s» auch in M2.1a (aus Rechenweg im Pool, sonst alter Rechenweg)', t: 'ja', d: true },
-    { g: 'Erklärung', k: 'erklaerZugang', l: 'Zugänge zur Erklärkarte zeigen (Link unter So geht\'s, Knopf beim Trainingsthema, ? in der Aufgabe, Eintrag im Menü)', t: 'ja', d: true },
+    { g: 'Erklärung', k: 'erklaerZugang', l: 'Zugänge zur Erklärkarte zeigen (Link unter So geht\'s, Knopf Erklärung oben in der Aufgabe)', t: 'ja', d: true },
     { g: 'Erklärung', k: 'erklaerText', l: 'Text beim Antippen, solange es noch keine Erklärkarten gibt', t: 'text', d: 'Coming soon' },
     { g: 'Teilfreigabe', k: 'teilFrei', l: 'Nur einzelne Missionen, Trainingsthemen und Kapitel frei, der Rest zeigt den Text unten (Testversion Teaser, phil 2026-12-16)', t: 'ja', d: false },
     { g: 'Teilfreigabe', k: 'teilFreiMissionen', l: 'Freie Missionen (Schlüssel, stausee = Lärchental, virus = Nordwall, festival = Nachtklang)', t: 'text', d: 'stausee' },
@@ -6988,7 +6989,6 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
       <h2 id="pause-t">Pause</h2><p class="pause-wo">${esc(KAP)} · ${esc(thema().titel)} · Niveau ${ROEM[niv()]}</p>
       <button class="btn prim gross" data-p="weiter">▶ Weiterspielen</button>
       ${themaBlatt() ? '<button class="btn pause-b" data-p="ueben">📘 Dieses Thema üben</button>' : ''}
-      ${!karte && erklZugang() ? '<button class="btn pause-b" data-erkl="menu">💡 Erklärung</button>' : ''}
       ${karte || !stand.niveau ? (karte && mehr ? '<button class="btn pause-b" data-p="mission">🚪 Mission wechseln</button>' : '') : '<button class="btn pause-b" data-p="karte">🗺️ Zur Karte</button>'}
       ${einst.stufenwechsel && !nivGlobalAn() ? '<button class="btn pause-b" data-p="niveau">Niveau wechseln</button>' : ''}
       <button class="btn pause-b" data-p="welt">🏠 Startseite</button></div>`;
@@ -7351,7 +7351,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     const titel = lauf.art === 'aufwaermen' ? 'Aufwärmen' : lauf.art === 'fehler' ? 'Fehlertraining' : missionVon(L.levelListe(einst).find(l => l.id === lauf.levelId) || { name: lauf.name }).m;
     let html = kopf(esc(titel), true) + `<main class="aufg">${fort}${serie}<section class="karte">
       ${item.v ? '<div class="vsb neuf">Anders gefragt</div> ' : ''}${a.versuch === 2 && !ui.gesperrt ? '<div class="vsb">Zweiter Versuch</div>' : ''}
-      <p class="auftrag">${esc(item.aufgabe.auftrag)}${erklQ()}</p>${angabe(item)}</section>`;
+      <div class="auftrag-z"><p class="auftrag">${esc(item.aufgabe.auftrag)}</p>${erklQ()}</div>${angabe(item)}</section>`;
     if (ui.meldung) html += `<div class="meldung">${esc(ui.meldung)}</div>`;
     html += rueckmeldung(item);
     // Prüfen als breite Taste in der Tastatur, wie im Training (phil 2026-12-15, Aufgabe sichtbar lassen)
@@ -7886,7 +7886,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
   }
   // ---------- Zugänge zur Erklärkarte (phil 2026-12-16). Noch ohne Inhalt, Antippen zeigt kurz den Text aus Einstellung erklaerText ----------
   const erklZugang = () => !!einst.erklaerZugang;
-  const erklQ = () => erklZugang() ? '<button type="button" class="erkl-q" data-erkl="aufgabe" aria-label="Erklärung">?</button>' : '';
+  const erklQ = () => erklZugang() ? '<button type="button" class="erkl-q" data-erkl="aufgabe" aria-label="Erklärung"><span aria-hidden="true">💡</span> Erklärung</button>' : '';
   document.addEventListener('click', ev => {
     const b = ev.target.closest && ev.target.closest('[data-erkl]'); if (!b) return;
     ev.preventDefault(); ev.stopPropagation();
@@ -8663,7 +8663,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     const k = st.map((s, i) => { const x = trStufe(n, b, s);
       return `<button class="trs ${x.g ? 'fertig' : ''} ${s === off ? 'empf' : ''}" data-trs="${s}"><span class="trs-bar" aria-hidden="true">${[0, 1, 2, 3].map(j => `<i class="${j <= i ? 'an' : ''}"></i>`).join('')}</span><span class="trs-t"><b>${TR_STUFE_NAME[s]}</b>${x.f.length || x.g ? `<span class="dots">${trDots(x.f, einst.trKritAus)}</span>` : ''}</span><span class="trs-m">${x.g ? '✓' : s === off ? 'Los ›' : '›'}</span></button>`; }).join('');
     return `<div class="trsh-bg" data-act="trStart"></div><section class="trsh" role="dialog" aria-label="Schwierigkeit wählen"><div class="trsh-k"><div><small>Schwierigkeit wählen</small><h2>${esc(TR_ZIELE[b] || '')}</h2></div><button class="trsh-x" data-act="trStart" aria-label="Schliessen">✕</button></div>
-      <div class="trsh-l">${k}</div>${erklZugang() ? '<button type="button" class="btn erkl-b" data-erkl="thema">💡 Erklärung</button>' : ''}<p class="trsh-h">Geschafft bei ${einst.trKritRichtig} von ${einst.trKritAus} richtig.</p></section>`;
+      <div class="trsh-l">${k}</div><p class="trsh-h">Geschafft bei ${einst.trKritRichtig} von ${einst.trKritAus} richtig.</p></section>`;
   }
   function renderTrStart() {
     const n = trNiv(), p = trPools[n];
@@ -8852,7 +8852,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
       : a.mix ? `<div class="fort"><span class="afnr">${esc(TR_ZIELE[a.b] || '')}<small class="dl">${TR_STUFE_NAME[a.s]} · Niveau ${ROEM[a.n]}</small></span><span class="dotsbox"><span class="dots" aria-hidden="true">${trMix.liste.map((_, i) => `<span class="dot ${trMix.erg[i] ? (trMix.erg[i].ok ? 'ok' : 'no') : ''}"></span>`).join('')}</span><span class="dl">Aufgabe ${Math.min(trMix.i + 1, trMix.liste.length)} von ${trMix.liste.length}</span></span></div>${ui.mixGeschafft ? `<div class="tr-mixok">⭐ Stufe «${TR_STUFE_NAME[a.s]}» bei ${esc(TR_ZIELE[a.b] || '')} geschafft!</div>` : ''}`
       : `<div class="fort"><span class="afnr">${esc(a.drill ? regelName(a.drill) : (TR_ZIELE[a.b] || ''))}<small class="dl">${a.drill ? esc(TR_KURZ[a.b] || '') + ' · ' : ''}${TR_STUFE_NAME[a.s]} · Niveau ${ROEM[a.n]}${x.g ? ' · geschafft' : ''}</small></span><span class="dotsbox"><span class="dots" aria-hidden="true">${trDots(x.f, einst.trKritAus)}</span><span class="dl">Ziel ${einst.trKritRichtig} von ${einst.trKritAus}</span></span></div>`;
     html += `</div><main class="aufg">
-      <section class="karte">${a.versuch === 2 && !ui.gesperrt ? '<div class="vsb">Zweiter Versuch</div>' : ''}<p class="auftrag">${esc(item.aufgabe.auftrag)}${erklQ()}</p>${trBilder(item)}${trAngabe(item)}</section>`;
+      <section class="karte">${a.versuch === 2 && !ui.gesperrt ? '<div class="vsb">Zweiter Versuch</div>' : ''}<div class="auftrag-z"><p class="auftrag">${esc(item.aufgabe.auftrag)}</p>${erklQ()}</div>${trBilder(item)}${trAngabe(item)}</section>`;
     if (ui.meldung) html += `<div class="meldung">${esc(ui.meldung)}</div>`;
     html += trRueckmeldung(item);
     const tastZu_ = tastZu(); // Tastatur erst nach Tipp ins Feld (phil 2026-12-14 Handy mit Bild, 2026-12-15 überall)
