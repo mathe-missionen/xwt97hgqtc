@@ -2345,6 +2345,9 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
 .tf-zu>*:not(.tf-ab){opacity:.4;filter:grayscale(.8)}
 .tf-ab{position:absolute;top:8px;right:8px;z-index:3;background:#ffd34d;color:#3b2a00;font-weight:800;font-size:.78rem;padding:3px 8px;border-radius:999px;filter:none;white-space:nowrap}
 .tf-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#ffd34d;color:#3b2a00;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px #0007}
+/* © auf jeder Seite (phil 2026-12-16) */
+.cr-fuss{margin:14px auto 8px;padding:0 12px 6px;font-size:.68rem;color:#ffffff66;text-align:center;letter-spacing:.2px;clear:both}
+.cr-fest{position:fixed;left:8px;bottom:calc(4px + env(safe-area-inset-bottom));z-index:5;font-size:10px;color:#ffffff59;pointer-events:none;letter-spacing:.2px;font-family:system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -3078,6 +3081,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     { g: 'Nutzungszähler', k: 'zGeraetetyp', l: 'Nutzungszähler, Gerätetyp mitschicken (iPad, Handy, Tablet, PC)', t: 'ja', d: true },
     { g: 'Allgemein', k: 'kapitelSperre', l: 'Bände, Kapitel und Unterkapitel ohne Aufgaben dunkel und gesperrt, ein Tipp tut nichts (phil 2026-12-14)', t: 'ja', d: true },
     { g: 'Allgemein', k: 'copyright', l: 'Urheberrechtshinweis klein unten auf der Startseite (phil 2026-12-14)', t: 'text', d: '© 2026 Mathe-Missionen' },
+    { g: 'Allgemein', k: 'copyrightUeberall', l: '©-Hinweis dezent auf jeder Seite der App (phil 2026-12-16)', t: 'ja', d: true },
     { g: 'Karte', k: 'gegnerJeMission', l: 'Eigene Gegnerfigur je Mission statt gemeinsamer Figur (phil 2026-12-14)', t: 'ja', d: true },
     { g: 'Karte', k: 'vorspannSperre', l: 'Vorspann je Mission lässt sich nicht überspringen, Weiter erscheint am Schluss (phil 2026-12-14)', t: 'ja', d: true },
     { g: 'Karte', k: 'lpOhneFahrt', l: 'Lehrpersonen-Version ohne Kamerafahrt über die Karte am Anfang (phil 2026-12-16)', t: 'ja', d: true },
@@ -6992,6 +6996,18 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     if (art === 'kapitel') return tfListe('teilFreiKapitel').includes(key);
     return tfListe('teilFreiExtras').includes(art);
   }
+  // © auf jeder Seite (phil 2026-12-16), dezent. Wo die Seite schon einen ©-Hinweis hat, kommt keiner dazu. Vollbild-Spiele bekommen ihn fest unten links. Einstellung copyrightUeberall
+  const CR_FEST = ['mini', 'tresor', 'vorspann', 'home'];
+  function crUeberall() {
+    const alt = document.getElementById('cr-fest'); if (alt) alt.remove();
+    if (!einst.copyrightUeberall || !einst.copyright) return;
+    if ([...app.querySelectorAll('.kw-copy, .copy, .cr-fuss')].some(e => e.getClientRects().length)) return;
+    if (CR_FEST.includes(view)) { const f = document.createElement('div'); f.id = 'cr-fest'; f.className = 'cr-fest'; f.textContent = einst.copyright; document.body.appendChild(f); }
+    else app.insertAdjacentHTML('beforeend', `<p class="cr-fuss">${esc(einst.copyright)}</p>`);
+  }
+  // Auch Ansichten, die sich ohne render() neu zeichnen (Aufgabe, Minispiele), bekommen den Hinweis
+  let crPlan = 0; const crBeob = new MutationObserver(() => { if (crPlan) return; crPlan = requestAnimationFrame(() => { crPlan = 0; if (!app.querySelector('.cr-fuss')) { const f = document.getElementById('cr-fest'); if (!f || !CR_FEST.includes(view)) crUeberall(); } }); });
+  crBeob.observe(app, { childList: true });
   function tfMarkieren() {
     if (!tfAktiv()) return;
     const zu = el => { if (el.classList.contains('tf-zu') || el.disabled) return; el.classList.add('tf-zu'); el.setAttribute('aria-disabled', 'true'); el.insertAdjacentHTML('beforeend', `<span class="tf-ab">${esc(einst.teilFreiText || 'Bald')}</span>`); };
@@ -7022,7 +7038,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     [...app.classList].filter(c => c.startsWith('th-')).forEach(c => app.classList.remove(c));
     if (rahmen && stand && stand.niveau && !view.startsWith('tr')) app.classList.add('th-' + (ich().t || 'aurora')); // Minispiele auf dem PC grösser und dunkel (V18, nur CSS mit Maus)
     ({ trEmpf: renderTrEmpf, trNiveau: renderTrNiveau, trStart: renderTrStart, trZiel: renderTrZiel, trAufgabe: renderTrAufgabe, trFertig: renderTrFertig, einFertig: renderEinFertig, welt: renderWelt, kwBand: renderKwBand, kwKapitel: renderKwKapitel, kwProfil: renderKwProfil, durchgang: renderDurchgang, fehler: renderFehler, mini: renderMini, tresor: renderTresor, intro: renderIntro, vorspann: renderVorspann, briefing: renderBriefing, profil: renderProfil, sammlung: renderProfil, start: renderStart, home: renderHome, aufgabe: renderAufgabe, ende: renderEnde, lp: renderLP, code: renderCode, aufwIntro: renderAufwIntro })[view]();
-    tfMarkieren();
+    tfMarkieren(); crUeberall();
   }
 
 
