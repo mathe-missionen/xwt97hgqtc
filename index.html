@@ -2340,6 +2340,11 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
 .tobj-wehr.fertig .wh-tor{animation:stZu .5s ease-in both}
 .tobj-wehr.fertig .st-see{transform:translateY(10px);transition:transform 2.6s ease-out .6s}
 @media (prefers-reduced-motion:reduce){.tobj-wehr .wh-strom path,.tobj-wehr .wh-zu-pfeil,.tobj-wehr.fertig .wh-tor{animation:none}.tobj-wehr .wh-tor,.tobj-wehr .wh-strahl{transition:none}}
+/* Teilfreigabe (phil 2026-12-16) */
+.tf-zu{position:relative;cursor:not-allowed}
+.tf-zu>*:not(.tf-ab){opacity:.4;filter:grayscale(.8)}
+.tf-ab{position:absolute;top:8px;right:8px;z-index:3;background:#ffd34d;color:#3b2a00;font-weight:800;font-size:.78rem;padding:3px 8px;border-radius:999px;filter:none;white-space:nowrap}
+.tf-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#ffd34d;color:#3b2a00;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px #0007}
 </style>
 </head>
 <body>
@@ -2939,7 +2944,14 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     { g: 'Wählbare Missionen', k: 'neueMissionen', l: 'Kapitel M2.1b nutzt die vier neuen Missionen statt der bisherigen (Test phil 2026-12-15)', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mBerg', l: 'Reserve, Bergstation Firnweiss', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mFestival', l: 'Neu, Open Air Nachtklang', t: 'ja', d: true },
-    { g: 'Wählbare Missionen', k: 'reiheNeu', l: 'Missionen im Spiel M2.1b (Schlüssel, Reserve berg = Firnweiss, wolken = Hochwind, insel = Klippnest, sport = Silberbach)', t: 'text', d: 'festival, virus, stausee, eule' },
+    { g: 'Teilfreigabe', k: 'teilFrei', l: 'Nur einzelne Missionen, Trainingsthemen und Kapitel frei, der Rest zeigt den Text unten (Testversion Teaser, phil 2026-12-16)', t: 'ja', d: false },
+    { g: 'Teilfreigabe', k: 'teilFreiMissionen', l: 'Freie Missionen (Schlüssel, stausee = Lärchental, virus = Nordwall, festival = Nachtklang)', t: 'text', d: 'stausee' },
+    { g: 'Teilfreigabe', k: 'teilFreiTraining', l: 'Freie Trainingsthemen (Kapitel:Blatt, z. B. M2.1b:2 = Addieren)', t: 'text', d: 'M2.1b:2' },
+    { g: 'Teilfreigabe', k: 'teilFreiKapitel', l: 'Freie Kapitel', t: 'text', d: 'M2.1b' },
+    { g: 'Teilfreigabe', k: 'teilFreiExtras', l: 'Weitere freie Teile (mix = Gemischt, rep = Repetition)', t: 'text', d: '' },
+    { g: 'Teilfreigabe', k: 'teilFreiText', l: 'Text auf gesperrten Teilen', t: 'text', d: 'Ab 4. Januar' },
+    { g: 'Teilfreigabe', k: 'teilFreiBis', l: 'Ab diesem Zeitpunkt ist alles frei (ISO mit Zeitzone)', t: 'text', d: '2027-01-04T08:00:00+01:00' },
+    { g: 'Wählbare Missionen', k: 'reiheNeu', l: 'Missionen im Spiel M2.1b (Schlüssel, Reserve berg = Firnweiss, wolken = Hochwind, insel = Klippnest, sport = Silberbach)', t: 'text', d: 'stausee, virus, festival' },
     { g: 'Wählbare Missionen', k: 'mVirus', l: 'Neu, Mediathek Nordwall', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mStausee', l: 'Neu, Stausee Lärchental', t: 'ja', d: true },
     { g: 'Wählbare Missionen', k: 'mWolken', l: 'Reserve, Wolkeninseln Hochwind', t: 'ja', d: true },
@@ -4695,7 +4707,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     }
   });
   const THEMA_REIHE = ['studio', 'tiefsee', 'aurora', 'detektiv'];
-  const THEMA_REIHE_NEU = ['festival', 'virus', 'stausee', 'eule']; // Reserve insel (Klippnest), sport (Silberbach), Einstellung reiheNeu
+  const THEMA_REIHE_NEU = ['stausee', 'virus', 'festival']; // phil 2026-12-16 drei Missionen je Kapitel, eule (Eulenstein) in den Themenspeicher. // Reserve insel (Klippnest), sport (Silberbach), Einstellung reiheNeu
   const THEMA_KEY = { studio: 'mStudio', tiefsee: 'mTiefsee', aurora: 'mAurora', detektiv: 'mDetektiv', berg: 'mBerg', festival: 'mFestival', insel: 'mInsel', sport: 'mSport', wolken: 'mWolken', eule: 'mEule', virus: 'mVirus', stausee: 'mStausee' };
   // Kapitel mit themen 'neu' nutzen die vier neuen Missionen, solange die Einstellung neueMissionen an ist
   const reiheNeu = () => { const r = String(einst.reiheNeu || '').split(/[^a-z]+/).filter(t => THEMEN[t] && THEMA_KEY[t]); return r.length ? r : THEMA_REIHE_NEU; };
@@ -4705,6 +4717,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     if (!stand.ich) return; const a = aktiveThemen();
     // Mission aus der anderen Reihe (z. B. alter Spielstand M2.1b), dann Mission neu wählen lassen, mit Vorspann und Einführung
     if (stand.ich.t && !themenReihe().includes(stand.ich.t)) { stand.ich.t = undefined; stand.ich.b = undefined; return; }
+    if (stand.ich.t && tfAktiv() && !tfFrei('mission', stand.ich.t)) { stand.ich.t = undefined; stand.ich.b = undefined; return; }
     if (stand.ich.t && !a.includes(stand.ich.t)) { stand.ich.t = a[0]; stand.ich.b = Object.keys(THEMEN[a[0]].begl)[0]; }
   }
   const ALLE_BEGL = {}; Object.values(THEMEN).forEach(t => Object.assign(ALLE_BEGL, t.begl));
@@ -6968,6 +6981,32 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     const w = o.querySelector('[data-p="weiter"]'); if (w) w.focus({ preventScroll: true });
   }
 
+  // ---------- Teilfreigabe (phil 2026-12-16, Testversion für den Teaser). Nur einzelne Missionen, Trainingsthemen und Kapitel frei, der Rest zeigt «Ab 4. Januar».
+  // Einstellungen Gruppe «Teilfreigabe». Ab teilFreiBis ist automatisch alles frei ----------
+  function tfAktiv() { if (!einst.teilFrei) return false; const t = Date.parse(einst.teilFreiBis || ''); return !(t && Date.now() >= t); }
+  const tfListe = k => String(einst[k] || '').split(/[\s,;]+/).filter(Boolean);
+  function tfFrei(art, key) {
+    if (!tfAktiv()) return true;
+    if (art === 'mission') return tfListe('teilFreiMissionen').includes(key);
+    if (art === 'training') return tfListe('teilFreiTraining').includes(key);
+    if (art === 'kapitel') return tfListe('teilFreiKapitel').includes(key);
+    return tfListe('teilFreiExtras').includes(art);
+  }
+  function tfMarkieren() {
+    if (!tfAktiv()) return;
+    const zu = el => { if (el.classList.contains('tf-zu') || el.disabled) return; el.classList.add('tf-zu'); el.setAttribute('aria-disabled', 'true'); el.insertAdjacentHTML('beforeend', `<span class="tf-ab">${esc(einst.teilFreiText || 'Bald')}</span>`); };
+    app.querySelectorAll('[data-thema]').forEach(el => { if (!tfFrei('mission', el.dataset.thema)) zu(el); });
+    app.querySelectorAll('[data-trz], [data-trw]').forEach(el => { const b = el.dataset.trz || String(el.dataset.trw).split('|')[0]; if (!tfFrei('training', (gast ? KAPC().gast : KAP) + ':' + b)) zu(el); });
+    app.querySelectorAll('[data-kwk]').forEach(el => { if (!tfFrei('kapitel', el.dataset.kwk)) zu(el); });
+    app.querySelectorAll('[data-act="trMix"]').forEach(el => { if (!tfFrei('mix')) zu(el); });
+    app.querySelectorAll('[data-act="rep"]').forEach(el => { if (!tfFrei('rep')) zu(el); });
+  }
+  document.addEventListener('click', ev => {
+    const el = ev.target.closest && ev.target.closest('.tf-zu'); if (!el || !tfAktiv()) return;
+    ev.preventDefault(); ev.stopPropagation();
+    document.querySelectorAll('.tf-toast').forEach(t => t.remove());
+    const t = document.createElement('div'); t.className = 'tf-toast'; t.textContent = (einst.teilFreiText || 'Bald') + ' frei'; document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
+  }, true);
   function render() {
     if (pauseAn && !document.getElementById('pause-ov')) pauseZu();
     if (gast && !['trAufgabe', 'trFertig'].includes(view)) gastVerlassen(); // Gastkapitel nie ausserhalb des Trainings
@@ -6983,6 +7022,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     [...app.classList].filter(c => c.startsWith('th-')).forEach(c => app.classList.remove(c));
     if (rahmen && stand && stand.niveau && !view.startsWith('tr')) app.classList.add('th-' + (ich().t || 'aurora')); // Minispiele auf dem PC grösser und dunkel (V18, nur CSS mit Maus)
     ({ trEmpf: renderTrEmpf, trNiveau: renderTrNiveau, trStart: renderTrStart, trZiel: renderTrZiel, trAufgabe: renderTrAufgabe, trFertig: renderTrFertig, einFertig: renderEinFertig, welt: renderWelt, kwBand: renderKwBand, kwKapitel: renderKwKapitel, kwProfil: renderKwProfil, durchgang: renderDurchgang, fehler: renderFehler, mini: renderMini, tresor: renderTresor, intro: renderIntro, vorspann: renderVorspann, briefing: renderBriefing, profil: renderProfil, sammlung: renderProfil, start: renderStart, home: renderHome, aufgabe: renderAufgabe, ende: renderEnde, lp: renderLP, code: renderCode, aufwIntro: renderAufwIntro })[view]();
+    tfMarkieren();
   }
 
 
@@ -8948,6 +8988,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
   }
   // 1) Üben im Gastkapitel
   function gastThema(b, ausSpiel, r) {
+    if (!tfFrei('training', KAPC().gast + ':' + b)) { const t = document.createElement('div'); t.className = 'tf-toast'; t.textContent = (einst.teilFreiText || 'Bald') + ' frei'; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); return; }
     const n = trNiv() || niv();
     const zur = ausSpiel ? { view: 'home', ui: {} } : { view: 'trStart', ui: {} }; // aus dem Spiel immer direkt zurück auf die Karte (phil 2026-12-15)
     gastBetreten('thema', zur, n); gast.r = r; gast.ausSpiel = !!ausSpiel;
