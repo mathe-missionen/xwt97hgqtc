@@ -2196,6 +2196,48 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
 @keyframes avfx-dreh{to{transform:rotate(360deg)}}
 @keyframes avfx-konf{0%,100%{opacity:.35}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.avatar .avfx-puls,.avatar .avfx-funk,.avatar .avfx-orbit,.avatar .avfx-prop,.avatar .avfx-konf,.av-opt.neu,.av-neuteil{animation:none!important;opacity:1}}
+/* Profil kompakt (phil 2026-12-16) */
+.kw-gt .kw-prof-neu{min-height:30px;padding:3px 10px;font-size:.72rem;gap:4px;margin-top:6px;border-width:1.5px}
+.av-edit3{display:flex;flex-direction:column;gap:10px;width:100%}
+.av-kopf2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.av-links{display:flex;flex-direction:column;gap:8px;min-width:0}
+.av-name{display:flex;flex-direction:column;gap:3px}
+.av-name .eg{font-size:.78rem;font-weight:700;opacity:.8;letter-spacing:.03em;text-transform:uppercase}
+.av-name .inp{width:100%;max-width:260px;min-height:40px;font-size:1rem;padding:6px 10px}
+.av-name .klein{margin:0;font-size:.78rem}
+.av-edit3 .av-prev{position:static;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 8px;border-radius:14px}
+.av-edit3 .av-prev svg.avatar{width:104px;height:auto}
+.av-edit3 .av-prev .av-titel{margin-top:0}
+.av-zufall{min-height:32px;padding:2px 10px;font-size:.8rem}
+.avl-k{max-width:none;padding:7px 10px}
+.avl-k .avl-kopf{margin-bottom:4px}.avl-k .avl-kopf b{font-size:.85rem}.avl-k .avl-kopf span{font-size:.8rem}
+.avl-k .avl-balken{height:10px}
+.avl-k .avl-pfad{margin-top:6px;gap:6px}
+.avl-k .avl-sil{width:40px;height:44px;border-radius:9px}
+.avl-k .avl-sil .avp-titel{font-size:.5rem;padding:1px 3px}
+.av-edit3 .av-neuzeile{max-width:none;padding:6px 10px}
+.av-edit3 .av-neuteil{min-width:48px;min-height:50px}
+.av-koerper{display:flex;flex-direction:column;gap:8px}
+.av-koerper .av-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.av-koerper .av-tab{min-height:36px;padding:4px 4px;font-size:.82rem}
+.av-teile{display:flex;flex-direction:column;gap:6px;min-width:0}
+.av-teile .av-wahl{justify-content:flex-start}
+.av-teile .av-ug{max-width:none;margin:2px 0 -2px}
+.av-teile .av-opt{min-width:48px;min-height:40px;padding:4px 8px}
+@media (max-width:420px){.av-edit3 .av-prev svg.avatar{width:84px}.av-kopf2{gap:8px}}
+@media (min-width:760px){
+  .av-koerper{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}
+  .av-koerper .av-tabs{display:flex;flex-direction:column;gap:5px}
+  .av-koerper .av-tab{text-align:left;padding:4px 12px}
+}
+/* Reihenfolge der Profilkarten (Handy untereinander, ab 760px zwei Spalten) */
+.pf-kompakt>.pf-av{order:1}.pf-kompakt>.kw-niv{order:2}.pf-kompakt>.pf-spiel{order:3}.pf-kompakt>.pf-samml{order:4}.pf-kompakt>.tr-samml{order:5}.pf-kompakt>.pf-code{order:6}.pf-kompakt>.pf-fertig{order:7}
+@media (max-width:759px){.kw-profil.pf-kompakt{display:flex;flex-direction:column;gap:10px}#app .kw-profil.pf-kompakt>.karte{margin:0}}
+@media (min-width:760px){
+  .pf-kompakt>.pf-av{grid-row:1 / span 6}
+  .pf-kompakt>.tr-samml{grid-column:2;order:5}
+  .pf-kompakt .tr-samml .tr-abz{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}
+}
 </style>
 </head>
 <body>
@@ -2828,7 +2870,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Avatar-Level', k: 'avUeberAlle', l: 'Überraschung möglich alle so viele Sterne', t: 'zahl', d: 20, min: 5, max: 100 },
     { g: 'Avatar-Level', k: 'avUeberChance', l: 'Überraschung, Chance in Prozent', t: 'zahl', d: 40, min: 0, max: 100, step: 5 },
     { g: 'Avatar-Level', k: 'avEmbleme', l: 'Kapitel-Embleme auf der Schulter (je Kapitel mit geknacktem Lösungswort)', t: 'ja', d: true },
-    { g: 'Avatar-Level', k: 'avTitel', l: 'Wählbarer Titel unter dem Rufnamen (Belohnungspfad und Erfolge)', t: 'ja', d: true },
+    { g: 'Avatar-Level', k: 'avTitel', l: 'Wählbarer Titel unter dem Spielernamen (Belohnungspfad und Erfolge)', t: 'ja', d: true },
     { g: 'Levelaufbau', k: 'avSterneAlle', l: 'Avatarteile mit Sternen aus allen Kapiteln freischalten (Training zählt nicht)', t: 'ja', d: true },
     { g: 'Levelaufbau', k: 'sterneAusgleich', l: 'Avatarteile auf jedem Niveau gleich erreichbar (Sterne werden nach Anzahl Stationen und Minispielen des Niveaus auf Niveau I umgerechnet)', t: 'ja', d: true },
     { g: 'Levelaufbau', k: 'neuerDurchgang', l: 'Neuer Durchgang nach dem Schlusslevel, mit Vergleich zum letzten Durchgang', t: 'ja', d: true },
@@ -2935,16 +2977,16 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     { g: 'Minispiele', k: 'blasenSekunden', l: 'Zahlenblasen, Sekunden bis eine Blase oben ist (mehr heisst langsamer)', t: 'zahl', d: 14, min: 6, max: 30 },
     { g: 'Minispiele', k: 'landSekunden', l: 'Zahlenstrahl-Landung, Sekunden bis zur Landung (mehr heisst langsamer)', t: 'zahl', d: 10, min: 5, max: 20 },
     { g: 'Minispiele', k: 'landSekundenRechnung', l: 'Zahlenstrahl-Landung mit Rechnung (Kapitel ab M2.1b), Sekunden bis zur Landung', t: 'zahl', d: 18, min: 8, max: 30 },
-    { g: 'Minispiele', k: 'landLeicht', l: 'Startklar (Landung) nimmt die leichten Trainingsaufgaben eines Themas, Zahlenstrahl passt sich dem Ergebnis an', t: 'ja', d: true },
-    { g: 'Minispiele', k: 'landLeichtThema', l: 'Startklar, Thema (Nummer des Trainingsblatts) für die leichten Rechnungen', t: 'zahl', d: 2, min: 1, max: 20 },
-    { g: 'Minispiele', k: 'landBereichMax', l: 'Startklar, grösstes Ergebnis (Zahlenstrahl höchstens bis dahin)', t: 'zahl', d: 3, min: 2, max: 10 },
+    { g: 'Minispiele', k: 'landLeicht', l: 'Warm-up (Landung) nimmt die leichten Trainingsaufgaben eines Themas, Zahlenstrahl passt sich dem Ergebnis an', t: 'ja', d: true },
+    { g: 'Minispiele', k: 'landLeichtThema', l: 'Warm-up, Thema (Nummer des Trainingsblatts) für die leichten Rechnungen', t: 'zahl', d: 2, min: 1, max: 20 },
+    { g: 'Minispiele', k: 'landBereichMax', l: 'Warm-up, grösstes Ergebnis (Zahlenstrahl höchstens bis dahin)', t: 'zahl', d: 3, min: 2, max: 10 },
     { g: 'Minispiele', k: 'landStriche', l: 'Landung mit Rechnung, Striche im Abstand des Nenners', t: 'ja', d: true },
     { g: 'Minispiele', k: 'landStricheMax', l: 'Landung, höchstens so viele Striche, sonst nur ganze und halbe', t: 'zahl', d: 36, min: 10, max: 60 },
     { g: 'Minispiele', k: 'landDemo', l: 'Landung, kurze Demo vor der ersten Runde', t: 'ja', d: true },
     { g: 'Minispiele', k: 'landDemoSekunden', l: 'Landung, Dauer der Demo in Sekunden', t: 'zahl', d: 3, min: 2, max: 8 },
     { g: 'Minispiele', k: 'landRunden', l: 'Zahlenstrahl-Landung, Runden je Spiel', t: 'zahl', d: 6, min: 3, max: 10 },
-    { g: 'Minispiele', k: 'startSpiel1', l: 'Startklar, erstes Minispiel ganz am Anfang der Karte (nimmt nur einfache Brüche aus Kürzen und Erweitern)', t: 'wahl', d: 'landung', o: ['keins', 'slalom', 'weiche', 'faenger', 'blasen', 'landung', 'boss', 'wisch', 'turm'] },
-    { g: 'Minispiele', k: 'startSpiel2', l: 'Vollgas, zweites Minispiel am Anfang der Karte', t: 'wahl', d: 'turm', o: ['keins', 'slalom', 'weiche', 'faenger', 'blasen', 'landung', 'boss', 'wisch', 'turm'] },
+    { g: 'Minispiele', k: 'startSpiel1', l: 'Warm-up, erstes Minispiel ganz am Anfang der Karte (nimmt nur einfache Brüche aus Kürzen und Erweitern)', t: 'wahl', d: 'landung', o: ['keins', 'slalom', 'weiche', 'faenger', 'blasen', 'landung', 'boss', 'wisch', 'turm'] },
+    { g: 'Minispiele', k: 'startSpiel2', l: 'Boost, zweites Minispiel am Anfang der Karte', t: 'wahl', d: 'turm', o: ['keins', 'slalom', 'weiche', 'faenger', 'blasen', 'landung', 'boss', 'wisch', 'turm'] },
     { g: 'Minispiele', k: 'spielLeben', l: 'Boss, Wisch-Klinge und Turmbau, Leben', t: 'zahl', d: 3, min: 1, max: 5 },
     { g: 'Minispiele', k: 'extraLebenMax', l: 'Boss, höchstens so viele Extraleben (je eines für jedes Minispiel mit genug Sternen)', t: 'zahl', d: 3, min: 0, max: 5 },
     { g: 'Minispiele', k: 'extraLebenSterne', l: 'Boss, Sterne in einem Minispiel für ein Extraleben', t: 'zahl', d: 3, min: 1, max: 3 },
@@ -3930,7 +3972,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     renderAufgabe();
   }
 
-  // ---------- Version 2, Abzeichen, Lernweg, Sammlung, Feiern ----------
+  // ---------- Version 2, Badges, Lernweg, Sammlung, Feiern ----------
   const TYPFARBE = { b2: '#2f7de1', b4: '#8a4fd8', b5: '#169b6f', b7: '#e0662f', b8: '#d23f7a', b9: '#0f9fb4', b10: '#c48a00', b11: '#5468d4', kuerzen: '#2f7de1', erweitern: '#169b6f', bruchterm: '#8a4fd8', vergleichen: '#e0662f', umrechnen: '#d23f7a', dazwischen: '#0f9fb4', ordnen: '#c48a00', umfrage: '#5468d4', anteil: '#2a9d5c', stufe: '#e0a400', schluss: '#c0392b', gemischt: '#3f5bd6', tresor: '#5a6270', mini: '#ff8a3d' };
   function symbol(k, c) {
     const t = (x, y, s, txt, it) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central" fill="${c}" font-weight="700"${it ? ' font-style="italic" font-family="Georgia,serif"' : ''}>${txt}</text>`;
@@ -3997,7 +4039,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (!nodes.some(n => n.art === 'tresor')) nodes.push({ art: 'mini', typ: 'detektiv' }, { art: 'mini', typ: 'duell' }, { art: 'tresor' }, ...(einst.fehlertrainingKarte ? [{ art: 'fehler' }] : []));
     nodes.forEach(n => {
       if (n.art === 'level') { const x = s.levels[n.l.id] || {}; n.x = x; n.ok = x.status === 'bestanden'; n.name = missionVon(n.l).m; n.unter = n.l.name; n.k = n.l.art === 'geblockt' ? n.l.typ : n.l.art === 'schluss' ? 'schluss' : 'gemischt'; n.cls = n.l.art; }
-      else if (n.art === 'mini') { const v = (s.mini || {})['mg-' + n.typ]; n.x = { sterne: v || 0 }; n.ok = v !== undefined; n.name = miniName(n.typ); n.unter = 'Überraschung'; n.k = 'spiel'; n.cls = 'mg spielfeld'; if (miniTyp()[n.typ] === 'boss') { const ex = extraLeben(s); n.unter = 'Endboss' + (ex ? ` · +${ex} Extraleben` : '') + (tippBuchstaben(s) ? ` · +${tippBuchstaben(s)} ${tippBuchstaben(s) === 1 ? 'Buchstabe' : 'Buchstaben'}` : ''); n.k = 'gegner'; n.cls = 'mg endgegner'; } else if (START_SLOTS.includes(n.typ)) { n.name = n.typ === 'start1' ? 'Startklar' : 'Vollgas'; n.unter = 'Minispiel'; } else n.name = 'Minispiel'; }
+      else if (n.art === 'mini') { const v = (s.mini || {})['mg-' + n.typ]; n.x = { sterne: v || 0 }; n.ok = v !== undefined; n.name = miniName(n.typ); n.unter = 'Überraschung'; n.k = 'spiel'; n.cls = 'mg spielfeld'; if (miniTyp()[n.typ] === 'boss') { const ex = extraLeben(s); n.unter = 'Endboss' + (ex ? ` · +${ex} Extraleben` : '') + (tippBuchstaben(s) ? ` · +${tippBuchstaben(s)} ${tippBuchstaben(s) === 1 ? 'Buchstabe' : 'Buchstaben'}` : ''); n.k = 'gegner'; n.cls = 'mg endgegner'; } else if (START_SLOTS.includes(n.typ)) { n.name = n.typ === 'start1' ? 'Warm-up' : 'Boost'; n.unter = 'Minispiel'; } else n.name = 'Minispiel'; }
       // Minispiele auf der Karte einheitlich markiert, ohne zu verraten, welches Spiel kommt (phil 2026-12-13)
       else if (n.art === 'fehler') { n.x = {}; n.ok = !!(s.fehlertraining || {}).erledigt; n.name = 'Fehlertraining'; n.unter = 'Deine typischen Fehler'; n.k = 'detektiv'; n.cls = 'mg'; }
       else { n.x = {}; n.ok = !!(s.tresor || {})[ich().t]; n.name = thema().tresor.ort; n.unter = thema().tresor.name + (!n.ok && tippBuchstaben(s) ? ` · +${tippBuchstaben(s)} ${tippBuchstaben(s) === 1 ? 'Buchstabe' : 'Buchstaben'}` : ''); n.k = 'tresor'; n.cls = 'tresorknoten'; }
@@ -4141,11 +4183,11 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const maxSt = LL.length * 3; const sumSt = LL.reduce((a, l) => a + ((s.levels[l.id] || {}).sterne || 0), 0);
     let h = kopf('Meine Sammlung', true) + `<main>
       <section class="karte sammel-kopf">
-        <div class="zahl"><b>${nAz}</b><span>von ${az.length} Abzeichen</span></div>
+        <div class="zahl"><b>${nAz}</b><span>von ${az.length} Badges</span></div>
         <div class="zahl"><b>${sumSt}</b><span>von ${maxSt} Sternen</span></div>
         <div class="zahl"><b>${s.punkte}</b><span>Punkte</span></div>
       </section>
-      <section class="karte"><strong>Abzeichen</strong><div class="medgrid">` +
+      <section class="karte"><strong>Badges</strong><div class="medgrid">` +
       az.map(a => `<div class="medkarte ${a.ok ? 'ok' : ''}">${medaille(a.k, a.ok, 64)}<div class="mn">${esc(a.name)}</div><div class="klein">${a.ok ? 'erreicht' : esc(a.wie)}</div></div>`).join('') +
       `</div></section><section class="karte"><strong>Sterne je Level</strong><div class="sternliste">` +
       LL.map(l => { const x = s.levels[l.id] || {}; return `<div class="sl"><span>${esc(l.name)}</span><span>${sterne(x.sterne || 0)}</span></div>`; }).join('') +
@@ -4200,7 +4242,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       begl: {
         nox: { form: 'drohne', farbe: '#18a3c9', name: 'Nox', art: 'Reparaturdrohne', wesen: 'redet zu viel, hilft immer', gruss: 'Nox, Reparaturdrohne. Wenn ich nervös bin, rede ich viel. Ich bin gerade sehr nervös. Fangen wir an.', richtig: ['Sauber.', 'Läuft.', 'Genau so.'] },
         kiro: { form: 'robo', farbe: '#e8732a', name: 'Kiro', art: 'Wartungsroboter', wesen: 'ruhig, trocken, etwas besserwisserisch', gruss: 'Kiro hier. Ich habe die Schäden berechnet. Es sind viele. Fangen wir an.', richtig: ['Korrekt.', 'Präzise. Gefällt mir.', 'Keine Einwände.'] },
-        vega: { form: 'kristall', farbe: '#b45ee0', name: 'Vega', art: 'Hologramm der Bord-KI', wesen: 'neugierig, stellt zu viele Fragen', gruss: 'Hallo, ich bin Vega, die Bord-KI. Ich war wochenlang nur mit Kiro allein. Ich freue mich ehrlich über dich.', richtig: ['Stark.', 'Genau.', 'Das sitzt.'] }
+        vega: { form: 'kristall', farbe: '#b45ee0', name: 'Vega', art: 'Hologramm der Bord-KI', wesen: 'neugierig, stellt zu viele Fragen', gruss: 'Hallo, ich bin Vega, die Bord-KI. Ich war wochenlang nur mit Kiro allein. Endlich jemand, der antwortet.', richtig: ['Stark.', 'Genau.', 'Das sitzt.'] }
       }
     },
     tiefsee: {
@@ -4210,7 +4252,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       startklar: 'Zuerst ein kurzer Testtauchgang. Hält dein Tauchanzug?', vollgas: 'Der Anzug ist dicht. Jetzt volle Kraft voraus.',
       inseln: ['Tauchbasis', 'Maschinenraum', 'Labortrakt', 'Probenlager', 'Schleusendeck', 'Tiefseegraben'],
       gegner: { name: 'Riesenkrake', akk: 'Riesenkraken', auftritt: 'Der Riesenkrake hat sich um die Hauptschleuse gewickelt. Jede richtige Antwort lockert einen Arm.', sieg: 'Der Riesenkrake lässt los und verschwindet in der Tiefe.', niederlage: 'Der Riesenkrake hält die Schleuse noch fest. Du kannst es nochmals versuchen.', band: 'Das Beben hat die Messdaten durcheinandergebracht. Falsche Rechnungen rollen zur Hauptschleuse. Tippe sie weg.' },
-      wort: 'SEESTERN', tresor: { fuer: 'den Schleusencode', name: 'Schleusencode', ort: 'Hauptschleuse', zu: 'zur Hauptschleuse', text: 'Die Hauptschleuse will einen Code aus acht Buchstaben. Du hast alle. Bring sie in die richtige Reihenfolge, der Notstrom sinkt.', ok: 'Die Schleuse öffnet sich, die Crew kommt herein. Draussen winkt der Riesenkrake mit einem Arm. Tinte winkt zurück.' },
+      wort: 'TIEFGANG', tresor: { fuer: 'den Schleusencode', name: 'Schleusencode', ort: 'Hauptschleuse', zu: 'zur Hauptschleuse', text: 'Die Hauptschleuse will einen Code aus acht Buchstaben. Du hast alle. Bring sie in die richtige Reihenfolge, der Notstrom sinkt.', ok: 'Die Schleuse öffnet sich, die Crew kommt herein. Draussen winkt der Riesenkrake mit einem Arm. Tinte winkt zurück.' },
       okSpruch: ['{m} läuft. Der Druck ist stabil.', '{m} ist dicht.'], nichtSpruch: ['{m} leckt noch. Wir versuchen es nochmals.', 'Noch nicht dicht. Tinte hält so lange einen Arm drauf.'],
       alles: 'Abyssa läuft wieder. Im Logbuch steht, wer die Station gerettet hat. Tinte hat inzwischen die Kaffeemaschine zerlegt.', fertig: 'Abyssa läuft wieder. Im Logbuch steht, wer die Station gerettet hat. Tinte hat inzwischen die Kaffeemaschine zerlegt.',
       mini: { zahlenstrahl: 'Fischschwarm orten', detektiv: 'Messfehler finden', sortier: 'Proben sortieren' },
@@ -4229,7 +4271,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
         s: ['Notboje', 'Bonusmission. Die härtesten Aufgaben schicken die Notboje bis an die Oberfläche.']
       },
       begl: {
-        blubb: { form: 'oktopus', farbe: '#ff7a59', name: 'Tinte', art: 'Oktopus aus dem Labor', wesen: 'schlau, neugierig, öffnet jedes Glas', gruss: 'Ich bin Tinte. Ich wohne hier länger als die Station. Acht Arme, null Geduld für falsche Zahlen. Und nein, ich bin nicht mit dem Riesenkraken verwandt.', richtig: ['Sauber.', 'Acht Arme hoch.', 'Stimmt.'] },
+        blubb: { form: 'oktopus', farbe: '#ff7a59', name: 'Tinte', art: 'Oktopus aus dem Labor', wesen: 'schlau, neugierig, öffnet jedes Glas', gruss: 'Ich bin Tinte. Ich wohne hier länger als die Station. Acht Arme, null Geduld für falsche Zahlen. Und nein, ich bin nicht mit dem Riesenkraken verwandt.', richtig: ['Sauber.', 'Volltreffer.', 'Stimmt.'] },
         sonar: { form: 'drohne', farbe: '#1fb5a8', name: 'Sonar', art: 'Tauchdrohne', wesen: 'aufmerksam, etwas nervös', gruss: 'Sonar meldet sich. Alle Anzeigen sind rot. Ich bleibe ruhig. Fast.', richtig: ['Ping. Treffer.', 'Messung stimmt.', 'Sauber.'] },
         lumi: { form: 'kristall', farbe: '#e85d9b', name: 'Lumi', art: 'leuchtende Labor-KI', wesen: 'ruhig und präzise', gruss: 'Hier ist Lumi, die Labor-KI. Mein Licht reicht bis morgen früh. Nutzen wir es.', richtig: ['Richtig.', 'Klar und sauber.', 'Das leuchtet ein.'] }
       }
@@ -4266,15 +4308,15 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       }
     },
     detektiv: {
-      name: 'Escape Room Zahlenwerk', kurz: 'Ein neuer Escape Room, noch nie getestet. Die Tür ist zu, und jemand hat den Code gestohlen.', titel: 'Escape Room Zahlenwerk',
-      intro: { kurz: ['Du testest den neuen Escape Room <b>Zahlenwerk</b>. Die Tür ist zu, die Uhr läuft.', 'Ein <b>Meisterdieb</b> hat den Türcode gestohlen und die Buchstaben versteckt.', 'Löse die Bruchaufgaben, sammle die Buchstaben und öffne die Ausgangstür.'], h: '60 Minuten', p: ['Der Escape Room <b>«Zahlenwerk»</b> eröffnet nächste Woche. Vorher muss jemand testen, ob man überhaupt wieder herauskommt.', '<b class="gross">Die Tür ist zu. Die Uhr läuft. Du bist die Testperson.</b>', 'Dann der Schreck. Ein <b>Meisterdieb</b> hat den Code der Ausgangstür gestohlen und die Buchstaben in den Räumen versteckt.', 'Jeder Raum öffnet sich erst, wenn du seine Bruchaufgaben löst. In jedem findest du einen Buchstaben für den Türcode.', '<span class="klein">Die 60 Minuten sind übrigens eher ein Richtwert.</span>'] },
+      name: 'Escape Room Kammer 7', kurz: 'Ein neuer Escape Room, noch nie getestet. Die Tür ist zu, und jemand hat den Code gestohlen.', titel: 'Escape Room Kammer 7',
+      intro: { kurz: ['Du testest den neuen Escape Room <b>Kammer 7</b>. Die Tür ist zu, die Uhr läuft.', 'Das <b>Phantom</b> hat den Türcode gestohlen und die Buchstaben versteckt.', 'Löse die Bruchaufgaben, sammle die Buchstaben und öffne die Ausgangstür.'], h: '60 Minuten', p: ['Der Escape Room <b>«Kammer 7»</b> eröffnet nächste Woche. Vorher muss jemand testen, ob man überhaupt wieder herauskommt.', '<b class="gross">Die Tür ist zu. Die Uhr läuft. Du bist die Testperson.</b>', 'Dann der Schreck. Das <b>Phantom</b> hat den Code der Ausgangstür gestohlen und die Buchstaben in den Räumen versteckt.', 'Jeder Raum öffnet sich erst, wenn du seine Bruchaufgaben löst. In jedem findest du einen Buchstaben für den Türcode.', '<span class="klein">Die 60 Minuten sind übrigens eher ein Richtwert.</span>'] },
       avatar: 'Outfit', station: 'Raum', okTitel: 'Raum offen.', sTitel: 'Raum ohne Tür geknackt.',
       startklar: 'Hektor schaltet das Licht ein. Das erste Rätsel wartet schon.', vollgas: 'Das Licht flackert. Jetzt schnell weiter.',
       inseln: ['Eingang', 'Bibliothek', 'Laborflur', 'Kontrollraum', 'Galerie', 'Ausgang'],
-      gegner: { name: 'Meisterdieb', akk: 'Meisterdieb', auftritt: 'Der Meisterdieb steht vor der Ausgangstür. Er gibt den Weg nur frei, wenn du schneller rechnest als er.', sieg: 'Der Meisterdieb gibt auf. Die Ausgangstür ist frei.', niederlage: 'Der Meisterdieb ist entwischt. Du kannst es nochmals versuchen.', band: 'Der Meisterdieb hat falsche Hinweise in die Rohrpost gesteckt. Tippe sie weg, bevor sie an der Ausgangstür ankommen.' },
+      gegner: { name: 'Phantom', akk: 'Phantom', der: 'das', auftritt: 'Das Phantom steht vor der Ausgangstür. Es gibt den Weg nur frei, wenn du schneller rechnest.', sieg: 'Das Phantom gibt auf. Die Ausgangstür ist frei.', niederlage: 'Das Phantom ist entwischt. Du kannst es nochmals versuchen.', band: 'Das Phantom hat falsche Hinweise in die Rohrpost gesteckt. Tippe sie weg, bevor sie an der Ausgangstür ankommen.' },
       wort: 'FREIHEIT', tresor: { fuer: 'den Türcode', name: 'Türcode', ort: 'Ausgangstür', zu: 'zur Ausgangstür', text: 'Das Schloss der Ausgangstür hat acht Buchstaben. Du hast alle. Bring sie in die richtige Reihenfolge.', ok: 'Die Tür springt auf. Draussen steht Hektor mit einer Stoppuhr. Er hat vergessen, sie zu starten.' },
       okSpruch: ['{m} ist offen. Nächste Tür.', '{m} geknackt. Hektor tut so, als hätte er das erwartet.'], nichtSpruch: ['{m} bleibt zu. Vorerst.', 'Die Tür klemmt noch. Türen klemmen öfter, als man denkt.'],
-      alles: 'Alle Räume sind offen. Unter der Maske des Meisterdiebs steckt Hektors Cousin Rolf. Hektor erklärt dich zur schwierigsten Testperson aller Zeiten. Das ist als Kompliment gemeint.', fertig: 'Alle Räume sind offen. Unter der Maske des Meisterdiebs steckt Hektors Cousin Rolf. Hektor erklärt dich zur schwierigsten Testperson aller Zeiten. Das ist als Kompliment gemeint.',
+      alles: 'Alle Räume sind offen. Das Phantom war Teil des Tests. Hektor wollte sehen, ob du unter Druck ruhig bleibst. Er erklärt dich zur schwierigsten Testperson aller Zeiten. Das ist als Kompliment gemeint.', fertig: 'Alle Räume sind offen. Das Phantom war Teil des Tests. Hektor wollte sehen, ob du unter Druck ruhig bleibst. Er erklärt dich zur schwierigsten Testperson aller Zeiten. Das ist als Kompliment gemeint.',
       mini: { zahlenstrahl: 'Laser justieren', detektiv: 'Falsche Hinweise', sortier: 'Schubladen ordnen' },
       module: {
         kuerzen: ['Bibliothek', 'In der Bibliothek stehen Bücher mit viel zu grossen Zahlen. Kürze die Brüche, dann gleitet das Regal zur Seite.'],
@@ -4284,16 +4326,16 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
         umrechnen: ['Kontrollraum', 'Die Anzeigen mischen Bruch, Dezimalzahl und Prozent. Rechne um, sonst blinkt alles rot.'],
         dazwischen: ['Laserkorridor', 'Zwischen den Laserstrahlen ist nur ein schmaler Spalt frei. Finde Brüche, die genau dazwischen liegen.'],
         ordnen: ['Galerie', 'In der Galerie hängen alle Bilder in der falschen Reihenfolge. Ordne die Zahlen.'],
-        umfrage: ['Lobby', 'Im Gästebuch kleben Umfragen. Der Meisterdieb hat die Anzahlen herausgerissen. Rechne aus, wie viele Personen was gewählt haben.'],
+        umfrage: ['Lobby', 'Im Gästebuch kleben Umfragen. Das Phantom hat die Anzahlen herausgerissen. Rechne aus, wie viele Personen was gewählt haben.'],
         m1: ['Doppelraum 1', 'Zwei Räume, alle Rätsel gemischt. Jetzt zeigt sich, ob alles sitzt.'],
-        m2: ['Doppelraum 2', 'Letzter Doppelraum. Danach steht nur noch der Meisterdieb zwischen dir und der Ausgangstür.'],
+        m2: ['Doppelraum 2', 'Letzter Doppelraum. Danach steht nur noch das Phantom zwischen dir und der Ausgangstür.'],
         z: ['Zwischencheck', 'Kurzer Check aller Räume, die schon offen sind.'],
         s: ['Raum ohne Tür', 'Bonusmission. Die härtesten Rätsel des ganzen Hauses.']
       },
       begl: {
-        byte: { form: 'robo', farbe: '#e0a526', name: 'Hektor', art: 'Spielleiter am Lautsprecher', wesen: 'dramatisch, liebt Nebelmaschinen', gruss: 'Willkommen im Zahlenwerk. Ich bin Hektor, dein Spielleiter. Die Nebelmaschine ist kaputt. Stell dir einfach Nebel vor.', richtig: ['Dramatisch korrekt.', 'Hektor ist beeindruckt.', 'Applaus vom Band.'] },
+        byte: { form: 'robo', farbe: '#e0a526', name: 'Hektor', art: 'Spielleiter am Lautsprecher', wesen: 'dramatisch, liebt Nebelmaschinen', gruss: 'Willkommen in Kammer 7. Ich bin Hektor, dein Spielleiter. Die Nebelmaschine ist kaputt. Stell dir einfach Nebel vor.', richtig: ['Dramatisch korrekt.', 'Hektor ist beeindruckt.', 'Applaus vom Band.'] },
         lupo: { form: 'drohne', farbe: '#3ac7b0', name: 'Kamera 3', art: 'Überwachungskamera', wesen: 'sieht alles, sagt wenig', gruss: 'Kamera 3. Kamera 1 und 2 sind in Pension. Ich sehe alles. Fast alles.', richtig: ['Aufgezeichnet.', 'Gutes Material.', 'Kommt in die Highlights.'] },
-        socke: { form: 'hund', farbe: '#b07a4a', name: 'Bruno', art: 'Bürohund', wesen: 'hat jeden Hinweis schon angeknabbert', gruss: 'Bruno, Bürohund. Ich habe hier schon jeden Hinweis angeknabbert. Geholfen hat es nicht.', richtig: ['Bruno wedelt.', 'Richtig. Leckerli?', 'Bruno ist zufrieden.'] }
+        socke: { form: 'hund', farbe: '#b07a4a', name: 'Bruno', art: 'Bürohund', wesen: 'hört jedes Geräusch', gruss: 'Bruno, Bürohund. Ich schlafe unter dem Kontrollpult und höre jedes Geräusch. Los.', richtig: ['Spur gefunden.', 'Riecht richtig.', 'Bruno ist wach.'] }
       }
     }
   };
@@ -4338,18 +4380,18 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       }
     },
     festival: {
-      name: 'Open Air Nachtklang', kurz: 'Konzert um 21 Uhr. Ein lebendiger Kabelsalat hat die ganze Bühnentechnik verknotet.', titel: 'Mission Nachtklang', kontext: true,
-      intro: { zeit: '18:00', funk: 'Funk Backstage', kurz: ['Open Air <b>Nachtklang</b>. Um 21:00 Uhr spielt die Hauptband.', 'Hinter der Bühne ist ein <b>Kabelsalat</b> aus der Kiste gekrochen. Er verknotet alles, was er findet.', 'Licht, Ton und Leinwand sind ausgefallen. Vor dem Tor warten schon Tausende.', '<b>Dein Auftrag.</b> Bring die Posten zum Laufen, hol das Startsignal und starte die Show.'], h: 'Backstage Nachtklang',
-      lage: [['rot', 'Licht und Ton', 'ausgefallen'], ['rot', 'Kabelsalat', 'backstage unterwegs'], ['gruen', 'Publikum', 'wartet ruhig vor dem Tor']], auftrag: 'Jeder Posten gibt dir einen Buchstaben. Am Schluss tippst du damit das Startsignal.', p: ['Du bist zum ersten Mal im Helferteam vom Open Air <b>Nachtklang</b>. Eigentlich solltest du Bändel verteilen.', 'Dann geht hinter der Bühne das Licht aus. In der Kabelkiste bewegt sich etwas.', '<b class="gross">Ein Kabelsalat ist lebendig geworden. Und er mag Stecker.</b>', 'Tontechnikerin Noor Ahmadi braucht jemanden, der Zahlen versteht. Jeder Posten läuft wieder, wenn du seine Aufgaben löst. Jeder gibt dir einen Buchstaben für das Startsignal.', '<span class="klein">Die Bändel verteilt jetzt jemand anderes.</span>'] },
+      name: 'Open Air Nachtklang', kurz: 'Konzert um 21 Uhr. Ein lebendiges Kabelknäuel namens Blackout hat die ganze Bühnentechnik verknotet.', titel: 'Mission Nachtklang', kontext: true,
+      intro: { zeit: '18:00', funk: 'Funk Backstage', kurz: ['Open Air <b>Nachtklang</b>. Um 21:00 Uhr spielt die Hauptband.', 'Hinter der Bühne ist ein Kabelknäuel lebendig geworden. Die Crew nennt es <b>Blackout</b>. Wo es hinkommt, geht das Licht aus.', 'Licht, Ton und Leinwand sind ausgefallen. Vor dem Tor warten schon Tausende.', '<b>Dein Auftrag.</b> Bring die Posten zum Laufen, hol das Startsignal und starte die Show.'], h: 'Backstage Nachtklang',
+      lage: [['rot', 'Licht und Ton', 'ausgefallen'], ['rot', 'Blackout', 'backstage unterwegs'], ['gruen', 'Publikum', 'wartet ruhig vor dem Tor']], auftrag: 'Jeder Posten gibt dir einen Buchstaben. Am Schluss tippst du damit das Startsignal.', p: ['Du bist zum ersten Mal im Helferteam vom Open Air <b>Nachtklang</b>. Eigentlich solltest du Bändel verteilen.', 'Dann geht hinter der Bühne das Licht aus. In der Kabelkiste bewegt sich etwas.', '<b class="gross">Ein Kabelknäuel ist lebendig geworden. Die Crew nennt es Blackout.</b>', 'Tontechnikerin Noor Ahmadi braucht jemanden, der Zahlen versteht. Jeder Posten läuft wieder, wenn du seine Aufgaben löst. Jeder gibt dir einen Buchstaben für das Startsignal.', '<span class="klein">Die Bändel verteilt jetzt jemand anderes.</span>'] },
       avatar: 'Crew-Outfit', station: 'Posten', okTitel: 'Posten läuft.', sTitel: 'Zugabe gespielt.',
       startklar: 'Zuerst ein kurzer Rundgang hinter der Bühne. Passt dein Crew-Outfit?', vollgas: 'Alles sitzt. Jetzt los zum ersten Posten.',
       inseln: ['Eingang', 'Foodcourt', 'Backstage', 'Lichtturm', 'Seebühne', 'Mischpult'],
-      gegner: { name: 'Kabelsalat', akk: 'Kabelsalat', auftritt: 'Der Kabelsalat hat sich um das Mischpult gewickelt. Jede richtige Antwort löst einen Knoten.', sieg: 'Der Kabelsalat entknotet sich und rollt sich brav in seine Kiste.', niederlage: 'Der Kabelsalat zieht die Knoten wieder fest. Du kannst es nochmals versuchen.', band: 'Der Kabelsalat schickt falsche Lösungen durch die Leitungen. Tippe sie weg, bevor sie beim Mischpult ankommen.' },
+      gegner: { name: 'Blackout', akk: 'Blackout', auftritt: 'Der Blackout hat sich um das Mischpult gewickelt. Jede richtige Antwort löst einen Knoten.', sieg: 'Der Blackout entknotet sich, und das Licht geht wieder an.', niederlage: 'Der Blackout zieht die Knoten wieder fest. Du kannst es nochmals versuchen.', band: 'Der Blackout schickt falsche Lösungen durch die Leitungen. Tippe sie weg, bevor sie beim Mischpult ankommen.' },
       wort: 'FESTIVAL', wort2: 'KONZERT', wort3: 'LICHT',
       tresor: { fuer: 'das Startsignal', name: 'Startsignal', tipp: 'Gib das Startsignal ein. Mit jedem Buchstaben fährt ein Regler hoch.', ort: 'Mischpult', zu: 'zum Mischpult', erfolg: 'Show gestartet', countdown: 'Konzertbeginn in', gestoppt: 'Showtime!', text: 'Das Mischpult wartet auf das Startsignal. Gib es ein, dann startet die Show.', knapp: 'Die Band steht bereit. Noch eine Minute.', ok: 'Das Licht geht an, der erste Ton rollt über den See. Noor hebt den Daumen. Mehr Lob gibt es bei ihr nicht.' },
       okSpruch: ['{m} läuft. Nächster Posten.', '{m} ist bereit für die Show.'], nichtSpruch: ['{m} brummt noch. Wir versuchen es nochmals.', 'Noch nicht sauber. Wir stimmen nochmals.'],
-      alles: 'Die Hauptband spielt, der See leuchtet, und der Kabelsalat schläft in seiner Kiste. Auf deinem Crew-Shirt steht jetzt dein Name. Mit Filzstift, aber gross.',
-      fertig: 'Die Hauptband spielt, der See leuchtet, und der Kabelsalat schläft in seiner Kiste. Auf deinem Crew-Shirt steht jetzt dein Name. Mit Filzstift, aber gross.',
+      alles: 'Die Hauptband spielt, der See leuchtet, und der Blackout ist vorbei. Auf deinem Crew-Shirt steht jetzt dein Name. Mit Filzstift, aber gross.',
+      fertig: 'Die Hauptband spielt, der See leuchtet, und der Blackout ist vorbei. Auf deinem Crew-Shirt steht jetzt dein Name. Mit Filzstift, aber gross.',
       mini: { zahlenstrahl: 'Scheinwerfer ausrichten', detektiv: 'Falsche Töne finden', sortier: 'Setliste ordnen' },
       module: {
         kuerzen: ['Lichtturm', 'Im Lichtturm flackern alle Scheinwerfer.'], erweitern: ['Bühnenboden', 'Der Bühnenboden wackelt bei jedem Schritt.'],
@@ -4357,13 +4399,13 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
         umrechnen: ['Ticketkasse', 'Die Ticketkasse druckt nur noch leere Tickets.'], dazwischen: ['Bühnenlift', 'Der Bühnenlift steckt fest.'],
         ordnen: ['Setliste', 'Die Setliste ist verknotet, niemand kann sie lesen.'], umfrage: ['Infostand', 'Am Infostand ist der Bildschirm schwarz.'],
         anteil: ['Foodcourt', 'Im Foodcourt muss alles gerecht eingeteilt werden.'],
-        m1: ['Soundcheck 1', 'Alle Posten laufen zum ersten Mal zusammen. Klingt es?'], m2: ['Soundcheck 2', 'Letzter Soundcheck. Danach bleibt nur noch der Kabelsalat.'],
+        m1: ['Soundcheck 1', 'Alle Posten laufen zum ersten Mal zusammen. Klingt es?'], m2: ['Soundcheck 2', 'Letzter Soundcheck. Danach bleibt nur noch der Blackout.'],
         z: ['Zwischencheck', 'Kurzer Check aller Posten, die schon laufen.'], s: ['Zugabe', 'Bonusmission. Die härtesten Aufgaben, für alle, die eine Zugabe wollen.']
       },
       begl: {
         echo: { form: 'kristall', farbe: '#c45ee0', name: 'Echo', art: 'KI im Mischpult', wesen: 'wiederholt gern das letzte Wort', gruss: 'Ich bin Echo, die KI im Mischpult. Ich höre alles. Wirklich alles. Fangen wir an. An.', richtig: ['Klingt gut.', 'Sauber, sauber.', 'Treffer.'] },
         spot: { form: 'drohne', farbe: '#e0a526', name: 'Spot', art: 'Scheinwerfer-Drohne', wesen: 'will immer im Mittelpunkt stehen', gruss: 'Spot hier, Scheinwerfer-Drohne. Ich leuchte dir den Weg. Manchmal auch mir selbst.', richtig: ['Rampenlicht für dich.', 'Glänzend.', 'Genau so.'] },
-        kiste: { form: 'robo', farbe: '#5a6270', name: 'Kiste', art: 'Roadie-Roboter', wesen: 'stark, ruhig, redet wenig', gruss: 'Kiste. Ich trage Boxen, seit es Boxen gibt. Sag, wohin.', richtig: ['Läuft.', 'Steht.', 'Passt.'] }
+        kiste: { form: 'robo', farbe: '#5a6270', name: 'Rack', art: 'Roadie-Roboter', wesen: 'stark, ruhig, redet wenig', gruss: 'Rack. Ich trage Boxen, seit es Boxen gibt. Sag, wohin.', richtig: ['Läuft.', 'Steht.', 'Passt.'] }
       }
     },
     insel: {
@@ -4478,7 +4520,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
         z: ['Zwischencheck', 'Kurzer Check aller Spuren, die schon gesichert sind.'], s: ['Sternschnuppe', 'Bonusmission. Die härtesten Rätsel der ganzen Sternwarte.']
       },
       begl: {
-        ulla: { form: 'eule', farbe: '#d9a764', name: 'Ulla', art: 'Schleiereule', wesen: 'sieht nachts alles, schläft tagsüber im Teleskop', gruss: 'Ulla, Schleiereule. Ich wohne hier oben. Was nachts passiert, sehe ich. Was es ist, weiss ich auch nicht.', richtig: ['Scharf gesehen.', 'Genau.', 'Federleicht.'] },
+        ulla: { form: 'eule', farbe: '#d9a764', name: 'Vesper', art: 'Schleiereule', wesen: 'sieht nachts alles, schläft tagsüber im Teleskop', gruss: 'Vesper, Schleiereule. Ich wohne hier oben. Was nachts passiert, sehe ich. Was es ist, weiss ich auch nicht.', richtig: ['Scharf gesehen.', 'Genau.', 'Gesehen.'] },
         nova: { form: 'kristall', farbe: '#6a8cff', name: 'Nova', art: 'Hologramm der Sternkarte', wesen: 'ruhig, weiss alles über Sterne, wenig über Menschen', gruss: 'Ich bin Nova, die Sternkarte. Ich kenne 9000 Sterne beim Namen. Dich noch nicht. Hallo.', richtig: ['Sternklar.', 'Präzise.', 'Leuchtet ein.'] },
         fokus: { form: 'drohne', farbe: '#f0b429', name: 'Fokus', art: 'Lampen-Drohne', wesen: 'mutig, solange das Licht an ist', gruss: 'Fokus, Lampen-Drohne. Ich bin mutig. Solange das Licht an ist. Bleib in meiner Nähe.', richtig: ['Licht drauf.', 'Erhellend.', 'Sauber.'] }
       }
@@ -4512,19 +4554,19 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       begl: {
         backup: { form: 'robo', farbe: '#3fa9f5', name: 'Backup', art: 'Sicherungsroboter', wesen: 'speichert alles doppelt', gruss: 'Backup. Ich speichere alles doppelt. Ich speichere alles doppelt. Los.', richtig: ['Gespeichert.', 'Doppelt richtig.', 'Gesichert.'] },
         lia: { form: 'drohne', farbe: '#9b6bff', name: 'Lia', art: 'Scan-Drohne', wesen: 'liest bei jedem Buch zuerst das Ende', gruss: 'Lia, Scan-Drohne. Ich lese bei jedem Buch zuerst das Ende. Hier will ich kein schlechtes Ende. Los.', richtig: ['Eingescannt.', 'Sauber.', 'Genau so.'] },
-        zettel: { form: 'hund', farbe: '#e6d3a8', name: 'Zettel', art: 'Bibliothekshund', wesen: 'bewacht die Rückgabe', gruss: 'Zettel, Bibliothekshund. Ich bewache die Rückgabe. Papier fresse ich nie. Fast nie.', richtig: ['Zettel wedelt.', 'Gut gemacht.', 'Pfote drauf.'] }
+        zettel: { form: 'hund', farbe: '#e6d3a8', name: 'Index', art: 'Bibliothekshund', wesen: 'findet jedes Regal am Geruch', gruss: 'Index, Bibliothekshund. Ich finde jedes Regal am Geruch. Los.', richtig: ['Gefunden.', 'Gut gemacht.', 'Richtig abgelegt.'] }
       }
     },
     stausee: {
       name: 'Stausee Lärchental', kurz: 'Drei Tage Regen. Jetzt kommt die grosse Welle, und der See ist schon fast voll.', titel: 'Mission Lärchental', kontext: true,
-      intro: { zeit: '21:47', kurz: ['Seit drei Tagen Dauerregen. Der Stausee ist fast voll.', 'Durch das Seitental rollt eine Flutwelle heran. Hier nennen sie sie den <b>Schwall</b>.', 'Das Tor am Zulauf klemmt offen. Bis zum Überlauf fehlen noch 1,20 Meter.', '<b>Dein Auftrag.</b> Sichere die Kontrollpunkte, hol den Torcode und schliess das Tor.'], h: 'Leitstelle Lärchental',
-      lage: [['rot', 'Pegel', 'steigt, noch 1,20 m bis zum Überlauf'], ['rot', 'Tor am Zulauf', 'klemmt offen'], ['gruen', 'Tal', 'geräumt, alle in Sicherheit']], auftrag: 'Jeder Kontrollpunkt gibt dir einen Buchstaben. Am Schluss tippst du damit den Torcode.', p: ['Du machst einen Schnuppertag beim Stausee <b>Lärchental</b>. Die Mauer ist 80 Meter hoch, oben kann man spazieren.', 'Heute regnet es so stark, dass der See jede Minute steigt. Aus den Bergen kommt der <b>Schwall</b>, eine grosse Welle aus Regenwasser.', '<b class="gross">Steigt das Wasser über den Rand, steht der Campingplatz im Tal unter Wasser.</b>', 'Staumeister Luca Bernasconi hat das Tal gewarnt, alle sind in Sicherheit. Die Kontrollpunkte übernimmst du. Jeder gibt dir einen Buchstaben für den Torcode.', '<span class="klein">Luca sagt, so viel Regen gab es zuletzt, als er so alt war wie du. Er ist 61.</span>'] },
+      intro: { zeit: '21:47', kurz: ['Seit drei Tagen Dauerregen. Der Stausee ist fast voll.', 'Durch das Seitental rollt eine <b>Flutwelle</b> heran.', 'Das Tor am Zulauf klemmt offen. Bis zum Überlauf fehlen noch 1,20 Meter.', '<b>Dein Auftrag.</b> Sichere die Kontrollpunkte, hol den Torcode und schliess das Tor.'], h: 'Leitstelle Lärchental',
+      lage: [['rot', 'Pegel', 'steigt, noch 1,20 m bis zum Überlauf'], ['rot', 'Tor am Zulauf', 'klemmt offen'], ['gruen', 'Tal', 'geräumt, alle in Sicherheit']], auftrag: 'Jeder Kontrollpunkt gibt dir einen Buchstaben. Am Schluss tippst du damit den Torcode.', p: ['Du machst einen Schnuppertag beim Stausee <b>Lärchental</b>. Die Mauer ist 80 Meter hoch, oben kann man spazieren.', 'Heute regnet es so stark, dass der See jede Minute steigt. Aus den Bergen rollt eine <b>Flutwelle</b> aus Regenwasser heran.', '<b class="gross">Steigt das Wasser über den Rand, steht der Campingplatz im Tal unter Wasser.</b>', 'Staumeister Luca Bernasconi hat das Tal gewarnt, alle sind in Sicherheit. Die Kontrollpunkte übernimmst du. Jeder gibt dir einen Buchstaben für den Torcode.', '<span class="klein">Luca sagt, so viel Regen gab es zuletzt, als er so alt war wie du. Er ist 61.</span>'] },
       avatar: 'Regenanzug', station: 'Kontrollpunkt', okTitel: 'Kontrollpunkt dicht.', sTitel: 'Pegel im grünen Bereich.',
       startklar: 'Zuerst ein kurzer Gang über die Mauerkrone. Hält dein Regenanzug?', vollgas: 'Der Anzug hält. Jetzt los zum ersten Kontrollpunkt.',
       inseln: ['Parkplatz', 'Mauerkrone', 'Kontrollgang', 'Turbinenhaus', 'Grundablass', 'Schleusenhaus'],
-      gegner: { name: 'Schwall', akk: 'Schwall', auftritt: 'Der Schwall drückt gegen das Schleusenhaus. Jede richtige Antwort lenkt einen Teil des Wassers ab.', sieg: 'Der Schwall verliert seine Kraft und fliesst ruhig durch den Stollen ab.', niederlage: 'Der Schwall drückt noch. Du kannst es nochmals versuchen.', band: 'Der Schwall spült falsche Lösungen in die Kanäle. Tippe sie weg, bevor sie beim Schleusenhaus ankommen.' },
+      gegner: { name: 'Flutwelle', akk: 'Flutwelle', der: 'die', auftritt: 'Die Flutwelle drückt gegen das Schleusenhaus. Jede richtige Antwort lenkt einen Teil des Wassers ab.', sieg: 'Die Flutwelle verliert ihre Kraft und fliesst ruhig durch den Stollen ab.', niederlage: 'Die Flutwelle drückt noch. Du kannst es nochmals versuchen.', band: 'Die Flutwelle spült falsche Lösungen in die Kanäle. Tippe sie weg, bevor sie beim Schleusenhaus ankommen.' },
       wort: 'SCHLEUSE', wort2: 'STAUSEE', wort3: 'PEGEL',
-      tresor: { fuer: 'den Torcode', name: 'Torcode', tipp: 'Gib den Torcode ein. Mit jedem Buchstaben senkt sich das Tor ein Stück.', ort: 'Schleusenhaus', zu: 'zum Schleusenhaus', erfolg: 'Tor geschlossen', countdown: 'Überlauf in', gestoppt: 'Tor zu. Pegel sinkt.', text: 'Das Tor am Zulauf ist offen. Gib den Torcode ein, dann schliesst es sich.', knapp: 'Letzte Reserve. Noch eine Minute bis zum Überlauf.', ok: 'Das Tor sitzt. Der Schwall fliesst jetzt durch den Stollen am Tal vorbei. Luca nickt dir zu. Nass, aber zufrieden.' },
+      tresor: { fuer: 'den Torcode', name: 'Torcode', tipp: 'Gib den Torcode ein. Mit jedem Buchstaben senkt sich das Tor ein Stück.', ort: 'Schleusenhaus', zu: 'zum Schleusenhaus', erfolg: 'Tor geschlossen', countdown: 'Überlauf in', gestoppt: 'Tor zu. Pegel sinkt.', text: 'Das Tor am Zulauf ist offen. Gib den Torcode ein, dann schliesst es sich.', knapp: 'Letzte Reserve. Noch eine Minute bis zum Überlauf.', ok: 'Das Tor sitzt. Die Flutwelle fliesst jetzt durch den Stollen am Tal vorbei. Luca nickt dir zu. Nass, aber zufrieden.' },
       okSpruch: ['{m} ist dicht.', '{m} läuft. Nächster Kontrollpunkt.'], nichtSpruch: ['{m} tropft noch. Wir versuchen es nochmals.', 'Noch nicht dicht. Wir dichten nochmals ab.'],
       alles: 'Gegen Morgen hört der Regen auf. Der Pegel sinkt, im Tal ist nichts passiert. Im Schichtbuch der Staumauer steht heute dein Name.',
       fertig: 'Gegen Morgen hört der Regen auf. Der Pegel sinkt, im Tal ist nichts passiert. Im Schichtbuch der Staumauer steht heute dein Name.',
@@ -4535,13 +4577,13 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
         vergleichen: ['Pegelturm', 'Der Pegelturm weiss nicht mehr, ob das Wasser steigt oder sinkt.'], umrechnen: ['Wetterstation', 'Die Wetterstation meldet nur noch Rauschen.'],
         dazwischen: ['Grundablass', 'Der Grundablass klemmt auf halber Höhe.'], ordnen: ['Schieberhalle', 'In der Schieberhalle klemmen alle Hebel.'],
         umfrage: ['Talmeldung', 'Aus dem Tal kommen keine Meldungen mehr durch.'],
-        m1: ['Pegelprobe 1', 'Alle Kontrollpunkte laufen zum ersten Mal zusammen. Greifen alle Schieber?'], m2: ['Pegelprobe 2', 'Letzte Probe. Danach bleibt nur noch der Schwall.'],
+        m1: ['Pegelprobe 1', 'Alle Kontrollpunkte laufen zum ersten Mal zusammen. Greifen alle Schieber?'], m2: ['Pegelprobe 2', 'Letzte Probe. Danach bleibt nur noch die Flutwelle.'],
         z: ['Zwischencheck', 'Kurzer Check aller Kontrollpunkte, die schon dicht sind.'], s: ['Nachtschicht', 'Bonusmission. Die härtesten Aufgaben, für die lange Nacht an der Mauer.']
       },
       begl: {
-        lotti: { form: 'hund', farbe: '#8a5a32', name: 'Kiesel', art: 'Wasserhund', wesen: 'liebt Regen als Einziger', gruss: 'Kiesel, Wasserhund. Alle hassen den Regen. Ich nicht. Ich finde heute super. Los.', richtig: ['Kiesel wedelt.', 'Spritzig.', 'Gut gemacht.'] },
-        pegel: { form: 'drohne', farbe: '#2bb5c8', name: 'Pegel', art: 'Messdrohne', wesen: 'misst alles, auch die Laune', gruss: 'Pegel, Messdrohne. Wasserstand hoch, Laune mittel. Mit dir gleich besser. Los.', richtig: ['Messung stimmt.', 'Sauber.', 'Exakt.'] },
-        tropf: { form: 'kristall', farbe: '#4f8dff', name: 'Tropf', art: 'KI der Staumauer', wesen: 'ruhig, findet immer einen Weg', gruss: 'Ich bin Tropf, die KI der Staumauer. Wasser findet immer einen Weg. Wir auch.', richtig: ['Fliesst.', 'Klar wie Wasser.', 'Genau.'] }
+        lotti: { form: 'hund', farbe: '#8a5a32', name: 'Flint', art: 'Wasserhund', wesen: 'liebt Regen als Einziger', gruss: 'Flint, Wasserhund. Alle hassen Regen. Ich arbeite am liebsten bei Regen. Los.', richtig: ['Dicht.', 'Hält.', 'Gut gemacht.'] },
+        pegel: { form: 'drohne', farbe: '#2bb5c8', name: 'Pegel', art: 'Messdrohne', wesen: 'misst alles, auch die Laune', gruss: 'Pegel, Messdrohne. Wasserstand hoch, Laune mittel. Los.', richtig: ['Messung stimmt.', 'Sauber.', 'Exakt.'] },
+        tropf: { form: 'kristall', farbe: '#4f8dff', name: 'Delta', art: 'KI der Staumauer', wesen: 'ruhig, findet immer einen Weg', gruss: 'Ich bin Delta, die KI der Staumauer. Wasser findet immer einen Weg. Wir auch.', richtig: ['Fliesst.', 'Klar wie Wasser.', 'Genau.'] }
       }
     }
   });
@@ -4693,8 +4735,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     f: { name: 'Helm', opt: [{ id: 'rund', n: 'Rund', ab: 0 }, { id: 'kantig', n: 'Kantig', ab: 0 }, { id: 'oval', n: 'Oval', ab: 0 }] },
     c: { name: 'Anzug', opt: [{ id: '#e8572a', ab: 0 }, { id: '#2f7de1', ab: 0 }, { id: '#169b6f', ab: 0 }, { id: '#5a6270', ab: 0 }, { id: '#8a4fd8', ab: 3 }, { id: '#d23f7a', ab: 6 }, { id: '#0f9fb4', ab: 9 }, { id: '#1d2433', ab: 12 }, { id: '#c48a00', ab: 18 }, { id: '#c0392b', ab: 24 }] },
     v: { name: 'Visier', opt: [{ id: '#3b7dd8', ab: 0 }, { id: '#1fa37a', ab: 0 }, { id: '#222b3a', ab: 0 }, { id: '#e0a400', ab: 5 }, { id: '#e24b8b', ab: 10 }, { id: 'regenbogen', ab: 20 }] },
-    x: { name: 'Aufsatz', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'antenne', n: 'Antenne', ab: 0 }, { id: 'hut', n: 'Detektivhut', ab: 0 }, { id: 'kopfhoerer', n: 'Kopfhörer', ab: 3 }, { id: 'lampe', n: 'Stirnlampe', ab: 6 }, { id: 'hoerner', n: 'Hörner', ab: 9 }, { id: 'kamm', n: 'Kamm', ab: 12 }, { id: 'satellit', n: 'Schüssel', ab: 16 }] },
-    s: { name: 'Sticker', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'stern', n: 'Stern', ab: 0 }, { id: 'blitz', n: 'Blitz', ab: 4 }, { id: 'fisch', n: 'Fisch', ab: 7 }, { id: 'controller', n: 'Controller', ab: 10 }, { id: 'lupe', n: 'Lupe', ab: 13 }, { id: 'bruch', n: 'Bruch', ab: 16 }, { id: 'berg', n: 'Berg', ab: 20 }, { id: 'krone', n: 'Krone', ab: 28 }] }
+    x: { name: 'Aufsatz', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'antenne', n: 'Antenne', ab: 0 }, { id: 'hut', n: 'Cap', ab: 0 }, { id: 'kopfhoerer', n: 'Kopfhörer', ab: 3 }, { id: 'lampe', n: 'Stirnlampe', ab: 6 }, { id: 'hoerner', n: 'Spikes', ab: 9 }, { id: 'kamm', n: 'Spoiler', ab: 12 }, { id: 'satellit', n: 'Schüssel', ab: 16 }] },
+    s: { name: 'Sticker', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'stern', n: 'Stern', ab: 0 }, { id: 'blitz', n: 'Blitz', ab: 4 }, { id: 'fisch', n: 'Welle', ab: 7 }, { id: 'controller', n: 'Controller', ab: 10 }, { id: 'lupe', n: 'Lupe', ab: 13 }, { id: 'bruch', n: 'Bruch', ab: 16 }, { id: 'berg', n: 'Berg', ab: 20 }, { id: 'krone', n: 'Komet', ab: 28 }] }
   };
   const AV_START = { f: 'rund', c: '#2f7de1', v: '#3b7dd8', x: 'antenne', s: 'stern' };
   // ---------- Avatar-Level (phil 2026-12-15) ----------
@@ -4811,29 +4853,31 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   }
   function avLevelKarte(x, a) {
     if (!avLvAn()) return '';
-    const lv = x.lv;
-    if (lv.fertig) return `<div class="avl"><div class="avl-balken"><i style="width:100%"></i></div><p class="klein">Alles freigeschaltet. Mit neuen Kapiteln kommen neue Teile dazu.</p></div>`;
+    const lv = x.lv, info = 'Sterne aus Spiel' + (einst.avTraining !== false ? ' und Training' : '') + ', alle Kapitel';
+    if (lv.fertig) return `<div class="avl avl-k" title="${info}"><div class="avl-balken"><i style="width:100%"></i></div><p class="klein">Alles freigeschaltet. Neue Kapitel bringen neue Teile.</p></div>`;
     const p = Math.round(lv.rest / lv.kosten * 100), fehlt = lv.kosten - lv.rest;
     const naechste = lv.pf.slice(lv.erreicht, lv.erreicht + 3);
-    return `<div class="avl"><div class="avl-kopf"><b>Nächstes Teil</b><span>noch ${fehlt} ⭐</span></div>
-      <div class="avl-balken" role="progressbar" aria-valuemin="0" aria-valuemax="${lv.kosten}" aria-valuenow="${lv.rest}" aria-label="Sterne bis zum nächsten Teil"><i style="width:${p}%"></i></div>
-      <div class="avl-pfad">${naechste.map((e, i) => `<span class="avl-sil ${i === 0 ? 'erst' : ''}" aria-hidden="true">${avTeilBild(e.id, a, 46)}</span>`).join('')}<span class="avl-mehr" aria-hidden="true">…</span></div>
-      <p class="klein avl-info">Sterne aus Spiel${einst.avTraining !== false ? ' und Training' : ''}, alle Kapitel.</p></div>`;
+    return `<div class="avl avl-k" title="${info}"><div class="avl-kopf"><b>Nächstes Teil</b><span>noch ${fehlt} ⭐</span></div>
+      <div class="avl-balken" role="progressbar" aria-valuemin="0" aria-valuemax="${lv.kosten}" aria-valuenow="${lv.rest}" aria-label="${info}, bis zum nächsten Teil"><i style="width:${p}%"></i></div>
+      <div class="avl-pfad">${naechste.map((e, i) => `<span class="avl-sil ${i === 0 ? 'erst' : ''}" aria-hidden="true">${avTeilBild(e.id, a, 32)}</span>`).join('')}<span class="avl-mehr" aria-hidden="true">…</span></div></div>`;
   }
-  // Editor mit Reitern, Balken oben, neue Teile mit Markierung
+  // Editor kompakt (phil 2026-12-16), oben Spielername und nächstes Teil links, Avatar rechts. Darunter Reiter und Teile, ab 760px nebeneinander
   function avatarEditorLevel(mitName) {
     const a = Object.assign({}, AV_START, ich().a || {}), x = avLP() ? null : avAktualisieren(), frei = avFrei();
     if (!ui.avNeuZeig) { ui.avNeuZeig = x ? x.neu.slice() : []; if (x && x.neu.length) { const sp = avSpeicher(); sp.neu = []; avSpeichern(sp); } }
     const neu = new Set(ui.avNeuZeig), ueber = x ? x.ueber : new Set();
     const tabs = AV_TABS.filter(t => !(t.g[0] === 'ti' && einst.avTitel === false) && !(t.g[0] === 'em' && einst.avEmbleme === false));
     const tab = tabs.some(t => t.n === ui.avTab) ? ui.avTab : 'Anzug';
-    let h = `<div class="av-edit2"><div class="av-prev ${szene()}">${avatarSvg(a, 140)}${avTitelHtml(a)}</div>`;
-    if (neu.size) h += `<div class="av-neuzeile"><b>Neu für dich</b><div class="av-neuliste">${[...neu].map(id => { const [g, ...r] = id.split(':'); return `<button class="av-neuteil" data-av="${g}" data-v="${esc(r.join(':'))}" aria-label="Neues Teil anziehen">${avTeilBild(id, a, 44)}${ueber.has(id) ? '<em>Überraschung</em>' : ''}</button>`; }).join('')}</div></div>`;
+    let h = '<div class="av-edit3"><div class="av-kopf2"><div class="av-links">';
+    if (mitName) h += `<label class="av-name"><span class="eg">Spielername</span><input id="rufname" class="inp" maxlength="14" autocomplete="off" placeholder="z. B. Comet" value="${esc(ich().n || '')}"><small class="klein">Verwende nicht deinen echten Namen.</small></label>`;
     if (x) h += avLevelKarte(x, a);
-    h += '<div class="av-tabs" role="tablist">' + tabs.map(t => `<button class="av-tab${t.n === tab ? ' an' : ''}${t.g.some(g => [...neu].some(id => id.startsWith(g + ':'))) ? ' hat-neu' : ''}" data-avtab="${t.n}" role="tab" aria-selected="${t.n === tab}">${t.n}</button>`).join('') + '</div>';
-    tabs.find(t => t.n === tab).g.forEach(g => {
+    h += `</div><div class="av-prev ${szene()}">${avatarSvg(a, 104)}${avTitelHtml(a)}<button class="btn av-zufall" data-act="avZufall">🎲 Zufall</button></div></div>`;
+    if (neu.size) h += `<div class="av-neuzeile"><b>Neu für dich</b><div class="av-neuliste">${[...neu].map(id => { const [g, ...r] = id.split(':'); return `<button class="av-neuteil" data-av="${g}" data-v="${esc(r.join(':'))}" aria-label="Neues Teil anziehen">${avTeilBild(id, a, 36)}${ueber.has(id) ? '<em>Überraschung</em>' : ''}</button>`; }).join('')}</div></div>`;
+    h += '<div class="av-koerper"><div class="av-tabs" role="tablist">' + tabs.map(t => `<button class="av-tab${t.n === tab ? ' an' : ''}${t.g.some(g => [...neu].some(id => id.startsWith(g + ':'))) ? ' hat-neu' : ''}" data-avtab="${t.n}" role="tab" aria-selected="${t.n === tab}">${t.n}</button>`).join('') + '</div><div class="av-teile">';
+    const akt = tabs.find(t => t.n === tab);
+    akt.g.forEach(g => {
       const opt = avOptionen(g), offen = opt.filter(o => frei.has(g + ':' + o.id)), zu = opt.length - offen.length;
-      if (tabs.find(t => t.n === tab).g.length > 1) h += `<div class="av-ug">${esc(AV[g].name)}</div>`;
+      if (akt.g.length > 1) h += `<div class="av-ug">${esc(AV[g].name)}</div>`;
       h += `<div class="av-row av-wahl ${g === 'ti' ? 'av-titelwahl' : ''}">` + offen.map(o => {
         const an = a[g] === o.id, istNeu = neu.has(g + ':' + o.id);
         let inhalt;
@@ -4841,12 +4885,9 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
         else if (g === 'em' && o.id !== 'keins') inhalt = `<span class="av-emb" style="background:${BAND_FARBE[o.id.split('.')[0]] || '#5a6270'}">${esc(o.id.replace(/^M/, ''))}</span><small>${esc((KAP_CFG[o.id] || {}).name || '')}</small>`;
         else inhalt = `<span>${esc(o.n)}</span>`;
         return `<button class="av-opt${an ? ' an' : ''}${istNeu ? ' neu' : ''}" data-av="${g}" data-v="${esc(o.id)}" aria-pressed="${an}">${inhalt}</button>`;
-      }).join('') + (zu ? `<span class="av-mehr">+ ${zu} ${g === 'em' ? (zu === 1 ? 'Emblem, knacke dafür das Lösungswort im Kapitel' : 'Embleme, je eines pro Kapitel mit geknacktem Lösungswort') : g === 'ti' ? (zu === 1 ? 'Titel' : 'Titel') + ' zum Entdecken' : (zu === 1 ? 'Teil' : 'Teile') + ' mit Sternen'}</span>` : '') + '</div>';
+      }).join('') + (zu ? `<span class="av-mehr">+ ${zu} ${g === 'em' ? (zu === 1 ? 'Emblem, knacke dafür das Lösungswort im Kapitel' : 'Embleme, je eines pro Kapitel mit geknacktem Lösungswort') : g === 'ti' ? 'Titel zum Entdecken' : (zu === 1 ? 'Teil' : 'Teile') + ' mit Sternen'}</span>` : '') + '</div>';
     });
-    h += `<div class="knoepfe mitte"><button class="btn" data-act="avZufall">🎲 Zufall</button></div>`;
-    if (mitName) h += `<div class="av-gr"><div class="eg">Rufname</div><input id="rufname" class="inp" maxlength="14" autocomplete="off" placeholder="z. B. Comet" value="${esc(ich().n || '')}">
-      <div class="klein">Erfinde einen Namen. Nimm nicht deinen echten Namen. Er bleibt nur auf diesem Gerät.</div></div>`;
-    return h + '</div>';
+    return h + '</div></div></div>';
   }
   function avatarZufallLevel() {
     const frei = avFrei(), neu = Object.assign({}, ich().a || {});
@@ -4932,10 +4973,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const vf = a.v === 'regenbogen' ? 'url(#rb)' : a.v === 'chrom' ? 'url(#av-chrom)' : a.v === 'goldv' ? 'url(#av-goldv)' : a.v;
     let vorne = '', hinten = '';
     if (a.x === 'antenne') hinten = `<line x1="50" y1="${top}" x2="50" y2="${top - 9}" stroke="#9aa3b5" stroke-width="2.5"/><circle cx="50" cy="${top - 11}" r="4" fill="${c}"/>`;
-    if (a.x === 'hoerner') hinten = `<path d="M32 ${top + 10} L26 ${top - 8} L40 ${top + 4} Z" fill="${c}"/><path d="M68 ${top + 10} L74 ${top - 8} L60 ${top + 4} Z" fill="${c}"/>`;
-    if (a.x === 'kamm') hinten = `<path d="M36 ${top + 3} Q50 ${top - 16} 64 ${top + 3} Z" fill="${c}"/><path d="M42 ${top} Q50 ${top - 9} 58 ${top}" stroke="${dunkel}" stroke-width="2" fill="none"/>`;
+    if (a.x === 'hoerner') hinten = `<path d="M38 ${top + 4} L40 ${top - 10} L45 ${top + 2} Z" fill="${c}"/><path d="M46 ${top + 1} L50 ${top - 14} L54 ${top + 1} Z" fill="${c}"/><path d="M55 ${top + 2} L60 ${top - 10} L62 ${top + 4} Z" fill="${c}"/>`; // Spikes
+    if (a.x === 'kamm') hinten = `<rect x="40" y="${top - 6}" width="3" height="9" fill="${dunkel}"/><rect x="57" y="${top - 6}" width="3" height="9" fill="${dunkel}"/><path d="M30 ${top - 6} L70 ${top - 6} L66 ${top - 12} L34 ${top - 12} Z" fill="${c}"/>`; // Spoiler
     if (a.x === 'satellit') hinten = `<line x1="70" y1="${top + 8}" x2="78" y2="${top - 2}" stroke="#9aa3b5" stroke-width="2.5"/><path d="M70 ${top - 8} A10 10 0 0 0 86 ${top + 2} Z" fill="${c}"/><circle cx="78" cy="${top - 2}" r="2" fill="#fff"/>`;
-    if (a.x === 'hut') vorne = `<ellipse cx="50" cy="${top + 6}" rx="36" ry="7" fill="#4a3b2a"/><path d="M28 ${top + 6} Q30 ${top - 14} 50 ${top - 14} Q70 ${top - 14} 72 ${top + 6} Z" fill="#5c4a36"/><rect x="29" y="${top - 1}" width="42" height="5" fill="${c}"/>`;
+    if (a.x === 'hut') vorne = `<path d="M24 ${top + 8} Q26 ${top - 12} 50 ${top - 12} Q74 ${top - 12} 76 ${top + 8} Z" fill="${c}"/><path d="M24 ${top + 8} Q50 ${top + 2} 76 ${top + 8} Q50 ${top + 6} 24 ${top + 8} Z" fill="${dunkel}"/><path d="M66 ${top + 6} Q84 ${top + 4} 92 ${top + 10} Q80 ${top + 12} 66 ${top + 9} Z" fill="${dunkel}"/><circle cx="50" cy="${top - 12}" r="2.2" fill="${dunkel}"/>`; // Cap
     if (a.x === 'kopfhoerer') vorne = `<path d="M20 46 Q20 ${top - 4} 50 ${top - 4} Q80 ${top - 4} 80 46" stroke="#2a2f45" stroke-width="5" fill="none"/><rect x="13" y="38" width="12" height="20" rx="5" fill="${c}"/><rect x="75" y="38" width="12" height="20" rx="5" fill="${c}"/>`;
     if (a.x === 'lampe') vorne = `<rect x="30" y="${top + 6}" width="40" height="6" rx="3" fill="#2a2f45"/><circle cx="50" cy="${top + 9}" r="6" fill="#ffe27a" stroke="#c48a00" stroke-width="1.5"/><path d="M46 ${top + 3} L40 ${top - 10} L60 ${top - 10} L54 ${top + 3} Z" fill="#ffe27a" opacity=".45"/>`;
     const sx = 50, sy = 96; let sticker = '';
@@ -4943,8 +4984,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (a.s === 'blitz') sticker = `<path d="M${sx + 2} ${sy - 8} L${sx - 5} ${sy + 1} L${sx} ${sy + 1} L${sx - 2} ${sy + 8} L${sx + 5} ${sy - 1} L${sx} ${sy - 1} Z" fill="#ffd34d"/>`;
     if (a.s === 'bruch') sticker = `<circle cx="${sx}" cy="${sy}" r="8" fill="#fff"/><text x="${sx}" y="${sy - 2}" font-size="6.5" text-anchor="middle" font-weight="700" fill="#1d2433">a</text><line x1="${sx - 4}" x2="${sx + 4}" y1="${sy}" y2="${sy}" stroke="#1d2433" stroke-width="1.2"/><text x="${sx}" y="${sy + 6.5}" font-size="6.5" text-anchor="middle" font-weight="700" fill="#1d2433">b</text>`;
     if (a.s === 'berg') sticker = `<path d="M${sx - 9} ${sy + 6} L${sx - 2} ${sy - 6} L${sx + 2} ${sy} L${sx + 5} ${sy - 3} L${sx + 10} ${sy + 6} Z" fill="#fff"/><path d="M${sx - 4} ${sy - 2.5} L${sx - 2} ${sy - 6} L${sx} ${sy - 2.5} Z" fill="#cfe3ff"/>`;
-    if (a.s === 'krone') sticker = `<path d="M${sx - 8} ${sy + 5} L${sx - 8} ${sy - 4} L${sx - 4} ${sy} L${sx} ${sy - 7} L${sx + 4} ${sy} L${sx + 8} ${sy - 4} L${sx + 8} ${sy + 5} Z" fill="#ffd34d"/>`;
-    if (a.s === 'fisch') sticker = `<path d="M${sx - 8} ${sy} Q${sx - 2} ${sy - 7} ${sx + 4} ${sy} Q${sx - 2} ${sy + 7} ${sx - 8} ${sy} Z M${sx + 4} ${sy} L${sx + 9} ${sy - 5} L${sx + 9} ${sy + 5} Z" fill="#ffb347"/><circle cx="${sx - 4}" cy="${sy - 1}" r="1.2" fill="#1d2433"/>`;
+    if (a.s === 'krone') sticker = `<path d="M${sx - 9} ${sy + 6} L${sx + 1} ${sy - 2} L${sx + 3} ${sy + 2} Z" fill="#ffd34d" opacity=".55"/><path d="M${sx - 7} ${sy + 8} L${sx + 2} ${sy} L${sx + 3} ${sy + 3} Z" fill="#ffd34d" opacity=".35"/><circle cx="${sx + 4}" cy="${sy - 2}" r="4.2" fill="#ffd34d"/><circle cx="${sx + 5}" cy="${sy - 3}" r="1.6" fill="#fff"/>`; // Komet
+    if (a.s === 'fisch') sticker = `<path d="M${sx - 9} ${sy + 3} Q${sx - 6} ${sy - 4} ${sx - 2} ${sy + 1} Q${sx + 2} ${sy - 7} ${sx + 6} ${sy - 3} Q${sx + 9} ${sy} ${sx + 7} ${sy + 3}" stroke="#5cc8ff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${sx - 9} ${sy + 7} Q${sx - 4} ${sy + 3} ${sx} ${sy + 6} Q${sx + 4} ${sy + 3} ${sx + 9} ${sy + 7}" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`; // Welle
     if (a.s === 'controller') sticker = `<rect x="${sx - 9}" y="${sy - 5}" width="18" height="10" rx="5" fill="#fff"/><rect x="${sx - 6}" y="${sy - 1}" width="5" height="2" fill="#1d2433"/><rect x="${sx - 4.5}" y="${sy - 2.5}" width="2" height="5" fill="#1d2433"/><circle cx="${sx + 4}" cy="${sy - 1}" r="1.3" fill="#e24b4b"/><circle cx="${sx + 6}" cy="${sy + 1.5}" r="1.3" fill="#2f7de1"/>`;
     if (a.s === 'lupe') sticker = `<circle cx="${sx - 2}" cy="${sy - 2}" r="5" fill="#cfe9ff" stroke="#fff" stroke-width="2"/><line x1="${sx + 2}" y1="${sy + 2}" x2="${sx + 7}" y2="${sy + 7}" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`;
     return `<svg class="avatar" viewBox="0 -4 100 114" width="${gr}" height="${gr * 1.14}" aria-hidden="true">
@@ -4957,7 +4998,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <path d="M${a.f === 'kantig' ? '36 37 Q42 33 50 34' : '36 40 Q42 34 50 34'}" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>
       ${vorne}${sticker}${ax.vorne}</svg>`;
   }
-  // Avatar-Editor mit Reitern (V15), gesperrte Teile nur als Anzahl, Rufname nur im Profil
+  // Avatar-Editor mit Reitern (V15), gesperrte Teile nur als Anzahl, Spielername nur im Profil
   function avatarEditor(mitName) {
     if (avLvAn()) return avatarEditorLevel(mitName);
     const a = Object.assign({}, AV_START, ich().a || {}); const tot = avSterne(); const tab = AV[ui.avTab] ? ui.avTab : 'c';
@@ -4970,8 +5011,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       return `<button class="av-opt${an ? ' an' : ''}" data-av="${tab}" data-v="${o.id}" aria-pressed="${an}">${inhalt}</button>`;
     }).join('') + (zu ? `<span class="av-mehr">+ ${zu} ${zu === 1 ? 'Teil' : 'Teile'} mit Sternen</span>` : '') + '</div>';
     h += `<div class="knoepfe mitte"><button class="btn" data-act="avZufall">🎲 Zufall</button></div>`;
-    if (mitName) h += `<div class="av-gr"><div class="eg">Rufname</div><input id="rufname" class="inp" maxlength="14" autocomplete="off" placeholder="z. B. Comet" value="${esc(ich().n || '')}">
-      <div class="klein">Erfinde einen Namen. Nimm nicht deinen echten Namen. Er bleibt nur auf diesem Gerät.</div></div>`;
+    if (mitName) h += `<div class="av-gr"><div class="eg">Spielername</div><input id="rufname" class="inp" maxlength="14" autocomplete="off" placeholder="z. B. Comet" value="${esc(ich().n || '')}">
+      <div class="klein">Verwende nicht deinen echten Namen.</div></div>`;
     if (tot > 0) h += `<p class="klein">Du hast ${einst.avSterneAlle ? tot + ' Sterne aus allen Kapiteln' : sterneTotal() + ' Sterne aus Stationen und Minispielen'}. Mit mehr Sternen schaltest du weitere Teile frei. Was du einmal freigeschaltet hast, bleibt.</p>`;
     return h + '</div>';
   }
@@ -5197,20 +5238,20 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (ui.editAv) h += `<section class="karte"><h2>${esc(th.avatar)} anpassen</h2>${avatarEditor(true)}<div class="knoepfe"><button class="btn prim" data-act="avFertig">Fertig</button></div></section>`;
     else if (ui.editBegl) h += `<section class="karte"><h2>Begleitung wählen</h2>${beglKarten(84)}<div class="knoepfe"><button class="btn prim" data-act="beglFertig">Fertig</button></div></section>`;
     else if (ui.editThema) h += `<section class="karte"><h2>Mission wechseln</h2><p class="klein">Dein Fortschritt bleibt erhalten. Nur Geschichte, Figuren und Lösungswort wechseln.</p>${themaKarten(ich().t)}<div class="knoepfe"><button class="btn prim" data-act="themaFertig">Fertig</button></div></section>`;
-    else h += `<section class="karte profilkopf"><div>${avatarSvg(ich().a, 110)}</div><div class="pk-info"><h2>${esc(ich().n || 'Ohne Rufname')}</h2><div class="klein">${esc(th.name)}, begleitet von ${esc(begl().name)}</div>
+    else h += `<section class="karte profilkopf"><div>${avatarSvg(ich().a, 110)}</div><div class="pk-info"><h2>${esc(ich().n || 'Ohne Spielernamen')}</h2><div class="klein">${esc(th.name)}, begleitet von ${esc(begl().name)}</div>
         <div class="knoepfe"><button class="btn" data-act="kwProfil">✏ Profil bearbeiten</button></div></div></section>`;
     const miniSt = Object.values(s.mini || {}).reduce((a, x) => a + (x || 0), 0);
     const nLv = LL.filter(l => (s.levels[l.id] || {}).status === 'bestanden').length;
     h += `<section class="karte sammel-kopf">
         <div class="zahl"><b>${s.rekord.best}</b><span>Rekord in Folge</span></div>
-        <div class="zahl"><b>${nAz}</b><span>von ${az.length} Abzeichen</span></div>
+        <div class="zahl"><b>${nAz}</b><span>von ${az.length} Badges</span></div>
         <div class="zahl"><b>${sumSt}</b><span>von ${maxSt} Stationssternen</span></div>
         <div class="zahl"><b>${miniSt}</b><span>Minispiel-Sterne</span></div>
         <div class="zahl"><b>${s.punkte}</b><span>Punkte</span></div>
-        <p class="klein sk-fuss">Dein Rekord ist die längste Reihe von Aufgaben, die du hintereinander im ersten Versuch richtig gelöst hast. Gerade bist du bei ${s.rekord.akt} in Folge.${s.dg > 1 ? ' Punkte, Abzeichen und Rekord zählen über alle Durchgänge.' : ''}</p></section>
+        <p class="klein sk-fuss">Dein Rekord ist die längste Reihe von Aufgaben, die du hintereinander im ersten Versuch richtig gelöst hast. Gerade bist du bei ${s.rekord.akt} in Folge.${s.dg > 1 ? ' Punkte, Badges und Rekord zählen über alle Durchgänge.' : ''}</p></section>
       ${vergleichProfil(s)}
       <details class="karte aufklapp"><summary><strong>Deine Entwicklung</strong></summary>${leistungsgrafik(s)}</details>
-      <details class="karte aufklapp"><summary><strong>Abzeichen</strong><span class="klein">${nAz} von ${az.length}</span></summary><div class="medgrid">` +
+      <details class="karte aufklapp"><summary><strong>Badges</strong><span class="klein">${nAz} von ${az.length}</span></summary><div class="medgrid">` +
       az.map(a => `<div class="medkarte ${a.ok ? 'ok' : ''}">${medaille(a.k, a.ok, 64)}<div class="mn">${esc(a.name)}</div><div class="klein">${a.ok ? 'erreicht' : esc(a.wie)}</div></div>`).join('') +
       `</div></details><details class="karte aufklapp"><summary><strong>Sterne je ${esc(th.station)}</strong><span class="klein">${nLv} von ${LL.length} geschafft${s.dg > 1 ? ', Durchgang ' + s.dg : ''}</span></summary><div class="sternliste">` +
       LL.map(l => { const x = s.levels[l.id] || {}; return `<div class="sl"><span>${esc(missionVon(l).m)}</span><span>${sterne(x.sterne || 0)}</span></div>`; }).join('') +
@@ -5226,7 +5267,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (einst.fixeAbfolge) {
       const b = brett(s); const n = b.nodes[b.akt];
       if (n.ok) return (s.levels.s || {}).status === 'bestanden' ? th.fertig : th.alles;
-      if (n.art === 'mini') return n.k === 'gegner' ? `Jetzt wartet der Endboss, der ${gegner()}. Bist du bereit?` : n.name === 'Minispiel' ? 'Als Nächstes wartet ein Minispiel. Lass dich überraschen.' : `Als Nächstes wartet das Minispiel «${n.name}». Danach geht es weiter.`;
+      if (n.art === 'mini') return n.k === 'gegner' ? `Jetzt wartet der Endboss, ${gegnerDer()} ${gegner()}. Bist du bereit?` : n.name === 'Minispiel' ? 'Als Nächstes wartet ein Minispiel. Lass dich überraschen.' : `Als Nächstes wartet das Minispiel «${n.name}». Danach geht es weiter.`;
       if (n.art === 'fehler') return 'Als Nächstes kommt dein Fehlertraining. Dort übst du genau die Fehler, die dir am häufigsten passiert sind.';
       if (n.art === 'tresor') return `Du hast alle Buchstaben! Tippe auf «${th.tresor.ort}» und knack ${th.tresor.fuer}.`;
       if (n.x.status === 'offen') return `${n.name} ist noch nicht geschafft. Versuch es nochmals, dann geht es weiter.`;
@@ -5284,8 +5325,8 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     return `<div class="abz">
       <div class="abz-medaille"><div class="abz-ring"></div><div class="abz-av">${avatarSvg(ich().a, 96)}</div><div class="abz-band">${esc(th.name)}</div></div>
       <h2 class="abz-titel">Mission geschafft!</h2>
-      <div class="abz-name">${esc(ich().n || 'Ohne Rufname')} · Niveau ${ROEM[niv()]}${s.dg > 1 ? ' · Durchgang ' + s.dg : ''}</div>
-      <div class="abz-werte"><span><b>⭐ ${sumSt}</b>Sterne</span><span><b>${s.punkte}</b>Punkte</span><span><b>🏅 ${meist}/${L.TYPEN.length}</b>gemeistert</span></div>
+      <div class="abz-name">${esc(ich().n || 'Ohne Spielernamen')} · Niveau ${ROEM[niv()]}${s.dg > 1 ? ' · Durchgang ' + s.dg : ''}</div>
+      <div class="abz-werte"><span><b>⭐ ${sumSt}</b>Sterne</span><span><b>${s.punkte}</b>Punkte</span><span><b>🏅 ${meist}/${L.TYPEN.length}</b>geschafft</span></div>
       <div class="wortreihe abz-wort">${[...w].map(c => `<span class="wb ja">${c}</span>`).join('')}</div>
       ${einst.trEmpfehlung ? trAnalyse(true) : ''}
       <div class="knoepfe mitte abz-knoepfe">${weiterKnopf(true)}<button class="btn abz-karte" data-act="home">Zur Karte</button></div></div>`;
@@ -5607,20 +5648,20 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     turm: 'Der Kran schwenkt einen Zahlenblock. Lass ihn fallen, wenn er grösser ist als der oberste Block, sonst wirf ihn weg.'
   };
   const MINI_NAMEN = {
-    aurora: { boss: 'Boss', wisch: 'Meteor-Klinge', turm: 'Antennenturm', slalom: 'Trümmer-Slalom', weiche: 'Andock-Weiche', faenger: 'Meteor-Sturz', blasen: 'Signalblasen', landung: 'Mondlandung' },
-    tiefsee: { boss: 'Boss', wisch: 'Quallen-Klinge', turm: 'Korallenturm', slalom: 'Korallen-Slalom', weiche: 'Strömungsweiche', faenger: 'Tauchgang', blasen: 'Luftblasen', landung: 'Tauchlandung' },
-    studio: { boss: 'Boss', wisch: 'Pixel-Klinge', turm: 'Pixelturm', slalom: 'Level-Slalom', weiche: 'Datenweiche', faenger: 'Pixel-Drop', blasen: 'Pixelblasen', landung: 'Sprite-Landung' },
-    detektiv: { boss: 'Boss', wisch: 'Spuren-Klinge', turm: 'Kistenturm', slalom: 'Gang-Slalom', weiche: 'Weichenrätsel', faenger: 'Falltür', blasen: 'Blasenschloss', landung: 'Pendellandung' }
+    aurora: { boss: 'Boss', wisch: 'Meteor-Klinge', turm: 'Antennenturm', slalom: 'Trümmer-Slalom', weiche: 'Andock-Weiche', faenger: 'Meteor-Sturz', blasen: 'Signalkette', landung: 'Mondlandung' },
+    tiefsee: { boss: 'Boss', wisch: 'Strömungs-Klinge', turm: 'Korallenturm', slalom: 'Korallen-Slalom', weiche: 'Strömungsweiche', faenger: 'Tauchgang', blasen: 'Sonarkette', landung: 'Tauchlandung' },
+    studio: { boss: 'Boss', wisch: 'Pixel-Klinge', turm: 'Pixelturm', slalom: 'Level-Slalom', weiche: 'Datenweiche', faenger: 'Pixel-Drop', blasen: 'Combo-Kette', landung: 'Sprite-Landung' },
+    detektiv: { boss: 'Boss', wisch: 'Spuren-Klinge', turm: 'Kistenturm', slalom: 'Gang-Slalom', weiche: 'Weichenrätsel', faenger: 'Falltür', blasen: 'Zahlenschloss', landung: 'Pendellandung' }
   };
   Object.assign(MINI_NAMEN, {
     berg: { boss: 'Boss', wisch: 'Schnee-Klinge', turm: 'Steinmann', slalom: 'Ski-Slalom', weiche: 'Seilbahn-Weiche', faenger: 'Flockenfang', blasen: 'Schneebälle', landung: 'Ballonlandung' },
-    festival: { boss: 'Boss', wisch: 'Takt-Klinge', turm: 'Boxenturm', slalom: 'Bühnen-Slalom', weiche: 'Kabel-Weiche', faenger: 'Konfetti-Fang', blasen: 'Seifenblasen', landung: 'Spot-Landung' },
+    festival: { boss: 'Boss', wisch: 'Takt-Klinge', turm: 'Boxenturm', slalom: 'Bühnen-Slalom', weiche: 'Kabel-Weiche', faenger: 'Stagedive', blasen: 'Lichtshow', landung: 'Spot-Landung' },
     insel: { boss: 'Boss', wisch: 'Wellen-Klinge', turm: 'Steinturm', slalom: 'Bojen-Slalom', weiche: 'Hafen-Weiche', faenger: 'Muschelfang', blasen: 'Gischtblasen', landung: 'Möwenlandung' },
     sport: { boss: 'Boss', wisch: 'Sprint-Klinge', turm: 'Podestturm', slalom: 'Hürden-Slalom', weiche: 'Bahn-Weiche', faenger: 'Ballfang', blasen: 'Jubelblasen', landung: 'Weitsprung' },
     wolken: { boss: 'Gute Nacht', wisch: 'Wind-Klinge', turm: 'Wolkenturm', slalom: 'Wolken-Slalom', weiche: 'Brücken-Weiche', faenger: 'Briefregen', blasen: 'Wolkenblasen', landung: 'Gleiterlandung' },
-    eule: { boss: 'Boss', wisch: 'Sternen-Klinge', turm: 'Teleskopturm', slalom: 'Kometen-Slalom', weiche: 'Kuppel-Weiche', faenger: 'Sternschnuppenfang', blasen: 'Mondblasen', landung: 'Kuppellandung' },
-    virus: { boss: 'Boss', wisch: 'Daten-Klinge', turm: 'Festplattenturm', slalom: 'Kabel-Slalom', weiche: 'Ordner-Weiche', faenger: 'Dateifang', blasen: 'Datenblasen', landung: 'Cursor-Landung' },
-    stausee: { boss: 'Boss', wisch: 'Regen-Klinge', turm: 'Sandsackturm', slalom: 'Treibholz-Slalom', weiche: 'Kanal-Weiche', faenger: 'Tropfenfang', blasen: 'Regenblasen', landung: 'Bootslandung' }
+    eule: { boss: 'Boss', wisch: 'Sternen-Klinge', turm: 'Teleskopturm', slalom: 'Kometen-Slalom', weiche: 'Kuppel-Weiche', faenger: 'Meteorfall', blasen: 'Sternkette', landung: 'Kuppellandung' },
+    virus: { boss: 'Boss', wisch: 'Daten-Klinge', turm: 'Festplattenturm', slalom: 'Kabel-Slalom', weiche: 'Ordner-Weiche', faenger: 'Download', blasen: 'Datenkette', landung: 'Cursor-Landung' },
+    stausee: { boss: 'Boss', wisch: 'Regen-Klinge', turm: 'Sandsackturm', slalom: 'Treibholz-Slalom', weiche: 'Kanal-Weiche', faenger: 'Freifall', blasen: 'Pegelkette', landung: 'Bootslandung' }
   });
   const artName = art => art === 'detektiv' ? 'Förderband' : (MINI_NAMEN[ich().t || 'aurora'] || MINI_NAMEN.aurora)[art] || thema().mini[art] || art;
   const miniName = typ => artName(miniTyp()[typ]);
@@ -6309,8 +6350,10 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
   const gegnerInfo = () => thema().gegner || THEMEN.aurora.gegner;
   const gegner = () => gegnerInfo().name;
   const gegnerAkk = () => gegnerInfo().akk;
+  // Artikel des Gegners (der, die, das), Feld der in THEMEN[..].gegner, Standard der (Namen 2026-12-16)
+  const gegnerDer = gross => { const d = gegnerInfo().der || 'der'; return gross ? d[0].toUpperCase() + d.slice(1) : d; };
   const storyZeile = g => { const th = thema(), t = g.typ === 'start1' ? th.startklar : g.typ === 'start2' ? th.vollgas : g.art === 'detektiv' ? gegnerInfo().band : g.art === 'boss' ? gegnerInfo().auftritt : ''; return t ? `<p class="bw-info"><b>${esc(t)}</b></p>` : ''; };
-  const spielTitel = g => g.typ === 'start1' ? 'Startklar' : g.typ === 'start2' ? 'Vollgas' : artName(g.art);
+  const spielTitel = g => g.typ === 'start1' ? 'Warm-up' : g.typ === 'start2' ? 'Boost' : artName(g.art);
   const herzen = (n, max, basis) => { basis = basis || max; const rot = Math.min(Math.max(0, n), basis), gold = Math.max(0, n - basis); return '<span class="db-leben" aria-label="' + n + ' Leben">' + '♥'.repeat(rot) + (gold ? '<span class="gold">' + '♥'.repeat(gold) + '</span>' : '') + '<span class="leer">' + '♥'.repeat(Math.max(0, max - n)) + '</span></span>'; };
   function baueNeu(g, gruppe) {
     const extra = g.art === 'boss' && g.typ === 'duell' ? extraLeben() : 0;
@@ -6338,7 +6381,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     let h = kopf(esc(spielTitel(g)), true) + `<main><section class="karte ${szene()} bewegt bw-${g.art}">`;
     if (!g.runden.length) { app.innerHTML = h + `<p>Für dieses Niveau gibt es dafür keine passenden Aufgaben.</p><div class="knoepfe mitte"><button class="btn" data-act="home">Zur Karte</button></div></section></main>`; return; }
     if (x.phase === 'start') {
-      const info = g.art === 'boss' ? `${gegnerInfo().ruhig ? `${gegner()} ist ${einst.bossTreffer} Stufen wach. Du hast` : `Der ${gegner()} hat ${einst.bossTreffer} Energie, du hast`} ${einst.spielLeben} Leben${x.extra ? ` und ${x.extra} goldene${x.extra === 1 ? 's' : ''} Extraleben aus den Minispielen` : ''}. Drei richtige Antworten in Folge starten eine Combo. Dann zählt jede richtige Antwort doppelt.` : g.art === 'wisch' ? `${g.runden.length} Runden, ${einst.spielLeben} Leben. Wisch mit dem Finger durch die richtige Lösung. Eine falsche kostet ein Leben.` : `Baue einen Turm aus ${einst.turmHoehe} Blöcken. ${einst.spielLeben} Leben. Ein falscher Block oder ein passender, den du wegwirfst, kostet ein Leben.`;
+      const info = g.art === 'boss' ? `${gegnerInfo().ruhig ? `${gegner()} ist ${einst.bossTreffer} Stufen wach. Du hast` : `${gegnerDer(true)} ${gegner()} hat ${einst.bossTreffer} Energie, du hast`} ${einst.spielLeben} Leben${x.extra ? ` und ${x.extra} goldene${x.extra === 1 ? 's' : ''} Extraleben aus den Minispielen` : ''}. Drei richtige Antworten in Folge starten eine Combo. Dann zählt jede richtige Antwort doppelt.` : g.art === 'wisch' ? `${g.runden.length} Runden, ${einst.spielLeben} Leben. Wisch mit dem Finger durch die richtige Lösung. Eine falsche kostet ein Leben.` : `Baue einen Turm aus ${einst.turmHoehe} Blöcken. ${einst.spielLeben} Leben. Ein falscher Block oder ein passender, den du wegwirfst, kostet ein Leben.`;
       app.innerHTML = h + `<div class="bw-start">${figurSvg(ich().b, 72)}${storyZeile(g)}<p class="bw-info">${esc(g.art === 'boss' && gegnerInfo().ruhig ? `Antworte, bevor deine Zeit abläuft. Jede richtige Antwort macht ${gegner()} müder.` : miniInfo(g.art))}</p><p class="bw-info klein">${esc(info)}</p><button class="btn prim gross" data-act="neuLos">Los</button></div></section></main>`;
       return;
     }
@@ -6479,7 +6522,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       if (x.hp <= 0) { x.msg = gegnerInfo().sieg; neuStatus(x.msg, true); const sv = einst.gegnerJeMission && GEGNER_SIEG_SVG[ich().t]; if (b && sv) { b.classList.remove('bs-au'); setTimeout(() => { b.innerHTML = sv; b.classList.remove('bx-stopp', 'bx-combo'); b.classList.add('bs-wandel'); funken(b, 30); }, 600); } else if (b) { b.classList.remove('bs-au'); b.classList.remove('bx-stopp', 'bx-combo'); b.classList.add('bs-weg'); setTimeout(() => funken(b, 30), 1500); } return neuEnde(g, true, sv ? 3400 : 2600); }
       setTimeout(() => { if (ui.mg === g && x.phase === 'treffer') { g.runde++; Object.assign(x, { phase: 'lauf', t: 0, msg: '', wahl: null }); renderNeu(); } }, 1000);
     } else {
-      x.combo = 0; x.leben--; x.phase = 'fehl'; x.msg = gegnerInfo().ruhig ? (i < 0 ? `Die Zeit ist um, ${gegner()} grollt wieder.` : `Daneben, ${gegner()} blinzelt wieder.`) : i < 0 ? `Die Zeit ist um, der ${gegner()} ist schneller.` : `Daneben, diesmal ist der ${gegner()} schneller.`; x.erkl = neuFalschErkl(r);
+      x.combo = 0; x.leben--; x.phase = 'fehl'; x.msg = gegnerInfo().ruhig ? (i < 0 ? `Die Zeit ist um, ${gegner()} grollt wieder.` : `Daneben, ${gegner()} blinzelt wieder.`) : i < 0 ? `Die Zeit ist um, ${gegnerDer()} ${gegner()} ist schneller.` : `Daneben, diesmal ist ${gegnerDer()} ${gegner()} schneller.`; x.erkl = neuFalschErkl(r);
       renderNeu(); if (bxAn()) bxFehler(x.leben); else wackeln($('.bs-arena'));
       if (x.leben <= 0) { const k = $('[data-act="neuWeiter"]'); if (k) k.textContent = 'Zum Ergebnis'; }
     }
@@ -6937,17 +6980,17 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       <button class="kw-portal sp" data-act="kwSpiel" ${f.spiel ? '' : 'disabled'}>${KW_SVG.spiel}<span class="kw-pt"><b>Spiel</b><span>Missionen mit Geschichte und Endboss</span>${spSt}</span>${f.spiel ? '' : '<em class="kw-bald">kommt bald</em>'}</button></div>
       ${f.spiel ? '' : '<p class="kw-notiz">Für dieses Kapitel gibt es noch keine Aufgaben.</p>'}</main>`;
   }
-  // Profil auf der Startseite, Avatar, Rufname und Fortsetzungscode, auch vor dem ersten Spiel
+  // Profil auf der Startseite, Avatar, Spielername und Fortsetzungscode, auch vor dem ersten Spiel
   function renderKwProfil() {
     const g = gespielt();
     if (ui.editBegl || ui.editThema) {
       app.innerHTML = kwKopf('Profil bearbeiten', 'kwProfilZu') + `<main class="kw-main kw-profil">${ui.editBegl ? `<section class="karte"><h2>Begleitung wählen</h2>${beglKarten(84)}</section>` : `<section class="karte"><h2>Mission wechseln</h2><p class="klein">Dein Fortschritt bleibt erhalten. Nur Geschichte, Figuren und Lösungswort wechseln.</p>${themaKarten(ich().t)}</section>`}<div class="knoepfe mitte"><button class="btn prim gross" data-act="beglFertig">Fertig</button></div></main>`;
       return;
     }
-    const spiel = g ? `<section class="karte"><h2>Im Spiel</h2><p class="klein">${esc(thema().name)}, begleitet von ${esc(begl().name)}, Niveau ${ROEM[niv()]}</p><div class="knoepfe"><button class="btn" data-act="beglEdit">Begleitung wechseln</button>${aktiveThemen().length > 1 ? '<button class="btn" data-act="themaEdit">Mission wechseln</button>' : ''}${einst.stufenwechsel && !nivGlobalAn() ? '<button class="btn" data-act="niveauWahl">Niveau wechseln</button>' : ''}</div></section>` : '';
-    app.innerHTML = kwKopf('Profil bearbeiten', 'kwProfilZu', '<button class="kw-zur kw-fertig" data-act="kwProfilZu">✓ Fertig</button>') + `<main class="kw-main kw-profil pf-kompakt"><section class="karte pf-av"><h2>Avatar und Rufname</h2>${avatarEditor(true)}</section>${einst.stufenwechsel ? profilNivKarte() : ''}${spiel}${KW.fertig[KAP] && KW.fertig[KAP].training ? trSammlung() : ''}
-      <section class="karte"><h2><span aria-hidden="true">💾 </span>Fortsetzungscode</h2>${g ? `<p class="klein">Mit dem Code holst du deinen Stand auf ein anderes Gerät oder nach dem Löschen zurück.</p><div class="knoepfe"><button class="btn" data-act="zeigeCode">Code anzeigen</button><button class="btn" data-act="code">Code einfügen</button></div><div id="codebox">${ui.codeSichtbar ? codeBox() : ''}</div>` : '<p class="klein">Hast du schon auf einem anderen Gerät gespielt? Dann füge hier deinen Code ein.</p><div class="knoepfe"><button class="btn" data-act="code">Ich habe schon einen Fortsetzungscode</button></div>'}</section>
-      ${g ? '<section class="karte"><h2>Sammlung</h2><p class="klein">Abzeichen, Sterne, Rekord und deine Entwicklung im Spiel.</p><div class="knoepfe"><button class="btn" data-act="sammlung">Abzeichen und Sterne ansehen</button></div></section>' : ''}
+    const spiel = g ? `<section class="karte pf-spiel"><h2>Im Spiel</h2><p class="klein">${esc(thema().name)}, begleitet von ${esc(begl().name)}, Niveau ${ROEM[niv()]}</p><div class="knoepfe"><button class="btn" data-act="beglEdit">Begleitung wechseln</button>${aktiveThemen().length > 1 ? '<button class="btn" data-act="themaEdit">Mission wechseln</button>' : ''}${einst.stufenwechsel && !nivGlobalAn() ? '<button class="btn" data-act="niveauWahl">Niveau wechseln</button>' : ''}</div></section>` : '';
+    app.innerHTML = kwKopf('Profil bearbeiten', 'kwProfilZu', '<button class="kw-zur kw-fertig" data-act="kwProfilZu">✓ Fertig</button>') + `<main class="kw-main kw-profil pf-kompakt"><section class="karte pf-av">${avatarEditor(true)}</section>${einst.stufenwechsel ? profilNivKarte() : ''}${spiel}${KW.fertig[KAP] && KW.fertig[KAP].training ? trSammlung() : ''}
+      <section class="karte pf-code"><h2><span aria-hidden="true">💾 </span>Fortsetzungscode</h2>${g ? `<p class="klein">Mit dem Code holst du deinen Stand auf ein anderes Gerät oder nach dem Löschen zurück.</p><div class="knoepfe"><button class="btn" data-act="zeigeCode">Code anzeigen</button><button class="btn" data-act="code">Code einfügen</button></div><div id="codebox">${ui.codeSichtbar ? codeBox() : ''}</div>` : '<p class="klein">Hast du schon auf einem anderen Gerät gespielt? Dann füge hier deinen Code ein.</p><div class="knoepfe"><button class="btn" data-act="code">Ich habe schon einen Fortsetzungscode</button></div>'}</section>
+      ${g ? '<section class="karte pf-samml"><h2>Sammlung</h2><p class="klein">Badges, Sterne, Rekord und deine Entwicklung im Spiel.</p><div class="knoepfe"><button class="btn" data-act="sammlung">Badges und Sterne ansehen</button></div></section>' : ''}
       <div class="knoepfe mitte pf-fertig"><button class="btn prim gross" data-act="kwProfilZu">Fertig</button></div></main>`;
   }
 
@@ -6970,7 +7013,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const aktuell = stand.niveau === n; // ohne Wahl ist kein Niveau vorgewählt (phil 2026-12-14)
     return `<button class="nv-karte nv${n} ${aktuell ? 'an' : ''}" data-act="niveau" data-n="${n}">
       <span class="nv-text"><b>Niveau ${ROEM[n]}</b>
-      ${gespielt ? `<span class="nv-stand">${meist} von ${TY.length} Typen gemeistert</span><span class="nv-balken"><span style="width:${meist / TY.length * 100}%"></span></span>` : ''}</span>
+      ${gespielt ? `<span class="nv-stand">${meist} von ${TY.length} Typen geschafft</span><span class="nv-balken"><span style="width:${meist / TY.length * 100}%"></span></span>` : ''}</span>
       ${stand.niveau === n ? '<span class="nv-marke">Aktuell</span>' : ''}</button>`;
   }
   // Startseite schlicht und gross (phil 2026-12-13), Titel ist zugleich #titel für die Lehrpersonenseite
@@ -7040,7 +7083,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     let html = kopf(esc(thema().titel), true) + `<main>
       <section class="mleiste ${szene()}">
         ${(ich().avOffen && brett(st()).akt > 0) || avHatNeu() ? `<button class="ml-av av-neu" data-act="kwProfil" aria-label="Profil bearbeiten">${avatarSvg(ich().a, 58)}<span class="av-neu-marke">Neu</span></button>` : `<button class="ml-av" data-act="kwProfil" aria-label="Profil bearbeiten">${avatarSvg(ich().a, 58)}</button>`}
-        <div class="ml-mitte"><div class="ml-name"><b>${esc(ich().n || 'Ohne Rufname')}</b>${avTitelHtml(ich().a)}<span>Niveau ${ROEM[niv()]}${s.dg > 1 ? ' · Durchgang ' + s.dg : ''}</span></div>
+        <div class="ml-mitte"><div class="ml-name"><b>${esc(ich().n || 'Ohne Spielernamen')}</b>${avTitelHtml(ich().a)}<span>Niveau ${ROEM[niv()]}${s.dg > 1 ? ' · Durchgang ' + s.dg : ''}</span></div>
           <div class="ml-wort" title="Lösungswort für ${esc(thema().tresor.fuer)}"><span class="ml-schl" aria-hidden="true">🔐</span>${wortKachel(s)}</div>${einst.wortLabel ? '<span class="ml-wlab">Lösungswort, 1 Buchstabe pro Station</span>' : ''}</div>
         <div class="ml-rechts"><span class="ml-chip" title="Sterne">⭐ ${sumSt}</span><span class="ml-chip" title="Punkte">${s.punkte} P</span><span class="ml-chip" title="Gemeisterte Typen">🏅 ${meist}/${L.TYPEN.length}</span></div>
       </section>`;
@@ -7778,7 +7821,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
       ${sprechblase('Noch eine Runde? Diesmal mit anderen Aufgaben. Danach siehst du, wie viel du dazugelernt hast.', 56)}
       <ul class="dg-liste"><li>Du spielst den ganzen Weg nochmals von vorn, mit anderen Aufgaben.</li>
       <li>Sterne, Buchstaben, Minispiele und ${esc(thema().tresor.name)} beginnen neu.</li>
-      <li>Deine Punkte, Abzeichen, dein Rekord und deine Entwicklung bleiben.</li>
+      <li>Deine Punkte, Badges, dein Rekord und deine Entwicklung bleiben.</li>
       <li>Am Ende jedes Ziels und im Profil siehst du den Vergleich mit Durchgang ${s.dg}.</li></ul>
       </section><div class="knoepfe mitte"><button class="btn prim gross" data-act="dgStart">Durchgang ${s.dg + 1} starten</button><button class="btn" data-act="home">Zurück zur Karte</button></div></main>`;
   }
@@ -7868,7 +7911,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     if (r.stufeMed) neu.push({ k: 'stufe', name: 'Alle Stationen geschafft' });
     if (r.schlussMed) neu.push({ k: 'schluss', name: 'Schlusslevel' });
     if (!neu.length) return '';
-    return `<div class="neumed">${neu.map((m, i) => `<div class="nm" style="animation-delay:${1.2 + i * 0.35}s">${medaille(m.k, true, 76, 'pop')}<div class="mn">Neues Abzeichen</div><div><b>${esc(m.name)}</b></div></div>`).join('')}</div>`;
+    return `<div class="neumed">${neu.map((m, i) => `<div class="nm" style="animation-delay:${1.2 + i * 0.35}s">${medaille(m.k, true, 76, 'pop')}<div class="mn">Neues Badge</div><div><b>${esc(m.name)}</b></div></div>`).join('')}</div>`;
   }
   function renderCode() {
     app.innerHTML = kopf('Code einfügen', true) + `<main class="karte">
@@ -8241,7 +8284,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     11: '<path d="M6 4c-2.5 4-2.5 12 0 16M14 4c2.5 4 2.5 12 0 16"/><path d="M8 12h4M10 10v4"/><path d="M17.5 10l3 4M20.5 10l-3 4"/>'
   };
   const trIcon = (b, gr) => `<svg class="tr-ic" viewBox="0 0 24 24" width="${gr || 24}" height="${gr || 24}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${((KAPC().icons) || TR_ICON)[b] || '<circle cx="12" cy="12" r="7"/>'}</svg>`;
-  // Sterne und Abzeichen aus dem Training (phil 2026-12-14). Je geschaffte Schwierigkeit ein Stern, alle Schwierigkeiten eines Themas ergeben ein Abzeichen.
+  // Sterne und Badges aus dem Training (phil 2026-12-14). Je geschaffte Schwierigkeit ein Stern, alle Schwierigkeiten eines Themas ergeben ein Badges.
   function trSterne(n) {
     if (!tr) trLaden(); const p = trPools[n]; if (!p) return null;
     const bl = trReihe([...new Set(p.items.map(i => +i.herkunft.blatt))]);
@@ -8252,7 +8295,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const n = trNiv(); if (!n) return '';
     const z = trSterne(n);
     if (!z) { trPoolLaden(n).then(() => { if (view === 'kwProfil') render(); }, () => {}); return ''; }
-    return `<section class="karte tr-samml"><h2>⭐ Training, Niveau ${ROEM[n]}</h2><p class="klein">${z.g} von ${z.t} Sternen · ${z.abz} von ${z.th.length} Abzeichen</p>
+    return `<section class="karte tr-samml"><h2>⭐ Training, Niveau ${ROEM[n]}</h2><p class="klein">${z.g} von ${z.t} Sternen · ${z.abz} von ${z.th.length} Badges</p>
       <div class="tr-abz">${z.th.map(x => `<span class="tr-ab ${x.g === x.t ? 'an' : ''}" title="${esc(TR_ZIELE[x.b] || '')}">${trIcon(x.b, 26)}<b>${esc(TR_KURZ[x.b] || '')}</b><small>${'★'.repeat(x.g)}<i>${'★'.repeat(x.t - x.g)}</i></small></span>`).join('')}</div></section>`;
   }
   // Trainingsseite neu (phil 2026-12-14, übersichtlicher, Handy ohne Scrollen). Oben zwei grosse Karten «Für dich» und «Gemischt», darunter alle Themen als Kacheln.
@@ -8548,7 +8591,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     const a = ui.trFertig, st = trStufenVon(a.n, a.b), alle = st.every(s => trStufe(a.n, a.b, s).g);
     const next = st.slice(st.indexOf(a.s) + 1).find(s => !trStufe(a.n, a.b, s).g) || st.find(s => !trStufe(a.n, a.b, s).g);
     app.innerHTML = kwKopf(kapChip() + 'Training', '', '') + `<main class="kw-main tr-main tr-fertig"><div class="tr-pokal" aria-hidden="true">${alle ? '🏆' : '⭐'}</div>
-      <h2>${alle ? 'Neues Abzeichen!' : `+1 Stern, «${TR_STUFE_NAME[a.s]}» geschafft!`}</h2>${alle ? `<div class="tr-neuab">${trIcon(a.b, 54)}</div>` : ''}<p class="kw-intro">${esc(TR_ZIELE[a.b] || '')}, Niveau ${ROEM[a.n]}</p>
+      <h2>${alle ? 'Neues Badge!' : `+1 Stern, «${TR_STUFE_NAME[a.s]}» geschafft!`}</h2>${alle ? `<div class="tr-neuab">${trIcon(a.b, 54)}</div>` : ''}<p class="kw-intro">${esc(TR_ZIELE[a.b] || '')}, Niveau ${ROEM[a.n]}</p>
       <div class="tr-knoepfe">${next ? `<button class="btn prim gross" data-trs="${next}">Weiter mit «${TR_STUFE_NAME[next]}»</button>` : ''}<button class="btn" data-trs="${a.s}">Diese Stufe weiter üben</button>${gast ? `<button class="btn ${gast.ausSpiel ? 'prim' : ''}" data-act="trAus">${gast.ausSpiel ? '‹ Zurück zum Spiel' : '‹ Zurück zu ' + esc(gast.von)}</button>` : '<button class="btn" data-act="trZur">Andere Schwierigkeit</button><button class="btn" data-act="trStart">Anderes Thema</button>'}${trVonSpiel ? '<button class="btn" data-act="trZumSpiel">‹ Zurück zum Spiel</button>' : ''}</div></main>`;
   }
 
@@ -8877,7 +8920,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     Object.entries((p.meta || {}).fehlerregeln || {}).forEach(([k, v]) => { if (!REGEL[k]) REGEL[k] = { name: v.name }; });
     p.items.forEach(i => [].concat(i.fehler || [], ...(i.felder || []).map(f => f.fehler || [])).forEach(f => { if (!f.regel) return; if (f.erkennung === 'sonst') REGEL_SONST.add(f.regel); const r = REGEL[f.regel] = REGEL[f.regel] || {}; if (!r.hinweis && f.hinweis) r.hinweis = f.hinweis; }));
   }
-  // Kapitel wechseln, Spielstand und Training des Kapitels laden. Avatar und Rufname gehen mit
+  // Kapitel wechseln, Spielstand und Training des Kapitels laden. Avatar und Spielername gehen mit
   async function kapWechsel(id) {
     if (!KAP_CFG[id] || id === KAP) return;
     const ichAlt = stand && stand.ich ? stand.ich : null, nivAlt = stand && stand.niveau;
@@ -8933,7 +8976,7 @@ html:has(#app.rahmen-look),body:has(#app.rahmen-look){background-color:#090a1f}
     render(); window.scrollTo(0, 0);
   }
   // ---------- Nutzungszähler (phil 2026-12-14) ----------
-  // Schickt anonyme Meldungen an eine Google-Apps-Script-Web-App (Tabelle in phils Drive). Keine Namen, kein Rufname, kein Fortsetzungscode.
+  // Schickt anonyme Meldungen an eine Google-Apps-Script-Web-App (Tabelle in phils Drive). Keine Namen, kein Spielername, kein Fortsetzungscode.
   // Gerät = zufällige Nummer im Browser (localStorage mm_geraet_v1). Aus, solange zaehlerUrl leer ist. Lehrpersonen-Version meldet nie.
   // Fehler werden still geschluckt, die App läuft ohne Verbindung normal. Auswahl der Meldungen in den Einstellungen, Gruppe Nutzungszähler.
   const Z_KEY = 'mm_geraet_v1', Z_VERSION = 'V25' + (/github\.io$/.test(location.hostname) ? '' : '-test'); // Testlink als V25-test markiert
