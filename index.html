@@ -2949,9 +2949,11 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     { g: 'Wählbare Missionen', k: 'mFestival', l: 'Neu, Open Air Nachtklang', t: 'ja', d: true },
     { g: 'Teilfreigabe', k: 'teilFrei', l: 'Nur einzelne Missionen, Trainingsthemen und Kapitel frei, der Rest zeigt den Text unten (Testversion Teaser, phil 2026-12-16)', t: 'ja', d: false },
     { g: 'Teilfreigabe', k: 'teilFreiMissionen', l: 'Freie Missionen (Schlüssel, stausee = Lärchental, virus = Nordwall, festival = Nachtklang)', t: 'text', d: 'stausee' },
-    { g: 'Teilfreigabe', k: 'teilFreiTraining', l: 'Freie Trainingsthemen (Kapitel:Blatt, z. B. M2.1b:2 = Addieren)', t: 'text', d: 'M2.1b:2' },
-    { g: 'Teilfreigabe', k: 'teilFreiKapitel', l: 'Freie Kapitel', t: 'text', d: 'M2.1b' },
-    { g: 'Teilfreigabe', k: 'teilFreiExtras', l: 'Weitere freie Teile (mix = Gemischt, rep = Repetition)', t: 'text', d: '' },
+    { g: 'Teilfreigabe', k: 'teilFreiTraining', l: 'Freie Trainingsthemen (Kapitel:Blatt, z. B. M2.1b:2 = Addieren, M2.1a:* = alle Themen M2.1a)', t: 'text', d: 'M2.1b:2, M2.1a:*' },
+    { g: 'Teilfreigabe', k: 'teilFreiSpiel', l: 'Kapitel, deren Spiel offen ist', t: 'text', d: 'M2.1b' },
+    { g: 'Teilfreigabe', k: 'teilFreiFelder', l: 'Anzahl freie Felder auf der Karte von vorne (2 Startspiele + erstes Feld = 3)', t: 'zahl', d: 3, min: 0, max: 99 },
+    { g: 'Teilfreigabe', k: 'teilFreiKapitel', l: 'Freie Kapitel', t: 'text', d: 'M2.1b, M2.1a' },
+    { g: 'Teilfreigabe', k: 'teilFreiExtras', l: 'Weitere freie Teile (mix = Gemischt überall, mix:M2.1a = Gemischt nur in M2.1a, rep = Repetition M2.1a)', t: 'text', d: 'rep, mix:M2.1a' },
     { g: 'Teilfreigabe', k: 'teilFreiText', l: 'Text auf gesperrten Teilen', t: 'text', d: 'Ab 4. Januar' },
     { g: 'Teilfreigabe', k: 'teilFreiBis', l: 'Ab diesem Zeitpunkt ist alles frei (ISO mit Zeitzone)', t: 'text', d: '2027-01-04T08:00:00+01:00' },
     { g: 'Wählbare Missionen', k: 'reiheNeu', l: 'Missionen im Spiel M2.1b (Schlüssel, Reserve berg = Firnweiss, wolken = Hochwind, insel = Klippnest, sport = Silberbach)', t: 'text', d: 'stausee, virus, festival' },
@@ -4186,6 +4188,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     return `<button class="btn ${prim ? 'prim gross' : ''}" data-act="feld" data-i="${b.akt}">${kurz ? 'Weiter' : weiterText(n)}</button>`;
   }
   function feldStarten(i) {
+    if (!tfFrei('feld', i)) { view = 'home'; return render(); }
     const b = brett(st()); const n = b.nodes[i]; if (!n || !n.offen) { view = 'home'; return render(); }
     if (n.art === 'level') { L.abbrechen(stand); return startLevel(n.l.id, false); }
     if (n.art === 'mini') return miniStart(n.typ);
@@ -6992,7 +6995,9 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
   function tfFrei(art, key) {
     if (!tfAktiv()) return true;
     if (art === 'mission') return tfListe('teilFreiMissionen').includes(key);
-    if (art === 'training') return tfListe('teilFreiTraining').includes(key);
+    if (art === 'training') { const l = tfListe('teilFreiTraining'); return l.includes(key) || l.includes(String(key).split(':')[0] + ':*'); }
+    if (art === 'feld') return +key < (+einst.teilFreiFelder || 0);
+    if (art === 'spiel') return tfListe('teilFreiSpiel').includes(key);
     if (art === 'kapitel') return tfListe('teilFreiKapitel').includes(key);
     return tfListe('teilFreiExtras').includes(art);
   }
@@ -7014,7 +7019,9 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     app.querySelectorAll('[data-thema]').forEach(el => { if (!tfFrei('mission', el.dataset.thema)) zu(el); });
     app.querySelectorAll('[data-trz], [data-trw]').forEach(el => { const b = el.dataset.trz || String(el.dataset.trw).split('|')[0]; if (!tfFrei('training', (gast ? KAPC().gast : KAP) + ':' + b)) zu(el); });
     app.querySelectorAll('[data-kwk]').forEach(el => { if (!tfFrei('kapitel', el.dataset.kwk)) zu(el); });
-    app.querySelectorAll('[data-act="trMix"]').forEach(el => { if (!tfFrei('mix')) zu(el); });
+    app.querySelectorAll('[data-act="trMix"]').forEach(el => { if (!tfFrei('mix') && !tfFrei('mix:' + (gast ? KAPC().gast : KAP))) zu(el); });
+    app.querySelectorAll('[data-act="feld"]').forEach(el => { if (!tfFrei('feld', el.dataset.i)) zu(el); });
+    app.querySelectorAll('[data-act="kwSpiel"], [data-act="kwWeiter"]').forEach(el => { if (!tfFrei('spiel', KAP)) zu(el); });
     app.querySelectorAll('[data-act="rep"]').forEach(el => { if (!tfFrei('rep')) zu(el); });
   }
   document.addEventListener('click', ev => {
