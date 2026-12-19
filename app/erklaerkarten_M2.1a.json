@@ -1,0 +1,1567 @@
+{
+ "kapitel": "M2.1a",
+ "stand": "2026-12-19",
+ "bilder": "training_bilder/",
+ "karten": [
+  {
+   "thema": 1,
+   "titel": "Teile von Figuren beschreiben",
+   "kopf": "Merke",
+   "vorwissen": {
+    "text": "Kürzen üben",
+    "kapitel": "M2.1a",
+    "thema": 3,
+    "schritt": 3,
+    "tipp": "Übe das Kürzen, dann geht der letzte Schritt schneller."
+   },
+   "warum": "Unten im Bruch steht, in wie viele gleich grosse Teile das Ganze geteilt ist. Oben steht, wie viele davon grau sind.",
+   "achtung": "Der Nenner zählt alle Teile, die grauen und die weissen. Nicht nur die weissen zählen.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-BES-T007",
+     "aufgabe": "Welcher Anteil ist grau?",
+     "bild": "T1_01_B4.png",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Alle gleich grossen Teile zählen",
+       "zeilen": [
+        "[1:12] Quadrate, das ist der Nenner"
+       ],
+       "text": true
+      },
+      {
+       "name": "Graue Teile zählen",
+       "zeilen": [
+        "[2:9] grau, das ist der Zähler"
+       ],
+       "text": true
+      },
+      {
+       "name": "Bruch aufschreiben und kürzen",
+       "zeilen": [
+        "{[2:9]|[1:12]} = ${3|4}$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-BES-T007",
+     "aufgabe": "Welcher Anteil ist grau?",
+     "bild": "T2_01_B3.png",
+     "achtungBei": 1,
+     "achtung": "Zähle die kleinsten gleich grossen Teile, hier Dreiecke. Jedes Quadrat besteht aus 2 Dreiecken.",
+     "schritte": [
+      {
+       "name": "Alle gleich grossen Teile zählen",
+       "zeilen": [
+        "[1:16] Dreiecke, das ist der Nenner"
+       ],
+       "text": true
+      },
+      {
+       "name": "Graue Teile zählen",
+       "zeilen": [
+        "[2:10] grau, das ist der Zähler"
+       ],
+       "text": true
+      },
+      {
+       "name": "Bruch aufschreiben und kürzen",
+       "zeilen": [
+        "{[2:10]|[1:16]} = ${5|8}$"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-BES-T007",
+     "aufgabe": "Welcher Anteil ist grau?",
+     "bild": "T3_01_B5.png",
+     "achtungBei": 1,
+     "achtung": "Zähle die kleinsten gleich grossen Teile, hier Dreiecke, die grauen und die weissen.",
+     "schritte": [
+      {
+       "name": "Alle gleich grossen Teile zählen",
+       "zeilen": [
+        "[1:8] Dreiecke, das ist der Nenner"
+       ],
+       "text": true
+      },
+      {
+       "name": "Graue Teile zählen",
+       "zeilen": [
+        "[2:6] grau, das ist der Zähler"
+       ],
+       "text": true
+      },
+      {
+       "name": "Bruch aufschreiben und kürzen",
+       "zeilen": [
+        "{[2:6]|[1:8]} = ${3|4}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 2,
+   "titel": "Teile schraffieren",
+   "kopf": "Merke",
+   "warum": "Unten im Bruch steht, in wie viele gleich grosse Teile du die Figur teilst. Oben steht, wie viele dieser Teile du schraffierst.",
+   "achtung": "Nicht einfach so viele Felder nehmen, wie der Zähler oder der Nenner sagt. Rechne zuerst aus, wie viele Felder ein Teil hat.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-SCH-T007",
+     "aufgabe": "{[2:3]|[1:4]} von [g:12] Feldern",
+     "bild": "T1_02_S3.png",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Alle Felder zählen",
+       "zeilen": [
+        "[g:12] Felder"
+       ],
+       "text": true
+      },
+      {
+       "name": "Durch den Nenner teilen, so viele Felder hat ein Teil",
+       "zeilen": [
+        "[g:12] : [1:4] = 3"
+       ]
+      },
+      {
+       "name": "Mal den Zähler, so viele Teile",
+       "zeilen": [
+        "3 · [2:3] = $9$ Felder"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-SCH-T007",
+     "aufgabe": "{[2:5]|[1:8]} von [g:16] Feldern",
+     "bild": "T2_02_S3.png",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Alle Felder zählen",
+       "zeilen": [
+        "[g:16] Felder"
+       ],
+       "text": true
+      },
+      {
+       "name": "Durch den Nenner teilen, so viele Felder hat ein Teil",
+       "zeilen": [
+        "[g:16] : [1:8] = 2"
+       ]
+      },
+      {
+       "name": "Mal den Zähler, so viele Teile",
+       "zeilen": [
+        "2 · [2:5] = $10$ Felder"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-SCH-T001",
+     "aufgabe": "{[2:3]|[1:10]} von [g:20] Quadraten",
+     "bild": "T3_02_S1.png",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Alle Quadrate zählen",
+       "zeilen": [
+        "[g:20] Quadrate"
+       ],
+       "text": true
+      },
+      {
+       "name": "Durch den Nenner teilen, so viele Felder hat ein Teil",
+       "zeilen": [
+        "[g:20] : [1:10] = 2"
+       ]
+      },
+      {
+       "name": "Mal den Zähler, so viele Teile",
+       "zeilen": [
+        "2 · [2:3] = $6$ Quadrate"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 3,
+   "titel": "Brüche kürzen",
+   "kopf": "Warum?",
+   "vorwissen": {
+    "text": "ggT üben",
+    "kapitel": "M2.1a",
+    "thema": 14,
+    "tipp": "Übe zuerst den ggT, dann kürzt du schneller."
+   },
+   "warum": "Mit kleinen Zahlen rechnest du leichter. Der Wert des Bruchs bleibt dabei gleich.",
+   "achtung": "Immer Zähler und Nenner durch dieselbe Zahl teilen. Teilst du nur oben oder nur unten, ändert sich der Wert.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-KUE-T001",
+     "aufgabe": "Kürze {12|15}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Den ggT suchen",
+       "zeilen": [
+        "ggT heisst grösster gemeinsamer Teiler. Mit ihm kürzt du in einem Schritt.",
+        "ggT von 12 und 15 = [3:3]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Zähler und Nenner durch 3 teilen",
+       "zeilen": [
+        "{12 : [3:3]|15 : [3:3]} = {4|5}"
+       ]
+      },
+      {
+       "name": "Prüfen, ob es weitergeht",
+       "zeilen": [
+        "4 und 5 haben keinen gemeinsamen Teiler ausser 1. Fertig, ${4|5}$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-KUE-T001",
+     "aufgabe": "Kürze {21|24}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Den ggT suchen",
+       "zeilen": [
+        "ggT heisst grösster gemeinsamer Teiler. Mit ihm kürzt du in einem Schritt.",
+        "ggT von 21 und 24 = [3:3]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Zähler und Nenner durch 3 teilen",
+       "zeilen": [
+        "{21 : [3:3]|24 : [3:3]} = {7|8}"
+       ]
+      },
+      {
+       "name": "Prüfen, ob es weitergeht",
+       "zeilen": [
+        "7 und 8 haben keinen gemeinsamen Teiler ausser 1. Fertig, ${7|8}$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-KUE-T001",
+     "aufgabe": "Kürze {15|27}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Den ggT suchen",
+       "zeilen": [
+        "ggT heisst grösster gemeinsamer Teiler. Mit ihm kürzt du in einem Schritt.",
+        "ggT von 15 und 27 = [3:3]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Zähler und Nenner durch 3 teilen",
+       "zeilen": [
+        "{15 : [3:3]|27 : [3:3]} = {5|9}"
+       ]
+      },
+      {
+       "name": "Prüfen, ob es weitergeht",
+       "zeilen": [
+        "5 und 9 haben keinen gemeinsamen Teiler ausser 1. Fertig, ${5|9}$"
+       ],
+       "text": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 4,
+   "titel": "Brüche erweitern",
+   "kopf": "Warum?",
+   "warum": "So bekommen Brüche den gleichen Nenner. Dann kannst du sie vergleichen, addieren und subtrahieren.",
+   "achtung": "Mal rechnen, nicht plus. Zähler und Nenner beide mit derselben Zahl multiplizieren.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-ERW-T007",
+     "aufgabe": "Erweitere {2|3} mit [3:10]",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Zähler und Nenner mal 10",
+       "zeilen": [
+        "{2 · [3:10]|3 · [3:10]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{2 · 10|3 · 10} = ${20|30}$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-ERW-T008",
+     "aufgabe": "Erweitere {3|11} mit [3:7]",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Zähler und Nenner mal 7",
+       "zeilen": [
+        "{3 · [3:7]|11 · [3:7]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{3 · 7|11 · 7} = ${21|77}$"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-ERW-T002",
+     "aufgabe": "Erweitere {1|6} mit [3:3]",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Zähler und Nenner mal 3",
+       "zeilen": [
+        "{1 · [3:3]|6 · [3:3]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{1 · 3|6 · 3} = ${3|18}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 5,
+   "titel": "Bruchterme kürzen",
+   "kopf": "Warum?",
+   "vorwissen": {
+    "text": "Kürzen üben",
+    "kapitel": "M2.1a",
+    "thema": 3,
+    "schritt": 2,
+    "tipp": "Übe das Kürzen von Brüchen, dann siehst du gleiche Faktoren schneller."
+   },
+   "warum": "Was oben und unten gleich ist und mit Mal verbunden ist, gibt geteilt 1. Darum darfst du es streichen.",
+   "achtung": "Kürzen darfst du nur Faktoren, die mit Mal verbunden sind. In einer Klammer mit Plus oder Minus darfst du nichts kürzen.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-TER-T007",
+     "aufgabe": "{4 · 11|(4 − 1) · 11}",
+     "achtungBei": 1,
+     "achtung": "Die 4 in der Klammer (4 − 1) darfst du nicht gegen die 4 oben kürzen. Rechne zuerst die Klammer aus.",
+     "schritte": [
+      {
+       "name": "Klammer zuerst",
+       "zeilen": [
+        "{4 · 11|([g:4 − 1]) · 11} = {4 · 11|[g:3] · 11}"
+       ]
+      },
+      {
+       "name": "Gleiche Faktoren streichen",
+       "zeilen": [
+        "{4 · [1:11]|3 · [1:11]} = ${4|3}$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-TER-T013",
+     "aufgabe": "{16 · 6|6 · (7 + 3)}",
+     "achtungBei": 1,
+     "achtung": "In der Klammer (7 + 3) darfst du nichts kürzen. Rechne zuerst die Klammer aus.",
+     "schritte": [
+      {
+       "name": "Klammer zuerst",
+       "zeilen": [
+        "{16 · 6|6 · ([g:7 + 3])} = {16 · 6|6 · [g:10]}"
+       ]
+      },
+      {
+       "name": "Gleiche Faktoren streichen",
+       "zeilen": [
+        "{16 · [1:6]|[1:6] · 10} = {16|10}"
+       ]
+      },
+      {
+       "name": "Weiter kürzen",
+       "zeilen": [
+        "{16|10} = ${8|5}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 6,
+   "titel": "Anteil vom Ganzen",
+   "kopf": "Merke",
+   "warum": "Unten im Bruch steht, in wie viele gleich grosse Teile du das Ganze teilst. Oben steht, wie viele Teile du nimmst.",
+   "achtung": "Durch den Nenner teilen, nicht durch den Zähler. Danach mal den Zähler.",
+   "niveaus": {
+    "2": {
+     "id": "M21a-N2-ANT-T007",
+     "aufgabe": "{[2:2]|[1:5]} von 35 Mitgliedern",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Durch den Nenner teilen, das ist ein Teil",
+       "zeilen": [
+        "35 : [1:5] = 7"
+       ]
+      },
+      {
+       "name": "Mal den Zähler, so viele Teile",
+       "zeilen": [
+        "7 · [2:2] = $14$ Mitglieder"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-ANT-T007",
+     "aufgabe": "{[2:7]|[1:8]} von 112 Plätzen",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Durch den Nenner teilen, das ist ein Teil",
+       "zeilen": [
+        "112 : [1:8] = 14"
+       ]
+      },
+      {
+       "name": "Mal den Zähler, so viele Teile",
+       "zeilen": [
+        "14 · [2:7] = $98$ Plätze"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 7,
+   "typen": [
+    "vergleichen"
+   ],
+   "titel": "Brüche vergleichen",
+   "kopf": "Warum?",
+   "vorwissen": {
+    "text": "Gleichnamig üben",
+    "kapitel": "M2.1a",
+    "thema": 11,
+    "schritt": 2,
+    "tipp": "Übe das Gleichnamig machen, dann vergleichst du schneller."
+   },
+   "warum": "Bei verschiedenen Nennern sind die Teile verschieden gross. Erst bei gleichem Nenner kannst du einfach die Zähler vergleichen.",
+   "achtung": "Ein grösserer Nenner heisst kleinere Teile. Vergleiche die Zähler erst, wenn die Nenner gleich sind.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-VGL-T011",
+     "aufgabe": "{2|[1:5]} ☐ {8|[2:15]}",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "kgV von [1:5] und [2:15] = [3:15]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{2 · 3|[1:5] · 3} = {6|[3:15]}",
+        "{8|[2:15]} = {8|[3:15]}"
+       ]
+      },
+      {
+       "name": "Zähler vergleichen",
+       "zeilen": [
+        "{6|[3:15]} < {8|[3:15]}, also ${2|5} < {8|15}$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-VGL-T009",
+     "aufgabe": "{9|[1:10]} ☐ {3|[2:8]}",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "kgV von [1:10] und [2:8] = [3:40]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{9 · 4|[1:10] · 4} = {36|[3:40]}",
+        "{3 · 5|[2:8] · 5} = {15|[3:40]}"
+       ]
+      },
+      {
+       "name": "Zähler vergleichen",
+       "zeilen": [
+        "{36|[3:40]} > {15|[3:40]}, also ${9|10} > {3|8}$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-VGL-T011",
+     "aufgabe": "{6|[1:7]} ☐ {9|[2:10]}",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "kgV von [1:7] und [2:10] = [3:70]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{6 · 10|[1:7] · 10} = {60|[3:70]}",
+        "{9 · 7|[2:10] · 7} = {63|[3:70]}"
+       ]
+      },
+      {
+       "name": "Zähler vergleichen",
+       "zeilen": [
+        "{60|[3:70]} < {63|[3:70]}, also ${6|7} < {9|10}$"
+       ],
+       "text": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 7,
+   "typen": [
+    "dazwischen"
+   ],
+   "titel": "Brüche dazwischen finden",
+   "kopf": "Warum?",
+   "vorwissen": {
+    "text": "Erweitern üben",
+    "kapitel": "M2.1a",
+    "thema": 4,
+    "schritt": 2,
+    "tipp": "Übe das Erweitern, dann findest du die Brüche mit grösserem Nenner schneller."
+   },
+   "warum": "Mit einem grösseren Nenner werden die Teile kleiner. Dann passen zwischen zwei Brüche weitere Brüche.",
+   "achtung": "«Es gibt keine» stimmt nie. Hat es keinen Platz, nimm einen grösseren gemeinsamen Nenner.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-DAZ-T001",
+     "aufgabe": "Vier Brüche zwischen {1|2} und {2|3}",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Mit dem Hauptnenner hat es keinen Platz",
+       "zeilen": [
+        "{1|2} = {3|6} und {2|3} = {4|6}, dazwischen liegt kein Bruch mit Nenner 6"
+       ],
+       "text": true
+      },
+      {
+       "name": "Mit grösserem Nenner, hier 30",
+       "zeilen": [
+        "{1|2} = {15|[3:30]}",
+        "{2|3} = {20|[3:30]}"
+       ]
+      },
+      {
+       "name": "Zähler dazwischen wählen",
+       "zeilen": [
+        "{[g:16]|30}, {[g:17]|30}, {[g:18]|30}, {[g:19]|30}"
+       ],
+       "text": true
+      },
+      {
+       "name": "Kürzen, wo es geht",
+       "zeilen": [
+        "{16|30} = {8|15} und {18|30} = {3|5}"
+       ],
+       "text": true
+      },
+      {
+       "name": "Resultat",
+       "zeilen": [
+        "${8|15}, {17|30}, {3|5}, {19|30}$"
+       ],
+       "text": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 8,
+   "titel": "Zahlen ordnen",
+   "kopf": "Warum?",
+   "warum": "Brüche und Dezimalzahlen gemischt kann man schlecht vergleichen. Als Dezimalzahlen siehst du sofort, welche grösser ist.",
+   "achtung": "Von der kleinsten zur grössten, auf dem Zahlenstrahl von links nach rechts. Negative Zahlen sind kleiner als 0.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-ORD-T001",
+     "aufgabe": "0.3, {1|4}, 0.1, {2|5}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Brüche als Dezimalzahl",
+       "zeilen": [
+        "{1|4} = [1:0.25]",
+        "{2|5} = [2:0.4]"
+       ]
+      },
+      {
+       "name": "Dezimalzahlen ordnen",
+       "zeilen": [
+        "0.1 < [1:0.25] < 0.3 < [2:0.4]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Zahlen wie in der Aufgabe",
+       "zeilen": [
+        "$0.1 < {1|4} < 0.3 < {2|5}$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-ORD-T002",
+     "aufgabe": "{1|6}, {1|2}, −0.3, {5|8}",
+     "achtungBei": 2,
+     "achtung": "−0.3 ist kleiner als 0, darum kommt es ganz nach links, vor {1|6}.",
+     "schritte": [
+      {
+       "name": "Brüche als Dezimalzahl",
+       "zeilen": [
+        "{1|6} = [1:0.166…]",
+        "{1|2} = [2:0.5]",
+        "{5|8} = [3:0.625]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Dezimalzahlen ordnen",
+       "zeilen": [
+        "−0.3 < [1:0.166…] < [2:0.5] < [3:0.625]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Zahlen wie in der Aufgabe",
+       "zeilen": [
+        "$−0.3 < {1|6} < {1|2} < {5|8}$"
+       ],
+       "text": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 9,
+   "titel": "Bruch, Dezimalzahl, Prozent",
+   "kopf": "Merke",
+   "vorwissen": {
+    "text": "Kürzen üben",
+    "kapitel": "M2.1a",
+    "thema": 3,
+    "schritt": 2,
+    "tipp": "Übe das Kürzen, dann findest du den einfachsten Bruch schneller."
+   },
+   "warum": "Bruch, Dezimalzahl und Prozent sind drei Schreibweisen für dieselbe Zahl. Prozent heisst Hundertstel.",
+   "achtung": "Für Prozent die Dezimalzahl mal 100 rechnen. Prozent heisst Hundertstel.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-URG-T007",
+     "aufgabe": "{[2:1]|[1:4]} als Grafik, Dezimalzahl und Prozent",
+     "bild": "T1_09_U4.png",
+     "achtungBei": 3,
+     "empSchritt": 0,
+     "schritte": [
+      {
+       "name": "Felder für die Grafik",
+       "zeilen": [
+        "[g:20] Felder : [1:4] = 5 Felder"
+       ]
+      },
+      {
+       "name": "Auf Hundertstel erweitern, dann Dezimalzahl",
+       "zeilen": [
+        "{1|4} = {25|100} = 0.25"
+       ]
+      },
+      {
+       "name": "Als Prozent",
+       "zeilen": [
+        "0.25 = {25|100} = $25 %$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-URE-T007",
+     "aufgabe": "0.375 als Bruch und Prozent",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Als Bruch, drei Stellen heisst Tausendstel",
+       "zeilen": [
+        "0.375 = {375|1000}"
+       ]
+      },
+      {
+       "name": "Kürzen",
+       "zeilen": [
+        "{375|1000} = ${3|8}$"
+       ]
+      },
+      {
+       "name": "Als Prozent",
+       "zeilen": [
+        "0.375 · 100 = $37.5 %$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-URE-T007",
+     "aufgabe": "0.68 als Bruch und Prozent",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Als Bruch, zwei Stellen heisst Hundertstel",
+       "zeilen": [
+        "0.68 = {68|100}"
+       ]
+      },
+      {
+       "name": "Kürzen",
+       "zeilen": [
+        "{68|100} = ${17|25}$"
+       ]
+      },
+      {
+       "name": "Als Prozent",
+       "zeilen": [
+        "0.68 = {68|100} = $68 %$"
+       ],
+       "text": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 10,
+   "typen": [
+    "kreisdiagramm"
+   ],
+   "titel": "Kreisdiagramm lesen",
+   "kopf": "Merke",
+   "warum": "Der ganze Kreis sind 100 %. Jedes Stück ist ein Teil davon.",
+   "achtung": "Alle Stücke zusammen geben immer 100 %. Das fehlende Stück ist der Rest bis 100 %.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-KRD-T001",
+     "aufgabe": "Velo, Schwimmen, Klettern in Prozent",
+     "bild": "T1_10_A101.png",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Velo, Bruch in Prozent",
+       "zeilen": [
+        "{29|50} = {58|100} = 58 %"
+       ],
+       "text": true
+      },
+      {
+       "name": "Schwimmen, rechter Winkel",
+       "zeilen": [
+        "Ein rechter Winkel ist ein Viertel des Kreises, also [g:25 %]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Klettern, der Rest bis 100 %",
+       "zeilen": [
+        "100 % − [g:25 %] − 58 % = $17 %$"
+       ],
+       "text": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 10,
+   "typen": [
+    "umfrage"
+   ],
+   "titel": "Umfrage auswerten",
+   "kopf": "Warum?",
+   "warum": "Prozent heisst «von hundert». Weisst du, wie viele Personen 1 % sind, kannst du jede Zeile ausrechnen.",
+   "achtung": "Die Prozentzahl ist nicht die Anzahl Personen. Rechne zuerst 1 % aus, also durch 100 teilen.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-UMF-T001",
+     "aufgabe": "600 Personen, 50 %, 30 %, 15 %, 5 %",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "1 % ausrechnen",
+       "zeilen": [
+        "600 : 100 = [3:6]"
+       ]
+      },
+      {
+       "name": "Mal die Prozentzahl",
+       "zeilen": [
+        "[3:6] · 50 = 300",
+        "[3:6] · 30 = 180",
+        "[3:6] · 15 = 90",
+        "[3:6] · 5 = 30"
+       ]
+      },
+      {
+       "name": "Kontrolle",
+       "zeilen": [
+        "300 + 180 + 90 + 30 = 600 Personen"
+       ],
+       "text": true
+      },
+      {
+       "name": "Im Kreisdiagramm",
+       "zeilen": [
+        "50 % ist ein halber Kreis. Das grösste Stück gehört zur grössten Prozentzahl."
+       ],
+       "text": true
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-UMF-T002",
+     "aufgabe": "300 Personen, 40 %, 35 %, 25 %",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "1 % ausrechnen",
+       "zeilen": [
+        "300 : 100 = [3:3]"
+       ]
+      },
+      {
+       "name": "Mal die Prozentzahl",
+       "zeilen": [
+        "[3:3] · 40 = 120",
+        "[3:3] · 35 = 105",
+        "[3:3] · 25 = 75"
+       ]
+      },
+      {
+       "name": "Kontrolle",
+       "zeilen": [
+        "120 + 105 + 75 = 300 Personen"
+       ],
+       "text": true
+      },
+      {
+       "name": "Im Kreisdiagramm",
+       "zeilen": [
+        "25 % ist ein Viertelkreis. Das grösste Stück gehört zur grössten Prozentzahl."
+       ],
+       "text": true
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-UMF-T002",
+     "aufgabe": "200 Personen, 50 %, 35 %, 10 %, 5 %",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "1 % ausrechnen",
+       "zeilen": [
+        "200 : 100 = [3:2]"
+       ]
+      },
+      {
+       "name": "Mal die Prozentzahl",
+       "zeilen": [
+        "[3:2] · 50 = 100",
+        "[3:2] · 35 = 70",
+        "[3:2] · 10 = 20",
+        "[3:2] · 5 = 10"
+       ]
+      },
+      {
+       "name": "Kontrolle",
+       "zeilen": [
+        "100 + 70 + 20 + 10 = 200 Personen"
+       ],
+       "text": true
+      },
+      {
+       "name": "Im Kreisdiagramm",
+       "zeilen": [
+        "50 % ist ein halber Kreis. Das grösste Stück gehört zur grössten Prozentzahl."
+       ],
+       "text": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 11,
+   "titel": "Gleichnamig machen",
+   "kopf": "Warum?",
+   "vorwissen": {
+    "text": "kgV üben",
+    "kapitel": "M2.1a",
+    "thema": 15,
+    "tipp": "Übe zuerst das kgV, dann findest du den Hauptnenner schneller."
+   },
+   "warum": "Brüche kannst du nur addieren, subtrahieren oder vergleichen, wenn die Teile gleich gross sind, also bei gleichem Nenner. Der kleinste gemeinsame Nenner heisst Hauptnenner.",
+   "achtung": "Zähler und Nenner mit derselben Zahl multiplizieren. Nimm den kleinsten gemeinsamen Nenner, sonst werden die Zahlen unnötig gross.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-GLN-T001",
+     "aufgabe": "{11|[1:12]} und {2|[2:9]}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "Vielfache von [1:12] sind 12, 24, 36. Die 36 ist durch [2:9] teilbar.",
+        "Hauptnenner [3:36]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Erweitern auf 36",
+       "zeilen": [
+        "{11 · 3|[1:12] · 3} & {2 · 4|[2:9] · 4}",
+        "= {33|[3:36]} & {8|[3:36]}"
+       ],
+       "raster": true
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-GLN-T001",
+     "aufgabe": "{11|[1:12]} und {1|[2:8]}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "Vielfache von [1:12] sind 12, 24. Die 24 ist durch [2:8] teilbar.",
+        "Hauptnenner [3:24]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Erweitern auf 24",
+       "zeilen": [
+        "{11 · 2|[1:12] · 2} & {1 · 3|[2:8] · 3}",
+        "= {22|[3:24]} & {3|[3:24]}"
+       ],
+       "raster": true
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-GLN-T001",
+     "aufgabe": "{5|[1:8]} und {1|[2:12]}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "Vielfache von [2:12] sind 12, 24. Die 24 ist durch [1:8] teilbar.",
+        "Hauptnenner [3:24]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Erweitern auf 24",
+       "zeilen": [
+        "{5 · 3|[1:8] · 3} & {1 · 2|[2:12] · 2}",
+        "= {15|[3:24]} & {2|[3:24]}"
+       ],
+       "raster": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 12,
+   "typen": [
+    "primfaktoren"
+   ],
+   "titel": "Primfaktorzerlegung",
+   "kopf": "Merke",
+   "vorwissen": {
+    "text": "Teilbarkeit üben",
+    "kapitel": "M2.1a",
+    "thema": 13,
+    "schritt": 1,
+    "tipp": "Mit den Teilbarkeitsregeln siehst du schneller, durch welche Primzahl du teilen kannst."
+   },
+   "warum": "Eine Primzahl kannst du nur durch 1 und durch sich selbst teilen. Jede Zahl lässt sich als Malrechnung aus Primzahlen schreiben.",
+   "achtung": "Am Schluss muss jeder Faktor eine Primzahl sein. 1 ist keine Primzahl.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-PFZ-T008",
+     "aufgabe": "Zerlege 90",
+     "achtungBei": 2,
+     "achtung": "45 und 15 sind keine Primzahlen, zerlege weiter. 1 ist keine Primzahl.",
+     "schritte": [
+      {
+       "name": "Durch die kleinste Primzahl teilen",
+       "zeilen": [
+        "90 = [1:2] · 45"
+       ]
+      },
+      {
+       "name": "Weiter zerlegen",
+       "zeilen": [
+        "= [1:2] · [1:3] · 15"
+       ]
+      },
+      {
+       "name": "Bis nur Primzahlen dastehen",
+       "zeilen": [
+        "= [1:2] · [1:3] · [1:3] · [1:5]"
+       ]
+      },
+      {
+       "name": "Kurz mit Hochzahl, 3² heisst 3 · 3",
+       "zeilen": [
+        "= $2 · 3² · 5$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-PFZ-T002",
+     "aufgabe": "Zerlege 18",
+     "achtungBei": 2,
+     "achtung": "9 ist keine Primzahl, zerlege weiter. 1 ist keine Primzahl.",
+     "schritte": [
+      {
+       "name": "Durch die kleinste Primzahl teilen",
+       "zeilen": [
+        "18 = [1:2] · 9"
+       ]
+      },
+      {
+       "name": "Bis nur Primzahlen dastehen",
+       "zeilen": [
+        "= [1:2] · [1:3] · [1:3]"
+       ]
+      },
+      {
+       "name": "Kurz mit Hochzahl, 3² heisst 3 · 3",
+       "zeilen": [
+        "= $2 · 3²$"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-PFZ-T011",
+     "aufgabe": "Zerlege 42",
+     "achtungBei": 2,
+     "achtung": "21 ist keine Primzahl, zerlege weiter. 1 ist keine Primzahl.",
+     "schritte": [
+      {
+       "name": "Durch die kleinste Primzahl teilen",
+       "zeilen": [
+        "42 = [1:2] · 21"
+       ]
+      },
+      {
+       "name": "Bis nur Primzahlen dastehen",
+       "zeilen": [
+        "= $[1:2] · [1:3] · [1:7]$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 12,
+   "typen": [
+    "kuerzen"
+   ],
+   "titel": "Kürzen mit Primfaktoren",
+   "kopf": "Warum?",
+   "vorwissen": {
+    "text": "Primfaktoren üben",
+    "kapitel": "M2.1a",
+    "thema": 12,
+    "schritt": 1,
+    "tipp": "Übe zuerst das Zerlegen in Primzahlen.",
+    "stufe": "leicht"
+   },
+   "warum": "Zerlegst du oben und unten in Primzahlen, siehst du sofort, welche Faktoren beide gemeinsam haben.",
+   "achtung": "Streiche nur Faktoren, die oben und unten vorkommen. Für jeden Faktor, den du oben streichst, streichst du genau einen gleichen unten.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-KUE-T027",
+     "aufgabe": "Kürze {57|76}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Zähler und Nenner zerlegen",
+       "zeilen": [
+        "{57|76} = {3 · 19|2 · 2 · 19}"
+       ]
+      },
+      {
+       "name": "Gleiche Faktoren streichen",
+       "zeilen": [
+        "{3 · [g:19]|2 · 2 · [g:19]} = {3|2 · 2}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{3|2 · 2} = ${3|4}$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-KUE-T029",
+     "aufgabe": "Kürze {33|88}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Zähler und Nenner zerlegen",
+       "zeilen": [
+        "{33|88} = {3 · 11|2 · 2 · 2 · 11}"
+       ]
+      },
+      {
+       "name": "Gleiche Faktoren streichen",
+       "zeilen": [
+        "{3 · [g:11]|2 · 2 · 2 · [g:11]} = {3|2 · 2 · 2}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{3|2 · 2 · 2} = ${3|8}$"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-KUE-T023",
+     "aufgabe": "Kürze {24|42}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Zähler und Nenner zerlegen",
+       "zeilen": [
+        "{24|42} = {2 · 2 · 2 · 3|2 · 3 · 7}"
+       ]
+      },
+      {
+       "name": "Gleiche Faktoren streichen",
+       "zeilen": [
+        "{[g:2] · 2 · 2 · [v:3]|[g:2] · [v:3] · 7} = {2 · 2|7}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{2 · 2|7} = ${4|7}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 13,
+   "titel": "Teilbarkeitsregeln",
+   "kopf": "Warum?",
+   "warum": "Mit diesen Regeln siehst du schnell, ob eine Division aufgeht, ohne zu rechnen. Das hilft beim Kürzen.",
+   "achtung": "Durch 6 geht nur, wenn die Regel für 2 und die Regel für 3 beide stimmen.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-TEI-T011",
+     "aufgabe": "Ist 207 durch 2, 3, 4, 5, 6, 9, 10 teilbar?",
+     "achtungBei": 4,
+     "schritte": [
+      {
+       "name": "Letzte Ziffer, für 2, 5 und 10",
+       "zeilen": [
+        "Für 2 braucht es 0, 2, 4, 6 oder 8 am Schluss, für 5 eine 0 oder 5, für 10 eine 0.",
+        "207 endet auf [1:7], also nicht durch 2, 5 und 10"
+       ],
+       "text": true
+      },
+      {
+       "name": "Letzte zwei Ziffern, für 4",
+       "zeilen": [
+        "Die letzten zwei Ziffern müssen durch 4 teilbar sein.",
+        "[1:07] ist nicht durch 4 teilbar, also nein"
+       ],
+       "text": true
+      },
+      {
+       "name": "Quersumme, für 3 und 9",
+       "zeilen": [
+        "Quersumme heisst alle Ziffern zusammenzählen.",
+        "[2:2 + 0 + 7 = 9], durch 3 und durch 9 teilbar, also ja"
+       ],
+       "text": true
+      },
+      {
+       "name": "Für 6 braucht es 2 und 3",
+       "zeilen": [
+        "Nicht durch 2, also auch nicht durch 6"
+       ],
+       "text": true
+      },
+      {
+       "name": "Resultat",
+       "zeilen": [
+        "$Ja bei 3 und 9, sonst nein$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-TEI-T022",
+     "aufgabe": "Ist 936 durch 2, 3, 4, 5, 6, 9, 10 teilbar?",
+     "achtungBei": 4,
+     "schritte": [
+      {
+       "name": "Letzte Ziffer, für 2, 5 und 10",
+       "zeilen": [
+        "Für 2 braucht es 0, 2, 4, 6 oder 8 am Schluss, für 5 eine 0 oder 5, für 10 eine 0.",
+        "936 endet auf [1:6], also durch 2, aber nicht durch 5 und 10"
+       ],
+       "text": true
+      },
+      {
+       "name": "Letzte zwei Ziffern, für 4",
+       "zeilen": [
+        "Die letzten zwei Ziffern müssen durch 4 teilbar sein.",
+        "[1:36] ist durch 4 teilbar, also ja"
+       ],
+       "text": true
+      },
+      {
+       "name": "Quersumme, für 3 und 9",
+       "zeilen": [
+        "Quersumme heisst alle Ziffern zusammenzählen.",
+        "[2:9 + 3 + 6 = 18], durch 3 und durch 9 teilbar, also ja"
+       ],
+       "text": true
+      },
+      {
+       "name": "Für 6 braucht es 2 und 3",
+       "zeilen": [
+        "Durch 2 und durch 3, also auch durch 6"
+       ],
+       "text": true
+      },
+      {
+       "name": "Resultat",
+       "zeilen": [
+        "$Ja bei 2, 3, 4, 6, 9, nein bei 5 und 10$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-TEI-T011",
+     "aufgabe": "Ist 144 durch 2, 3, 4, 5, 6, 9, 10 teilbar?",
+     "achtungBei": 4,
+     "schritte": [
+      {
+       "name": "Letzte Ziffer, für 2, 5 und 10",
+       "zeilen": [
+        "Für 2 braucht es 0, 2, 4, 6 oder 8 am Schluss, für 5 eine 0 oder 5, für 10 eine 0.",
+        "144 endet auf [1:4], also durch 2, aber nicht durch 5 und 10"
+       ],
+       "text": true
+      },
+      {
+       "name": "Letzte zwei Ziffern, für 4",
+       "zeilen": [
+        "Die letzten zwei Ziffern müssen durch 4 teilbar sein.",
+        "[1:44] ist durch 4 teilbar, also ja"
+       ],
+       "text": true
+      },
+      {
+       "name": "Quersumme, für 3 und 9",
+       "zeilen": [
+        "Quersumme heisst alle Ziffern zusammenzählen.",
+        "[2:1 + 4 + 4 = 9], durch 3 und durch 9 teilbar, also ja"
+       ],
+       "text": true
+      },
+      {
+       "name": "Für 6 braucht es 2 und 3",
+       "zeilen": [
+        "Durch 2 und durch 3, also auch durch 6"
+       ],
+       "text": true
+      },
+      {
+       "name": "Resultat",
+       "zeilen": [
+        "$Ja bei 2, 3, 4, 6, 9, nein bei 5 und 10$"
+       ],
+       "text": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 14,
+   "titel": "Grösster gemeinsamer Teiler (ggT)",
+   "kopf": "Merke",
+   "warum": "Der ggT ist die grösste Zahl, durch die du beide Zahlen teilen kannst. Mit ihm kürzt du einen Bruch in einem Schritt.",
+   "achtung": "Der ggT ist nie grösser als die kleinere Zahl. Verwechsle ihn nicht mit dem kgV.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-GGT-T012",
+     "aufgabe": "ggT von 16 und 40",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Teiler der ersten Zahl",
+       "zeilen": [
+        "Teiler von 16 sind [g:1], [g:2], [g:4], [g:8], 16"
+       ],
+       "text": true
+      },
+      {
+       "name": "Teiler der zweiten Zahl",
+       "zeilen": [
+        "Teiler von 40 sind [g:1], [g:2], [g:4], 5, [g:8], 10, 20, 40"
+       ],
+       "text": true
+      },
+      {
+       "name": "Den grössten gemeinsamen nehmen",
+       "zeilen": [
+        "Gemeinsam sind 1, 2, 4, 8, also ggT = $8$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-GGT-T011",
+     "aufgabe": "ggT von 25 und 30",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Teiler der ersten Zahl",
+       "zeilen": [
+        "Teiler von 25 sind [g:1], [g:5], 25"
+       ],
+       "text": true
+      },
+      {
+       "name": "Teiler der zweiten Zahl",
+       "zeilen": [
+        "Teiler von 30 sind [g:1], 2, 3, [g:5], 6, 10, 15, 30"
+       ],
+       "text": true
+      },
+      {
+       "name": "Den grössten gemeinsamen nehmen",
+       "zeilen": [
+        "Gemeinsam sind 1, 5, also ggT = $5$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-GGT-T012",
+     "aufgabe": "ggT von 15 und 20",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Teiler der ersten Zahl",
+       "zeilen": [
+        "Teiler von 15 sind [g:1], 3, [g:5], 15"
+       ],
+       "text": true
+      },
+      {
+       "name": "Teiler der zweiten Zahl",
+       "zeilen": [
+        "Teiler von 20 sind [g:1], 2, 4, [g:5], 10, 20"
+       ],
+       "text": true
+      },
+      {
+       "name": "Den grössten gemeinsamen nehmen",
+       "zeilen": [
+        "Gemeinsam sind 1, 5, also ggT = $5$"
+       ],
+       "text": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 15,
+   "titel": "Kleinstes gemeinsames Vielfaches (kgV)",
+   "kopf": "Merke",
+   "warum": "Das kgV ist die kleinste Zahl, die in beiden Reihen der Vielfachen vorkommt. Du brauchst es als Hauptnenner.",
+   "achtung": "Das kgV ist nie kleiner als die grössere Zahl. Das Produkt der Zahlen ist nur manchmal das kgV.",
+   "niveaus": {
+    "1": {
+     "id": "M21a-N1-KGV-T012",
+     "aufgabe": "kgV von 5 und 12",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Vielfache der grösseren Zahl",
+       "zeilen": [
+        "Vielfache von 12 sind 12, 24, 36, 48, [g:60]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Durch die kleinere Zahl teilbar?",
+       "zeilen": [
+        "12, 24, 36, 48 nicht durch 5, [g:60] schon"
+       ],
+       "text": true
+      },
+      {
+       "name": "Das erste passende nehmen",
+       "zeilen": [
+        "kgV = $60$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "2": {
+     "id": "M21a-N2-KGV-T012",
+     "aufgabe": "kgV von 5 und 11",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Vielfache der grösseren Zahl",
+       "zeilen": [
+        "Vielfache von 11 sind 11, 22, 33, 44, [g:55]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Durch die kleinere Zahl teilbar?",
+       "zeilen": [
+        "11, 22, 33, 44 nicht durch 5, [g:55] schon"
+       ],
+       "text": true
+      },
+      {
+       "name": "Das erste passende nehmen",
+       "zeilen": [
+        "kgV = $55$"
+       ],
+       "text": true
+      }
+     ]
+    },
+    "3": {
+     "id": "M21a-N3-KGV-T012",
+     "aufgabe": "kgV von 6 und 7",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Vielfache der grösseren Zahl",
+       "zeilen": [
+        "Vielfache von 7 sind 7, 14, 21, 28, 35, [g:42]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Durch die kleinere Zahl teilbar?",
+       "zeilen": [
+        "7, 14, 21, 28, 35 nicht durch 6, [g:42] schon"
+       ],
+       "text": true
+      },
+      {
+       "name": "Das erste passende nehmen",
+       "zeilen": [
+        "kgV = $42$"
+       ],
+       "text": true
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

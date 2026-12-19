@@ -1,0 +1,868 @@
+{
+ "kapitel": "M2.1b",
+ "stand": "2026-12-19",
+ "karten": [
+  {
+   "thema": 2,
+   "titel": "Brüche addieren und subtrahieren",
+   "warum": "Plus und Minus rechnen geht nur bei gleich grossen Teilen. Darum machst du die Brüche zuerst gleichnamig.",
+   "vorwissen": {
+    "text": "kgV üben",
+    "kapitel": "M2.1a",
+    "thema": 15,
+    "tipp": "Übe zuerst das kgV, dann findest du den Hauptnenner schneller."
+   },
+   "achtung": "Nicht Nenner plus Nenner rechnen. Der Nenner sagt nur, wie gross die Teile sind, er bleibt.",
+   "niveaus": {
+    "1": {
+     "id": "M21b-N1-ADD-T004",
+     "aufgabe": "{2|[1:3]} + {3|[2:4]}",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "kgV von [1:3] und [2:4] = [3:12]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{2 · [2:4]|[1:3] · [2:4]} & + & {3 · [1:3]|[2:4] · [1:3]}",
+        "= {8|[3:12]} & + & {9|[3:12]}"
+       ],
+       "raster": true
+      },
+      {
+       "name": "Zähler addieren, der Nenner bleibt",
+       "zeilen": [
+        "{8 + 9|[3:12]} = ${17|12}$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21b-N2-ADD-T003",
+     "aufgabe": "{1|[1:3]} + {4|[2:5]}",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "kgV von [1:3] und [2:5] = [3:15]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{1 · [2:5]|[1:3] · [2:5]} & + & {4 · [1:3]|[2:5] · [1:3]}",
+        "= {5|[3:15]} & + & {12|[3:15]}"
+       ],
+       "raster": true
+      },
+      {
+       "name": "Zähler addieren, der Nenner bleibt",
+       "zeilen": [
+        "{5 + 12|[3:15]} = ${17|15}$"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21b-N3-ADD-T001",
+     "aufgabe": "{2|[1:5]} + {1|[2:2]}",
+     "achtungBei": 3,
+     "achtung": "Rechne nur oben. Der Nenner bleibt.",
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "kgV von [1:5] und [2:2] = [3:10]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{2 · [2:2]|[1:5] · [2:2]} & + & {1 · [1:5]|[2:2] · [1:5]}",
+        "= {4|[3:10]} & + & {5|[3:10]}"
+       ],
+       "raster": true
+      },
+      {
+       "name": "Zähler addieren, der Nenner bleibt",
+       "zeilen": [
+        "{4 + 5|[3:10]} = ${9|10}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 3,
+   "titel": "Anteile berechnen",
+   "kopf": "Merke",
+   "warum": "Unten im Bruch steht, in wie viele gleich grosse Teile du das Ganze teilst. Oben steht, wie viele Teile du nimmst.",
+   "achtung": "Nicht beim ersten Schritt aufhören. Ein Teil ist erst der Anfang, nimm so viele Teile, wie der Zähler sagt.",
+   "niveaus": {
+    "1": {
+     "id": "M21b-N1-ANT-T003",
+     "aufgabe": "{[2:7]|[1:6]} von 72 kg",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Durch den Nenner teilen, das ist ein Teil",
+       "zeilen": [
+        "72 kg : [1:6] = 12 kg"
+       ]
+      },
+      {
+       "name": "Mal den Zähler, so viele Teile",
+       "zeilen": [
+        "12 kg · [2:7] = $84 kg$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21b-N2-ANT-T003",
+     "aufgabe": "{[2:6]|[1:11]} von −22",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Durch den Nenner teilen, das ist ein Teil",
+       "zeilen": [
+        "−22 : [1:11] = −2"
+       ]
+      },
+      {
+       "name": "Mal den Zähler, so viele Teile",
+       "zeilen": [
+        "−2 · [2:6] = $−12$"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21b-N3-ANT-T006",
+     "aufgabe": "{[2:2]|[1:3]} von 18 ml",
+     "achtungBei": 2,
+     "achtung": "So hast du erst einen Teil. Nimm so viele Teile, wie der Zähler sagt.",
+     "schritte": [
+      {
+       "name": "Durch den Nenner teilen, das ist ein Teil",
+       "zeilen": [
+        "18 ml : [1:3] = 6 ml"
+       ]
+      },
+      {
+       "name": "Mal den Zähler, so viele Teile",
+       "zeilen": [
+        "6 ml · [2:2] = $12 ml$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 4,
+   "titel": "Klammern mit Brüchen",
+   "vorwissen": {
+    "text": "Addieren üben",
+    "kapitel": "M2.1b",
+    "thema": 2,
+    "schritt": 1,
+    "tipp": "Übe zuerst Brüche addieren und subtrahieren."
+   },
+   "warum": "Was in der Klammer steht, gehört zusammen. Darum rechnest du die Klammer zuerst aus.",
+   "achtung": "Das Minus vor der Klammer gilt für das ganze Resultat der Klammer. Minus mal Minus gibt Plus.",
+   "niveaus": {
+    "1": {
+     "id": "M21b-N1-KLM-T002",
+     "aufgabe": "{1|4} − ({1|2} − {2|3})",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "In der Klammer gleichnamig machen",
+       "zeilen": [
+        "{1|4} − ([1:{3|6}] − [1:{4|6}])"
+       ]
+      },
+      {
+       "name": "Klammer ausrechnen",
+       "zeilen": [
+        "{1|4} − ([1:−{1|6}])"
+       ]
+      },
+      {
+       "name": "Minus mal Minus gibt Plus",
+       "zeilen": [
+        "{1|4} ^+ {1|6}"
+       ]
+      },
+      {
+       "name": "Gleichnamig machen und rechnen",
+       "zeilen": [
+        "{3|[3:12]} + {2|[3:12]} = ${5|12}$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21b-N2-KLM-T001",
+     "aufgabe": "{1|2} − ({7|12} − {2|3})",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "In der Klammer gleichnamig machen",
+       "zeilen": [
+        "{1|2} − ([1:{7|12}] − [1:{8|12}])"
+       ]
+      },
+      {
+       "name": "Klammer ausrechnen",
+       "zeilen": [
+        "{1|2} − ([1:−{1|12}])"
+       ]
+      },
+      {
+       "name": "Minus mal Minus gibt Plus",
+       "zeilen": [
+        "{1|2} ^+ {1|12}"
+       ]
+      },
+      {
+       "name": "Gleichnamig machen und rechnen",
+       "zeilen": [
+        "{6|[3:12]} + {1|[3:12]} = ${7|12}$"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21b-N3-KLM-T002",
+     "aufgabe": "{1|2} − ({2|3} − {5|12})",
+     "achtungBei": 2,
+     "achtung": "Rechne zuerst die Klammer aus. Dann rechnest du Minus dieses Resultat.",
+     "schritte": [
+      {
+       "name": "In der Klammer gleichnamig machen",
+       "zeilen": [
+        "{1|2} − ([1:{8|12}] − [1:{5|12}])"
+       ]
+      },
+      {
+       "name": "Klammer ausrechnen und kürzen",
+       "zeilen": [
+        "{1|2} − [1:{3|12}]",
+        "= {1|2} − [1:{1|4}]"
+       ]
+      },
+      {
+       "name": "Gleichnamig machen und rechnen",
+       "zeilen": [
+        "{2|[3:4]} − {1|[3:4]} = ${1|4}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 5,
+   "titel": "Brüche multiplizieren",
+   "vorwissen": {
+    "text": "Kürzen üben",
+    "kapitel": "M2.1a",
+    "thema": 3,
+    "schritt": 2,
+    "tipp": "Übe das Kürzen, dann kürzt du über Kreuz schneller."
+   },
+   "warum": "Beim Malrechnen brauchst du keinen gemeinsamen Nenner. Du rechnest Zähler mal Zähler und Nenner mal Nenner.",
+   "achtung": "Nicht gleichnamig machen und nichts umdrehen. Kürze vor dem Ausrechnen, dann bleiben die Zahlen klein.",
+   "niveaus": {
+    "1": {
+     "id": "M21b-N1-PRO-T001",
+     "aufgabe": "{10|3} · {12|5}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Auf einen Bruchstrich",
+       "zeilen": [
+        "{10 · 12|3 · 5}"
+       ]
+      },
+      {
+       "name": "Über Kreuz kürzen",
+       "zeilen": [
+        "{[1:10] · [2:12]|[2:3] · [1:5]} = {[1:2] · [2:4]|[2:1] · [1:1]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{2 · 4|1 · 1} = $8$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21b-N2-PRO-T003",
+     "aufgabe": "{15|4} · {2|3}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Auf einen Bruchstrich",
+       "zeilen": [
+        "{15 · 2|4 · 3}"
+       ]
+      },
+      {
+       "name": "Über Kreuz kürzen",
+       "zeilen": [
+        "{[1:15] · [2:2]|[2:4] · [1:3]} = {[1:5] · [2:1]|[2:2] · [1:1]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{5 · 1|2 · 1} = ${5|2}$"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21b-N3-PRO-T001",
+     "aufgabe": "{9|10} · {2|3}",
+     "achtungBei": 2,
+     "achtung": "Beim Malrechnen oben mal oben, unten mal unten. Umdrehen musst du nur beim Teilen.",
+     "schritte": [
+      {
+       "name": "Auf einen Bruchstrich",
+       "zeilen": [
+        "{9 · 2|10 · 3}"
+       ]
+      },
+      {
+       "name": "Über Kreuz kürzen",
+       "zeilen": [
+        "{[1:9] · [2:2]|[2:10] · [1:3]} = {[1:3] · [2:1]|[2:5] · [1:1]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{3 · 1|5 · 1} = ${3|5}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 7,
+   "titel": "Durch einen Bruch dividieren",
+   "vorwissen": {
+    "text": "Multiplizieren üben",
+    "kapitel": "M2.1b",
+    "thema": 5,
+    "schritt": 2,
+    "tipp": "Nach dem Kehrbruch rechnest du mal. Übe zuerst das Multiplizieren."
+   },
+   "warum": "Durch einen Bruch teilen ist dasselbe wie mal seinen Kehrbruch rechnen. Kehrbruch heisst Zähler und Nenner tauschen.",
+   "achtung": "Nur den zweiten Bruch umdrehen, den Bruch, durch den du teilst.",
+   "niveaus": {
+    "1": {
+     "id": "M21b-N1-QUO-T004",
+     "aufgabe": "{8|3} : {2|9}",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Mal den Kehrbruch",
+       "zeilen": [
+        "{8|3} · {[3:9]|[3:2]}"
+       ]
+      },
+      {
+       "name": "Über Kreuz kürzen",
+       "zeilen": [
+        "{[1:8] · [2:9]|[2:3] · [1:2]} = {[1:4] · [2:3]|[2:1] · [1:1]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{4 · 3|1 · 1} = $12$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21b-N2-QUO-T002",
+     "aufgabe": "{8|3} : {4|15}",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Mal den Kehrbruch",
+       "zeilen": [
+        "{8|3} · {[3:15]|[3:4]}"
+       ]
+      },
+      {
+       "name": "Über Kreuz kürzen",
+       "zeilen": [
+        "{[1:8] · [2:15]|[2:3] · [1:4]} = {[1:2] · [2:5]|[2:1] · [1:1]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{2 · 5|1 · 1} = $10$"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21b-N3-QUO-T001",
+     "aufgabe": "{5|6} : {10|9}",
+     "achtungBei": 1,
+     "achtung": "Drehe nur den zweiten Bruch um.",
+     "schritte": [
+      {
+       "name": "Mal den Kehrbruch",
+       "zeilen": [
+        "{5|6} · {[3:9]|[3:10]}"
+       ]
+      },
+      {
+       "name": "Über Kreuz kürzen",
+       "zeilen": [
+        "{[1:5] · [2:9]|[2:6] · [1:10]} = {[1:1] · [2:3]|[2:2] · [1:2]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{1 · 3|2 · 2} = ${3|4}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 8,
+   "titel": "Punkt vor Strich mit Brüchen",
+   "vorwissen": {
+    "text": "Multiplizieren üben",
+    "kapitel": "M2.1b",
+    "thema": 5,
+    "schritt": 2,
+    "tipp": "Übe zuerst das Multiplizieren von Brüchen."
+   },
+   "warum": "So ist es abgemacht, damit alle gleich rechnen. Mal und durch kommen zuerst, auch wenn plus vorne steht.",
+   "achtung": "Nicht von links nach rechts rechnen. Zuerst mal und durch, dann plus und minus.",
+   "niveaus": {
+    "1": {
+     "id": "M21b-N1-PVV-T003",
+     "aufgabe": "{1|2} + {16|9} : {8|15} − {8|9} · {15|16}",
+     "achtungBei": 1,
+     "empSchritt": 3,
+     "schritte": [
+      {
+       "name": "Punkt-Rechnungen markieren",
+       "zeilen": [
+        "{1|2} + [g:{16|9} : {8|15}] − [v:{8|9} · {15|16}]"
+       ]
+      },
+      {
+       "name": "Durch wird mal den Kehrbruch",
+       "zeilen": [
+        "{1|2} + [g:{16|9} · {15|8}] − [v:{8|9} · {15|16}]"
+       ]
+      },
+      {
+       "name": "Mal rechnen und kürzen",
+       "zeilen": [
+        "{1|2} + [g:{10|3}] − [v:{5|6}]"
+       ]
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{3|[3:6]} + {20|[3:6]} − {5|[3:6]}"
+       ]
+      },
+      {
+       "name": "Plus und minus rechnen",
+       "zeilen": [
+        "{18|[3:6]} = $3$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21b-N2-PVS-T001",
+     "aufgabe": "{1|3} + {3|2} · {10|9} − {5|6}",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Punkt-Rechnung markieren",
+       "zeilen": [
+        "{1|3} + [g:{3|2} · {10|9}] − {5|6}"
+       ]
+      },
+      {
+       "name": "Mal rechnen und kürzen",
+       "zeilen": [
+        "{1|3} + [g:{5|3}] − {5|6}"
+       ]
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{2|[3:6]} + {10|[3:6]} − {5|[3:6]}"
+       ]
+      },
+      {
+       "name": "Plus und minus rechnen",
+       "zeilen": [
+        "{2 + 10 − 5|[3:6]} = ${7|6}$"
+       ]
+      }
+     ]
+    },
+    "3": {
+     "id": "M21b-N3-PVS-T002",
+     "aufgabe": "{1|4} + {9|10} · {3|4} − {1|2}",
+     "achtungBei": 1,
+     "achtung": "Zuerst mal und durch. Dann plus und minus.",
+     "schritte": [
+      {
+       "name": "Punkt-Rechnung markieren",
+       "zeilen": [
+        "{1|4} + [g:{9|10} · {3|4}] − {1|2}"
+       ]
+      },
+      {
+       "name": "Mal rechnen",
+       "zeilen": [
+        "{1|4} + [g:{27|40}] − {1|2}"
+       ]
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{10|[3:40]} + {27|[3:40]} − {20|[3:40]}"
+       ]
+      },
+      {
+       "name": "Plus und minus rechnen",
+       "zeilen": [
+        "{10 + 27 − 20|[3:40]} = ${17|40}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 9,
+   "titel": "Brüche mit Variablen addieren",
+   "warum": "Du rechnest wie bei Zahlenbrüchen. Die Variable bleibt einfach stehen.",
+   "vorwissen": {
+    "text": "Addieren üben",
+    "kapitel": "M2.1b",
+    "thema": 2,
+    "schritt": 2,
+    "tipp": "Mit Variablen rechnest du gleich wie mit Zahlen. Übe zuerst Brüche addieren."
+   },
+   "achtung": "Nicht Nenner plus Nenner rechnen. Und r plus r gibt 2r, nicht r².",
+   "niveaus": {
+    "1": {
+     "id": "M21b-N1-VAZ-T004",
+     "aufgabe": "{2r|[1:3]} − {r|[2:4]}",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "kgV von [1:3] und [2:4] = [3:12]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{2r · [2:4]|[1:3] · [2:4]} & − & {r · [1:3]|[2:4] · [1:3]}",
+        "= {8r|[3:12]} & − & {3r|[3:12]}"
+       ],
+       "raster": true
+      },
+      {
+       "name": "Zähler rechnen, r bleibt",
+       "zeilen": [
+        "{8r − 3r|[3:12]} = ${5r|12}$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21b-N2-VAZ-T002",
+     "aufgabe": "{5g|[1:6]} + {g|[2:9]}",
+     "achtungBei": 3,
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "kgV von [1:6] und [2:9] = [3:18]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{5g · 3|[1:6] · 3} & + & {g · 2|[2:9] · 2}",
+        "= {15g|[3:18]} & + & {2g|[3:18]}"
+       ],
+       "raster": true
+      },
+      {
+       "name": "Zähler rechnen, g bleibt",
+       "zeilen": [
+        "{15g + 2g|[3:18]} = ${17g|18}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 9,
+   "typen": [
+    "binom_minus",
+    "binom_plus"
+   ],
+   "titel": "Bruchterme subtrahieren",
+   "warum": "Minus rechnen geht nur bei gleich grossen Teilen. Darum machst du die Brüche zuerst gleichnamig.",
+   "vorwissen": {
+    "text": "kgV üben",
+    "kapitel": "M2.1a",
+    "thema": 15,
+    "tipp": "Übe zuerst das kgV, dann findest du den Hauptnenner schneller."
+   },
+   "achtung": "Das Minus vor dem zweiten Bruch gilt für jedes Glied im Zähler.",
+   "niveaus": {
+    "1": {
+     "id": "M21b-N1-BIM-T001",
+     "aufgabe": "{8r + 2s|[1:3]} − {3r − 8s|[2:4]}",
+     "achtungBei": 4,
+     "achtung": "Das Minus vor dem zweiten Bruch gilt für jedes Glied im Zähler. Aus 9r wird − 9r, aus − 24s wird + 24s.",
+     "schritte": [
+      {
+       "name": "Hauptnenner finden",
+       "zeilen": [
+        "kgV von [1:3] und [2:4] = [3:12]"
+       ],
+       "text": true
+      },
+      {
+       "name": "Gleichnamig machen",
+       "zeilen": [
+        "{(8r + 2s) · [2:4]|[1:3] · [2:4]} & − & {[1:3] · (3r − 8s)|[1:3] · [2:4]}",
+        "= {32r + 8s|[3:12]} & − & {9r − 24s|[3:12]}"
+       ],
+       "raster": true
+      },
+      {
+       "name": "Auf einen Bruchstrich, die Klammer bleibt",
+       "zeilen": [
+        "{32r + 8s ^− (9r − 24s)|[3:12]}"
+       ]
+      },
+      {
+       "name": "Minusklammer auflösen",
+       "zeilen": [
+        "{32r + 8s !− ~9r~ ^+ ~24s~|[3:12]}"
+       ]
+      },
+      {
+       "name": "Gleichartige Glieder markieren",
+       "zeilen": [
+        "{[g:32r] + [v:8s] [g:− 9r] [v:+ 24s]|[3:12]}"
+       ]
+      },
+      {
+       "name": "Ordnen, r zu r und s zu s",
+       "zeilen": [
+        "{[g:32r − 9r] [v:+ 8s + 24s]|[3:12]}"
+       ]
+      },
+      {
+       "name": "Zusammenfassen",
+       "zeilen": [
+        "{[g:23r] [v:+ 32s]|[3:12]} = ${23r + 32s|12}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 10,
+   "titel": "Brüche mit Variablen multiplizieren",
+   "vorwissen": {
+    "text": "Multiplizieren üben",
+    "kapitel": "M2.1b",
+    "thema": 5,
+    "schritt": 2,
+    "tipp": "Übe zuerst Brüche ohne Variablen multiplizieren."
+   },
+   "warum": "Du rechnest wie bei Zahlenbrüchen, Zähler mal Zähler und Nenner mal Nenner. Gleiche Variablen oben und unten kannst du kürzen.",
+   "achtung": "Nicht gleichnamig machen. Kürze Zahlen und Variablen, bevor du ausrechnest.",
+   "niveaus": {
+    "1": {
+     "id": "M21b-N1-MMZ-T005",
+     "aufgabe": "{4k|3} · {15|16}",
+     "achtungBei": 2,
+     "schritte": [
+      {
+       "name": "Auf einen Bruchstrich",
+       "zeilen": [
+        "{4k · 15|3 · 16}"
+       ]
+      },
+      {
+       "name": "Zahlen über Kreuz kürzen",
+       "zeilen": [
+        "{[1:4]k · [2:15]|[2:3] · [1:16]} = {k · [2:5]|[2:1] · [1:4]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen, k bleibt",
+       "zeilen": [
+        "{k · 5|1 · 4} = ${5k|4}$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21b-N2-VKU-T001",
+     "aufgabe": "{9|8q} · {4q|3}",
+     "achtungBei": 2,
+     "empSchritt": 3,
+     "achtung": "Steht q oben und unten als Faktor, kürzt es sich weg. q durch q gibt 1.",
+     "schritte": [
+      {
+       "name": "Auf einen Bruchstrich",
+       "zeilen": [
+        "{9 · 4q|8q · 3}"
+       ]
+      },
+      {
+       "name": "q gegen q kürzen",
+       "zeilen": [
+        "{9 · 4[g:q]|8[g:q] · 3} = {9 · 4|8 · 3}"
+       ]
+      },
+      {
+       "name": "Zahlen über Kreuz kürzen",
+       "zeilen": [
+        "{[1:9] · [2:4]|[2:8] · [1:3]} = {[1:3] · [2:1]|[2:2] · [1:1]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen",
+       "zeilen": [
+        "{3 · 1|2 · 1} = ${3|2}$"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "thema": 11,
+   "titel": "Summen im Zähler",
+   "vorwissen": {
+    "text": "Mal mit Variablen üben",
+    "kapitel": "M2.1b",
+    "thema": 10,
+    "schritt": 2,
+    "tipp": "Übe zuerst Brüche mit Variablen multiplizieren."
+   },
+   "warum": "Kürzen darfst du nur Faktoren. Eine Summe wird erst durch Zusammenfassen zu einem Faktor.",
+   "achtung": "Nie nur ein Glied einer Summe kürzen. Zuerst zusammenfassen, dann kürzen.",
+   "niveaus": {
+    "1": {
+     "id": "M21b-N1-ZZU-T004",
+     "aufgabe": "{5k + 3k|2} · {k|6k}",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Zähler zusammenfassen",
+       "zeilen": [
+        "{[g:5k + 3k]|2} · {k|6k} = {[g:8k]|2} · {k|6k}"
+       ]
+      },
+      {
+       "name": "Auf einen Bruchstrich",
+       "zeilen": [
+        "{8k · k|2 · 6k}"
+       ]
+      },
+      {
+       "name": "k gegen k kürzen",
+       "zeilen": [
+        "{8[v:k] · k|2 · 6[v:k]} = {8 · k|2 · 6}"
+       ]
+      },
+      {
+       "name": "Zahlen kürzen",
+       "zeilen": [
+        "{[1:8] · k|[1:2] · 6} = {[1:4] · k|[1:1] · 6}",
+        "= {4k|6} = ${2k|3}$"
+       ]
+      }
+     ]
+    },
+    "2": {
+     "id": "M21b-N2-SZM-T001",
+     "aufgabe": "{6q + 8q|8} · {3q|7}",
+     "achtungBei": 1,
+     "schritte": [
+      {
+       "name": "Zähler zusammenfassen",
+       "zeilen": [
+        "{[g:6q + 8q]|8} · {3q|7} = {[g:14q]|8} · {3q|7}"
+       ]
+      },
+      {
+       "name": "Auf einen Bruchstrich",
+       "zeilen": [
+        "{14q · 3q|8 · 7}"
+       ]
+      },
+      {
+       "name": "Zahlen kürzen",
+       "zeilen": [
+        "{[1:14]q · [2:3]q|[2:8] · [1:7]}",
+        "= {[1:2]q · [2:3]q|[2:8] · [1:1]} = {q · [2:3]q|[2:4]}"
+       ]
+      },
+      {
+       "name": "Ausrechnen, q mal q gibt q²",
+       "zeilen": [
+        "{q · 3q|4} = ${3q²|4}$"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
