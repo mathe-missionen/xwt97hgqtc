@@ -124,6 +124,8 @@ body.shake #st{animation:sh .35s}
 {
 // Einstellungen
 const START = Date.UTC(2027, 0, 4, 7, 0, 0); // Montag 4. Januar 2027, 08:00 Uhr Zürich
+// Teaser-Knopf nur in der Vorschau, auf der Schülerseite (github.io) ausgeblendet (phil 2026-12-19)
+const TEASER_KNOPF = !/github\.io$/.test(location.hostname);
 const TEST_URL = 'app/'; // Version mit Teilfreigabe
 
 const st = document.getElementById('st'), ring = document.getElementById('ring'), glow = document.getElementById('glow');
@@ -191,8 +193,8 @@ function home(anim) {
   show(`<div class="home${anim ? ' in' : ''}"><div class="mitte titel"><h1 class="lg" aria-label="Mathe-Missionen"><span class="lg-tag">Mathe</span><span class="wm">Missionen</span></h1>
     <div class="cs"><i></i>Coming soon</div>
     <div class="cdt">Start am 4. Januar 2027 in</div><div class="cdw"><div><b id="cdT">0</b><small>Tage</small></div><div><b id="cdS">0</b><small>Stunden</small></div><div><b id="cdM">0</b><small>Minuten</small></div></div></div>
-    <div class="knoepfe"><button class="kn" id="go">▶ Teaser starten</button><a class="kn" href="${TEST_URL}">Jetzt testen ›</a></div></div>`);
-  $('go').onclick = start; zaehle();
+    <div class="knoepfe">${TEASER_KNOPF ? '<button class="kn" id="go">▶ Teaser starten</button>' : ''}<a class="kn" href="${TEST_URL}">Jetzt testen ›</a></div></div>`);
+  if ($('go')) $('go').onclick = start; zaehle();
 }
 function zaehle() { clearInterval(cdIv); const f = () => { let r = Math.max(0, START - Date.now()); const t = Math.floor(r / 864e5); r -= t * 864e5; const h = Math.floor(r / 36e5); r -= h * 36e5; const m = Math.floor(r / 6e4);
   const set = (id, v) => { const e = $(id); if (e) e.textContent = v }; set('cdT', t); set('cdS', h); set('cdM', m) }; f(); cdIv = setInterval(f, 1000) }
