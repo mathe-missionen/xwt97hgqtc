@@ -2369,6 +2369,8 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
 #app.rahmen-look .karte.auf-k{--feld:#ffffff;position:relative;overflow:hidden;background:#f3f1ff;border:1px solid color-mix(in srgb,var(--akz,#8ab4ff) 55%,#ffffff);padding-top:22px;box-shadow:0 0 0 1px color-mix(in srgb,var(--akz,#8ab4ff) 30%,transparent),0 0 26px color-mix(in srgb,var(--akz,#8ab4ff) 32%,transparent),0 10px 26px #0006}
 #app.rahmen-look .karte.auf-k::before{content:'';position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,var(--akz,#8ab4ff),color-mix(in srgb,var(--akz,#8ab4ff) 55%,#ffffff))}
 #app.rahmen-look .karte.auf-k .fld{border-color:#c9c6e4}
+/* Stausee steigt per Skript gleichmässig (phil 2026-12-19) */
+.vsx-damm-see{animation:none}
 </style>
 </head>
 <body>
@@ -5315,6 +5317,14 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
   function merkeGesehen(k) { if (!stand) return; stand.gesehen = stand.gesehen || {}; if (!stand.gesehen[k]) { stand.gesehen[k] = true; speichere(); } }
   // Rückmeldung ganz sichtbar, auch über der festen Tastatur auf dem Handy (phil 2026-12-14)
   function fbZeigen() { const fb = $('.fb'); if (!fb) return; const t = $('.tastatur'), fix = t && /sticky|fixed/.test(getComputedStyle(t).position); const pr = $('[data-act="pruefen"]'), z = pr && pr.getBoundingClientRect().bottom > fb.getBoundingClientRect().bottom ? pr : fb; z.style.scrollMarginBottom = fix ? (t.offsetHeight + 12) + 'px' : ''; z.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  // Stausee im Vorspann steigt gleichmässig (phil 2026-12-19). Statt CSS-Animation auf der SVG-Gruppe ein Attribut-Transform mit Kommastellen, das ruckelt in Safari nicht
+  function vsSeeSteigt() {
+    const g = app.querySelector('.vsx-damm-see'); if (!g || reduziert()) return;
+    const dur = (parseFloat(g.style.getPropertyValue('--dur')) || 20) * 1000, von = 16, bis = -12, t0 = performance.now();
+    g.style.animation = 'none';
+    const schritt = jetzt => { if (!document.body.contains(g)) return; const p = Math.min(1, (jetzt - t0) / dur); g.setAttribute('transform', `translate(0 ${(von + (bis - von) * p).toFixed(3)})`); if (p < 1) requestAnimationFrame(schritt); };
+    requestAnimationFrame(schritt);
+  }
   function renderVorspann() {
     const th = thema(), t = ich().t || 'aurora', z = th.intro.kurz || [];
     const sz = vsSzene(t, th, z), dg = sz.ende;
@@ -5323,7 +5333,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
       <div class="vs-gegner" style="--d:${dg.toFixed(2)}s"><div class="vs-gfig">${bossSvg()}</div><span>Dein Gegner</span><b>${esc(gegner())}</b></div>
       <div class="knoepfe mitte vs-los" style="--d:${(dg + 0.9).toFixed(2)}s"><button class="btn prim gross" data-act="vsWeiter">Weiter</button></div></div>`;
     if (t === 'detektiv') vsTaschenlampe();
-    vsPegel();
+    vsPegel(); vsSeeSteigt();
     if (t === 'sport') vsStoppuhr();
     if (app.querySelector('.vsx-cdz') && !reduziert()) { const el = app.querySelector('.vsx-cdz'), t0 = Date.now(); const iv = setInterval(() => { if (!document.body.contains(el)) return clearInterval(iv); const s = Math.max(0, 3600 - Math.floor((Date.now() - t0) / 1000 * 25)); el.textContent = cdText(s); }, 100); }
     // ab dem zweiten Mal (phil 2026-12-14): läuft normal ab, Tippen irgendwo oder Knopf überspringt
