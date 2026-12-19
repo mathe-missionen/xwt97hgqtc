@@ -4900,16 +4900,16 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
   // Neue Teile, Muster, Effekte, Titel. Die Reihenfolge im Pfad steht in AV_PFAD und kann dort geändert oder ergänzt werden.
   Object.assign(AV, {
     h: { name: 'Helmfarbe', opt: [{ id: '#eef1f6', ab: 0 }, { id: '#c9ced8' }, { id: '#ffd34d' }, { id: '#2a2f45' }, { id: '#9ff0d8' }, { id: '#ffb3a7' }] },
-    m: { name: 'Muster', opt: [{ id: 'keins', n: 'Keins', ab: 0 }, { id: 'streifen', n: 'Streifen' }, { id: 'punkte', n: 'Punkte' }, { id: 'karo', n: 'Karo' }, { id: 'zickzack', n: 'Zickzack' }, { id: 'sterne', n: 'Sterne' }, { id: 'waben', n: 'Waben' }, { id: 'blasen', n: 'Ringe' }, { id: 'blitze', n: 'Blitze' }, { id: 'schach', n: 'Schach' }, { id: 'bruch', n: 'Bruchstriche' }, { id: 'galaxie', n: 'Galaxie' }] },
-    e: { name: 'Effekt', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'gold', n: 'Goldglanz' }, { id: 'cyan', n: 'Eisglanz' }, { id: 'pink', n: 'Neonglanz' }, { id: 'gruen', n: 'Polarlicht' }, { id: 'funkeln', n: 'Funkeln' }, { id: 'ring', n: 'Ring' }, { id: 'orbit', n: 'Sternkreis' }, { id: 'regenbogen', n: 'Regenbogen' }, { id: 'konfetti', n: 'Funkenregen' }] },
+    m: { name: 'Muster', opt: [{ id: 'keins', n: 'Keins', ab: 0 }, { id: 'streifen', n: 'Streifen' }, { id: 'punkte', n: 'Raster' }, { id: 'karo', n: 'Karo' }, { id: 'zickzack', n: 'Zickzack' }, { id: 'sterne', n: 'Sterne' }, { id: 'waben', n: 'Waben' }, { id: 'blasen', n: 'Ringe' }, { id: 'blitze', n: 'Blitze' }, { id: 'schach', n: 'Schach' }, { id: 'bruch', n: 'Bruchstriche' }, { id: 'galaxie', n: 'Galaxie' }] },
+    e: { name: 'Effekt', opt: [{ id: 'keiner', n: 'Keiner', ab: 0 }, { id: 'gold', n: 'Goldglanz' }, { id: 'cyan', n: 'Eisglanz' }, { id: 'pink', n: 'Neonglanz' }, { id: 'gruen', n: 'Polarlicht' }, { id: 'funkeln', n: 'Funkeln' }, { id: 'ring', n: 'Ring' }, { id: 'orbit', n: 'Sternkreis' }, { id: 'regenbogen', n: 'Spektrum' }, { id: 'konfetti', n: 'Funkenregen' }] },
     em: { name: 'Emblem', opt: [{ id: 'keins', n: 'Keins', ab: 0 }] },
-    ti: { name: 'Titel', opt: [{ id: 'keiner', n: 'Kein Titel', ab: 0 }, { id: 'stil', n: 'Mit Stil' }, { id: 'startklar', n: 'Immer startklar' }, { id: 'staub', n: 'Sternenstaub' }, { id: 'ladung', n: 'Volle Ladung' }, { id: 'wolken', n: 'Kopf in den Wolken' }, { id: 'zauber', n: 'Zahlenarchitekt' }, { id: 'bruchl', n: 'Bruchlandung geglückt' },
-      { id: 'code', n: 'Code geknackt', wie: 'Knacke ein Lösungswort.' }, { id: 'insel', n: 'Inselhopping', wie: 'Schaffe alle Stationen einer Mission.' }, { id: 'ueberall', n: 'Überall dabei', wie: 'Spiele in drei Kapiteln.' }, { id: 'training', n: 'Trainingsfieber', wie: 'Schaffe zehn Trainingsstufen.' }] }
+    ti: { name: 'Titel', opt: [{ id: 'keiner', n: 'Kein Titel', ab: 0 }, { id: 'stil', n: 'Mit Stil' }, { id: 'startklar', n: 'Immer bereit' }, { id: 'staub', n: 'Deep Space' }, { id: 'ladung', n: 'Volle Ladung' }, { id: 'wolken', n: 'Höhenflug' }, { id: 'zauber', n: 'Zahlenarchitekt' }, { id: 'bruchl', n: 'Bruchlandung geglückt' },
+      { id: 'code', n: 'Code geknackt', wie: 'Knacke ein Lösungswort.' }, { id: 'insel', n: 'Kartenläufer', wie: 'Schaffe alle Stationen einer Mission.' }, { id: 'ueberall', n: 'Überall dabei', wie: 'Spiele in drei Kapiteln.' }, { id: 'training', n: 'Trainingsmodus', wie: 'Schaffe zehn Trainingsstufen.' }] }
   });
   AV.c.opt.push({ id: '#3ec7a8' }, { id: '#ff8c42' }, { id: '#b9a3ff' }, { id: '#f4f6fa' });
   AV.v.opt.push({ id: 'chrom', n: 'Chrom' }, { id: 'goldv', n: 'Gold' }, { id: '#0b8a5f' });
   AV.x.opt.push({ id: 'ohren', n: 'Sensoren' }, { id: 'propeller', n: 'Mini-Drohne' }, { id: 'blume', n: 'Funkmast' }, { id: 'kroenchen', n: 'Lichtring' });
-  AV.s.opt.push({ id: 'herz', n: 'Herz' }, { id: 'prozent', n: 'Prozent' }, { id: 'unendlich', n: 'Unendlich' }, { id: 'note', n: 'Note' }, { id: 'halb', n: 'Halb' });
+  AV.s.opt.push({ id: 'herz', n: 'Pixelherz' }, { id: 'prozent', n: 'Prozent' }, { id: 'unendlich', n: 'Unendlich' }, { id: 'note', n: 'Note' }, { id: 'halb', n: 'Halb' });
   Object.assign(AV_START, { h: '#eef1f6', m: 'keins', e: 'keiner', em: 'keins', ti: 'keiner' });
   // Belohnungspfad, ein Eintrag pro Füllung des Balkens. band: nur im Pfad, wenn in einem Kapitel dieses Bandes gespielt wurde (eigenes Set je Band)
   const AV_PFAD = [
@@ -5052,7 +5052,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
   // Zusatzteile im Avatar-SVG
   const AVM = {
     streifen: '<pattern id="am-streifen" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="10" fill="#fff" opacity=".28"/></pattern>',
-    punkte: '<pattern id="am-punkte" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#fff" opacity=".35"/></pattern>',
+    punkte: '<pattern id="am-punkte" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#fff" stroke-width="1" opacity=".35"/></pattern>',
     karo: '<pattern id="am-karo" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff" opacity=".2"/><rect x="6" y="6" width="6" height="6" fill="#fff" opacity=".2"/></pattern>',
     zickzack: '<pattern id="am-zickzack" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 6 L3 2 L6 6 L9 2 L12 6" stroke="#fff" stroke-opacity=".4" stroke-width="1.6" fill="none"/></pattern>',
     sterne: '<pattern id="am-sterne" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M7 3 L8 6 L11 6.3 L8.7 8.2 L9.4 11 L7 9.5 L4.6 11 L5.3 8.2 L3 6.3 L6 6 Z" fill="#fff" opacity=".4"/></pattern>',
@@ -5087,7 +5087,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     if (a.x === 'kroenchen') hinten += `<ellipse cx="50" cy="${top - 9}" rx="17" ry="4.5" fill="none" stroke="#7ef0ff" stroke-opacity=".35" stroke-width="5"/><ellipse cx="50" cy="${top - 9}" rx="17" ry="4.5" fill="none" stroke="#bff8ff" stroke-width="2"/>`; // Lichtring
     // Sticker
     const sx = 50, sy = 96;
-    if (a.s === 'herz') vorne += `<path d="M${sx} ${sy + 6} C${sx - 10} ${sy - 1} ${sx - 6} ${sy - 9} ${sx} ${sy - 4} C${sx + 6} ${sy - 9} ${sx + 10} ${sy - 1} ${sx} ${sy + 6} Z" fill="#ff5f8f"/>`;
+    if (a.s === 'herz') vorne += `<g fill="#ff3d6e" stroke="#7a0f2c" stroke-width=".3"><rect x="${sx - 8.4 + 2.4}" y="${sy - 7.2 + 0.0}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 4.8}" y="${sy - 7.2 + 0.0}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 9.6}" y="${sy - 7.2 + 0.0}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 12.0}" y="${sy - 7.2 + 0.0}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 0.0}" y="${sy - 7.2 + 2.4}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 2.4}" y="${sy - 7.2 + 2.4}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 4.8}" y="${sy - 7.2 + 2.4}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 7.2}" y="${sy - 7.2 + 2.4}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 9.6}" y="${sy - 7.2 + 2.4}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 12.0}" y="${sy - 7.2 + 2.4}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 14.4}" y="${sy - 7.2 + 2.4}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 0.0}" y="${sy - 7.2 + 4.8}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 2.4}" y="${sy - 7.2 + 4.8}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 4.8}" y="${sy - 7.2 + 4.8}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 7.2}" y="${sy - 7.2 + 4.8}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 9.6}" y="${sy - 7.2 + 4.8}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 12.0}" y="${sy - 7.2 + 4.8}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 14.4}" y="${sy - 7.2 + 4.8}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 2.4}" y="${sy - 7.2 + 7.2}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 4.8}" y="${sy - 7.2 + 7.2}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 7.2}" y="${sy - 7.2 + 7.2}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 9.6}" y="${sy - 7.2 + 7.2}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 12.0}" y="${sy - 7.2 + 7.2}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 4.8}" y="${sy - 7.2 + 9.6}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 7.2}" y="${sy - 7.2 + 9.6}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 9.6}" y="${sy - 7.2 + 9.6}" width="2.5" height="2.5"/><rect x="${sx - 8.4 + 7.2}" y="${sy - 7.2 + 12.0}" width="2.5" height="2.5"/><rect x="${sx - 6}" y="${sy - 4.8}" width="2.5" height="2.5" fill="#ffd0dc" stroke="none"/></g>`;
     const glyph = { prozent: '%', unendlich: '∞', note: '♪', halb: '½' }[a.s];
     if (glyph) vorne += `<circle cx="${sx}" cy="${sy}" r="8" fill="#fff"/><text x="${sx}" y="${sy + 4.2}" font-size="${a.s === 'unendlich' ? 13 : 11}" text-anchor="middle" font-weight="700" fill="#1d2433" font-family="system-ui,sans-serif">${glyph}</text>`;
     // Kapitel-Emblem auf der Schulter
@@ -5817,7 +5817,7 @@ svg.stift{display:inline-block;vertical-align:-.15em;flex:none}
     slalom: 'Fahr durch das Tor mit der richtigen Lösung. Tippe auf eine Bahn.',
     weiche: 'Stell die Weiche auf die richtige Lösung, bevor du ankommst. Tippe auf eine Bahn.',
     faenger: 'Du fällst nach unten. Steuere ins Feld mit der richtigen Lösung.',
-    blasen: 'Tippe die Blasen von der kleinsten zur grössten Zahl an.',
+    blasen: 'Tippe die Zahlen von der kleinsten zur grössten an.',
     landung: 'Lande dort, wo die Zahl auf dem Zahlenstrahl liegt. Tippe ins Feld, um zu steuern.',
     boss: 'Antworte, bevor deine Zeit abläuft. Jede richtige Antwort nimmt dem Endboss Energie.',
     wisch: 'Die Werte fliegen hoch. Wisch durch die richtige Lösung, bevor sie wieder herunterfällt.',
